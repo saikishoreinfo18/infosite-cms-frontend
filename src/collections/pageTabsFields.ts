@@ -1,0 +1,161 @@
+import type { Field } from 'payload'
+
+import { pageLayoutBlocks } from '../fields/blocks'
+
+const seoFields: Field[] = [
+  { name: 'title', type: 'text' },
+  { name: 'description', type: 'textarea' },
+  { name: 'canonicalUrl', type: 'text' },
+  { name: 'ogImage', type: 'relationship', relationTo: 'media' },
+  { name: 'noIndex', type: 'checkbox', defaultValue: false },
+]
+
+/** Shared admin tabs: meta, Lexical body editor, optional layout blocks. */
+export const pageTabsField: Field = {
+  type: 'tabs',
+  tabs: [
+    {
+      label: 'Meta & URL',
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        {
+          name: 'slug',
+          type: 'text',
+          required: true,
+          unique: true,
+          admin: {
+            description:
+              'URL segment (e.g. who-we-are → /who-we-are). Use the "Live Preview" button in the top-right to open the actual page URL.',
+          },
+        },
+        {
+          name: 'openPageLink',
+          type: 'ui',
+          admin: {
+            condition: (_data, siblingData) => Boolean((siblingData as { slug?: unknown })?.slug),
+            components: {
+              Field: '@/components/admin/SlugOpenLink#SlugOpenLink',
+            },
+          },
+        },
+        {
+          name: 'pageType',
+          type: 'select',
+          defaultValue: 'marketing',
+          options: ['marketing', 'partner', 'about', 'careers', 'ip'],
+          required: true,
+        },
+        {
+          name: 'seo',
+          type: 'group',
+          fields: seoFields,
+        },
+        {
+          name: 'jsonLd',
+          type: 'textarea',
+          admin: {
+            rows: 10,
+            description:
+              'Optional structured SEO schema (JSON-LD). This is raw JSON text by design; page sections are edited in the "Main page body" and "Sections (blocks)" tabs.',
+          },
+        },
+        {
+          name: 'legacySourcePath',
+          type: 'text',
+          admin: {
+            readOnly: true,
+            description: 'Legacy route/path used as migration source reference.',
+          },
+        },
+      ],
+    },
+    {
+      label: 'Main page body',
+      description:
+        'Primary WYSIWYG content (headings, paragraphs, lists, links). Use this for the long narrative that lived as raw HTML in PHP below the hero.',
+      fields: [
+        {
+          name: 'mainContent',
+          type: 'richText',
+          admin: {
+            description: 'Visual editor — this is the main “page body” editors expect.',
+          },
+        },
+      ],
+    },
+    {
+      label: 'Sections (blocks)',
+      description: 'Optional structured sections: hero, cards, FAQ, etc. Hero blocks render first; then Main body; then remaining blocks.',
+      fields: [
+        {
+          name: 'layout',
+          type: 'blocks',
+          blocks: pageLayoutBlocks,
+          required: false,
+          minRows: 0,
+          admin: {
+            initCollapsed: true,
+          },
+        },
+      ],
+    },
+    {
+      label: 'Dynamic Feeds',
+      description:
+        'Optional dynamic inner-page sections using latest content from collections. Useful for service-detail style Client Impact, Industry Focus, and Knowledge Hub.',
+      fields: [
+        {
+          name: 'dynamicSections',
+          type: 'group',
+          fields: [
+            { name: 'clientImpactEnabled', type: 'checkbox', defaultValue: true },
+            { name: 'clientImpactTitle', type: 'text', defaultValue: 'Client Impact' },
+            {
+              name: 'caseStudyFilterBy',
+              type: 'select',
+              defaultValue: 'none',
+              options: [
+                { label: 'None', value: 'none' },
+                { label: 'Industry', value: 'industry' },
+                { label: 'Outcome', value: 'outcome' },
+                { label: 'Title contains', value: 'title' },
+              ],
+            },
+            { name: 'caseStudyFilterValue', type: 'text' },
+
+            { name: 'industryFocusEnabled', type: 'checkbox', defaultValue: true },
+            { name: 'industryFocusTitle', type: 'text', defaultValue: 'Industry Focus' },
+            { name: 'industryFocusSubtitle', type: 'text', defaultValue: 'Tailored Solutions' },
+            {
+              name: 'industryFilterBy',
+              type: 'select',
+              defaultValue: 'none',
+              options: [
+                { label: 'None', value: 'none' },
+                { label: 'Industry', value: 'industry' },
+                { label: 'Outcome', value: 'outcome' },
+                { label: 'Title contains', value: 'title' },
+              ],
+            },
+            { name: 'industryFilterValue', type: 'text' },
+
+            { name: 'knowledgeHubEnabled', type: 'checkbox', defaultValue: true },
+            { name: 'knowledgeHubTitle', type: 'text', defaultValue: 'Latest blogs and expert perspectives' },
+            {
+              name: 'knowledgeHubFilterBy',
+              type: 'select',
+              defaultValue: 'none',
+              options: [
+                { label: 'None', value: 'none' },
+                { label: 'Category', value: 'category' },
+                { label: 'Tag slug', value: 'tagSlug' },
+                { label: 'Title contains', value: 'title' },
+              ],
+            },
+            { name: 'knowledgeHubFilterValue', type: 'text' },
+          ],
+        },
+      ],
+    },
+  ],
+}

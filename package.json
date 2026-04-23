@@ -1,0 +1,60 @@
+{
+  "name": "kinfo2-payload-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "packageManager": "pnpm@10.27.0",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "next lint",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "seed:legacy": "tsx src/scripts/seedLegacyContent.ts",
+    "import:ghost": "tsx src/scripts/importGhostDump.ts",
+    "import:legacy:casestudies": "tsx src/scripts/importLegacyCaseStudies.ts",
+    "import:legacy:whitepapers": "tsx src/scripts/importLegacyWhitepapers.ts",
+    "import:legacy:pages": "tsx src/scripts/importLegacyMarketingPages.ts",
+    "import:legacy:capabilities": "tsx src/scripts/importLegacyCapabilitiesAndTech.ts",
+    "import:legacy:aws": "tsx src/scripts/importLegacyAwsDetail.ts",
+    "import:legacy:locations": "tsx src/scripts/importLegacyLocations.ts",
+    "import:legacy:aaro": "tsx src/scripts/importLegacyAaro.ts",
+    "import:legacy:seo": "tsx src/scripts/importLegacySEO.ts",
+    "import:legacy:all": "pnpm import:legacy:casestudies && pnpm import:legacy:whitepapers && pnpm import:legacy:pages && pnpm import:legacy:capabilities && pnpm import:legacy:aws && pnpm import:legacy:locations && pnpm import:legacy:aaro && pnpm import:legacy:seo",
+    "db:reset-sqlite": "node scripts/reset-sqlite-db.mjs",
+    "extract:home": "node scripts/extract-home-from-index.mjs"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.82.1",
+    "@payloadcms/db-sqlite": "3.82.1",
+    "@payloadcms/live-preview-react": "3.82.1",
+    "@payloadcms/next": "3.82.1",
+    "@payloadcms/richtext-lexical": "3.82.1",
+    "@payloadcms/storage-s3": "3.82.1",
+    "cheerio": "^1.2.0",
+    "graphql": "16.8.1",
+    "next": "16.2.3",
+    "payload": "3.82.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "sharp": "0.34.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.17",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "tsx": "4.21.0",
+    "typescript": "5.7.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

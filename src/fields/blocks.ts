@@ -1,0 +1,261 @@
+import type { Block } from 'payload'
+
+const linkFields = [
+  { name: 'label', type: 'text' },
+  { name: 'href', type: 'text' },
+] as const
+
+export const HeroBlock: Block = {
+  slug: 'hero',
+  labels: { singular: 'Hero', plural: 'Heroes' },
+  fields: [
+    {
+      name: 'breadcrumbs',
+      type: 'array',
+      admin: { description: 'Optional trail above the title (matches includes/hero-inner.php).' },
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        {
+          name: 'href',
+          type: 'text',
+          admin: { description: 'URL for this crumb; omit on the last item (current page).' },
+        },
+      ],
+    },
+    {
+      name: 'overlay',
+      type: 'select',
+      defaultValue: 'v5',
+      options: [
+        { label: 'Standard gradient', value: 'default' },
+        { label: 'V5 (marketing)', value: 'v5' },
+      ],
+    },
+    { name: 'eyebrow', type: 'text', admin: { description: 'Small label above the title (`.premium-tag`).' } },
+    { name: 'title', type: 'text', required: true },
+    {
+      name: 'titleIsHtml',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { description: 'Trusted HTML only — renders title field as raw markup inside h1.' },
+    },
+    {
+      name: 'heroTitleClass',
+      type: 'text',
+      admin: { description: 'Optional h1 class list (default: inner-hero-title).' },
+    },
+    { name: 'highlight', type: 'text', admin: { description: 'Second line with gradient styling.' } },
+    { name: 'subtitle', type: 'textarea' },
+    {
+      name: 'subtitleIsHtml',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { description: 'Trusted HTML only.' },
+    },
+    {
+      name: 'metaHtml',
+      type: 'textarea',
+      admin: { description: 'Optional HTML below the title (e.g. meta row). Trusted admin content.' },
+    },
+    {
+      name: 'backgroundVideo',
+      type: 'text',
+      admin: { description: 'MP4 path or URL (default: /legacy/images/media/Banner1.mp4).' },
+    },
+    { name: 'backgroundImage', type: 'relationship', relationTo: 'media' },
+    {
+      name: 'ctas',
+      type: 'array',
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        { name: 'href', type: 'text' },
+        {
+          name: 'variant',
+          type: 'select',
+          defaultValue: 'v5-primary',
+          options: [
+            { label: 'Primary (v5)', value: 'v5-primary' },
+            { label: 'Outline (v5)', value: 'v5-outline' },
+            { label: 'Primary', value: 'primary' },
+            { label: 'Outline', value: 'outline' },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+export const RichTextBlock: Block = {
+  slug: 'richText',
+  labels: { singular: 'Rich Text', plural: 'Rich Text Blocks' },
+  fields: [{ name: 'content', type: 'richText', required: true }],
+}
+
+export const CTASectionBlock: Block = {
+  slug: 'ctaSection',
+  fields: [
+    { name: 'eyebrow', type: 'text' },
+    { name: 'title', type: 'text', required: true },
+    { name: 'body', type: 'textarea' },
+    { name: 'primaryCTA', type: 'group', fields: [...linkFields] },
+    { name: 'secondaryCTA', type: 'group', fields: [...linkFields] },
+  ],
+}
+
+export const CardGridBlock: Block = {
+  slug: 'cardGrid',
+  fields: [
+    { name: 'eyebrow', type: 'text' },
+    { name: 'title', type: 'text', required: true },
+    {
+      name: 'cards',
+      type: 'array',
+      fields: [
+        { name: 'label', type: 'text' },
+        { name: 'title', type: 'text', required: true },
+        { name: 'description', type: 'textarea' },
+        { name: 'image', type: 'relationship', relationTo: 'media' },
+        { name: 'link', type: 'group', fields: [...linkFields] },
+      ],
+    },
+  ],
+}
+
+export const FAQBlock: Block = {
+  slug: 'faq',
+  fields: [
+    { name: 'title', type: 'text' },
+    {
+      name: 'items',
+      type: 'array',
+      fields: [
+        { name: 'question', type: 'text', required: true },
+        { name: 'answer', type: 'textarea', required: true },
+      ],
+    },
+  ],
+}
+
+export const TestimonialRowBlock: Block = {
+  slug: 'testimonialRow',
+  fields: [
+    { name: 'title', type: 'text' },
+    {
+      name: 'items',
+      type: 'array',
+      fields: [
+        { name: 'quote', type: 'textarea', required: true },
+        { name: 'name', type: 'text', required: true },
+        { name: 'role', type: 'text' },
+        { name: 'company', type: 'text' },
+        { name: 'logo', type: 'relationship', relationTo: 'media' },
+      ],
+    },
+  ],
+}
+
+export const LogoGridBlock: Block = {
+  slug: 'logoGrid',
+  fields: [
+    { name: 'title', type: 'text' },
+    {
+      name: 'items',
+      type: 'array',
+      fields: [
+        { name: 'name', type: 'text', required: true },
+        { name: 'logo', type: 'relationship', relationTo: 'media' },
+        { name: 'href', type: 'text' },
+      ],
+    },
+  ],
+}
+
+export const TabbedServicesBlock: Block = {
+  slug: 'tabbedServices',
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    {
+      name: 'tabs',
+      type: 'array',
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        { name: 'title', type: 'text', required: true },
+        { name: 'body', type: 'textarea', required: true },
+      ],
+    },
+  ],
+}
+
+/** Full-width HTML (from legacy PHP or custom markup). Trusted admin-only content. */
+/** “Trusted by” marquee row (index.php hero strip) — editable labels, no scripts */
+export const TrustedByMarqueeBlock: Block = {
+  slug: 'trustedByMarquee',
+  labels: { singular: 'Trusted by marquee', plural: 'Trusted by marquees' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'Trusted by' },
+    {
+      name: 'logos',
+      type: 'array',
+      minRows: 1,
+      fields: [{ name: 'label', type: 'text', required: true }],
+    },
+  ],
+}
+
+/** White AI search strip (index.php figma-search-strip) */
+export const AiSearchStripBlock: Block = {
+  slug: 'aiSearchStrip',
+  labels: { singular: 'AI search strip', plural: 'AI search strips' },
+  fields: [
+    {
+      name: 'heading',
+      type: 'textarea',
+      required: true,
+      admin: { description: 'Use a line break for two lines.' },
+    },
+    { name: 'placeholder', type: 'text', defaultValue: 'Please ask a question or initiate a search' },
+  ],
+}
+
+export const HtmlEmbedBlock: Block = {
+  slug: 'htmlEmbed',
+  labels: { singular: 'HTML embed', plural: 'HTML embeds' },
+  fields: [
+    {
+      name: 'label',
+      type: 'text',
+      admin: { description: 'Editorial label (not shown on site).' },
+    },
+    {
+      name: 'html',
+      type: 'textarea',
+      required: true,
+      validate: () => true,
+      admin: {
+        rows: 14,
+        description:
+          'Markup only — no <script> tags (behaviors live in public/legacy/js, e.g. home-unique-ip.js). Regenerate: pnpm run extract:home',
+      },
+    },
+    {
+      name: 'fullBleed',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { description: 'When on, no outer container wrapper (use for full-width homepage sections).' },
+    },
+  ],
+}
+
+export const pageLayoutBlocks = [
+  HeroBlock,
+  TrustedByMarqueeBlock,
+  AiSearchStripBlock,
+  RichTextBlock,
+  CTASectionBlock,
+  CardGridBlock,
+  FAQBlock,
+  TestimonialRowBlock,
+  LogoGridBlock,
+  TabbedServicesBlock,
+  HtmlEmbedBlock,
+]

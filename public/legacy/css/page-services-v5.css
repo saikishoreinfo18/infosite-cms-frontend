@@ -1,0 +1,560 @@
+/**
+ * services.php — page-services-v5
+ * Hero + journey nav + parallax stack + industry tabs + case studies + CTA
+ */
+
+body.page-services-v5 {
+    background-color: #0b0b0b !important;
+    color: #fff;
+}
+
+/* —— Hero (shared pattern with homepage) —— */
+body.page-services-v5 .hero-banner-new,
+body.page-services-v5 .services-hero-split {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 600px;
+    background-color: #02040a;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 80px;
+}
+
+body.page-services-v5 .hero-video-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+body.page-services-v5 .hero-video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+    opacity: 0.8;
+}
+
+body.page-services-v5 .hero-overlay-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        radial-gradient(ellipse 75% 55% at 88% 38%, rgba(124, 58, 237, 0.42), transparent 58%),
+        radial-gradient(ellipse 45% 40% at 15% 75%, rgba(59, 130, 246, 0.12), transparent 50%),
+        linear-gradient(90deg, #030308 0%, rgba(3, 3, 12, 0.96) 42%, rgba(8, 5, 22, 0.55) 72%, transparent 100%);
+}
+
+body.page-services-v5 .hero-title-main {
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 0;
+}
+
+body.page-services-v5 .text-blue-highlight {
+    background: linear-gradient(90deg, #5eead4 0%, #38bdf8 35%, #60a5fa 65%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    display: inline;
+}
+
+body.page-services-v5 .services-hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+body.page-services-v5 .services-hero-subtitle {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 42rem;
+    line-height: 1.65;
+}
+
+/* —— Journey navigator (desktop) —— */
+body.page-services-v5 .journey-navigator {
+    position: fixed;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+body.page-services-v5 .journey-nav-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+body.page-services-v5 .journey-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.7rem;
+    font-weight: 600;
+    max-width: 140px;
+    text-align: right;
+    transition: color 0.2s ease;
+}
+
+body.page-services-v5 .journey-nav-link:hover,
+body.page-services-v5 .journey-nav-link:focus-visible {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.page-services-v5 .journey-nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(59, 150, 255, 0.35);
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+body.page-services-v5 .journey-nav-link:hover .journey-nav-dot {
+    background: #3b96ff;
+    transform: scale(1.2);
+}
+
+/* —— Impact ledger —— */
+body.page-services-v5 .impact-ledger-section {
+    position: relative;
+    z-index: 5;
+}
+
+body.page-services-v5 .glass-panel-v5 {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+}
+
+body.page-services-v5 .impact-ledger-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+body.page-services-v5 .ledger-item {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: rgba(10, 12, 20, 0.85);
+}
+
+body.page-services-v5 .ledger-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 0.5rem;
+}
+
+body.page-services-v5 .ledger-value {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.35rem;
+}
+
+body.page-services-v5 .ledger-desc {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+}
+
+@media (max-width: 991.98px) {
+    body.page-services-v5 .impact-ledger-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575.98px) {
+    body.page-services-v5 .impact-ledger-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* —— Parallax stack —— */
+body.page-services-v5 .services-parallax-section {
+    position: relative;
+}
+
+body.page-services-v5 .parallax-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 2rem 0 4rem;
+}
+
+body.page-services-v5 .parallax-card {
+    position: relative;
+    padding: 3rem 2.5rem;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(145deg, rgba(30, 27, 75, 0.35), rgba(15, 23, 42, 0.75));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+body.page-services-v5 .parallax-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(59, 150, 255, 0.9);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+body.page-services-v5 .parallax-title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+body.page-services-v5 .parallax-desc {
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+}
+
+body.page-services-v5 .parallax-stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+body.page-services-v5 .parallax-stat .stat-val {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+body.page-services-v5 .parallax-stat .stat-lab {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+body.page-services-v5 .parallax-sub-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+body.page-services-v5 .sub-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+body.page-services-v5 .parallax-visual-container {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+body.page-services-v5 .parallax-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body.page-services-v5 .parallax-visual-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 80%, rgba(59, 150, 255, 0.15), transparent 55%);
+    pointer-events: none;
+}
+
+/* —— Industry tabs —— */
+body.page-services-v5 .industry-tabbed-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+body.page-services-v5 .impact-heading {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+}
+
+body.page-services-v5 .industry-tab-pill {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.page-services-v5 .industry-tab-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+body.page-services-v5 .industry-tab-btn.active {
+    background: rgba(59, 150, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(59, 150, 255, 0.45);
+}
+
+body.page-services-v5 .industry-content-pane {
+    display: none;
+    padding-top: 2.5rem;
+}
+
+body.page-services-v5 .industry-content-pane.active {
+    display: block;
+    animation: fadePane 0.35s ease;
+}
+
+@keyframes fadePane {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+body.page-services-v5 .industry-pane-img-wrap {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+body.page-services-v5 .industry-pane-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+body.page-services-v5 .impact-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(59, 150, 255, 0.95);
+}
+
+body.page-services-v5 .pane-impact-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 1rem 0;
+    color: #fff;
+}
+
+body.page-services-v5 .pane-impact-desc {
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.65;
+}
+
+body.page-services-v5 .impact-scorecard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+body.page-services-v5 .score-item .score-label {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+body.page-services-v5 .score-item .score-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+/* —— Case studies —— */
+body.page-services-v5 .case-studies-section .case-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+body.page-services-v5 .case-studies-section .case-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 150, 255, 0.35);
+}
+
+body.page-services-v5 .case-card-img-wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+body.page-services-v5 .case-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body.page-services-v5 .case-metric-badge {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    padding: 0.5rem 0.75rem;
+    border-radius: 12px;
+}
+
+body.page-services-v5 .case-badge-val {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #7dd3fc;
+}
+
+body.page-services-v5 .case-badge-lab {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Mobile ── */
+@media (max-width: 767px) {
+    body.page-services-v5 .parallax-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    body.page-services-v5 .inner-page-hero {
+        min-height: 55vh;
+    }
+
+    body.page-services-v5 .impact-ledger-grid .ledger-item {
+        padding: 1.25rem;
+    }
+
+    body.page-services-v5 .industry-tabbed-section {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+}
+
+@media (max-width: 575px) {
+    body.page-services-v5 .parallax-card {
+        padding: 1.25rem 1rem;
+    }
+}
+
+body.page-services-v5 .case-card-content {
+    padding: 1.5rem;
+}
+
+body.page-services-v5 .case-industry-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+body.page-services-v5 .case-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.75rem 0;
+    color: #fff;
+}
+
+body.page-services-v5 .case-card-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 1rem;
+}
+
+body.page-services-v5 .case-link {
+    color: #3b96ff;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+body.page-services-v5 .case-link:hover {
+    text-decoration: underline;
+}
+
+body.page-services-v5 .impact-lead {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 1rem;
+}
+
+/* —— CTA —— */
+body.page-services-v5 .services-cta-section {
+    padding: 5rem 0;
+    background: linear-gradient(180deg, #02040a 0%, #0b0b0b 100%);
+}
+
+body.page-services-v5 .services-cta-card {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+body.page-services-v5 .services-cta-card h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+body.page-services-v5 .services-cta-card p {
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 2rem;
+    line-height: 1.65;
+}
+
+/* Utilities used in markup */
+body.page-services-v5 .py-10 { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+body.page-services-v5 .py-20 { padding-top: 6rem !important; padding-bottom: 6rem !important; }
+body.page-services-v5 .mb-10 { margin-bottom: 3rem !important; }
+body.page-services-v5 .mb-15 { margin-bottom: 4rem !important; }

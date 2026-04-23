@@ -1,0 +1,236 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Base chrome comes from PHP legacy CSS + Bootstrap. Keep only fallbacks here. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Global dark background with fixed gradient orbs — all pages */
+body {
+  background-color: #05070d !important;
+  background-image: url('/legacy/images/page-bg.svg') !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+}
+
+.shell-container {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-shell-header,
+.site-shell-footer {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 7, 13, 0.92);
+}
+
+.site-shell-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 0;
+  margin-top: 64px;
+}
+
+.shell-header-bar,
+.shell-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.shell-logo,
+.shell-cta {
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.shell-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.shell-nav a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.shell-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+}
+
+.shell-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  padding: 40px 0;
+}
+
+.shell-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* CMS blocks: Bootstrap headings default to dark — force readable text on marketing pages */
+.cms-page-content .section h1,
+.cms-page-content .section h2,
+.cms-page-content .section h3,
+.cms-page-content .section h4,
+.cms-page-content .section h5,
+.cms-page-content .section h6 {
+  color: #f8fafc;
+}
+
+.html-embed-fullbleed {
+  width: 100%;
+  background-color: #0b0b0b;
+}
+
+.cms-page-content {
+  background-color: #0b0b0b;
+}
+
+.html-embed-root img,
+.html-embed-root video {
+  max-width: 100%;
+  height: auto;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.hero-block {
+  padding: 96px 0 72px;
+  background: linear-gradient(180deg, #07111f, #05070d);
+}
+
+.hero-block h1,
+.section h2 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.hero-block h1 span {
+  display: block;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #5eead4, #38bdf8, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(125, 211, 252, 0.85);
+}
+
+.lede,
+.card-panel p,
+.prose-block {
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.65;
+}
+
+.cta-row,
+.faq-list,
+.logo-grid,
+.card-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.card-grid,
+.faq-list,
+.logo-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card-panel {
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.archive-list {
+  display: grid;
+  gap: 16px;
+}
+
+.archive-item {
+  display: block;
+  text-decoration: none;
+}
+
+/* Lexical → HTML (inherits colors from Bootstrap / legacy sections) */
+.payload-richtext {
+  color: inherit;
+  line-height: 1.65;
+  font-size: 1.05rem;
+}
+
+.payload-richtext h1,
+.payload-richtext h2,
+.payload-richtext h3 {
+  color: inherit;
+  line-height: 1.2;
+  margin: 1.25em 0 0.5em;
+}
+
+.payload-richtext h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.payload-richtext h2 {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+}
+
+.payload-richtext p {
+  margin: 0 0 1em;
+}
+
+.payload-richtext ul,
+.payload-richtext ol {
+  margin: 0 0 1em 1.25em;
+  padding: 0;
+}
+
+.payload-richtext a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.payload-richtext blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 3px solid rgba(125, 211, 252, 0.5);
+  opacity: 0.9;
+}

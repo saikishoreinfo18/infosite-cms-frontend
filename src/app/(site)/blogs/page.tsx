@@ -1,0 +1,340 @@
+import Link from 'next/link'
+
+import { BlogPostCard } from '@/components/site/BlogPostCard'
+import { BodyPageClass } from '@/components/site/BodyPageClass'
+import { InnerPageHero } from '@/components/site/InnerPageHero'
+import { getPayloadClient } from '@/lib/payload'
+import { resolveMediaURL } from '@/lib/mediaUrl'
+
+import type { Where } from 'payload'
+
+import type { BlogAuthor, BlogPost, BlogTag, Media } from '@/payload-types'
+
+const POSTS_PER_PAGE = 12
+
+type Search = { tag?: string; page?: string; q?: string }
+
+function isObject<T>(value: T | number | null | undefined): value is T {
+  return value != null && typeof value === 'object'
+}
+
+function primaryTag(post: BlogPost): BlogTag | null {
+  const tags = (post.tags || []) as Array<number | BlogTag>
+  const first = tags.find((t): t is BlogTag => isObject<BlogTag>(t))
+  return first || null
+}
+
+function primaryAuthor(post: BlogPost): BlogAuthor | null {
+  const authors = (post.authors || []) as Array<number | BlogAuthor>
+  const first = authors.find((a): a is BlogAuthor => isObject<BlogAuthor>(a))
+  return first || null
+}
+
+function featureMedia(post: BlogPost): Media | null {
+  const feat = post.featureImage as number | Media | null | undefined
+  if (isObject<Media>(feat)) return feat
+  const hero = post.heroImage as number | Media | null | undefined
+  if (isObject<Media>(hero)) return hero
+  return null
+}
+
+function formatDate(d?: string | null) {
+  if (!d) return ''
+  try {
+    return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  } catch {
+    return ''
+  }
+}
+
+async function loadPosts(search: Search) {
+  const payload = await getPayloadClient()
+  const page = Math.max(1, Number(search.page) || 1)
+  const where: Where = { status: { equals: 'published' } }
+  if (search.tag) where['tags.slug'] = { equals: search.tag }
+  if (search.q) where['title'] = { like: search.q }
+
+  return payload.find({
+    collection: 'blogPosts',
+    where,
+    limit: POSTS_PER_PAGE,
+    page,
+    sort: '-publishedAt',
+    depth: 2,
+  })
+}
+
+async function loadTopTags() {
+  const payload = await getPayloadClient()
+  const result = await payload.find({
+    collection: 'blogTags',
+    where: { visibility: { equals: 'public' } },
+    limit: 50,
+    sort: 'name',
+    depth: 0,
+  })
+  return result.docs as BlogTag[]
+}
+
+export default async function BlogArchivePage({
+  searchParams,
+}: {
+  searchParams: Promise<Search>
+}) {
+  const params = await searchParams
+  const [posts, tags] = await Promise.all([loadPosts(params), loadTopTags()])
+
+  const activeTagSlug = params.tag
+  const activeTag = activeTagSlug ? tags.find((t) => t.slug === activeTagSlug) : null
+  const isFirstPage = (posts.page || 1) === 1 && !params.q
+
+  const heroTitle = activeTag
+    ? `${activeTag.name} <span class="text-primary">Insights</span>`
+    : 'Intelligence <span class="text-primary">Defined</span> by Impact.'
+  const heroSubtitle =
+    activeTag?.description ||
+    'Stay ahead with the latest industry insights, strategic technology trends, and real-world success stories from the front lines of digital transformation.'
+
+  const postsDocs = posts.docs as BlogPost[]
+  const featured = isFirstPage ? postsDocs[0] : null
+  const gridPosts = featured ? postsDocs.slice(1) : postsDocs
+
+  const totalPages = posts.totalPages || 1
+  const currentPage = posts.page || 1
+  const basePath = activeTagSlug ? `/blogs?tag=${encodeURIComponent(activeTagSlug)}` : '/blogs'
+  const pageQuery = (n: number) => `${basePath}${basePath.includes('?') ? '&' : '?'}page=${n}`
+
+  // Pick a few prominent tag chips for the toolbar (cap to 4 so the row stays clean).
+  const toolbarTags = tags.slice(0, 4)
+
+  return (
+    <>
+      <BodyPageClass className="insights-page" />
+      <InnerPageHero
+        overlay="v5"
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Insights', href: activeTag ? '/blogs' : undefined },
+          ...(activeTag ? [{ label: activeTag.name }] : []),
+        ]}
+        tag="NEWSROOM & PERSPECTIVES"
+        title={heroTitle}
+        titleHtml
+        subtitle={heroSubtitle}
+        video="/legacy/images/media/Banner1.mp4"
+      />
+
+      <section className="py-5 insights-main-section">
+        <div className="container py-5">
+          <div className="row mb-5">
+            <div className="col-lg-12">
+              <div className="d-flex flex-wrap justify-content-between align-items-center gap-4 p-4 rounded-4 insights-toolbar-panel">
+                <div className="d-flex align-items-center gap-3 flex-wrap">
+                  <span className="text-white-50 small text-uppercase fw-bold letter-spacing-1">
+                    Filter by:
+                  </span>
+                  <div className="btn-group flex-wrap" role="group" aria-label="Filters">
+                    <Link
+                      href="/blogs"
+                      className={`v5-btn-outline v5-btn-sm text-decoration-none${
+                        !activeTagSlug ? ' active' : ''
+                      }`}
+                    >
+                      All
+                    </Link>
+                    {toolbarTags.map((t) => (
+                      <Link
+                        key={t.id}
+                        href={`/blogs?tag=${encodeURIComponent(t.slug)}`}
+                        className={`v5-btn-outline v5-btn-sm text-decoration-none${
+                          activeTagSlug === t.slug ? ' active' : ''
+                        }`}
+                      >
+                        {t.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+                <form
+                  action="/blogs"
+                  method="get"
+                  className="search-box-premium"
+                  role="search"
+                >
+                  {activeTagSlug ? (
+                    <input type="hidden" name="tag" value={activeTagSlug} />
+                  ) : null}
+                  <input
+                    type="search"
+                    name="q"
+                    defaultValue={params.q || ''}
+                    className="form-control bg-transparent text-white border-0 insights-toolbar-search"
+                    placeholder="Search insights..."
+                    aria-label="Search insights"
+                  />
+                  <button
+                    type="submit"
+                    className="btn btn-link p-0 m-0 border-0"
+                    aria-label="Search"
+                  >
+                    <i className="bi bi-search text-primary" aria-hidden="true" />
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          {postsDocs.length === 0 ? (
+            <div className="text-center py-5">
+              <p className="text-white-50">No insights matched your filters. Try clearing them.</p>
+              <Link href="/blogs" className="v5-btn-outline text-decoration-none">
+                Clear filters
+              </Link>
+            </div>
+          ) : (
+            <div className="row g-4" id="blogGrid">
+              {featured ? (
+                <FeaturedCard post={featured} />
+              ) : null}
+              {gridPosts.map((post) => (
+                <div key={post.id} className="col-lg-4 col-md-6 d-flex">
+                  <BlogPostCard post={post} />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {totalPages > 1 ? (
+            <nav
+              className="blog-pagination mt-5 d-flex justify-content-center align-items-center gap-3"
+              aria-label="Pagination"
+            >
+              {currentPage > 1 ? (
+                <Link href={pageQuery(currentPage - 1)} className="v5-btn-outline text-decoration-none">
+                  <i className="bi bi-arrow-left me-2" aria-hidden="true" />
+                  Previous
+                </Link>
+              ) : null}
+              <span className="text-white-50 small">
+                Page {currentPage} of {totalPages}
+              </span>
+              {currentPage < totalPages ? (
+                <Link href={pageQuery(currentPage + 1)} className="v5-btn-outline text-decoration-none">
+                  Next
+                  <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
+                </Link>
+              ) : null}
+            </nav>
+          ) : null}
+        </div>
+      </section>
+    </>
+  )
+}
+
+function FeaturedCard({ post }: { post: BlogPost }) {
+  const tag = primaryTag(post)
+  const author = primaryAuthor(post)
+  const media = featureMedia(post)
+  const imageUrl = resolveMediaURL(media || undefined)
+  const authorName = author?.name || post.author || 'Info Services'
+  const authorAvatar = resolveMediaURL(author?.profileImage || undefined)
+
+  return (
+    <div className="col-lg-12 mb-4">
+      <div className="glass-blog-card-featured p-4 p-lg-5">
+        <div className="row align-items-center">
+          <div className="col-lg-6">
+            {imageUrl ? (
+              <Link
+                href={`/blogs/${post.slug}`}
+                className="rounded-4 overflow-hidden mb-4 mb-lg-0 shadow-lg d-block"
+              >
+                <div className="ratio ratio-16x9" style={{ background: '#0b1220' }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={imageUrl}
+                    alt={media?.alt || post.title}
+                    style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+                  />
+                </div>
+              </Link>
+            ) : (
+              <div
+                className="rounded-4 mb-4 mb-lg-0"
+                style={{ background: 'linear-gradient(135deg, #1f2a44, #0f172a)', aspectRatio: '16/9' }}
+              />
+            )}
+          </div>
+          <div className="col-lg-6 ps-lg-5 text-white">
+            <span className="text-primary fw-bold mb-3 d-block text-uppercase small letter-spacing-1">
+              {tag?.name || post.category || 'Featured'}
+            </span>
+            <h2 className="display-6 fw-bold mb-4">
+              <Link
+                href={`/blogs/${post.slug}`}
+                className="text-white text-decoration-none"
+              >
+                {post.title}
+              </Link>
+            </h2>
+            {post.excerpt ? (
+              <p className="text-white-50 mb-4">{post.excerpt}</p>
+            ) : null}
+            <div className="d-flex align-items-center gap-3 mb-4">
+              <div
+                className="author-img d-flex align-items-center justify-content-center"
+                style={{
+                  width: 48,
+                  height: 48,
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                  background: 'rgba(78, 143, 255, 0.1)',
+                }}
+              >
+                {authorAvatar ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={authorAvatar}
+                    alt={authorName}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                ) : (
+                  <i className="bi bi-person-circle fs-3 text-primary" aria-hidden="true" />
+                )}
+              </div>
+              <div>
+                <p className="mb-0 fw-bold">
+                  {author?.slug ? (
+                    <Link
+                      href={`/blogs/author/${author.slug}`}
+                      className="text-white text-decoration-none"
+                    >
+                      {authorName}
+                    </Link>
+                  ) : (
+                    authorName
+                  )}
+                </p>
+                <p className="mb-0 text-white-50 small">
+                  {formatDate(post.publishedAt)}
+                  {post.readingTime ? ` · ${post.readingTime} min read` : ''}
+                </p>
+              </div>
+            </div>
+            <Link href={`/blogs/${post.slug}`} className="v5-btn-primary text-decoration-none">
+              Read Full Insight
+              <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export const metadata = {
+  title: 'Insights',
+  description:
+    'Perspectives, engineering notes, and playbooks from the Info Services team.',
+}

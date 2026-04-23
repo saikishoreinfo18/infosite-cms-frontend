@@ -1,0 +1,50 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path'
+
+import { withPayload } from '@payloadcms/next/withPayload'
+
+const here = dirname(fileURLToPath(import.meta.url))
+
+/**
+ * Ghost legacy URL redirects produced by `pnpm import:ghost`.
+ * Each entry maps the old Ghost path (e.g. `/databricks/my-post/`) to the new
+ * Payload-backed route. Missing file is fine — redirects become a no-op.
+ */
+function loadGhostRedirects() {
+  try {
+    const raw = readFileSync(join(here, 'src/seed/generated/ghost-redirects.json'), 'utf8')
+    const arr = JSON.parse(raw)
+    if (!Array.isArray(arr)) return []
+    return arr
+      .filter((entry) => entry && typeof entry.source === 'string' && typeof entry.destination === 'string')
+      .map((entry) => ({
+        source: entry.source,
+        destination: entry.destination,
+        permanent: true,
+      }))
+  } catch {
+    return []
+  }
+}
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  env: {
+    NEXT_PUBLIC_SERVER_URL:
+      process.env.PAYLOAD_PUBLIC_SERVER_URL || process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000',
+  },
+  reactStrictMode: true,
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'placehold.co' },
+      { protocol: 'https', hostname: 'blogs.infoservices.com' },
+    ],
+  },
+  async redirects() {
+    return loadGhostRedirects()
+  },
+}
+
+export default withPayload(nextConfig)

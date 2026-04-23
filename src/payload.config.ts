@@ -1,0 +1,104 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+
+import { BlogAuthors } from './collections/BlogAuthors'
+import { BlogPosts } from './collections/BlogPosts'
+import { BlogTags } from './collections/BlogTags'
+import { CaseStudies } from './collections/CaseStudies'
+import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
+import { Services } from './collections/Services'
+import { Whitepapers } from './collections/Whitepapers'
+import { Users } from './collections/Users'
+import { FooterGlobal } from './globals/Footer'
+import { HomePageGlobal } from './globals/HomePage'
+import { NavigationGlobal } from './globals/Navigation'
+import { SiteSettingsGlobal } from './globals/SiteSettings'
+import { lexicalHtmlEmbedBlock } from './blocks/lexicalHtmlEmbedBlock'
+import { resolveLivePreviewURL } from './lib/resolveLivePreviewURL'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+const useSQLite = (process.env.PAYLOAD_DATABASE || 'sqlite') === 'sqlite'
+const sqliteUrl = process.env.DATABASE_URL || `file:${path.resolve(dirname, '../payload.db')}`
+
+const plugins =
+  process.env.S3_BUCKET && process.env.S3_REGION
+    ? [
+        s3Storage({
+          collections: {
+            media: {
+              prefix: 'media',
+            },
+          },
+          bucket: process.env.S3_BUCKET,
+          config: {
+            region: process.env.S3_REGION,
+            endpoint: process.env.S3_ENDPOINT || undefined,
+            forcePathStyle: Boolean(process.env.S3_ENDPOINT),
+            credentials: {
+              accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+            },
+          },
+        }),
+      ]
+    : []
+
+const serverURL =
+  process.env.PAYLOAD_PUBLIC_SERVER_URL ||
+  process.env.NEXT_PUBLIC_SERVER_URL ||
+  'http://localhost:3000'
+
+export default buildConfig({
+  serverURL,
+  sharp,
+  admin: {
+    user: 'users',
+    importMap: {
+      baseDir: path.resolve(dirname, 'app/(payload)'),
+    },
+    livePreview: {
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 375, height: 667 },
+        { label: 'Tablet', name: 'tablet', width: 768, height: 1024 },
+        { label: 'Desktop', name: 'desktop', width: 1280, height: 900 },
+      ],
+      collections: ['pages', 'blogPosts', 'blogTags', 'blogAuthors', 'caseStudies', 'whitepapers', 'services'],
+      globals: ['homePage', 'siteSettings', 'navigation', 'footer'],
+      url: ({ collectionConfig, data, globalConfig }) =>
+        resolveLivePreviewURL({ collectionConfig, data, globalConfig }),
+    },
+  },
+  blocks: [lexicalHtmlEmbedBlock],
+  editor: lexicalEditor({
+    features: ({ defaultFeatures }) => [...defaultFeatures, BlocksFeature({ blocks: ['lexicalHtmlEmbed'] })],
+  }),
+  secret: process.env.PAYLOAD_SECRET || 'replace-me',
+  collections: [Users, Media, Pages, Services, BlogPosts, BlogTags, BlogAuthors, CaseStudies, Whitepapers],
+  /** Home Page first in admin sidebar — primary marketing canvas */
+  globals: [HomePageGlobal, SiteSettingsGlobal, NavigationGlobal, FooterGlobal],
+  db: useSQLite
+    ? sqliteAdapter({
+        client: {
+          url: sqliteUrl,
+        },
+        wal: true,
+      })
+    : postgresAdapter({
+        pool: {
+          connectionString: process.env.DATABASE_URL || '',
+        },
+      }),
+  plugins,
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+})

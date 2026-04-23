@@ -1,0 +1,570 @@
+/* Shared layout — extracted from includes/header.php and includes/footer.php */
+
+:root {
+    --v5-gradient: linear-gradient(135deg, var(--blue-500, #3b96ff) 0%, #8b5cf6 100%);
+    /* Outline CTA — magenta → cyan (border + text) */
+    --v5-outline-gradient: linear-gradient(90deg, #e040fb 0%, #00e5ff 100%);
+    --page-bg: var(--color-page-bg, #0b0b0b);
+    --text-body: #e2e8f0;
+    --text-muted: var(--color-text-muted, rgba(255, 255, 255, 0.65));
+    --accent-blue: var(--blue-500, #3b96ff);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Site-wide V5 CTAs (use with text-decoration-none on <a>) */
+.v5-btn-primary,
+a.v5-btn-primary,
+button.v5-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    background: var(--v5-gradient);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-weight: 600;
+    color: #fff !important;
+    text-decoration: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    line-height: 1.2;
+}
+.v5-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(59, 150, 255, 0.4);
+    color: #fff !important;
+}
+.v5-btn-primary:focus-visible {
+    outline: 2px solid rgba(59, 150, 255, 0.85);
+    outline-offset: 3px;
+}
+
+.v5-btn-outline,
+a.v5-btn-outline,
+button.v5-btn-outline {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    background: transparent;
+    background-image: var(--v5-outline-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none !important;
+    font-weight: 600;
+    transition: filter 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    line-height: 1.2;
+}
+/* Gradient border (inner area stays transparent so section bg shows through) */
+.v5-btn-outline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--v5-outline-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+    pointer-events: none;
+}
+.v5-btn-outline i,
+.v5-btn-outline .bi {
+    background-image: var(--v5-outline-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+}
+.v5-btn-outline:hover {
+    filter: brightness(1.12);
+}
+.v5-btn-outline:focus-visible {
+    outline: 2px solid rgba(0, 229, 255, 0.65);
+    outline-offset: 3px;
+}
+
+.v5-btn-sm {
+    padding: 0.5rem 1.25rem !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+}
+
+.v5-btn-lg {
+    padding: 1.1rem 2.75rem !important;
+    font-size: 1.05rem;
+}
+
+.btn-group .v5-btn-outline.active,
+.v5-btn-outline.active {
+    filter: brightness(1.18);
+    box-shadow: 0 0 0 1px rgba(224, 64, 251, 0.35), 0 0 24px rgba(0, 229, 255, 0.12);
+}
+.fw-bold {
+    font-weight: 600 !important;
+}
+/* Site-wide dark theme (aligned with homepage / reference design) */
+body {
+    background-color: var(--page-bg) !important;
+    color: var(--text-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Bootstrap 5.3+ defaults cards to white; marketing shell is dark (insights uses glass cards, not .card) */
+body:not(.insights-page) .card {
+    --bs-card-bg: rgba(255, 255, 255, 0.04);
+    --bs-card-color: var(--text-body);
+    --bs-card-border-color: rgba(255, 255, 255, 0.08);
+}
+
+body:not(.insights-page) .card .card-body {
+    color: inherit;
+}
+
+/* Global contact strip (footer include) — fluid headline, no fixed 70px on phones */
+.contact-section-headline {
+    font-size: clamp(1.85rem, 5.5vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+@media (max-width: 575.98px) {
+    .contact-section-lead {
+        font-size: 1rem !important;
+    }
+}
+
+/* Inner hero CTAs — stack on narrow screens */
+@media (max-width: 575.98px) {
+    .inner-hero-ctas {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    .inner-hero-ctas > a {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* --- Header: What we do — white mega menu --- */
+.navbar-nav .nav-item.position-static {
+    position: static !important;
+}
+.dropdown-menu.w-100 {
+    right: 0;
+    left: 0;
+}
+
+/* Insights nav dropdown — avoid text-light + dropdown-item hover (light bg + forced light text) */
+.insights-dropdown-menu.dropdown-menu {
+    background: #111111 !important;
+    --bs-dropdown-bg: #111111;
+    --bs-dropdown-link-color: rgba(255, 255, 255, 0.88);
+    --bs-dropdown-link-hover-color: #ffffff;
+    --bs-dropdown-link-hover-bg: rgba(255, 255, 255, 0.12);
+    --bs-dropdown-link-active-color: #ffffff;
+    --bs-dropdown-link-active-bg: rgba(59, 150, 255, 0.22);
+}
+
+.insights-dropdown-menu .dropdown-item {
+    color: var(--bs-dropdown-link-color);
+}
+
+.insights-dropdown-menu .dropdown-item:hover,
+.insights-dropdown-menu .dropdown-item:focus {
+    color: var(--bs-dropdown-link-hover-color);
+    background-color: var(--bs-dropdown-link-hover-bg);
+}
+
+.insights-dropdown-menu .dropdown-item:active {
+    color: var(--bs-dropdown-link-active-color);
+    background-color: var(--bs-dropdown-link-active-bg);
+}
+
+/* Mega menu shell — light surface (Mega Menu White reference) */
+.mega-menu-white.dropdown-menu {
+    background: linear-gradient(165deg, #fdfdff 0%, #f6f5fb 38%, #f3f5f8 100%) !important;
+    color: #0f172a;
+    border-radius: 0 0 16px 16px !important;
+    padding-top: 0 !important;
+    box-shadow:
+        0 32px 64px rgba(15, 23, 42, 0.1),
+        0 0 0 1px rgba(15, 23, 42, 0.05) !important;
+}
+
+.mega-menu-white__inner {
+    max-width: 1200px;
+}
+
+.mega-menu-white__panel-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin: 0 0 0.65rem;
+    line-height: 1.25;
+}
+
+.mega-menu-white__rule {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    opacity: 1;
+    margin: 0 0 1.25rem;
+}
+
+.mega-menu-white__rule--section {
+    margin-top: 0;
+    margin-bottom: 0;
+    border-top-color: #dce3ec;
+}
+
+.mega-menu-white__group {
+    margin-bottom: 1.35rem;
+}
+
+.mega-menu-white__subhead {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.5rem;
+    line-height: 1.35;
+}
+
+.mega-menu-white__bullet-list {
+    list-style: none;
+    margin: 0 0 0.25rem;
+    padding: 0;
+}
+
+.mega-menu-white__bullet-list li {
+    position: relative;
+    padding-left: 0.85rem;
+    margin-bottom: 0.35rem;
+}
+
+.mega-menu-white__bullet-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 4px;
+    height: 4px;
+    background: #1e293b;
+    border-radius: 1px;
+}
+
+.mega-menu-white__bullet-list a {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: #334155;
+    text-decoration: none;
+    line-height: 1.45;
+    transition: color 0.15s ease;
+}
+
+.mega-menu-white__bullet-list a:hover {
+    color: #145be1;
+}
+
+/* AI accelerator cards — 3×2 grid */
+.mega-menu-white__accel-grid {
+    --bs-gutter-x: 0.75rem;
+    --bs-gutter-y: 0.75rem;
+}
+
+.mega-menu-white__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 100%;
+    min-height: 8rem;
+    padding: 0.75rem;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    text-decoration: none;
+    color: #0f172a;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.mega-menu-white__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.mega-menu-white__card-img {
+    width: 100%;
+    max-width: 124px;
+    height: 44px;
+    object-fit: contain;
+    display: block;
+}
+
+.mega-menu-white__card-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.25;
+    color: #334155;
+    padding: 0 0.25rem;
+}
+
+.mega-menu-white__card:hover .mega-menu-white__card-label {
+    color: #145be1;
+}
+
+/* Partner row */
+.mega-menu-white__partner-row {
+    row-gap: 0.75rem;
+}
+
+.mega-menu-white__partner-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 5.25rem;
+    max-width: 100%;
+    min-height: 3.3rem;
+    padding: 0.65rem 0.85rem;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+@media (min-width: 768px) {
+    .mega-menu-white__partner-card {
+        flex: 1 1 calc(25% - 0.6rem);
+        min-width: 5.5rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .mega-menu-white__partner-card {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: none;
+        padding: 0.65rem 1rem;
+    }
+}
+
+.mega-menu-white__partner-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+    border-color: #cbd5e1;
+}
+
+.mega-menu-white__partner-img {
+    width: 100%;
+    max-width: 132px;
+    height: 2rem;
+    object-fit: contain;
+    display: block;
+}
+
+.mega-menu-white__partner-img--svg {
+    max-width: 100px;
+    padding: 0.15rem 0;
+}
+
+@media (max-width: 991.98px) {
+    .mega-menu-white__accel-grid {
+        max-width: 28rem;
+    }
+}
+
+/* --- Site mega navbar: responsive + scoped overrides (payload-site) --- */
+.site-mega-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+.site-mega-navbar .navbar-toggler-icon {
+    filter: invert(1) grayscale(1);
+}
+
+/* When the collapsed nav is expanded on mobile, give the list some breathing room
+   and make dropdown menus behave like inline accordions instead of floating panels. */
+@media (max-width: 991.98px) {
+    .site-mega-navbar .navbar-collapse {
+        padding: 0.75rem 0 1rem;
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+    }
+    .site-mega-navbar .navbar-nav .nav-item {
+        width: 100%;
+    }
+    .site-mega-navbar .nav-link {
+        padding: 0.6rem 0.5rem !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Force all dropdowns inline (non-floating) while the navbar is collapsed. */
+    .site-mega-navbar .dropdown-menu {
+        position: static !important;
+        float: none;
+        width: 100%;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 0;
+        margin: 0 0 0.5rem !important;
+    }
+
+    /* White mega menu inside collapsed navbar → compact rounded card. */
+    .site-mega-navbar .mega-menu-white.dropdown-menu {
+        border-radius: 12px !important;
+        padding: 0 !important;
+        margin: 0.35rem 0 0.75rem !important;
+    }
+    .site-mega-navbar .mega-menu-white__inner {
+        max-width: 100%;
+        padding: 1rem !important;
+    }
+    .site-mega-navbar .mega-menu-white__panel-title {
+        font-size: 1rem;
+    }
+    .site-mega-navbar .mega-menu-white__subhead {
+        font-size: 0.825rem;
+    }
+    .site-mega-navbar .mega-menu-white__bullet-list a {
+        font-size: 0.9rem;
+    }
+    .site-mega-navbar .mega-menu-white__card {
+        min-height: 6.25rem;
+        padding: 0.6rem 0.45rem;
+    }
+    .site-mega-navbar .mega-menu-white__card-img {
+        max-width: 96px;
+        height: 36px;
+    }
+    .site-mega-navbar .mega-menu-white__card-label {
+        font-size: 0.7rem;
+    }
+    .site-mega-navbar .mega-menu-white__partner-card {
+        padding: 0.45rem 0.6rem;
+    }
+    .site-mega-navbar .mega-menu-white__partner-img {
+        height: 1.75rem;
+    }
+
+    /* Insights (dark) dropdown inside collapsed navbar */
+    .site-mega-navbar .insights-dropdown-menu.dropdown-menu {
+        padding: 0.25rem 0 !important;
+        border-radius: 10px !important;
+    }
+    .site-mega-navbar .insights-dropdown-menu .dropdown-item {
+        padding: 0.55rem 1rem;
+    }
+
+    /* CTA fits the column, with a little air */
+    .site-mega-navbar .v5-btn-outline {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Full-bleed desktop mega panel — spans the entire viewport, inner content centered. */
+@media (min-width: 992px) {
+    .site-mega-navbar .mega-menu-white.dropdown-menu {
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        margin: 0 !important;
+        transform: none !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-left-radius: 16px !important;
+        border-bottom-right-radius: 16px !important;
+    }
+    .site-mega-navbar .mega-menu-white__inner {
+        max-width: 1200px;
+        margin-inline: auto;
+    }
+}
+
+/* --- Footer --- */
+.footer-links a {
+    color: rgba(255, 255, 255, .5) !important;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+.footer-links a:hover {
+    color: #4E8FFF;
+    padding-left: 5px;
+}
+
+.letter-spacing-1 { letter-spacing: 1px; }
+.footer-brand img { filter: brightness(1); }
+.social-icon-box {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+.social-icon-box:hover {
+    background: #4E8FFF;
+    color: white;
+    transform: translateY(-3px);
+}
+.border-white-10 { border-color: rgba(255,255,255,0.1) !important; }
+
+/* Footer shell (was inline on <footer>) */
+.footer.site-footer-main {
+    background: #02040a;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-brand-wrap { margin: 0 !important; }
+.footer-logo-img { max-height: 40px; }
+.footer-contact-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.footer-contact-muted { color: rgba(255, 255, 255, .5) !important; }
+.footer-legal-border { border-top: 1px solid #7c7c7c !important; }
+.social-icon-box.social-float { float: left; }

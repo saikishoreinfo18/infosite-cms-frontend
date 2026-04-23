@@ -1,0 +1,241 @@
+import type { Metadata } from 'next'
+import { notFound, redirect } from 'next/navigation'
+import Script from 'next/script'
+
+import { LiveCMSBlocks } from '@/components/LiveCMSBlocks'
+import { BodyPageClass } from '@/components/site/BodyPageClass'
+import { withDynamicInnerSections } from '@/lib/dynamicInnerSections'
+import { getPayloadClient } from '@/lib/payload'
+import { getPublicServerURL } from '@/lib/publicServerUrl'
+
+function pathFromParams(slug: string | string[]) {
+  return Array.isArray(slug) ? slug.join('/') : slug
+}
+
+function toLegacyFlatSlug(pathSlug: string): string {
+  const normalized = pathSlug.replace(/^\/+|\/+$/g, '')
+  if (normalized.startsWith('capability/')) return `capability-${normalized.slice('capability/'.length)}`
+  if (normalized.startsWith('technology/')) return `technology-${normalized.slice('technology/'.length)}`
+  if (normalized.startsWith('aws/services/')) return `aws-services-${normalized.slice('aws/services/'.length)}`
+  if (normalized.startsWith('aws/sdp/')) return `aws-sdp-${normalized.slice('aws/sdp/'.length)}`
+  if (normalized.startsWith('sites/aaro/')) return `sites-aaro-${normalized.slice('sites/aaro/'.length).replace(/\//g, '-')}`
+  if (normalized === 'sites/aaro') return 'sites-aaro-home'
+  if (normalized === 'product/observability-accelerator') return 'product-observability-accelerator'
+  if (normalized === 'us/detroit') return 'us-detroit'
+  if (normalized === 'in/chennai') return 'in-chennai'
+  return normalized
+}
+
+function fromLegacyFlatPath(pathSlug: string): string | null {
+  const normalized = pathSlug.replace(/^\/+|\/+$/g, '')
+  if (normalized.startsWith('capability-')) return `capability/${normalized.slice('capability-'.length)}`
+  if (normalized.startsWith('technology-')) return `technology/${normalized.slice('technology-'.length)}`
+  if (normalized.startsWith('aws-services-')) return `aws/services/${normalized.slice('aws-services-'.length)}`
+  if (normalized.startsWith('aws-sdp-')) return `aws/sdp/${normalized.slice('aws-sdp-'.length)}`
+  if (normalized.startsWith('sites-aaro-')) return `sites/aaro/${normalized.slice('sites-aaro-'.length)}`
+  if (normalized === 'sites-aaro-home') return 'sites/aaro'
+  if (normalized === 'who-we-are') return 'about-us'
+  if (normalized === 'product-observability-accelerator') return 'product/observability-accelerator'
+  if (normalized === 'us-detroit') return 'us/detroit'
+  if (normalized === 'in-chennai') return 'in/chennai'
+  if (normalized.startsWith('us-detroit-')) return `us/detroit/${normalized.slice('us-detroit-'.length)}`
+  return null
+}
+
+function titleFromSegment(segment: string): string {
+  return segment
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (m) => m.toUpperCase())
+}
+
+function deriveEyebrow(pathSlug: string): string {
+  if (pathSlug.startsWith('capability/')) return 'CAPABILITY'
+  if (pathSlug.startsWith('technology/')) return 'TECHNOLOGY'
+  if (pathSlug.startsWith('aws/services/')) return 'AWS SERVICES'
+  if (pathSlug.startsWith('aws/sdp/')) return 'AWS SDP'
+  if (pathSlug.startsWith('us/detroit') || pathSlug === 'in/chennai') return 'LOCATION'
+  if (pathSlug.startsWith('product/')) return 'PRODUCT'
+  return 'INSIGHTS'
+}
+
+function deriveBreadcrumbs(pathSlug: string) {
+  const knownLinks = new Set([
+    '/',
+    '/services',
+    '/blogs',
+    '/case-studies',
+    '/whitepapers',
+    '/about-us',
+    '/contact',
+    '/careers',
+    '/technology/aws',
+    '/technology/azure',
+    '/technology/gcp',
+    '/technology/salesforce',
+    '/technology/databricks',
+    '/us/detroit',
+    '/in/chennai',
+    '/product/observability-accelerator',
+  ])
+
+  const aliasByPath: Record<string, string | undefined> = {
+    '/capability': '/services',
+    '/technology': '/services',
+    '/aws': '/technology/aws',
+    '/aws/services': undefined,
+    '/aws/sdp': undefined,
+    '/us': undefined,
+    '/in': undefined,
+    '/product': undefined,
+  }
+
+  const segments = pathSlug.split('/').filter(Boolean)
+  const crumbs: Array<{ label: string; href?: string }> = [{ label: 'Home', href: '/' }]
+  let acc = ''
+  for (let i = 0; i < segments.length; i += 1) {
+    const seg = segments[i]
+    acc += `/${seg}`
+    const isLast = i === segments.length - 1
+    const aliased = aliasByPath[acc]
+    const href = isLast ? undefined : aliased !== undefined ? aliased : knownLinks.has(acc) ? acc : undefined
+    crumbs.push({ label: titleFromSegment(seg), href })
+  }
+  return crumbs
+}
+
+function normalizeInnerHero(page: Record<string, unknown>, pathSlug: string): Record<string, unknown> {
+  const layout = Array.isArray(page.layout) ? [...(page.layout as Array<Record<string, unknown>>)] : []
+  const heroIndex = layout.findIndex((block) => block?.blockType === 'hero')
+  if (heroIndex < 0) return page
+
+  const hero = { ...layout[heroIndex] }
+  const ctas = Array.isArray(hero.ctas) && hero.ctas.length > 0 ? hero.ctas : [
+    { label: 'Start a Conversation', href: '/#contact', variant: 'v5-primary' },
+    { label: 'Explore Insights', href: '/blogs', variant: 'v5-outline' },
+  ]
+
+  layout[heroIndex] = {
+    ...hero,
+    overlay: 'v5',
+    eyebrow: hero.eyebrow || deriveEyebrow(pathSlug),
+    titleClass: hero.titleClass || 'inner-hero-title',
+    breadcrumbs: Array.isArray(hero.breadcrumbs) && hero.breadcrumbs.length ? hero.breadcrumbs : deriveBreadcrumbs(pathSlug),
+    ctas,
+  }
+  return { ...page, layout }
+}
+
+async function findPageByPath(pathSlug: string) {
+  const payload = await getPayloadClient()
+
+  const direct = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: pathSlug } },
+    limit: 1,
+    depth: 2,
+  })
+  if (direct.docs[0]) return { page: direct.docs[0], matchedSlug: pathSlug, canonicalSlug: pathSlug }
+
+  const legacySlug = toLegacyFlatSlug(pathSlug)
+  if (legacySlug !== pathSlug) {
+    const legacy = await payload.find({
+      collection: 'pages',
+      where: { slug: { equals: legacySlug } },
+      limit: 1,
+      depth: 2,
+    })
+    if (legacy.docs[0]) return { page: legacy.docs[0], matchedSlug: legacySlug, canonicalSlug: pathSlug }
+  }
+
+  // Accept old flattened URLs and redirect to canonical nested URL.
+  const canonicalFromFlat = fromLegacyFlatPath(pathSlug)
+  if (canonicalFromFlat && canonicalFromFlat !== pathSlug) {
+    const canonical = await payload.find({
+      collection: 'pages',
+      where: { slug: { equals: canonicalFromFlat } },
+      limit: 1,
+      depth: 2,
+    })
+    if (canonical.docs[0]) {
+      return {
+        page: canonical.docs[0],
+        matchedSlug: pathSlug,
+        canonicalSlug: canonicalFromFlat,
+      }
+    }
+  }
+
+  return null
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const pathSlug = pathFromParams(slug)
+  const found = await findPageByPath(pathSlug)
+  if (!found?.page) return {}
+
+  const page = found.page as {
+    title?: string
+    seo?: { title?: string; description?: string; noIndex?: boolean }
+  }
+  const seo = page.seo || {}
+  return {
+    title: seo.title || page.title,
+    description: seo.description,
+    robots: seo.noIndex ? { index: false, follow: false } : undefined,
+  }
+}
+
+export default async function GenericPage({ params }: { params: Promise<{ slug: string[] }> }) {
+  const { slug } = await params
+  const pathSlug = pathFromParams(slug)
+  const found = await findPageByPath(pathSlug)
+  if (!found?.page) notFound()
+
+  // If we matched an old flattened slug, bounce to canonical nested URL.
+  if (found.matchedSlug !== found.canonicalSlug) {
+    redirect(`/${found.canonicalSlug}`)
+  }
+
+  const insightsSkin = new Set([
+    'blogs',
+    'whitepapers',
+    'case-studies',
+    'about-us',
+    'careers',
+    'ip-clair-ai',
+    'ip-accelerators',
+  ])
+  const serviceDetailLike =
+    pathSlug.startsWith('capability/') ||
+    pathSlug.startsWith('technology/') ||
+    pathSlug.startsWith('aws/services/') ||
+    pathSlug.startsWith('aws/sdp/') ||
+    pathSlug.startsWith('us/detroit/') ||
+    pathSlug === 'us/detroit' ||
+    pathSlug === 'in/chennai' ||
+    pathSlug === 'product/observability-accelerator'
+
+  const renderedPage = serviceDetailLike
+    ? await withDynamicInnerSections(found.page as unknown as Record<string, unknown>, await getPayloadClient())
+    : found.page
+  const normalizedPage = serviceDetailLike
+    ? normalizeInnerHero(renderedPage as Record<string, unknown>, pathSlug)
+    : renderedPage
+
+  return (
+    <>
+      {pathSlug === 'databricks' ? <BodyPageClass className="page-databricks" /> : null}
+      {insightsSkin.has(pathSlug) ? <BodyPageClass className="insights-page" /> : null}
+      {serviceDetailLike ? <BodyPageClass className="page-servicedel-v5" /> : null}
+      <LiveCMSBlocks initialData={normalizedPage} serverURL={getPublicServerURL()} />
+      {pathSlug === 'databricks' || serviceDetailLike ? (
+        <Script src="/legacy/js/service-tabs.js" strategy="afterInteractive" />
+      ) : null}
+    </>
+  )
+}
