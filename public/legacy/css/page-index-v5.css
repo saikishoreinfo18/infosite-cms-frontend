@@ -255,12 +255,6 @@
         line-height: 1.3;
         letter-spacing: 0.3px;
     }
-    body.page-index-v5 .inner-page-hero .premium-tag {
-        border-color: rgba(59, 150, 255, 0.4);
-        background: rgba(59, 150, 255, 0.08);
-        color: #93c5fd;
-        letter-spacing: 0.14em;
-    }
     body.page-index-v5 .inner-hero-subtitle {
         max-width: 560px;
         font-size: 1.05rem;
@@ -529,6 +523,7 @@
         font-size: 2.5rem;
         margin-bottom: 15px;
         background: linear-gradient(45deg, #3b96ff, #852275);
+        background-clip: text;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
@@ -591,6 +586,7 @@
         letter-spacing: 1px;
         /* Metallic Gradient Text Logo */
         background: linear-gradient(135deg, #ffffff 0%, #b4c6e7 100%);
+        background-clip: text;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         opacity: 0.9;

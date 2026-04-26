@@ -140,7 +140,7 @@ async function WhitepapersArchive({ searchParams }: { searchParams: Promise<Sear
           {featured ? (
             <div className="row g-4 mb-4">
               <div className="col-lg-12">
-                <div className="glass-blog-card-featured p-4 p-lg-5">
+                <div className="glass-blog-card-featured p-4 p-lg-5" data-gsap="cardReveal" data-gsap-hover="lift">
                   <div className="row align-items-center">
                     <div className="col-lg-6">
                       <Link
@@ -165,16 +165,22 @@ async function WhitepapersArchive({ searchParams }: { searchParams: Promise<Sear
                       </Link>
                     </div>
                     <div className="col-lg-6 ps-lg-5 text-white">
-                      <span className="text-primary fw-bold mb-3 d-block text-uppercase small letter-spacing-1">
+                      <span className="text-primary fw-bold mb-3 d-block text-uppercase small letter-spacing-1" data-gsap="fadeIn" data-gsap-delay="0.08">
                         {featured.topic || 'Whitepaper'}
                       </span>
-                      <h2 className="display-6 fw-bold mb-4">
+                      <h2 className="display-6 fw-bold mb-4" data-gsap="textReveal" data-gsap-delay="0.14">
                         <Link href={`/whitepapers/${featured.slug}`} className="text-white text-decoration-none">
                           {featured.title}
                         </Link>
                       </h2>
-                      <p className="text-white-50 mb-4">{featured.excerpt}</p>
-                      <Link href={`/whitepapers/${featured.slug}`} className="v5-btn-primary text-decoration-none">
+                      <p className="text-white-50 mb-4" data-gsap="fadeIn" data-gsap-delay="0.2">{featured.excerpt}</p>
+                      <Link
+                        href={`/whitepapers/${featured.slug}`}
+                        className="v5-btn-primary text-decoration-none motion-cta-button"
+                        data-gsap="scaleIn"
+                        data-gsap-delay="0.24"
+                        data-gsap-hover="lift"
+                      >
                         Open Whitepaper
                         <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
                       </Link>
@@ -186,9 +192,14 @@ async function WhitepapersArchive({ searchParams }: { searchParams: Promise<Sear
           ) : null}
 
           <div className="row g-4">
-            {gridItems.map((item) => (
+            {gridItems.map((item, idx) => (
               <div key={item.id} className="col-lg-4 col-md-6 d-flex">
-                <article className="glass-blog-card insights-list-card h-100 w-100 overflow-hidden position-relative">
+                <article
+                  className="glass-blog-card insights-list-card h-100 w-100 overflow-hidden position-relative"
+                  data-gsap="cardReveal"
+                  data-gsap-delay={String(Math.min(idx * 0.05, 0.25))}
+                  data-gsap-hover="lift"
+                >
                   <div className="d-block overflow-hidden" style={{ borderRadius: '20px 20px 0 0' }}>
                     <div className="ratio ratio-16x9" style={{ background: '#0b1220' }}>
                       {resolveMediaURL(heroMedia(item) || undefined) ? (
@@ -230,7 +241,12 @@ async function WhitepapersArchive({ searchParams }: { searchParams: Promise<Sear
           {totalPages > 1 ? (
             <nav className="blog-pagination mt-5 d-flex justify-content-center align-items-center gap-3" aria-label="Pagination">
               {currentPage > 1 ? (
-                <Link href={pageQuery(currentPage - 1)} className="v5-btn-outline text-decoration-none">
+                <Link
+                  href={pageQuery(currentPage - 1)}
+                  className="v5-btn-outline text-decoration-none motion-cta-button"
+                  data-gsap="scaleIn"
+                  data-gsap-hover="lift"
+                >
                   <i className="bi bi-arrow-left me-2" aria-hidden="true" />
                   Previous
                 </Link>
@@ -239,7 +255,12 @@ async function WhitepapersArchive({ searchParams }: { searchParams: Promise<Sear
                 Page {currentPage} of {totalPages}
               </span>
               {currentPage < totalPages ? (
-                <Link href={pageQuery(currentPage + 1)} className="v5-btn-outline text-decoration-none">
+                <Link
+                  href={pageQuery(currentPage + 1)}
+                  className="v5-btn-outline text-decoration-none motion-cta-button"
+                  data-gsap="scaleIn"
+                  data-gsap-hover="lift"
+                >
                   Next
                   <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
                 </Link>

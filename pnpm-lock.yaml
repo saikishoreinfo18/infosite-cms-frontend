@@ -32,6 +32,9 @@ importers:
       graphql:
         specifier: 16.8.1
         version: 16.8.1
+      gsap:
+        specifier: ^3.13.0
+        version: 3.15.0
       next:
         specifier: 16.2.3
         version: 16.2.3(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(sass@1.77.4)
@@ -2185,6 +2188,9 @@ packages:
   graphql@16.8.1:
     resolution: {integrity: sha512-59LZHPdGZVh695Ud9lRzPBVTtlX9ZCV150Er2W43ro37wVof0ctenSaskPPjN7lVTIN8mSZt8PHUNKZuNQUuxw==}
     engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
+
+  gsap@3.15.0:
+    resolution: {integrity: sha512-dMW4CWBTUK1AEEDeZc1g4xpPGIrSf9fJF960qbTZmN/QwZIWY5wgliS6JWl9/25fpTGJrMRtSjGtOmPnfjZB+A==}
 
   happy-dom@20.9.0:
     resolution: {integrity: sha512-GZZ9mKe8r646NUAf/zemnGbjYh4Bt8/MqASJY+pSm5ZDtc3YQox+4gsLI7yi1hba6o+eCsGxpHn5+iEVn31/FQ==}
@@ -5649,6 +5655,8 @@ snapshots:
       tslib: 2.8.1
 
   graphql@16.8.1: {}
+
+  gsap@3.15.0: {}
 
   happy-dom@20.9.0:
     dependencies:

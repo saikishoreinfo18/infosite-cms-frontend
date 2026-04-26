@@ -100,11 +100,11 @@ body {
 
 .html-embed-fullbleed {
   width: 100%;
-  background-color: #0b0b0b;
+  background-color: transparent;
 }
 
 .cms-page-content {
-  background-color: #0b0b0b;
+  background-color: transparent;
 }
 
 .html-embed-root img,

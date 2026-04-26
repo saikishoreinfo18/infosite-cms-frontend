@@ -27,7 +27,10 @@
     "import:legacy:seo": "tsx src/scripts/importLegacySEO.ts",
     "import:legacy:all": "pnpm import:legacy:casestudies && pnpm import:legacy:whitepapers && pnpm import:legacy:pages && pnpm import:legacy:capabilities && pnpm import:legacy:aws && pnpm import:legacy:locations && pnpm import:legacy:aaro && pnpm import:legacy:seo",
     "db:reset-sqlite": "node scripts/reset-sqlite-db.mjs",
-    "extract:home": "node scripts/extract-home-from-index.mjs"
+    "extract:home": "node scripts/extract-home-from-index.mjs",
+    "motion:annotate-content": "tsx src/scripts/applyManualGsapAttributes.ts",
+    "pages:ensure-marketing": "tsx src/scripts/ensureMarketingPagesAndLinks.ts",
+    "pages:ensure-home-v2": "tsx src/scripts/ensureHomeV2Page.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.82.1",
@@ -38,6 +41,7 @@
     "@payloadcms/storage-s3": "3.82.1",
     "cheerio": "^1.2.0",
     "graphql": "16.8.1",
+    "gsap": "^3.13.0",
     "next": "16.2.3",
     "payload": "3.82.1",
     "react": "19.2.0",

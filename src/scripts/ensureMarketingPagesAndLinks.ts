@@ -1,0 +1,350 @@
+import { getPayloadClient } from './legacyMigrationUtils'
+
+type PayloadClient = Awaited<ReturnType<typeof getPayloadClient>>
+
+function pageHero({
+  eyebrow,
+  title,
+  subtitle,
+  breadcrumbs,
+  ctas,
+}: {
+  eyebrow: string
+  title: string
+  subtitle: string
+  breadcrumbs: Array<{ label: string; href?: string }>
+  ctas?: Array<{ label: string; href: string; variant: string }>
+}) {
+  return {
+    blockType: 'hero',
+    overlay: 'v5',
+    eyebrow,
+    title,
+    titleIsHtml: true,
+    heroTitleClass: 'inner-hero-title',
+    subtitle,
+    backgroundVideo: '/legacy/images/media/Banner1.mp4',
+    breadcrumbs,
+    ctas,
+  }
+}
+
+function htmlBlock(label: string, html: string, fullBleed = true) {
+  return { blockType: 'htmlEmbed', label, blockName: label, html, fullBleed }
+}
+
+async function upsertPage(payload: PayloadClient, slug: string, data: Record<string, unknown>) {
+  const found = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: slug } } as never,
+    limit: 1,
+    depth: 0,
+  })
+
+  if (found.docs[0]) {
+    await payload.update({
+      collection: 'pages',
+      id: found.docs[0].id as never,
+      data: { ...data, slug } as never,
+    })
+    return
+  }
+
+  await payload.create({
+    collection: 'pages',
+    data: { ...data, slug } as never,
+  })
+}
+
+function industriesHtml() {
+  const industries = [
+    ['media', 'Media & Entertainment', 'AI-driven content operations, campaign intelligence, personalization, and digital platform scale.', 'bi-play-btn-fill'],
+    ['manufacturing', 'Manufacturing', 'Connected factories, predictive quality, supply chain visibility, and modernized ERP workflows.', 'bi-gear-fill'],
+    ['healthcare', 'Healthcare', 'Secure data platforms, clinical workflow automation, interoperability, and compliant AI adoption.', 'bi-heart-pulse'],
+    ['automotive', 'Automotive', 'Software-defined vehicle programs, connected operations, cloud migration, and analytics modernization.', 'bi-car-front-fill'],
+    ['retail', 'Retail & Supply Chain', 'Unified customer data, intelligent inventory, fulfillment optimization, and omnichannel experiences.', 'bi-truck'],
+    ['fintech', 'Fintech & Financial Services', 'Risk-aware automation, cloud-native platforms, data governance, and customer intelligence.', 'bi-bank'],
+  ]
+
+  const cards = industries
+    .map(
+      ([id, title, body, icon], idx) => `
+        <article id="industry-${id}" class="v5-glass-card industry-landing-card glass-panel-card h-100 p-4" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.05, 0.3)}" data-gsap-hover="lift">
+          <div class="sd-industry-icon-box mb-3" data-gsap="scaleIn" data-gsap-delay="0.05"><i class="bi ${icon}" aria-hidden="true"></i></div>
+          <h3 class="text-white h4 fw-bold mb-3" data-gsap="textReveal" data-gsap-delay="0.1">${title}</h3>
+          <p class="text-white-50 mb-4" data-gsap="fadeIn" data-gsap-delay="0.16">${body}</p>
+          <a href="/services#industry-${id}" class="v5-btn-outline v5-btn-sm motion-cta-button text-decoration-none" data-gsap="scaleIn" data-gsap-delay="0.2" data-gsap-hover="lift">Explore Services <i class="bi bi-arrow-right ms-2"></i></a>
+        </article>`,
+    )
+    .join('')
+
+  return `
+<section class="py-5" style="background: var(--bg-dark, #05070d);">
+  <div class="container py-5">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-8">
+        <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Industry Blueprints</span>
+        <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">Solutions shaped around sector-specific outcomes</h2>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+        <a href="/case-studies" class="v5-btn-outline motion-cta-button text-decoration-none" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">View Proof Points</a>
+      </div>
+    </div>
+    <div class="row g-4">${cards
+      .split('</article>')
+      .filter(Boolean)
+      .map((card) => `<div class="col-lg-4 col-md-6 d-flex">${card}</article></div>`)
+      .join('')}</div>
+  </div>
+</section>`
+}
+
+function contactHtml() {
+  const channels = [
+    ['Project Inquiries', 'Discuss cloud, AI, data, application modernization, or managed services programs.', 'bi-chat-dots-fill'],
+    ['Partnerships', 'Explore alliance, platform, and delivery partnerships with our leadership team.', 'bi-diagram-3-fill'],
+    ['Careers', 'Connect with our talent team about open roles and future opportunities.', 'bi-person-workspace'],
+  ]
+
+  return `
+<section class="py-5" style="background: var(--bg-dark, #05070d);">
+  <div class="container py-5">
+    <div class="row g-4 align-items-stretch">
+      ${channels
+        .map(
+          ([title, body, icon], idx) => `
+            <div class="col-lg-4 d-flex">
+              <article class="v5-glass-card contact-channel-card glass-panel-card h-100 p-4" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.06, 0.24)}" data-gsap-hover="lift">
+                <div class="sd-industry-icon-box mb-3" data-gsap="scaleIn" data-gsap-delay="0.05"><i class="bi ${icon}" aria-hidden="true"></i></div>
+                <h3 class="text-white h4 fw-bold" data-gsap="textReveal" data-gsap-delay="0.1">${title}</h3>
+                <p class="text-white-50" data-gsap="fadeIn" data-gsap-delay="0.16">${body}</p>
+              </article>
+            </div>`,
+        )
+        .join('')}
+    </div>
+    <div class="v5-glass-card glass-panel-card mt-5 p-4 p-lg-5" data-gsap="cardReveal" data-gsap-delay="0.1">
+      <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Start Here</span>
+      <h2 class="text-white fw-bold mb-3" data-gsap="textReveal" data-gsap-delay="0.1">Send us a message using the form below</h2>
+      <p class="text-white-50 mb-0" data-gsap="fadeIn" data-gsap-delay="0.16">The footer contact form is available on this page. Share a few details and our team will follow up.</p>
+    </div>
+  </div>
+</section>`
+}
+
+function technologyHtml() {
+  const platforms = [
+    ['AWS', '/technology/aws', 'Cloud migration, modernization, data platforms, and managed services on AWS.', 'bi-cloud-fill'],
+    ['Azure', '/technology/azure', 'Enterprise Microsoft cloud programs, integration, analytics, and AI foundations.', 'bi-microsoft'],
+    ['Google Cloud', '/technology/gcp', 'Data, AI, app modernization, and infrastructure transformation on GCP.', 'bi-google'],
+    ['Databricks', '/technology/databricks', 'Lakehouse, ML, governance, and streaming analytics engineering.', 'bi-database-fill'],
+    ['Salesforce', '/technology/salesforce', 'CRM modernization, experience cloud, service automation, and AI-assisted workflows.', 'bi-cloud-check-fill'],
+    ['ServiceNow', '/technology/servicenow', 'Workflow automation, ITSM modernization, and enterprise service management.', 'bi-diagram-3-fill'],
+  ]
+
+  return `
+<section class="py-5" style="background: var(--bg-dark, #05070d);">
+  <div class="container py-5">
+    <div class="row g-4">
+      ${platforms
+        .map(
+          ([title, href, body, icon], idx) => `
+            <div class="col-lg-4 col-md-6 d-flex">
+              <article class="v5-glass-card technology-platform-card glass-panel-card h-100 p-4" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.05, 0.3)}" data-gsap-hover="lift">
+                <div class="sd-industry-icon-box mb-3" data-gsap="scaleIn" data-gsap-delay="0.05"><i class="bi ${icon}" aria-hidden="true"></i></div>
+                <h3 class="text-white h4 fw-bold" data-gsap="textReveal" data-gsap-delay="0.1">${title}</h3>
+                <p class="text-white-50" data-gsap="fadeIn" data-gsap-delay="0.16">${body}</p>
+                <a href="${href}" class="v5-btn-outline v5-btn-sm motion-cta-button text-decoration-none" data-gsap="scaleIn" data-gsap-delay="0.2" data-gsap-hover="lift">Open Platform <i class="bi bi-arrow-right ms-2"></i></a>
+              </article>
+            </div>`,
+        )
+        .join('')}
+    </div>
+  </div>
+</section>`
+}
+
+function productHtml() {
+  return `
+<section class="py-5" style="background: var(--bg-dark, #05070d);">
+  <div class="container py-5">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6 d-flex">
+        <article class="v5-glass-card product-glass-card h-100 p-4 p-lg-5" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+          <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Observability</span>
+          <h2 class="text-white fw-bold mb-3" data-gsap="textReveal" data-gsap-delay="0.1">Observability Accelerator</h2>
+          <p class="text-white-50" data-gsap="fadeIn" data-gsap-delay="0.16">Accelerate multi-cloud monitoring with ready-to-use observability patterns and intelligent operations.</p>
+          <a href="/product/observability-accelerator" class="v5-btn-primary motion-cta-button text-decoration-none" data-gsap="scaleIn" data-gsap-delay="0.22" data-gsap-hover="lift">View Product</a>
+        </article>
+      </div>
+      <div class="col-lg-6 d-flex">
+        <article class="v5-glass-card product-glass-card h-100 p-4 p-lg-5" data-gsap="cardReveal" data-gsap-delay="0.14" data-gsap-hover="lift">
+          <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Accelerators</span>
+          <h2 class="text-white fw-bold mb-3" data-gsap="textReveal" data-gsap-delay="0.1">IP & Accelerators</h2>
+          <p class="text-white-50" data-gsap="fadeIn" data-gsap-delay="0.16">Explore pre-built AI platforms and reusable solution accelerators for enterprise teams.</p>
+          <a href="/ip-accelerators" class="v5-btn-outline motion-cta-button text-decoration-none" data-gsap="scaleIn" data-gsap-delay="0.22" data-gsap-hover="lift">Explore Accelerators</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>`
+}
+
+async function updateNavigation(payload: PayloadClient) {
+  const navigation = await payload.findGlobal({ slug: 'navigation', depth: 0 }).catch(() => null)
+  const current = (navigation && typeof navigation === 'object' ? navigation : {}) as Record<string, unknown>
+  const existing = Array.isArray(current.items) ? (current.items as Array<{ label?: string; href?: string }>) : []
+  const desired = [
+    { label: 'Services', href: '/services' },
+    { label: 'Industries', href: '/industries' },
+    { label: 'Technology', href: '/technology' },
+    { label: 'IP & Accelerators', href: '/ip-accelerators' },
+    { label: 'Case Studies', href: '/case-studies' },
+    { label: 'Blogs', href: '/blogs' },
+    { label: 'Whitepapers', href: '/whitepapers' },
+    { label: 'Who We Are', href: '/about-us' },
+    { label: 'Careers', href: '/careers' },
+  ]
+
+  const extra = existing.filter((item) => item.href && !desired.some((next) => next.href === item.href))
+
+  await payload.updateGlobal({
+    slug: 'navigation',
+    data: {
+      ...current,
+      items: [...desired, ...extra],
+      headerCTA: { label: 'Contact Us', href: '/contact' },
+    } as never,
+  })
+}
+
+async function updateFooterLinks(payload: PayloadClient) {
+  const footer = await payload.findGlobal({ slug: 'footer', depth: 0 }).catch(() => null)
+  const current = (footer && typeof footer === 'object' ? footer : {}) as Record<string, unknown>
+  const columns = Array.isArray(current.columns) ? [...(current.columns as Array<Record<string, unknown>>)] : []
+
+  const ensureColumn = (title: string, links: Array<{ label: string; href: string }>) => {
+    const index = columns.findIndex((column) => String(column.title || '').toLowerCase() === title.toLowerCase())
+    const nextColumn = {
+      title,
+      links,
+    }
+    if (index >= 0) columns[index] = { ...columns[index], ...nextColumn }
+    else columns.push(nextColumn)
+  }
+
+  ensureColumn('Offerings', [
+    { label: 'Services', href: '/services' },
+    { label: 'Industries', href: '/industries' },
+    { label: 'Technology', href: '/technology' },
+    { label: 'Case Studies', href: '/case-studies' },
+  ])
+  ensureColumn('Products', [
+    { label: 'Products', href: '/product' },
+    { label: 'Clair-AI', href: '/ip-clair-ai' },
+    { label: 'IP & Accelerators', href: '/ip-accelerators' },
+    { label: 'Observability Accelerator', href: '/product/observability-accelerator' },
+  ])
+  ensureColumn('Company', [
+    { label: 'Who We Are', href: '/about-us' },
+    { label: 'Careers', href: '/careers' },
+    { label: 'Contact', href: '/contact' },
+  ])
+
+  await payload.updateGlobal({
+    slug: 'footer',
+    data: {
+      ...current,
+      columns,
+    } as never,
+  })
+}
+
+async function run() {
+  const payload = await getPayloadClient()
+
+  await upsertPage(payload, 'industries', {
+    title: 'Industries',
+    pageType: 'marketing',
+    legacySourcePath: '/industries',
+    mainContent: null,
+    layout: [
+      pageHero({
+        eyebrow: 'INDUSTRIES',
+        title: 'Industry-Focused Digital Transformation',
+        subtitle: 'AI, cloud, data, and platform engineering programs shaped around the realities of each sector.',
+        breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Industries' }],
+        ctas: [
+          { label: 'Explore Services', href: '/services', variant: 'v5-primary' },
+          { label: 'View Case Studies', href: '/case-studies', variant: 'v5-outline' },
+        ],
+      }),
+      htmlBlock('Industry landing cards', industriesHtml()),
+    ],
+  })
+
+  await upsertPage(payload, 'contact', {
+    title: 'Contact',
+    pageType: 'marketing',
+    legacySourcePath: '/contact',
+    mainContent: null,
+    layout: [
+      pageHero({
+        eyebrow: 'GET IN TOUCH',
+        title: 'Start a Conversation with Info Services',
+        subtitle: 'Reach out for AI, cloud, data, product engineering, and enterprise modernization programs.',
+        breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Contact' }],
+        ctas: [
+          { label: 'Use Contact Form', href: '#contact', variant: 'v5-primary' },
+          { label: 'Explore Services', href: '/services', variant: 'v5-outline' },
+        ],
+      }),
+      htmlBlock('Contact channels', contactHtml()),
+    ],
+  })
+
+  await upsertPage(payload, 'technology', {
+    title: 'Technology',
+    pageType: 'marketing',
+    legacySourcePath: '/technology',
+    mainContent: null,
+    layout: [
+      pageHero({
+        eyebrow: 'TECHNOLOGY',
+        title: 'Platform Expertise for Enterprise Scale',
+        subtitle: 'Cloud, data, AI, and business platform practices connected to measurable transformation outcomes.',
+        breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Technology' }],
+        ctas: [{ label: 'Explore Platforms', href: '#platforms', variant: 'v5-primary' }],
+      }),
+      htmlBlock('Technology platform cards', technologyHtml().replace('<section class="py-5"', '<section id="platforms" class="py-5"')),
+    ],
+  })
+
+  await upsertPage(payload, 'product', {
+    title: 'Products',
+    pageType: 'marketing',
+    legacySourcePath: '/product',
+    mainContent: null,
+    layout: [
+      pageHero({
+        eyebrow: 'PRODUCTS',
+        title: 'Reusable Products and Accelerators',
+        subtitle: 'Purpose-built platforms and accelerators designed to shorten delivery cycles and improve operational outcomes.',
+        breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Products' }],
+        ctas: [{ label: 'Explore Accelerators', href: '/ip-accelerators', variant: 'v5-primary' }],
+      }),
+      htmlBlock('Product landing cards', productHtml()),
+    ],
+  })
+
+  await updateNavigation(payload)
+  await updateFooterLinks(payload)
+
+  console.log('Ensured industries, contact, technology, and product landing pages and navigation links.')
+  process.exit(0)
+}
+
+void run().catch((error) => {
+  console.error(error)
+  process.exit(1)
+})

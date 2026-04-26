@@ -9,13 +9,16 @@ const STATIC_KNOWN = new Set([
   '/case-studies',
   '/whitepapers',
   '/about-us',
+  '/industries',
   '/contact',
   '/careers',
+  '/technology',
   '/technology/aws',
   '/technology/azure',
   '/technology/gcp',
   '/technology/salesforce',
   '/technology/databricks',
+  '/product',
   '/us/detroit',
   '/in/chennai',
   '/product/observability-accelerator',
@@ -23,13 +26,11 @@ const STATIC_KNOWN = new Set([
 
 const ALIAS_BY_PATH: Record<string, string | undefined> = {
   '/capability': '/services',
-  '/technology': '/services',
   '/aws': '/technology/aws',
   '/aws/services': undefined,
   '/aws/sdp': undefined,
   '/us': undefined,
   '/in': undefined,
-  '/product': undefined,
 }
 
 function makeUrl(path: string): string {

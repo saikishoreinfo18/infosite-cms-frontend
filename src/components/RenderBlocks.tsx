@@ -11,13 +11,25 @@ function keyOf(block: Block, index: number) {
   return block.id || `${block.blockType || 'block'}-${index}`
 }
 
+function stripMarkup(value: unknown): string {
+  if (typeof value !== 'string') return ''
+  return value
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 function TrustedByContent({ block }: { block: Block }) {
   const logos = (block.logos || []) as { label?: string }[]
   const items = logos.length ? [...logos, ...logos] : logos
   return (
     <section className="hero-trusted-by text-white">
       <div className="container-fluid px-0">
-        <p className="trusted-text px-4 px-md-5 mb-0 text-white-50">{block.eyebrow || 'Trusted by'}</p>
+        <p className="trusted-text px-4 px-md-5 mb-0 text-white-50" data-gsap="fadeIn" data-gsap-delay="0.05">
+          {block.eyebrow || 'Trusted by'}
+        </p>
         <div className="trusted-scroll-container">
           <div className="trusted-logos-track py-3 d-flex align-items-center px-3" aria-hidden="true">
             {items.map((row, i) => (
@@ -53,7 +65,7 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
                 style={{ backgroundColor: 'transparent' }}
               >
                 <div className="container py-4 py-md-5 text-center position-relative figma-search-inner">
-                  <h2 className="fw-normal mb-4 px-2 figma-search-heading text-dark">
+                  <h2 className="fw-normal mb-4 px-2 figma-search-heading text-dark" data-gsap="textReveal" data-gsap-delay="0.08">
                     {(block.heading || '').split('\n').map((line: string, li: number) => (
                       <span key={li}>
                         {li > 0 ? <br /> : null}
@@ -61,7 +73,12 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
                       </span>
                     ))}
                   </h2>
-                  <div className="figma-ai-search-input-wrap d-flex align-items-center mx-auto" style={{ maxWidth: 720 }}>
+                  <div
+                    className="figma-ai-search-input-wrap d-flex align-items-center mx-auto"
+                    style={{ maxWidth: 720 }}
+                    data-gsap="scaleIn"
+                    data-gsap-delay="0.16"
+                  >
                     <div className="figma-search-icon-wrap d-flex align-items-center justify-content-center flex-shrink-0 me-2">
                       <div
                         className="position-relative d-flex align-items-center justify-content-center figma-gear-stack"
@@ -107,18 +124,21 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
           case 'hero': {
             const nextBlock = index + 1 < blocks.length ? blocks[index + 1] : null
             const trustedByBlock = nextBlock?.blockType === 'trustedByMarquee' ? nextBlock : null
+            const cleanTitle = stripMarkup(block.title)
+            const cleanHighlight = stripMarkup(block.highlight)
+            const cleanSubtitle = stripMarkup(block.subtitle)
             return (
               <InnerPageHero
                 key={keyOf(block, index)}
                 overlay={block.overlay === 'default' ? 'default' : 'v5'}
                 breadcrumbs={block.breadcrumbs}
                 tag={block.eyebrow}
-                title={block.title}
-                titleHtml={Boolean(block.titleIsHtml)}
+                title={cleanTitle}
+                titleHtml={false}
                 titleClass={block.heroTitleClass}
-                highlight={block.highlight}
-                subtitle={block.subtitle}
-                subtitleHtml={Boolean(block.subtitleIsHtml)}
+                highlight={cleanHighlight}
+                subtitle={cleanSubtitle}
+                subtitleHtml={false}
                 metaHtml={block.metaHtml}
                 video={block.backgroundVideo}
                 ctas={block.ctas}
@@ -138,11 +158,17 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             return (
               <section key={keyOf(block, index)} className="section text-white">
                 <div className="container">
-                  {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
-                  <h2 className="text-white">{block.title}</h2>
+                  {block.eyebrow ? <p className="eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">{block.eyebrow}</p> : null}
+                  <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.1">{block.title}</h2>
                   <div className="card-grid">
                     {(block.cards || []).map((card: any, cardIndex: number) => (
-                      <article key={`${card.title}-${cardIndex}`} className="card-panel">
+                      <article
+                        key={`${card.title}-${cardIndex}`}
+                        className="card-panel"
+                        data-gsap="cardReveal"
+                        data-gsap-delay={String(Math.min(cardIndex * 0.06, 0.3))}
+                        data-gsap-hover="lift"
+                      >
                         {card.label ? <p className="eyebrow">{card.label}</p> : null}
                         <h3 className="text-white">{card.title}</h3>
                         {card.description ? <p className="text-white-50">{card.description}</p> : null}
@@ -155,9 +181,9 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
           case 'ctaSection':
             return (
               <section key={keyOf(block, index)} className="section text-white">
-                <div className="container card-panel">
-                  {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
-                  <h2 className="text-white">{block.title}</h2>
+                <div className="container card-panel" data-gsap="cardReveal" data-gsap-delay="0.08">
+                  {block.eyebrow ? <p className="eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">{block.eyebrow}</p> : null}
+                  <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.1">{block.title}</h2>
                   {block.body ? <p className="text-white-50">{block.body}</p> : null}
                 </div>
               </section>
@@ -166,10 +192,15 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             return (
               <section key={keyOf(block, index)} className="section text-white">
                 <div className="container">
-                  {block.title ? <h2 className="text-white">{block.title}</h2> : null}
+                  {block.title ? <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
                   <div className="faq-list">
                     {(block.items || []).map((item: any, itemIndex: number) => (
-                      <article key={`${item.question}-${itemIndex}`} className="card-panel">
+                      <article
+                        key={`${item.question}-${itemIndex}`}
+                        className="card-panel"
+                        data-gsap="cardReveal"
+                        data-gsap-delay={String(Math.min(itemIndex * 0.06, 0.3))}
+                      >
                         <h3 className="text-white">{item.question}</h3>
                         <p className="text-white-50">{item.answer}</p>
                       </article>
@@ -182,10 +213,15 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             return (
               <section key={keyOf(block, index)} className="section text-white">
                 <div className="container">
-                  {block.title ? <h2 className="text-white">{block.title}</h2> : null}
+                  {block.title ? <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
                   <div className="card-grid">
                     {(block.items || []).map((item: any, itemIndex: number) => (
-                      <article key={`${item.name}-${itemIndex}`} className="card-panel">
+                      <article
+                        key={`${item.name}-${itemIndex}`}
+                        className="card-panel"
+                        data-gsap="cardReveal"
+                        data-gsap-delay={String(Math.min(itemIndex * 0.06, 0.3))}
+                      >
                         <p className="text-white-50">"{item.quote}"</p>
                         <strong className="text-white">{item.name}</strong>
                         {item.role ? <p className="text-white-50">{item.role}</p> : null}
@@ -199,10 +235,15 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             return (
               <section key={keyOf(block, index)} className="section text-white">
                 <div className="container">
-                  {block.title ? <h2 className="text-white">{block.title}</h2> : null}
+                  {block.title ? <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
                   <div className="logo-grid">
                     {(block.items || []).map((item: any, itemIndex: number) => (
-                      <div key={`${item.name}-${itemIndex}`} className="card-panel text-white">
+                      <div
+                        key={`${item.name}-${itemIndex}`}
+                        className="card-panel text-white"
+                        data-gsap="scaleIn"
+                        data-gsap-delay={String(Math.min(itemIndex * 0.04, 0.24))}
+                      >
                         {item.name}
                       </div>
                     ))}
@@ -214,10 +255,16 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             return (
               <section key={keyOf(block, index)} className="section text-white">
                 <div className="container">
-                  <h2 className="text-white">{block.title}</h2>
+                  <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2>
                   <div className="card-grid">
                     {(block.tabs || []).map((tab: any, tabIndex: number) => (
-                      <article key={`${tab.label}-${tabIndex}`} className="card-panel">
+                      <article
+                        key={`${tab.label}-${tabIndex}`}
+                        className="card-panel"
+                        data-gsap="cardReveal"
+                        data-gsap-delay={String(Math.min(tabIndex * 0.06, 0.3))}
+                        data-gsap-hover="lift"
+                      >
                         <p className="eyebrow">{tab.label}</p>
                         <h3 className="text-white">{tab.title}</h3>
                         <p className="text-white-50">{tab.body}</p>

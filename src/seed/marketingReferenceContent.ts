@@ -170,8 +170,7 @@ export function getWhoWeAreHeroBlock(): Record<string, unknown> {
     overlay: 'v5',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Who We Are' }],
     eyebrow: 'WHO WE ARE',
-    title:
-      'Engineering Intelligent Products,<br class="d-none d-sm-block">Solutions & Business Outcomes with <span class="text-blue-highlight">AI, Cloud & Enterprise Platforms</span>',
+    title: 'Engineering Intelligent Products, Solutions & Business Outcomes with AI, Cloud & Enterprise Platforms',
     titleIsHtml: true,
     heroTitleClass: 'inner-hero-title',
     subtitle:
@@ -221,7 +220,7 @@ export function getIpClairAiHeroBlock(): Record<string, unknown> {
       { label: 'Clair-AI' },
     ],
     eyebrow: 'LIVE OBSERVABILITY',
-    title: 'The Next Era of <br class="d-none d-sm-block"><span class="text-blue-highlight">Enterprise Observability</span>',
+    title: 'The Next Era of Enterprise Observability',
     titleIsHtml: true,
     heroTitleClass: 'inner-hero-title',
     subtitle:
@@ -244,7 +243,7 @@ export function getIpAcceleratorsHeroBlock(): Record<string, unknown> {
     overlay: 'v5',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'IP & Accelerators' }],
     eyebrow: 'AI-Powered Innovation',
-    title: 'Intelligent Outcomes with<br class="d-none d-sm-block"><span class="text-blue-highlight">IP & Accelerators</span>',
+    title: 'Intelligent Outcomes with IP & Accelerators',
     titleIsHtml: true,
     heroTitleClass: 'inner-hero-title',
     subtitle:

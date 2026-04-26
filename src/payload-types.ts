@@ -292,7 +292,7 @@ export interface Page {
               | null;
             overlay?: ('default' | 'v5') | null;
             /**
-             * Small label above the title (`.premium-tag`).
+             * Small label above the title.
              */
             eyebrow?: string | null;
             title: string;
@@ -551,7 +551,7 @@ export interface Service {
               | null;
             overlay?: ('default' | 'v5') | null;
             /**
-             * Small label above the title (`.premium-tag`).
+             * Small label above the title.
              */
             eyebrow?: string | null;
             title: string;
@@ -1785,7 +1785,7 @@ export interface HomePage {
               | null;
             overlay?: ('default' | 'v5') | null;
             /**
-             * Small label above the title (`.premium-tag`).
+             * Small label above the title.
              */
             eyebrow?: string | null;
             title: string;

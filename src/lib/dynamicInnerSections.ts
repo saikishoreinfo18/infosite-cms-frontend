@@ -33,10 +33,10 @@ function navigatorHtmlFromItems(title: string, items: Array<{ title: string; bod
       const isLeft = idx % 2 === 0
       const card = `<div class="impl-pane sd-tl-card ${isLeft ? 'sd-tl-card--left' : 'sd-tl-card--right'} ${
         idx === 0 ? 'active' : ''
-      }" role="tabpanel" id="impl-panel-${idx}" aria-labelledby="impl-tab-${idx}" data-impl-index="${idx}">
-        <span class="sd-tl-num">${num} — ${esc(item.title)}</span>
-        <h3 class="sd-pane-title mb-2">${esc(item.title)}</h3>
-        ${item.body ? `<p class="sd-pane-lead mb-3">${esc(item.body)}</p>` : ''}
+      }" role="tabpanel" id="impl-panel-${idx}" aria-labelledby="impl-tab-${idx}" data-impl-index="${idx}" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.06, 0.3)}" data-gsap-hover="lift">
+        <span class="sd-tl-num" data-gsap="fadeIn" data-gsap-delay="0.05">${num} — ${esc(item.title)}</span>
+        <h3 class="sd-pane-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${esc(item.title)}</h3>
+        ${item.body ? `<p class="sd-pane-lead mb-3" data-gsap="fadeIn" data-gsap-delay="0.16">${esc(item.body)}</p>` : ''}
       </div>`
       const dot = `<div class="sd-tl-axis">
         <button type="button" class="service-stream-btn sd-tl-dot ${idx === 0 ? 'active' : ''}" role="tab" aria-selected="${
@@ -51,8 +51,8 @@ function navigatorHtmlFromItems(title: string, items: Array<{ title: string; bod
   return `<section class="sd-capabilities section-enterprise-services">
   <div class="container">
     <div class="sd-cap-header">
-      <span class="sd-eyebrow">Our Approach</span>
-      <h2 class="sd-section-title">${esc(title)}</h2>
+      <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Our Approach</span>
+      <h2 class="sd-section-title" data-gsap="textReveal" data-gsap-delay="0.1">${esc(title)}</h2>
     </div>
     <div class="sd-timeline" role="tablist" aria-label="Capability areas">
       <div class="sd-tl-line-track" aria-hidden="true"><div class="sd-tl-line-fill"></div></div>
@@ -83,7 +83,7 @@ function caseStudiesSectionHtml(title: string, items: AnyDoc[]): string {
           ? resolveMediaURL(item.heroImage) || '/legacy/images/placeholders/mega-card-placeholder.svg'
           : text(item.legacyImageUrl) || '/legacy/images/placeholders/mega-card-placeholder.svg'
       return `<div class="col-md-4 d-flex">
-  <article class="sd-case-card w-100 position-relative">
+  <article class="sd-case-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
     <div class="sd-case-image">
       <img src="${esc(image)}" alt="${heading}" width="640" height="360" loading="lazy" />
       <div class="sd-case-image-overlay"></div>
@@ -102,11 +102,11 @@ function caseStudiesSectionHtml(title: string, items: AnyDoc[]): string {
   <div class="container">
     <div class="row align-items-end sd-section-header mb-0">
       <div class="col-lg-7">
-        <span class="sd-eyebrow">Client Impact</span>
-        <h2 class="sd-section-title mb-0">${esc(title)}</h2>
+        <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Client Impact</span>
+        <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">${esc(title)}</h2>
       </div>
       <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
-        <a href="/case-studies" class="v5-btn-outline text-decoration-none">
+        <a href="/case-studies" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
           View All Case Studies <i class="bi bi-arrow-right ms-2"></i>
         </a>
       </div>
@@ -149,7 +149,7 @@ function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): 
 
   const cards = ordered
     .map(
-      (entry) => `<a href="/services#industry-${entry.id}" data-industry-id="${entry.id}" class="sd-industry-card">
+      (entry, idx) => `<a href="/industries#industry-${entry.id}" data-industry-id="${entry.id}" class="sd-industry-card" data-gsap="scaleIn" data-gsap-delay="${Math.min(idx * 0.04, 0.24)}" data-gsap-hover="lift">
         <div class="sd-industry-icon-box"><i class="bi ${entry.icon}" aria-hidden="true"></i></div>
         <span class="sd-industry-name">${entry.label}</span>
       </a>`,
@@ -169,11 +169,11 @@ function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): 
   <div class="container position-relative z-1">
     <div class="row align-items-end sd-section-header mb-4">
       <div class="col-lg-7">
-        <span class="sd-eyebrow">${esc(title)}</span>
-        <h2 class="sd-section-title mb-0">${esc(subtitle)}</h2>
+        <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">${esc(title)}</span>
+        <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">${esc(subtitle)}</h2>
       </div>
       <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
-        <a href="/services" class="v5-btn-outline text-decoration-none">
+        <a href="/industries" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
           Explore All Industries <i class="bi bi-arrow-right ms-2"></i>
         </a>
       </div>
@@ -181,26 +181,26 @@ function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): 
     <div class="sd-industry-grid">${cards}</div>
     <div class="sd-industry-bullets">
       <div class="sd-industry-tab-panel">
-        <div class="sd-industry-panel-copy">
-          <span class="sd-pane-tag">Industry blueprint</span>
-          <h3 class="sd-pane-title">Tailored solutions aligned to business outcomes</h3>
-          <p class="sd-pane-lead">Use the tabs above to view sector-specific focus areas and implementation themes.</p>
+        <div class="sd-industry-panel-copy" data-gsap="cardReveal" data-gsap-delay="0.08">
+          <span class="sd-pane-tag" data-gsap="fadeIn" data-gsap-delay="0.05">Industry blueprint</span>
+          <h3 class="sd-pane-title" data-gsap="textReveal" data-gsap-delay="0.1">Tailored solutions aligned to business outcomes</h3>
+          <p class="sd-pane-lead" data-gsap="fadeIn" data-gsap-delay="0.16">Use the tabs above to view sector-specific focus areas and implementation themes.</p>
           <div class="row g-4">
             <div class="col-lg-6">
-              <ul class="sd-bullet-list">
+              <ul class="sd-bullet-list" data-gsap="fadeIn" data-gsap-delay="0.2">
                 <li><span class="sd-bullet-dot"></span>${esc(paddedBullets[0] || '')}</li>
                 <li><span class="sd-bullet-dot"></span>${esc(paddedBullets[1] || '')}</li>
               </ul>
             </div>
             <div class="col-lg-6">
-              <ul class="sd-bullet-list">
+              <ul class="sd-bullet-list" data-gsap="fadeIn" data-gsap-delay="0.24">
                 <li><span class="sd-bullet-dot"></span>${esc(paddedBullets[2] || '')}</li>
                 <li><span class="sd-bullet-dot"></span>${esc(paddedBullets[3] || '')}</li>
               </ul>
             </div>
           </div>
         </div>
-        <aside class="sd-industry-panel-visual">
+        <aside class="sd-industry-panel-visual" data-gsap="scaleIn" data-gsap-delay="0.16">
           <img src="/legacy/images/page-bg.svg" alt="" loading="lazy" />
         </aside>
       </div>
@@ -217,7 +217,7 @@ function knowledgeHubHtml(title: string, items: AnyDoc[]): string {
       const badge = esc(text(post.category || 'Insights'))
       const image = post.featureImage && typeof post.featureImage === 'object' ? resolveMediaURL(post.featureImage) : ''
       return `<div class="col-md-4 d-flex">
-  <article class="sd-insight-card w-100 position-relative">
+  <article class="sd-insight-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
     ${image ? `<div class="sd-insight-image"><img src="${esc(image)}" alt="${heading}" loading="lazy" /></div>` : ''}
     <div class="sd-insight-body">
       <span class="sd-insight-badge">${badge}</span>
@@ -233,11 +233,11 @@ function knowledgeHubHtml(title: string, items: AnyDoc[]): string {
   <div class="container">
     <div class="row align-items-end sd-section-header mb-0">
       <div class="col-lg-8">
-        <span class="sd-eyebrow">Knowledge Hub</span>
-        <h2 class="sd-section-title mb-0">${esc(title)}</h2>
+        <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Knowledge Hub</span>
+        <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">${esc(title)}</h2>
       </div>
       <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <a href="/blogs" class="v5-btn-outline text-decoration-none">
+        <a href="/blogs" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
           All Articles <i class="bi bi-arrow-right ms-2"></i>
         </a>
       </div>

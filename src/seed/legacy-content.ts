@@ -13,6 +13,8 @@ export const siteSettingsSeed = {
 export const navigationSeed = {
   items: [
     { label: 'Services', href: '/services' },
+    { label: 'Industries', href: '/industries' },
+    { label: 'Technology', href: '/technology' },
     { label: 'IP & Accelerators', href: '/ip-accelerators' },
     { label: 'Case Studies', href: '/case-studies' },
     { label: 'Blogs', href: '/blogs' },
@@ -20,7 +22,7 @@ export const navigationSeed = {
     { label: 'Who We Are', href: '/about-us' },
     { label: 'Careers', href: '/careers' },
   ],
-  headerCTA: { label: 'Talk to Our Expert', href: '/#contact' },
+  headerCTA: { label: 'Contact Us', href: '/contact' },
 }
 
 export const footerSeed = {
@@ -54,12 +56,13 @@ export const footerSeed = {
         { label: 'Data & Analytics', href: '/services/data-engineering' },
         { label: 'AI & Agentic', href: '/services/ai-machine-learning' },
         { label: 'Managed Services', href: '/services' },
+        { label: 'Industries', href: '/industries' },
       ],
     },
     {
       title: 'Products',
       links: [
-        { label: 'Clair-AI', href: '/ip-accelerators' },
+        { label: 'Clair-AI', href: '/ip-clair-ai' },
         { label: 'LMS & UpSkilly', href: '/ip-accelerators' },
         { label: 'Payment Gateway', href: '/ip-accelerators' },
       ],
@@ -67,7 +70,7 @@ export const footerSeed = {
     {
       title: 'Contact',
       links: [
-        { label: 'Detroit (HQ) 123 Innovation Dr, Detroit, MI', href: '#' },
+        { label: 'Contact Us', href: '/contact' },
       ],
     },
   ],

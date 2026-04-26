@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { BootstrapScripts } from '@/components/legacy/BootstrapScripts'
 import { buildSiteFooterProps, SiteFooter } from '@/components/site/SiteFooter'
 import { buildSiteHeaderProps, SiteHeader } from '@/components/site/SiteHeader'
+import { SitePageMotion } from '@/components/site/SitePageMotion'
 import { SiteThemeStyle } from '@/components/site/SiteThemeStyle'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPayloadClient } from '@/lib/payload'
@@ -70,46 +71,225 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
             background-size: cover !important;
             background-position: center top !important;
             background-repeat: no-repeat !important;
+            animation: page-bg-drift 14s ease-in-out infinite alternate;
           }
 
-          /* Let global body background show through inner sections */
+          body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+              radial-gradient(circle at 18% 24%, rgba(59, 150, 255, 0.28), transparent 44%),
+              radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.24), transparent 42%),
+              radial-gradient(circle at 50% 78%, rgba(56, 189, 248, 0.18), transparent 48%);
+            animation: page-aurora-shift 12s ease-in-out infinite alternate;
+          }
+
+          body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.2;
+            background-image:
+              linear-gradient(rgba(78, 143, 255, 0.18) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(78, 143, 255, 0.12) 1px, transparent 1px);
+            background-size: 96px 96px, 96px 96px;
+            mask-image: radial-gradient(circle at 50% 40%, black 18%, transparent 72%);
+            animation: page-grid-float 16s linear infinite;
+          }
+
+          body > * {
+            position: relative;
+            z-index: 1;
+          }
+
+          @keyframes page-bg-drift {
+            0% { background-position: center top; }
+            100% { background-position: center 80px; }
+          }
+
+          @keyframes page-aurora-shift {
+            0% {
+              transform: translate3d(0, 0, 0) scale(1);
+              opacity: 0.65;
+            }
+            100% {
+              transform: translate3d(0, -26px, 0) scale(1.12);
+              opacity: 1;
+            }
+          }
+
+          @keyframes page-grid-float {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 0 96px, 96px 0; }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            body {
+              animation: none !important;
+            }
+            body::before {
+              animation: none !important;
+            }
+            body::after {
+              animation: none !important;
+            }
+          }
+
+          /* Keep original section tones, only reduce opacity */
           body.page-servicedel-v5 .sd-capabilities,
-          body.page-servicedel-v5 .sd-cases-section,
           body.page-servicedel-v5 .sd-industries-section,
-          body.page-servicedel-v5 .sd-insights-section,
           body.page-servicedel-v5 .sd-testimonials-section,
-          body.page-servicedel-v5 .sd-faq-section,
           body.page-servicedel-v5 .sd-partners-section {
-            background: transparent !important;
+            background-color: rgba(6, 10, 24, 0.55) !important;
+          }
+
+          body.page-servicedel-v5 .sd-cases-section,
+          body.page-servicedel-v5 .sd-insights-section,
+          body.page-servicedel-v5 .sd-faq-section {
+            background-color: rgba(2, 4, 10, 0.55) !important;
           }
 
           /* Services archive "Our Approach" wrapper */
           body .services-parallax-section {
-            background: transparent !important;
-            background-color: transparent !important;
+            background: rgba(6, 10, 24, 0.55) !important;
+            background-color: rgba(6, 10, 24, 0.55) !important;
           }
 
-          /* Databricks/technology section wrappers */
+          /* Databricks/technology section wrappers (match original tokens) */
           body .dbl-metrics-bar,
-          body .dbl-cert-section,
           body .dbl-stories-section,
-          body .dbl-services-section,
           body .dbl-testimonials-section,
+          body .dbl-insights-section {
+            background: rgba(2, 4, 10, 0.55) !important;
+            background-color: rgba(2, 4, 10, 0.55) !important;
+          }
+
+          body .dbl-cert-section,
+          body .dbl-services-section,
           body .dbl-faq-section,
-          body .dbl-insights-section,
           body #db-enterprise-services,
           body .db-enterprise-services,
           body .section-enterprise-services {
-            background: transparent !important;
-            background-color: transparent !important;
+            background: rgba(6, 10, 24, 0.55) !important;
+            background-color: rgba(6, 10, 24, 0.55) !important;
           }
 
-          /* Insights archives/detail wrappers */
-          body .insights-main-section,
-          body .insights-page .insights-section,
+          /* Insights archives/detail wrappers (match original colors) */
+          body .insights-main-section {
+            background: rgba(2, 4, 10, 0.55) !important;
+            background-color: rgba(2, 4, 10, 0.55) !important;
+          }
+
+          body .insights-page .insights-section {
+            background: rgba(11, 11, 11, 0.55) !important;
+            background-color: rgba(11, 11, 11, 0.55) !important;
+          }
+
           body .insights-page .detail-section {
-            background: transparent !important;
-            background-color: transparent !important;
+            background: rgba(5, 8, 16, 0.55) !important;
+            background-color: rgba(5, 8, 16, 0.55) !important;
+          }
+
+          /* Inline section backgrounds from migrated HTML (e.g. /about-us) */
+          body section[style*="background-color:#02040a"],
+          body section[style*="background-color: #02040a"],
+          body section[style*="background:#02040a"],
+          body section[style*="background: #02040a"],
+          body .cms-page-content [style*="background-color:#02040a"],
+          body .cms-page-content [style*="background-color: #02040a"],
+          body .cms-page-content [style*="background:#02040a"],
+          body .cms-page-content [style*="background: #02040a"],
+          body div[class*="section"][style*="background-color:#02040a"],
+          body div[class*="section"][style*="background-color: #02040a"],
+          body div[class*="section"][style*="background:#02040a"],
+          body div[class*="section"][style*="background: #02040a"] {
+            background-color: rgba(2, 4, 10, 0.55) !important;
+          }
+
+          body section[style*="background-color:#060a18"],
+          body section[style*="background-color: #060a18"],
+          body section[style*="background:#060a18"],
+          body section[style*="background: #060a18"],
+          body .cms-page-content [style*="background-color:#060a18"],
+          body .cms-page-content [style*="background-color: #060a18"],
+          body .cms-page-content [style*="background:#060a18"],
+          body .cms-page-content [style*="background: #060a18"],
+          body div[class*="section"][style*="background-color:#060a18"],
+          body div[class*="section"][style*="background-color: #060a18"],
+          body div[class*="section"][style*="background:#060a18"],
+          body div[class*="section"][style*="background: #060a18"] {
+            background-color: rgba(6, 10, 24, 0.55) !important;
+          }
+
+          body section[style*="background-color:#0b0b0b"],
+          body section[style*="background-color: #0b0b0b"],
+          body section[style*="background-color:#0B0B0B"],
+          body section[style*="background-color: #0B0B0B"],
+          body section[style*="background:#0b0b0b"],
+          body section[style*="background: #0b0b0b"],
+          body section[style*="background:#0B0B0B"],
+          body section[style*="background: #0B0B0B"],
+          body .cms-page-content [style*="background-color:#0b0b0b"],
+          body .cms-page-content [style*="background-color: #0b0b0b"],
+          body .cms-page-content [style*="background-color:#0B0B0B"],
+          body .cms-page-content [style*="background-color: #0B0B0B"],
+          body .cms-page-content [style*="background:#0b0b0b"],
+          body .cms-page-content [style*="background: #0b0b0b"],
+          body .cms-page-content [style*="background:#0B0B0B"],
+          body .cms-page-content [style*="background: #0B0B0B"],
+          body div[class*="section"][style*="background-color:#0b0b0b"],
+          body div[class*="section"][style*="background-color: #0b0b0b"],
+          body div[class*="section"][style*="background-color:#0B0B0B"],
+          body div[class*="section"][style*="background-color: #0B0B0B"],
+          body div[class*="section"][style*="background:#0b0b0b"],
+          body div[class*="section"][style*="background: #0b0b0b"],
+          body div[class*="section"][style*="background:#0B0B0B"],
+          body div[class*="section"][style*="background: #0B0B0B"] {
+            background-color: rgba(11, 11, 11, 0.55) !important;
+          }
+
+          body section[style*="background-color:#050810"],
+          body section[style*="background-color: #050810"],
+          body section[style*="background:#050810"],
+          body section[style*="background: #050810"],
+          body .cms-page-content [style*="background-color:#050810"],
+          body .cms-page-content [style*="background-color: #050810"],
+          body .cms-page-content [style*="background:#050810"],
+          body .cms-page-content [style*="background: #050810"],
+          body div[class*="section"][style*="background-color:#050810"],
+          body div[class*="section"][style*="background-color: #050810"],
+          body div[class*="section"][style*="background:#050810"],
+          body div[class*="section"][style*="background: #050810"] {
+            background-color: rgba(5, 8, 16, 0.55) !important;
+          }
+
+          body section[style*="background-color:#0b1220"],
+          body section[style*="background-color: #0b1220"],
+          body section[style*="background:#0b1220"],
+          body section[style*="background: #0b1220"],
+          body .cms-page-content [style*="background-color:#0b1220"],
+          body .cms-page-content [style*="background-color: #0b1220"],
+          body .cms-page-content [style*="background:#0b1220"],
+          body .cms-page-content [style*="background: #0b1220"],
+          body div[class*="section"][style*="background-color:#0b1220"],
+          body div[class*="section"][style*="background-color: #0b1220"],
+          body div[class*="section"][style*="background:#0b1220"],
+          body div[class*="section"][style*="background: #0b1220"] {
+            background-color: rgba(11, 18, 32, 0.55) !important;
+          }
+
+          /* Migrated inline sections: alternate clean separation backgrounds */
+          body .cms-page-content section.inline-bg-section.inline-bg-odd {
+            background-color: rgba(2, 4, 10, 0.55) !important;
+          }
+
+          body .cms-page-content section.inline-bg-section.inline-bg-even {
+            background-color: rgba(6, 10, 24, 0.55) !important;
           }
         `}</style>
       </head>
@@ -118,6 +298,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <main>{children}</main>
         <SiteFooter {...buildSiteFooterProps({ footer, siteSettings })} />
         <BootstrapScripts />
+        <SitePageMotion />
       </body>
     </html>
   )

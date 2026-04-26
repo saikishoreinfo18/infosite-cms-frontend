@@ -13,13 +13,13 @@ export type InnerPageHeroProps = {
   video?: string | null
   overlay?: 'default' | 'v5' | null
   breadcrumbs?: InnerHeroBreadcrumb[] | null
-  /** Shown as `.premium-tag` (maps from CMS “eyebrow”). */
+  /** CMS eyebrow metadata; breadcrumbs provide the visible page context. */
   tag?: string | null
   title: string
   titleHtml?: boolean
   /** Optional h1 class override (default `inner-hero-title`). */
   titleClass?: string | null
-  /** Second title line with gradient styling (`.text-blue-highlight`). */
+  /** Optional second title line. */
   highlight?: string | null
   subtitle?: string | null
   subtitleHtml?: boolean
@@ -51,6 +51,16 @@ export function normalizeInnerHeroVideoSrc(src: string | null | undefined): stri
   return `/${s.replace(/^\/+/, '')}`
 }
 
+function stripMarkup(value: string | null | undefined): string {
+  if (!value) return ''
+  return value
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 function BreadcrumbsNav({ items }: { items: InnerHeroBreadcrumb[] }) {
   if (!items.length) return null
   return (
@@ -75,7 +85,7 @@ export function InnerPageHero({
   video,
   overlay = 'v5',
   breadcrumbs,
-  tag,
+  tag: _tag,
   title,
   titleHtml,
   titleClass,
@@ -89,6 +99,9 @@ export function InnerPageHero({
   const overlayVariant = overlay === 'default' ? 'default' : 'v5'
   const videoSrc = normalizeInnerHeroVideoSrc(video)
   const h1Class = titleClass?.trim() || 'inner-hero-title'
+  const safeTitle = stripMarkup(title)
+  const safeHighlight = stripMarkup(highlight || '')
+  const safeSubtitle = stripMarkup(subtitle || '')
 
   return (
     <section className="inner-page-hero">
@@ -113,29 +126,18 @@ export function InnerPageHero({
           <div className="col-lg-8 col-xl-7">
             {breadcrumbs?.length ? <BreadcrumbsNav items={breadcrumbs} /> : null}
 
-            {tag ? <div className="premium-tag mb-4">{tag}</div> : null}
-
-            <h1 className={h1Class}>
-              {titleHtml ? (
-                <>
-                  <span dangerouslySetInnerHTML={{ __html: title }} />
-                  {highlight ? <span className="text-blue-highlight d-block">{highlight}</span> : null}
-                </>
-              ) : (
-                <>
-                  {title}
-                  {highlight ? <span className="text-blue-highlight d-block">{highlight}</span> : null}
-                </>
-              )}
+            <h1 className={h1Class} data-gsap="textReveal" data-gsap-delay="0.1">
+              {safeTitle}
+              {safeHighlight ? <span className="inner-hero-title-accent d-block">{safeHighlight}</span> : null}
             </h1>
 
             {metaHtml?.trim() ? (
               <div className="inner-hero-meta-wrap" dangerouslySetInnerHTML={{ __html: metaHtml }} />
             ) : null}
 
-            {subtitle?.trim() ? (
-              <p className="inner-hero-subtitle">
-                {subtitleHtml ? <span dangerouslySetInnerHTML={{ __html: subtitle }} /> : subtitle}
+            {safeSubtitle ? (
+              <p className="inner-hero-subtitle" data-gsap="fadeIn" data-gsap-delay="0.16">
+                {safeSubtitle}
               </p>
             ) : null}
 
@@ -150,7 +152,14 @@ export function InnerPageHero({
                     extra ||
                     (CTA_CLASS_MAP[variant] ?? CTA_CLASS_MAP['v5-primary'])
                   return (
-                    <a key={`${href}-${label}-${i}`} href={href} className={cls}>
+                    <a
+                      key={`${href}-${label}-${i}`}
+                      href={href}
+                      className={`${cls} motion-cta-button`}
+                      data-gsap="scaleIn"
+                      data-gsap-delay={String(Math.min(0.18 + i * 0.06, 0.3))}
+                      data-gsap-hover="lift"
+                    >
                       {label}
                     </a>
                   )

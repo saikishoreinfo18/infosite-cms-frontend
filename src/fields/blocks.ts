@@ -31,7 +31,7 @@ export const HeroBlock: Block = {
         { label: 'V5 (marketing)', value: 'v5' },
       ],
     },
-    { name: 'eyebrow', type: 'text', admin: { description: 'Small label above the title (`.premium-tag`).' } },
+    { name: 'eyebrow', type: 'text', admin: { description: 'Small label above the title.' } },
     { name: 'title', type: 'text', required: true },
     {
       name: 'titleIsHtml',

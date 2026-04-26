@@ -217,8 +217,8 @@ export function SiteHeader({
 }: Props) {
   const navBg = navAppearance?.navbarBackground || theme?.navbarBackground || '#05070d'
   const linkColor = navAppearance?.navbarLink || theme?.navbarLink || '#ffffff'
-  const ctaLabel = cta.label || 'Schedule a Discovery call'
-  const ctaHref = cta.href || '/#contact'
+  const ctaLabel = cta.label || 'Contact Us'
+  const ctaHref = cta.href || '/contact'
 
   return (
     <nav className="navbar navbar-expand-lg site-mega-navbar" id="navbar" style={{ backgroundColor: navBg }}>
@@ -276,6 +276,18 @@ export function SiteHeader({
                 <WhatWeDoMegaPanel />
               </li>
 
+              <li className="nav-item">
+                <Link className="nav-link px-3" href="/industries" style={{ color: linkColor, fontSize: '1rem' }}>
+                  Industries
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link className="nav-link px-3" href="/careers" style={{ color: linkColor, fontSize: '1rem' }}>
+                  Careers
+                </Link>
+              </li>
+
               {/* Insights — compact dark dropdown */}
               <li className="nav-item dropdown px-2">
                 <a
@@ -293,7 +305,12 @@ export function SiteHeader({
               </li>
 
               <li className="nav-item ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center">
-                <Link href={ctaHref} className="v5-btn-outline text-decoration-none">
+                <Link
+                  href={ctaHref}
+                  className="v5-btn-outline text-decoration-none motion-cta-button"
+                  data-gsap="scaleIn"
+                  data-gsap-hover="lift"
+                >
                   {ctaLabel}
                 </Link>
               </li>

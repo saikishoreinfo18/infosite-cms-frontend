@@ -470,10 +470,10 @@ function buildServiceDetailLikeBlocks(params: {
       const isLeft = idx % 2 === 0
       const card = `<div class="impl-pane sd-tl-card ${isLeft ? 'sd-tl-card--left' : 'sd-tl-card--right'} ${
         idx === 0 ? 'active' : ''
-      }" role="tabpanel" id="impl-panel-${idx}" aria-labelledby="impl-tab-${idx}" data-impl-index="${idx}">
-        <span class="sd-tl-num">${num} — ${escapeHtml(item.short)}</span>
-        <h3 class="sd-pane-title mb-2">${escapeHtml(item.title)}</h3>
-        <p class="sd-pane-lead mb-3">${escapeHtml(item.description)}</p>
+      }" role="tabpanel" id="impl-panel-${idx}" aria-labelledby="impl-tab-${idx}" data-impl-index="${idx}" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.06, 0.3)}" data-gsap-hover="lift">
+        <span class="sd-tl-num" data-gsap="fadeIn" data-gsap-delay="0.05">${num} — ${escapeHtml(item.short)}</span>
+        <h3 class="sd-pane-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${escapeHtml(item.title)}</h3>
+        <p class="sd-pane-lead mb-3" data-gsap="fadeIn" data-gsap-delay="0.16">${escapeHtml(item.description)}</p>
       </div>`
       const dot = `<div class="sd-tl-axis">
         <button type="button" class="service-stream-btn sd-tl-dot ${idx === 0 ? 'active' : ''}" role="tab" aria-selected="${
@@ -494,7 +494,7 @@ function buildServiceDetailLikeBlocks(params: {
       const description = asText(item.description || '')
       const href = asText(typeof (item.link || item.path) === 'string' ? (item.link || item.path) : '/case-studies')
       return `<div class="col-md-4 d-flex">
-        <article class="sd-case-card w-100 position-relative">
+        <article class="sd-case-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
           <div class="sd-case-body">
             <h3 class="sd-case-title">${escapeHtml(title)}</h3>
             ${description ? `<p class="text-white-50 mb-3">${escapeHtml(description)}</p>` : ''}
@@ -512,7 +512,7 @@ function buildServiceDetailLikeBlocks(params: {
       const title = asText(item.title || tag)
       const description = asText(item.description || '')
       return `<div class="col-lg-6 d-flex">
-        <article class="sd-industry-card w-100">
+        <article class="sd-industry-card w-100" data-gsap="scaleIn" data-gsap-delay="0.08" data-gsap-hover="lift">
           <div class="sd-industry-content">
             <div class="sd-industry-header">
               <span class="sd-industry-tag">${escapeHtml(tag)}</span>
@@ -545,10 +545,10 @@ function buildServiceDetailLikeBlocks(params: {
   const metrics = htmlBlock(
     'Impact metrics',
     `<section class="sd-metrics-bar"><div class="container"><div class="sd-metrics-grid">
-      <div class="sd-metric"><span class="sd-metric-val">2.4M+</span><span class="sd-metric-key">Annual OPEX Saved</span><p class="sd-metric-desc">Measured delivery impact</p></div>
-      <div class="sd-metric"><span class="sd-metric-val">85%</span><span class="sd-metric-key">Manual Effort Reduced</span><p class="sd-metric-desc">Automated operational workflows</p></div>
-      <div class="sd-metric"><span class="sd-metric-val">3.5x</span><span class="sd-metric-key">Delivery Speed</span><p class="sd-metric-desc">Faster release cycle outcomes</p></div>
-      <div class="sd-metric"><span class="sd-metric-val">90%</span><span class="sd-metric-key">Risk Mitigation</span><p class="sd-metric-desc">Lower incident and rework cost</p></div>
+      <div class="sd-metric" data-gsap="scaleIn" data-gsap-delay="0.05"><span class="sd-metric-val" data-gsap="countUp">2.4M+</span><span class="sd-metric-key">Annual OPEX Saved</span><p class="sd-metric-desc">Measured delivery impact</p></div>
+      <div class="sd-metric" data-gsap="scaleIn" data-gsap-delay="0.1"><span class="sd-metric-val" data-gsap="countUp">85%</span><span class="sd-metric-key">Manual Effort Reduced</span><p class="sd-metric-desc">Automated operational workflows</p></div>
+      <div class="sd-metric" data-gsap="scaleIn" data-gsap-delay="0.15"><span class="sd-metric-val" data-gsap="countUp">3.5x</span><span class="sd-metric-key">Delivery Speed</span><p class="sd-metric-desc">Faster release cycle outcomes</p></div>
+      <div class="sd-metric" data-gsap="scaleIn" data-gsap-delay="0.2"><span class="sd-metric-val" data-gsap="countUp">90%</span><span class="sd-metric-key">Risk Mitigation</span><p class="sd-metric-desc">Lower incident and rework cost</p></div>
     </div></div></section>`,
     true,
   )
@@ -556,7 +556,7 @@ function buildServiceDetailLikeBlocks(params: {
   const navigator = htmlBlock(
     'Capability navigator',
     `<section class="sd-capabilities section-enterprise-services"><div class="container">
-      <div class="sd-cap-header"><span class="sd-eyebrow">Our Approach</span><h2 class="sd-section-title">Service delivery blueprint</h2></div>
+      <div class="sd-cap-header"><span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Our Approach</span><h2 class="sd-section-title" data-gsap="textReveal" data-gsap-delay="0.1">Service delivery blueprint</h2></div>
       <div class="sd-timeline" role="tablist" aria-label="Capability areas"><div class="sd-tl-line-track"><div class="sd-tl-line-fill"></div></div>${timelineItems}</div>
     </div></section>`,
     true,

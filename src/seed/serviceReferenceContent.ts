@@ -409,10 +409,9 @@ export function buildServicesLandingHtmlBlocks(): HtmlBlock[] {
           <span class="separator mx-1">/</span>
           <span class="current">Services</span>
         </nav>
-        <div class="premium-tag mb-4">CAPABILITIES BUILT FOR TOMORROW</div>
         <h1 class="inner-hero-title">
           High-Impact Engineering and Solutions with
-          <span class="text-blue-highlight" style="display:inline">AI, Cloud &amp; Enterprise Platforms</span>
+          <span class="inner-hero-title-accent" style="display:inline">AI, Cloud &amp; Enterprise Platforms</span>
         </h1>
         <p class="inner-hero-subtitle">
           We bridge the gap between ambitious ideas and transformative results through elite AI, Cloud, and Platforms services.

@@ -46,7 +46,7 @@ export function BlogPostCard({ post }: { post: BlogPost }) {
   const authorName = author?.name || post.author || 'Info Services'
 
   return (
-    <article className="glass-blog-card h-100 overflow-hidden">
+    <article className="glass-blog-card h-100 overflow-hidden" data-gsap="cardReveal" data-gsap-hover="lift">
       {imageUrl ? (
         <Link
           href={`/blogs/${post.slug}`}

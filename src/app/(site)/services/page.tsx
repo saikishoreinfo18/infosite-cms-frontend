@@ -148,19 +148,37 @@ export default async function ServicesArchivePage() {
             <div className="container">
               <div className="row justify-content-center text-center mb-4">
                 <div className="col-xl-9">
-                  <span className="sd-eyebrow">Our Approach</span>
-                  <h2 className="sd-section-title">Delivery blueprint across our service portfolio</h2>
+                  <span className="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">
+                    Our Approach
+                  </span>
+                  <h2 className="sd-section-title" data-gsap="textReveal" data-gsap-delay="0.12">
+                    Delivery blueprint across our service portfolio
+                  </h2>
                 </div>
               </div>
 
               <div className="parallax-stack">
                 {serviceItems.slice(0, 6).map((item, idx) => (
-                  <article className="parallax-card parallax-card-upgraded" key={item.slug}>
+                  <article
+                    className="parallax-card parallax-card-upgraded"
+                    key={item.slug}
+                    data-gsap="cardReveal"
+                    data-gsap-delay={String(Math.min(idx * 0.08, 0.32))}
+                    data-gsap-hover="lift"
+                  >
                     <div className="row g-4 align-items-center">
                       <div className={`col-lg-7 ${idx % 2 === 1 ? 'order-lg-2' : ''}`}>
-                        <span className="parallax-tag">{item.tag || 'Service capability'}</span>
-                        <h3 className="parallax-title">{item.title}</h3>
-                        {item.excerpt ? <p className="parallax-desc">{item.excerpt}</p> : null}
+                        <span className="parallax-tag" data-gsap="fadeIn" data-gsap-delay="0.12">
+                          {item.tag || 'Service capability'}
+                        </span>
+                        <h3 className="parallax-title" data-gsap="textReveal" data-gsap-delay="0.18">
+                          {item.title}
+                        </h3>
+                        {item.excerpt ? (
+                          <p className="parallax-desc" data-gsap="fadeIn" data-gsap-delay="0.24">
+                            {item.excerpt}
+                          </p>
+                        ) : null}
                         <a href={`/services/${item.slug}`} className="sd-pane-cta">
                           Explore service <i className="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
@@ -170,7 +188,9 @@ export default async function ServicesArchivePage() {
                           <img src="/legacy/images/page-bg.svg" className="parallax-img" alt="" loading="lazy" />
                           <div className="parallax-visual-glow"></div>
                           <div className="parallax-visual-badge">
-                            <span>{String(idx + 1).padStart(2, '0')}</span>
+                            <span data-gsap="countUp" data-gsap-delay="0.18">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -187,19 +207,34 @@ export default async function ServicesArchivePage() {
             <div className="container">
               <div className="row align-items-end sd-section-header mb-0">
                 <div className="col-lg-7">
-                  <span className="sd-eyebrow">Client Impact</span>
-                  <h2 className="sd-section-title mb-0">Case Studies</h2>
+                  <span className="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">
+                    Client Impact
+                  </span>
+                  <h2 className="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.12">
+                    Case Studies
+                  </h2>
                 </div>
                 <div className="col-lg-5 text-lg-end mt-3 mt-lg-0">
-                  <a href="/case-studies" className="v5-btn-outline text-decoration-none">
+                  <a
+                    href="/case-studies"
+                    className="v5-btn-outline text-decoration-none motion-cta-button"
+                    data-gsap="scaleIn"
+                    data-gsap-delay="0.18"
+                    data-gsap-hover="lift"
+                  >
                     View All Case Studies <i className="bi bi-arrow-right ms-2"></i>
                   </a>
                 </div>
               </div>
               <div className="row g-4 mt-4 align-items-stretch">
-                {topCaseStudies.map((item) => (
+                {topCaseStudies.map((item, idx) => (
                   <div className="col-md-4 d-flex" key={item.slug}>
-                    <article className="sd-case-card w-100 position-relative">
+                    <article
+                      className="sd-case-card w-100 position-relative"
+                      data-gsap="cardReveal"
+                      data-gsap-delay={String(0.08 + idx * 0.08)}
+                      data-gsap-hover="lift"
+                    >
                       <div className="sd-case-image">
                         <img src={item.image} alt={item.title} width={640} height={360} loading="lazy" />
                         <div className="sd-case-image-overlay"></div>
@@ -224,21 +259,34 @@ export default async function ServicesArchivePage() {
             <div className="container position-relative z-1">
               <div className="row align-items-end sd-section-header mb-4">
                 <div className="col-lg-7">
-                  <span className="sd-eyebrow">Accelerating Performance Across Core Industries</span>
-                  <h2 className="sd-section-title mb-0">Tailored Solutions</h2>
+                  <span className="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">
+                    Accelerating Performance Across Core Industries
+                  </span>
+                  <h2 className="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.12">
+                    Tailored Solutions
+                  </h2>
                 </div>
                 <div className="col-lg-5 text-lg-end mt-3 mt-lg-0">
-                  <a href="/services" className="v5-btn-outline text-decoration-none">
+                  <a
+                    href="/industries"
+                    className="v5-btn-outline text-decoration-none motion-cta-button"
+                    data-gsap="scaleIn"
+                    data-gsap-delay="0.18"
+                    data-gsap-hover="lift"
+                  >
                     Explore All Industries <i className="bi bi-arrow-right ms-2"></i>
                   </a>
                 </div>
               </div>
               <div className="sd-industry-grid">
-                {industryEntries.map((entry) => (
+                {industryEntries.map((entry, idx) => (
                   <a
                     key={entry.id}
-                    href={`/services#industry-${entry.id}`}
+                    href={`/industries#industry-${entry.id}`}
                     data-industry-id={entry.id}
+                    data-gsap="scaleIn"
+                    data-gsap-delay={String(0.06 + idx * 0.04)}
+                    data-gsap-hover="lift"
                     className="sd-industry-card"
                   >
                     <div className="sd-industry-icon-box">
@@ -250,15 +298,19 @@ export default async function ServicesArchivePage() {
               </div>
               <div className="sd-industry-bullets">
                 <div className="sd-industry-tab-panel">
-                  <div className="sd-industry-panel-copy">
-                    <span className="sd-pane-tag">Industry blueprint</span>
-                    <h3 className="sd-pane-title">Solutions tuned for outcomes, compliance, and speed</h3>
-                    <p className="sd-pane-lead">
+                  <div className="sd-industry-panel-copy" data-gsap="cardReveal" data-gsap-delay="0.08">
+                    <span className="sd-pane-tag" data-gsap="fadeIn" data-gsap-delay="0.05">
+                      Industry blueprint
+                    </span>
+                    <h3 className="sd-pane-title" data-gsap="textReveal" data-gsap-delay="0.12">
+                      Solutions tuned for outcomes, compliance, and speed
+                    </h3>
+                    <p className="sd-pane-lead" data-gsap="fadeIn" data-gsap-delay="0.18">
                       Our teams combine platform depth and domain context to deliver measurable value in every vertical.
                     </p>
                     <div className="row g-4">
                       <div className="col-lg-6">
-                        <ul className="sd-bullet-list">
+                        <ul className="sd-bullet-list" data-gsap="fadeIn" data-gsap-delay="0.22">
                           <li>
                             <span className="sd-bullet-dot"></span>
                             {industryBullets[0]}
@@ -270,7 +322,7 @@ export default async function ServicesArchivePage() {
                         </ul>
                       </div>
                       <div className="col-lg-6">
-                        <ul className="sd-bullet-list">
+                        <ul className="sd-bullet-list" data-gsap="fadeIn" data-gsap-delay="0.28">
                           <li>
                             <span className="sd-bullet-dot"></span>
                             {industryBullets[2]}
@@ -283,7 +335,7 @@ export default async function ServicesArchivePage() {
                       </div>
                     </div>
                   </div>
-                  <aside className="sd-industry-panel-visual">
+                  <aside className="sd-industry-panel-visual" data-gsap="scaleIn" data-gsap-delay="0.16">
                     <img src="/legacy/images/page-bg.svg" alt="" loading="lazy" />
                   </aside>
                 </div>
@@ -297,19 +349,34 @@ export default async function ServicesArchivePage() {
             <div className="container">
               <div className="row align-items-end sd-section-header mb-0">
                 <div className="col-lg-8">
-                  <span className="sd-eyebrow">Knowledge Hub</span>
-                  <h2 className="sd-section-title mb-0">Latest blogs and expert perspectives</h2>
+                  <span className="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">
+                    Knowledge Hub
+                  </span>
+                  <h2 className="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.12">
+                    Latest blogs and expert perspectives
+                  </h2>
                 </div>
                 <div className="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                  <a href="/blogs" className="v5-btn-outline text-decoration-none">
+                  <a
+                    href="/blogs"
+                    className="v5-btn-outline text-decoration-none motion-cta-button"
+                    data-gsap="scaleIn"
+                    data-gsap-delay="0.18"
+                    data-gsap-hover="lift"
+                  >
                     All Articles <i className="bi bi-arrow-right ms-2"></i>
                   </a>
                 </div>
               </div>
               <div className="row g-4 mt-4 align-items-stretch">
-                {insightItems.map((item) => (
+                {insightItems.map((item, idx) => (
                   <div className="col-md-4 d-flex" key={item.slug}>
-                    <article className="sd-insight-card w-100 position-relative">
+                    <article
+                      className="sd-insight-card w-100 position-relative"
+                      data-gsap="cardReveal"
+                      data-gsap-delay={String(0.08 + idx * 0.08)}
+                      data-gsap-hover="lift"
+                    >
                       {item.image ? (
                         <div className="sd-insight-image">
                           <img src={item.image} alt={item.title} loading="lazy" />

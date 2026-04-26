@@ -187,7 +187,12 @@ export default async function BlogArchivePage({
           {postsDocs.length === 0 ? (
             <div className="text-center py-5">
               <p className="text-white-50">No insights matched your filters. Try clearing them.</p>
-              <Link href="/blogs" className="v5-btn-outline text-decoration-none">
+              <Link
+                href="/blogs"
+                className="v5-btn-outline text-decoration-none motion-cta-button"
+                data-gsap="scaleIn"
+                data-gsap-hover="lift"
+              >
                 Clear filters
               </Link>
             </div>
@@ -210,7 +215,12 @@ export default async function BlogArchivePage({
               aria-label="Pagination"
             >
               {currentPage > 1 ? (
-                <Link href={pageQuery(currentPage - 1)} className="v5-btn-outline text-decoration-none">
+                <Link
+                  href={pageQuery(currentPage - 1)}
+                  className="v5-btn-outline text-decoration-none motion-cta-button"
+                  data-gsap="scaleIn"
+                  data-gsap-hover="lift"
+                >
                   <i className="bi bi-arrow-left me-2" aria-hidden="true" />
                   Previous
                 </Link>
@@ -219,7 +229,12 @@ export default async function BlogArchivePage({
                 Page {currentPage} of {totalPages}
               </span>
               {currentPage < totalPages ? (
-                <Link href={pageQuery(currentPage + 1)} className="v5-btn-outline text-decoration-none">
+                <Link
+                  href={pageQuery(currentPage + 1)}
+                  className="v5-btn-outline text-decoration-none motion-cta-button"
+                  data-gsap="scaleIn"
+                  data-gsap-hover="lift"
+                >
                   Next
                   <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
                 </Link>
@@ -242,7 +257,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
 
   return (
     <div className="col-lg-12 mb-4">
-      <div className="glass-blog-card-featured p-4 p-lg-5">
+      <div className="glass-blog-card-featured p-4 p-lg-5" data-gsap="cardReveal" data-gsap-hover="lift">
         <div className="row align-items-center">
           <div className="col-lg-6">
             {imageUrl ? (
@@ -267,10 +282,10 @@ function FeaturedCard({ post }: { post: BlogPost }) {
             )}
           </div>
           <div className="col-lg-6 ps-lg-5 text-white">
-            <span className="text-primary fw-bold mb-3 d-block text-uppercase small letter-spacing-1">
+            <span className="text-primary fw-bold mb-3 d-block text-uppercase small letter-spacing-1" data-gsap="fadeIn" data-gsap-delay="0.08">
               {tag?.name || post.category || 'Featured'}
             </span>
-            <h2 className="display-6 fw-bold mb-4">
+            <h2 className="display-6 fw-bold mb-4" data-gsap="textReveal" data-gsap-delay="0.14">
               <Link
                 href={`/blogs/${post.slug}`}
                 className="text-white text-decoration-none"
@@ -279,7 +294,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
               </Link>
             </h2>
             {post.excerpt ? (
-              <p className="text-white-50 mb-4">{post.excerpt}</p>
+              <p className="text-white-50 mb-4" data-gsap="fadeIn" data-gsap-delay="0.2">{post.excerpt}</p>
             ) : null}
             <div className="d-flex align-items-center gap-3 mb-4">
               <div
@@ -322,7 +337,13 @@ function FeaturedCard({ post }: { post: BlogPost }) {
                 </p>
               </div>
             </div>
-            <Link href={`/blogs/${post.slug}`} className="v5-btn-primary text-decoration-none">
+            <Link
+              href={`/blogs/${post.slug}`}
+              className="v5-btn-primary text-decoration-none motion-cta-button"
+              data-gsap="scaleIn"
+              data-gsap-delay="0.24"
+              data-gsap-hover="lift"
+            >
               Read Full Insight
               <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
             </Link>

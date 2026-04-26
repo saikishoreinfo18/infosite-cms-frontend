@@ -66,13 +66,16 @@ function deriveBreadcrumbs(pathSlug: string) {
     '/case-studies',
     '/whitepapers',
     '/about-us',
+    '/industries',
     '/contact',
     '/careers',
+    '/technology',
     '/technology/aws',
     '/technology/azure',
     '/technology/gcp',
     '/technology/salesforce',
     '/technology/databricks',
+    '/product',
     '/us/detroit',
     '/in/chennai',
     '/product/observability-accelerator',
@@ -80,13 +83,11 @@ function deriveBreadcrumbs(pathSlug: string) {
 
   const aliasByPath: Record<string, string | undefined> = {
     '/capability': '/services',
-    '/technology': '/services',
     '/aws': '/technology/aws',
     '/aws/services': undefined,
     '/aws/sdp': undefined,
     '/us': undefined,
     '/in': undefined,
-    '/product': undefined,
   }
 
   const segments = pathSlug.split('/').filter(Boolean)
