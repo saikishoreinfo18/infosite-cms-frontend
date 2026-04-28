@@ -180,7 +180,7 @@ export default async function CaseStudyDetailPage({ params }: { params: Promise<
 
   return (
     <>
-      <BodyPageClass className="insights-page" />
+      <BodyPageClass className="resource-detail-page" />
       <LiveCaseStudy
         initialData={enriched}
         relatedItems={related.docs}

@@ -27,7 +27,7 @@ export default async function WhitepaperDetailPage({ params }: { params: Promise
 
   return (
     <>
-      <BodyPageClass className="insights-page" />
+      <BodyPageClass className="resource-detail-page" />
       <LiveWhitepaper
         initialData={item}
         relatedItems={related.docs}

@@ -110,13 +110,13 @@ function buildLeadershipAndEcosystemHtml(): string {
   const cards = WHO_WE_ARE_TEAM.map(
     (m) => `
                 <div class="col-lg-4 col-md-6">
-                    <div class="v5-glass-card p-4 d-flex align-items-center gap-4 h-100">
-                        <div class="flex-shrink-0" style="width: 80px; height: 100px; border-radius: 12px; overflow: hidden; background: #222; border: 1px solid rgba(255,255,255,0.1);">
+                    <div class="v5-glass-card theme-v2-card p-4 d-flex align-items-center gap-4 h-100 leader-profile-card">
+                        <div class="flex-shrink-0 leader-profile-card__media" style="width: 88px; height: 108px; border-radius: 14px; overflow: hidden; background: #222; border: 1px solid rgba(255,255,255,0.12);">
                             <img src="${m.img}" alt="${m.name.replace(/"/g, '&quot;')}" class="w-100 h-100 object-fit-cover shadow-sm">
                         </div>
                         <div class="leader-info">
                             <h5 class="text-white fw-bold mb-1 fs-5">${m.name}</h5>
-                            <p class="v5-gradient-text small fw-bold mb-0 text-uppercase letter-spacing-1">${m.title}</p>
+                            <p class="sd-eyebrow leader-role-eyebrow mb-0">${m.title}</p>
                         </div>
                     </div>
                 </div>`,
@@ -125,7 +125,7 @@ function buildLeadershipAndEcosystemHtml(): string {
   const logos = ECOSYSTEM_PARTNERS.map(
     (p) => `
                 <div class="col-lg-3 col-md-4 col-6">
-                    <div class="v5-glass-card p-4 text-center h-100 d-flex align-items-center justify-content-center" style="min-height: 120px;">
+                    <div class="v5-glass-card theme-v2-card p-4 text-center h-100 d-flex align-items-center justify-content-center" style="min-height: 120px;">
                         <img src="${p.logo}" alt="${p.name.replace(/"/g, '&quot;')}" class="ecosystem-logo">
                     </div>
                 </div>`,
@@ -136,6 +136,7 @@ function buildLeadershipAndEcosystemHtml(): string {
 <section class="py-5" style="background: var(--bg-dark);">
     <div class="container py-5">
         <div class="text-center mb-5">
+            <span class="sd-eyebrow justify-content-center mb-3">Our Leadership</span>
             <h2 class="display-4 fw-bold text-white">Our <span class="v5-gradient-text">Leadership</span></h2>
             <p class="v5-lead mx-auto">Visionaries and experts driving hypersonic transformation through intelligence and impact.</p>
         </div>
@@ -149,6 +150,7 @@ ${cards}
 <section class="py-5" style="background: var(--bg-dark);">
     <div class="container py-5">
         <div class="text-center mb-5">
+            <span class="sd-eyebrow justify-content-center mb-3">Strategic Ecosystem</span>
             <h2 class="display-5 fw-bold text-white">Our Strategic <span class="v5-gradient-text">Ecosystem</span></h2>
             <p class="v5-lead mx-auto">Collaborating with the world's leading technology platforms to drive mission-critical transformation.</p>
         </div>

@@ -58,18 +58,21 @@ async function upsertPage(payload: PayloadClient, slug: string, data: Record<str
 
 function industriesHtml() {
   const industries = [
-    ['media', 'Media & Entertainment', 'AI-driven content operations, campaign intelligence, personalization, and digital platform scale.', 'bi-play-btn-fill'],
-    ['manufacturing', 'Manufacturing', 'Connected factories, predictive quality, supply chain visibility, and modernized ERP workflows.', 'bi-gear-fill'],
-    ['healthcare', 'Healthcare', 'Secure data platforms, clinical workflow automation, interoperability, and compliant AI adoption.', 'bi-heart-pulse'],
-    ['automotive', 'Automotive', 'Software-defined vehicle programs, connected operations, cloud migration, and analytics modernization.', 'bi-car-front-fill'],
-    ['retail', 'Retail & Supply Chain', 'Unified customer data, intelligent inventory, fulfillment optimization, and omnichannel experiences.', 'bi-truck'],
-    ['fintech', 'Fintech & Financial Services', 'Risk-aware automation, cloud-native platforms, data governance, and customer intelligence.', 'bi-bank'],
+    ['media', 'Media & Entertainment', 'AI-driven content operations, campaign intelligence, personalization, and digital platform scale.', 'bi-play-btn-fill', '/legacy/images/services-industries/industries/Media-and-Ent.jpg'],
+    ['manufacturing', 'Manufacturing', 'Connected factories, predictive quality, supply chain visibility, and modernized ERP workflows.', 'bi-gear-fill', '/legacy/images/services-industries/industries/Manufacturing.jpg'],
+    ['healthcare', 'Healthcare', 'Secure data platforms, clinical workflow automation, interoperability, and compliant AI adoption.', 'bi-heart-pulse', '/legacy/images/services-industries/industries/Healthcare.jpg'],
+    ['automotive', 'Automotive', 'Software-defined vehicle programs, connected operations, cloud migration, and analytics modernization.', 'bi-car-front-fill', '/legacy/images/services-industries/industries/Automotive.jpg'],
+    ['retail', 'Retail & Supply Chain', 'Unified customer data, intelligent inventory, fulfillment optimization, and omnichannel experiences.', 'bi-truck', '/legacy/images/services-industries/industries/Supply-Chain.jpg'],
+    ['fintech', 'Fintech & Financial Services', 'Risk-aware automation, cloud-native platforms, data governance, and customer intelligence.', 'bi-bank', '/legacy/images/services-industries/industries/Fintech.jpg'],
   ]
 
   const cards = industries
     .map(
-      ([id, title, body, icon], idx) => `
+      ([id, title, body, icon, image], idx) => `
         <article id="industry-${id}" class="v5-glass-card industry-landing-card glass-panel-card h-100 p-4" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.05, 0.3)}" data-gsap-hover="lift">
+          <div class="mb-3 rounded-4 overflow-hidden border border-white border-opacity-10">
+            <img src="${image}" alt="${title}" class="w-100" style="height: 170px; object-fit: cover;" loading="lazy" />
+          </div>
           <div class="sd-industry-icon-box mb-3" data-gsap="scaleIn" data-gsap-delay="0.05"><i class="bi ${icon}" aria-hidden="true"></i></div>
           <h3 class="text-white h4 fw-bold mb-3" data-gsap="textReveal" data-gsap-delay="0.1">${title}</h3>
           <p class="text-white-50 mb-4" data-gsap="fadeIn" data-gsap-delay="0.16">${body}</p>
@@ -100,15 +103,112 @@ function industriesHtml() {
 }
 
 function contactHtml() {
+  const locations = [
+    {
+      city: 'Detroit',
+      region: 'US',
+      href: '/us/detroit',
+      address: '17177 North Laurel Park Drive, Suite 335, Livonia, MI - 48152',
+      phone: '+1 (734) 259-2361',
+      email: 'contactus@infoservices.com',
+    },
+    {
+      city: 'New Jersey',
+      region: 'US',
+      href: '/contact',
+      address: 'Princeton Business Corridor, New Jersey, NJ - 08540',
+      phone: '+1 (734) 259-2361',
+      email: 'contactus@infoservices.com',
+    },
+    {
+      city: 'Austin',
+      region: 'US',
+      href: '/contact',
+      address: 'Domain Northside, Austin, TX - 78758',
+      phone: '+1 (734) 259-2361',
+      email: 'contactus@infoservices.com',
+    },
+    {
+      city: 'Atlanta',
+      region: 'US',
+      href: '/contact',
+      address: 'Midtown Exchange, Atlanta, GA - 30309',
+      phone: '+1 (734) 259-2361',
+      email: 'contactus@infoservices.com',
+    },
+    {
+      city: 'San Jose',
+      region: 'US',
+      href: '/contact',
+      address: 'North First Street, San Jose, CA - 95134',
+      phone: '+1 (734) 259-2361',
+      email: 'contactus@infoservices.com',
+    },
+    {
+      city: 'Hyderabad',
+      region: 'IN',
+      href: '/in/hyderabad',
+      address: 'HITEC City, Hyderabad, Telangana - 500081',
+      phone: '+91 40 4000 0000',
+      email: 'contactus@infoservices.com',
+    },
+    {
+      city: 'Chennai',
+      region: 'IN',
+      href: '/in/chennai',
+      address: 'OMR Tech Corridor, Chennai, Tamil Nadu - 600096',
+      phone: '+91 44 4000 0000',
+      email: 'contactus@infoservices.com',
+    },
+  ]
+
+  const locationCards = locations
+    .map(
+      (loc, idx) => `
+      <div class="col-lg-6 d-flex">
+        <article class="contact-location-card v5-glass-card theme-v2-card p-4 h-100 w-100" data-gsap="cardReveal" data-gsap-delay="${Math.min(0.06 + idx * 0.04, 0.28)}" data-gsap-hover="lift">
+          <span class="sd-eyebrow mb-2">${loc.region}</span>
+          <h3 class="text-white fw-bold mb-2"><a href="${loc.href}" class="text-white text-decoration-none">${loc.city}</a></h3>
+          <p class="text-white-50 mb-3">${loc.address}</p>
+          <div class="d-flex flex-column gap-2">
+            <a href="tel:${loc.phone.replace(/\s+/g, '')}" class="text-decoration-none contact-meta-link"><i class="bi bi-telephone-fill me-2"></i>${loc.phone}</a>
+            <a href="mailto:${loc.email}" class="text-decoration-none contact-meta-link"><i class="bi bi-envelope-fill me-2"></i>${loc.email}</a>
+          </div>
+        </article>
+      </div>`,
+    )
+    .join('')
+
   const channels = [
     ['Project Inquiries', 'Discuss cloud, AI, data, application modernization, or managed services programs.', 'bi-chat-dots-fill'],
     ['Partnerships', 'Explore alliance, platform, and delivery partnerships with our leadership team.', 'bi-diagram-3-fill'],
     ['Careers', 'Connect with our talent team about open roles and future opportunities.', 'bi-person-workspace'],
   ]
 
+  const metrics = [
+    ['7', 'Global hubs'],
+    ['24x5', 'Delivery cadence'],
+    ['<24h', 'Response window'],
+  ]
+
   return `
-<section class="py-5" style="background: var(--bg-dark, #05070d);">
-  <div class="container py-5">
+<section class="py-5 contact-locations-band" style="background: var(--bg-dark, #05070d);">
+  <div class="container py-4">
+    <span class="sd-eyebrow mb-3" data-gsap="fadeIn">Global Locations</span>
+    <h2 class="sd-section-title mb-3 contact-title-full" data-gsap="textReveal">Connect with our teams across key delivery hubs</h2>
+    <div class="contact-metric-row" data-gsap="fadeIn" data-gsap-delay="0.12">
+      ${metrics.map(([value, label]) => `<span class="contact-metric-chip"><strong>${value}</strong><em>${label}</em></span>`).join('')}
+    </div>
+    <div class="row g-4 contact-location-stack mt-1">
+      ${locationCards}
+    </div>
+  </div>
+</section>
+
+<section class="py-5 contact-channels-band" style="background: var(--bg-dark, #05070d);">
+  <div class="container pt-3 pb-5">
+    <span class="sd-eyebrow mb-3" data-gsap="fadeIn">How We Can Help</span>
+    <h2 class="sd-section-title mb-4" data-gsap="textReveal">Choose the best path to connect with our team</h2>
     <div class="row g-4 align-items-stretch">
       ${channels
         .map(

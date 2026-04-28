@@ -11,6 +11,58 @@ function text(value: unknown): string {
   return String(value || '').trim()
 }
 
+function serviceVisualBySlug(slug: string): string {
+  const s = slug.toLowerCase()
+  if (s.includes('ai') || s.includes('machine-learning') || s.includes('genai')) {
+    return '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg'
+  }
+  if (s.includes('cloud')) {
+    return '/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg'
+  }
+  if (s.includes('business-intelligence') || s.includes('bi') || s.includes('salesforce') || s.includes('quality')) {
+    return '/legacy/images/services-industries/services/Business-Intelligence.jpg'
+  }
+  if (s.includes('data')) {
+    return '/legacy/images/services-industries/services/Data-Engineering.jpg'
+  }
+  if (s.includes('cyber') || s.includes('security')) {
+    return '/legacy/images/services-industries/services/Cyber-Security.jpg'
+  }
+  if (s.includes('mobility') || s.includes('mobile')) {
+    return '/legacy/images/services-industries/services/Mobility-Services.jpg'
+  }
+  return '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg'
+}
+
+function industryVisualByLabel(label: string): string {
+  const s = label.toLowerCase()
+  if (s.includes('media') || s.includes('entertain')) return '/legacy/images/services-industries/industries/Media-and-Ent.jpg'
+  if (s.includes('manuf')) return '/legacy/images/services-industries/industries/Manufacturing.jpg'
+  if (s.includes('health')) return '/legacy/images/services-industries/industries/Healthcare.jpg'
+  if (s.includes('auto')) return '/legacy/images/services-industries/industries/Automotive.jpg'
+  if (s.includes('retail') || s.includes('supply')) return '/legacy/images/services-industries/industries/Supply-Chain.jpg'
+  if (s.includes('fin')) return '/legacy/images/services-industries/industries/Fintech.jpg'
+  return '/legacy/images/services-industries/industries/Media-and-Ent.jpg'
+}
+
+function looksUsableImageUrl(url: string): boolean {
+  const v = url.trim()
+  if (!v) return false
+  if (v.includes('undefined') || v.includes('null')) return false
+  if (v.startsWith('data:')) return true
+  if (v.startsWith('/')) return true
+  if (v.startsWith('http://') || v.startsWith('https://')) return true
+  return false
+}
+
+function normalizeImageUrl(url: string): string {
+  const v = url.trim()
+  if (!v) return ''
+  if (v.startsWith('images/')) return `/legacy/${v}`
+  if (v.startsWith('legacy/')) return `/${v}`
+  return v
+}
+
 export default async function ServicesArchivePage() {
   const payload = await getPayloadClient()
   const [servicesRes, caseStudiesRes, blogPostsRes] = await Promise.all([
@@ -53,20 +105,36 @@ export default async function ServicesArchivePage() {
       title: text(doc.title),
       excerpt: text(doc.excerpt),
       tag: text(doc.tag),
+      heroImage: doc.heroImage,
+      legacyImageUrl: text(doc.legacyImageUrl),
     }))
     .filter((doc) => doc.slug && doc.title)
+    .map((doc) => {
+      const heroImage = doc.heroImage && typeof doc.heroImage === 'object' ? resolveMediaURL(doc.heroImage as AnyDoc) : ''
+      const mapped = serviceVisualBySlug(doc.slug)
+      return {
+        slug: doc.slug,
+        title: doc.title,
+        excerpt: doc.excerpt,
+        tag: doc.tag,
+        image: mapped || heroImage || doc.legacyImageUrl || '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg',
+      }
+    })
     .slice(0, 8)
 
   const caseItems = (caseStudiesRes.docs as AnyDoc[])
     .map((doc) => {
       const heroImage = doc.heroImage && typeof doc.heroImage === 'object' ? resolveMediaURL(doc.heroImage as AnyDoc) : ''
+      const industry = text(doc.industry) || 'Case Study'
+      const fallbackImage = industryVisualByLabel(industry)
+      const preferredImage = normalizeImageUrl(heroImage || text(doc.legacyImageUrl))
       return {
         slug: text(doc.slug),
         title: text(doc.title) || 'Case Study',
-        industry: text(doc.industry) || 'Case Study',
+        industry,
         excerpt: text(doc.excerpt),
         outcome: text(doc.outcome),
-        image: heroImage || text(doc.legacyImageUrl) || '/legacy/images/placeholders/mega-card-placeholder.svg',
+        image: looksUsableImageUrl(preferredImage) ? preferredImage : fallbackImage,
       }
     })
     .filter((doc) => doc.slug)
@@ -95,6 +163,15 @@ export default async function ServicesArchivePage() {
     { id: 'fintech', label: 'Fintech', icon: 'bi-bank' },
   ] as const
 
+  const industryVisualById: Record<(typeof industryCatalog)[number]['id'], string> = {
+    media: '/legacy/images/services-industries/industries/Media-and-Ent.jpg',
+    manufacturing: '/legacy/images/services-industries/industries/Manufacturing.jpg',
+    healthcare: '/legacy/images/services-industries/industries/Healthcare.jpg',
+    automotive: '/legacy/images/services-industries/industries/Automotive.jpg',
+    retail: '/legacy/images/services-industries/industries/Supply-Chain.jpg',
+    fintech: '/legacy/images/services-industries/industries/Fintech.jpg',
+  }
+
   const mapIndustryId = (raw: string): (typeof industryCatalog)[number]['id'] | null => {
     const s = raw.toLowerCase()
     if (s.includes('health')) return 'healthcare'
@@ -116,6 +193,9 @@ export default async function ServicesArchivePage() {
     selectedIndustryIds.add(entry.id)
   }
   const industryEntries = industryCatalog.filter((entry) => selectedIndustryIds.has(entry.id))
+  const primaryIndustryImage = industryEntries.length
+    ? industryVisualById[industryEntries[0].id]
+    : '/legacy/images/services-industries/industries/Media-and-Ent.jpg'
 
   const industryBullets = caseItems
     .flatMap((item) => [item.outcome, item.excerpt])
@@ -125,7 +205,7 @@ export default async function ServicesArchivePage() {
 
   return (
     <>
-      <BodyPageClass className="page-servicedel-v5" />
+      <BodyPageClass className="page-servicedel-v5 theme-v2-page" />
       <div className="cms-page-content">
         <InnerPageHero
           overlay="v5"
@@ -144,7 +224,7 @@ export default async function ServicesArchivePage() {
         />
 
         {serviceItems.length ? (
-          <section className="services-parallax-section py-5">
+          <section className="services-parallax-section theme-v2-section home-v2-purple-band home-v2-section--grid py-5">
             <div className="container">
               <div className="row justify-content-center text-center mb-4">
                 <div className="col-xl-9">
@@ -168,7 +248,7 @@ export default async function ServicesArchivePage() {
                   >
                     <div className="row g-4 align-items-center">
                       <div className={`col-lg-7 ${idx % 2 === 1 ? 'order-lg-2' : ''}`}>
-                        <span className="parallax-tag" data-gsap="fadeIn" data-gsap-delay="0.12">
+                        <span className="home-v2-kicker theme-v2-kicker" data-gsap="fadeIn" data-gsap-delay="0.12">
                           {item.tag || 'Service capability'}
                         </span>
                         <h3 className="parallax-title" data-gsap="textReveal" data-gsap-delay="0.18">
@@ -185,7 +265,7 @@ export default async function ServicesArchivePage() {
                       </div>
                       <div className={`col-lg-5 ${idx % 2 === 1 ? 'order-lg-1' : ''}`}>
                         <div className="parallax-visual-container">
-                          <img src="/legacy/images/page-bg.svg" className="parallax-img" alt="" loading="lazy" />
+                          <img src={item.image} className="parallax-img" alt={item.title} loading="lazy" />
                           <div className="parallax-visual-glow"></div>
                           <div className="parallax-visual-badge">
                             <span data-gsap="countUp" data-gsap-delay="0.18">
@@ -203,7 +283,7 @@ export default async function ServicesArchivePage() {
         ) : null}
 
         {topCaseStudies.length ? (
-          <section className="sd-cases-section">
+          <section className="sd-cases-section theme-v2-section">
             <div className="container">
               <div className="row align-items-end sd-section-header mb-0">
                 <div className="col-lg-7">
@@ -217,12 +297,12 @@ export default async function ServicesArchivePage() {
                 <div className="col-lg-5 text-lg-end mt-3 mt-lg-0">
                   <a
                     href="/case-studies"
-                    className="v5-btn-outline text-decoration-none motion-cta-button"
+                    className="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button"
                     data-gsap="scaleIn"
                     data-gsap-delay="0.18"
                     data-gsap-hover="lift"
                   >
-                    View All Case Studies <i className="bi bi-arrow-right ms-2"></i>
+                    View All Case Studies <i className="bi bi-arrow-right"></i>
                   </a>
                 </div>
               </div>
@@ -236,7 +316,19 @@ export default async function ServicesArchivePage() {
                       data-gsap-hover="lift"
                     >
                       <div className="sd-case-image">
-                        <img src={item.image} alt={item.title} width={640} height={360} loading="lazy" />
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          width={640}
+                          height={360}
+                          loading="lazy"
+                          onError={(e) => {
+                            const target = e.currentTarget
+                            if (target.dataset.fallbackApplied === 'true') return
+                            target.dataset.fallbackApplied = 'true'
+                            target.src = industryVisualByLabel(item.industry)
+                          }}
+                        />
                         <div className="sd-case-image-overlay"></div>
                       </div>
                       <div className="sd-case-body">
@@ -255,7 +347,7 @@ export default async function ServicesArchivePage() {
         ) : null}
 
         {industryEntries.length ? (
-          <section className="sd-industries-section">
+          <section className="sd-industries-section theme-v2-section">
             <div className="container position-relative z-1">
               <div className="row align-items-end sd-section-header mb-4">
                 <div className="col-lg-7">
@@ -269,12 +361,12 @@ export default async function ServicesArchivePage() {
                 <div className="col-lg-5 text-lg-end mt-3 mt-lg-0">
                   <a
                     href="/industries"
-                    className="v5-btn-outline text-decoration-none motion-cta-button"
+                    className="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button"
                     data-gsap="scaleIn"
                     data-gsap-delay="0.18"
                     data-gsap-hover="lift"
                   >
-                    Explore All Industries <i className="bi bi-arrow-right ms-2"></i>
+                    Explore All Industries <i className="bi bi-arrow-right"></i>
                   </a>
                 </div>
               </div>
@@ -336,7 +428,7 @@ export default async function ServicesArchivePage() {
                     </div>
                   </div>
                   <aside className="sd-industry-panel-visual" data-gsap="scaleIn" data-gsap-delay="0.16">
-                    <img src="/legacy/images/page-bg.svg" alt="" loading="lazy" />
+                    <img src={primaryIndustryImage} alt="Industry visual" loading="lazy" />
                   </aside>
                 </div>
               </div>
@@ -345,7 +437,7 @@ export default async function ServicesArchivePage() {
         ) : null}
 
         {insightItems.length ? (
-          <section className="sd-insights-section">
+          <section className="sd-insights-section theme-v2-section">
             <div className="container">
               <div className="row align-items-end sd-section-header mb-0">
                 <div className="col-lg-8">
@@ -359,12 +451,12 @@ export default async function ServicesArchivePage() {
                 <div className="col-lg-4 text-lg-end mt-3 mt-lg-0">
                   <a
                     href="/blogs"
-                    className="v5-btn-outline text-decoration-none motion-cta-button"
+                    className="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button"
                     data-gsap="scaleIn"
                     data-gsap-delay="0.18"
                     data-gsap-hover="lift"
                   >
-                    All Articles <i className="bi bi-arrow-right ms-2"></i>
+                    All Articles <i className="bi bi-arrow-right"></i>
                   </a>
                 </div>
               </div>
@@ -406,7 +498,6 @@ export default async function ServicesArchivePage() {
           min-height: 3.2rem;
         }
         body.page-servicedel-v5 .services-parallax-section {
-          background: #060a18;
           border-top: 1px solid rgba(255, 255, 255, 0.07);
           border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         }
@@ -428,15 +519,7 @@ export default async function ServicesArchivePage() {
           border-color: rgba(59, 150, 255, 0.35);
           box-shadow: 0 28px 60px rgba(0, 0, 0, 0.52);
         }
-        body.page-servicedel-v5 .parallax-tag {
-          display: inline-flex;
-          font-size: 0.68rem;
-          text-transform: uppercase;
-          letter-spacing: 0.14em;
-          color: rgba(59, 150, 255, 0.95);
-          margin-bottom: 0.8rem;
-          font-weight: 700;
-        }
+        body.page-servicedel-v5 .home-v2-kicker { margin-bottom: 0.8rem; }
         body.page-servicedel-v5 .parallax-title {
           color: #fff;
           font-size: clamp(1.4rem, 2.2vw, 2rem);
@@ -459,7 +542,8 @@ export default async function ServicesArchivePage() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          opacity: 0.48;
+          opacity: 1;
+          filter: saturate(1.02) contrast(1.03);
         }
         body.page-servicedel-v5 .parallax-visual-glow {
           position: absolute;

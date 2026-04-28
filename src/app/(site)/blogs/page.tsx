@@ -109,7 +109,7 @@ export default async function BlogArchivePage({
 
   return (
     <>
-      <BodyPageClass className="insights-page" />
+      <BodyPageClass className="insights-page theme-v2-page" />
       <InnerPageHero
         overlay="v5"
         breadcrumbs={[
@@ -124,11 +124,11 @@ export default async function BlogArchivePage({
         video="/legacy/images/media/Banner1.mp4"
       />
 
-      <section className="py-5 insights-main-section">
+      <section className="py-5 insights-main-section theme-v2-section">
         <div className="container py-5">
           <div className="row mb-5">
             <div className="col-lg-12">
-              <div className="d-flex flex-wrap justify-content-between align-items-center gap-4 p-4 rounded-4 insights-toolbar-panel">
+              <div className="d-flex flex-wrap justify-content-between align-items-center gap-4 p-4 rounded-4 insights-toolbar-panel theme-v2-toolbar">
                 <div className="d-flex align-items-center gap-3 flex-wrap">
                   <span className="text-white-50 small text-uppercase fw-bold letter-spacing-1">
                     Filter by:
@@ -189,7 +189,7 @@ export default async function BlogArchivePage({
               <p className="text-white-50">No insights matched your filters. Try clearing them.</p>
               <Link
                 href="/blogs"
-                className="v5-btn-outline text-decoration-none motion-cta-button"
+                className="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button"
                 data-gsap="scaleIn"
                 data-gsap-hover="lift"
               >
@@ -217,11 +217,11 @@ export default async function BlogArchivePage({
               {currentPage > 1 ? (
                 <Link
                   href={pageQuery(currentPage - 1)}
-                  className="v5-btn-outline text-decoration-none motion-cta-button"
+                  className="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button"
                   data-gsap="scaleIn"
                   data-gsap-hover="lift"
                 >
-                  <i className="bi bi-arrow-left me-2" aria-hidden="true" />
+                  <i className="bi bi-arrow-left" aria-hidden="true" />
                   Previous
                 </Link>
               ) : null}
@@ -231,12 +231,12 @@ export default async function BlogArchivePage({
               {currentPage < totalPages ? (
                 <Link
                   href={pageQuery(currentPage + 1)}
-                  className="v5-btn-outline text-decoration-none motion-cta-button"
+                  className="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button"
                   data-gsap="scaleIn"
                   data-gsap-hover="lift"
                 >
                   Next
-                  <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
+                  <i className="bi bi-arrow-right" aria-hidden="true" />
                 </Link>
               ) : null}
             </nav>
@@ -257,7 +257,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
 
   return (
     <div className="col-lg-12 mb-4">
-      <div className="glass-blog-card-featured p-4 p-lg-5" data-gsap="cardReveal" data-gsap-hover="lift">
+      <div className="glass-blog-card-featured theme-v2-card p-4 p-lg-5" data-gsap="cardReveal" data-gsap-hover="lift">
         <div className="row align-items-center">
           <div className="col-lg-6">
             {imageUrl ? (
@@ -345,7 +345,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
               data-gsap-hover="lift"
             >
               Read Full Insight
-              <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
+              <i className="bi bi-arrow-right" aria-hidden="true" />
             </Link>
           </div>
         </div>

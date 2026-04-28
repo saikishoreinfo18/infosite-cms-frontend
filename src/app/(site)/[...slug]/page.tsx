@@ -230,6 +230,7 @@ export default async function GenericPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <BodyPageClass className="theme-v2-page" />
       {pathSlug === 'databricks' ? <BodyPageClass className="page-databricks" /> : null}
       {insightsSkin.has(pathSlug) ? <BodyPageClass className="insights-page" /> : null}
       {serviceDetailLike ? <BodyPageClass className="page-servicedel-v5" /> : null}

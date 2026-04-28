@@ -47,6 +47,34 @@ function annotateHtml(html: string) {
 
   $('.inner-page-hero .premium-tag, .inner-page-hero .inner-hero-eyebrow').remove()
 
+  $('.section, .insights-main-section, .sd-cases-section, .sd-industries-section, .sd-insights-section, .services-parallax-section').each((_, node) => {
+    const el = $(node)
+    addClass(el, 'theme-v2-section')
+  })
+
+  $('section').each((_, node) => {
+    const el = $(node)
+    if (el.closest('.inner-page-hero').length > 0) return
+    addClass(el, 'theme-v2-section')
+  })
+
+  const sectionBands = ['home-v2-dark-band', 'home-v2-blue-band', 'home-v2-purple-band', 'home-v2-image-band']
+  $('.theme-v2-section').each((idx, node) => {
+    const el = $(node)
+    if (el.closest('.inner-page-hero').length > 0) return
+    removeClass(el, 'home-v2-dark-band')
+    removeClass(el, 'home-v2-section--grid')
+    removeClass(el, 'home-v2-blue-band')
+    removeClass(el, 'home-v2-purple-band')
+    removeClass(el, 'home-v2-image-band')
+    if (idx % 2 === 0) addClass(el, 'home-v2-section--grid')
+    addClass(el, sectionBands[idx % sectionBands.length])
+  })
+
+  $('.insights-toolbar-panel').each((_, node) => {
+    addClass($(node), 'theme-v2-toolbar')
+  })
+
   $('.inner-page-hero .text-blue-highlight').each((_, node) => {
     const el = $(node)
     removeClass(el, 'text-blue-highlight')
@@ -63,17 +91,50 @@ function annotateHtml(html: string) {
 
   $('h1, h2, h3, .home-section-title, .sd-section-title, .sd-pane-title, .inner-hero-title').each((idx, node) => {
     const el = $(node)
+    addClass(el, 'theme-v2-title')
     setAttr(el, 'data-gsap', 'textReveal')
     setAttr(el, 'data-gsap-delay', String(Math.min(0.08 + idx * 0.02, 0.24)))
   })
 
-  $('.sd-eyebrow, .trusted-text, .sd-pane-tag, .sd-pane-lead, .card-text').each(
+  $('.accordion-header, .accordion-header *, .accordion-button, .accordion-button *').each((_, node) => {
+    const el = $(node)
+    el.removeAttr('data-gsap')
+    el.removeAttr('data-gsap-delay')
+    el.removeAttr('data-gsap-duration')
+    el.removeAttr('data-gsap-hover')
+  })
+
+  $('.accordion-item').each((idx, node) => {
+    const el = $(node)
+    setAttr(el, 'data-gsap', 'cardReveal')
+    setAttr(el, 'data-gsap-delay', String(Math.min(0.08 + idx * 0.03, 0.26)))
+  })
+
+  $('.sd-eyebrow, .trusted-text, .sd-pane-tag, .card-text').each(
     (idx, node) => {
       const el = $(node)
+      addClass(el, 'theme-v2-kicker')
+      addClass(el, 'home-v2-kicker')
       setAttr(el, 'data-gsap', 'fadeIn')
       setAttr(el, 'data-gsap-delay', String(Math.min(0.05 + idx * 0.015, 0.24)))
     },
   )
+
+  $('.sd-tl-num').each((idx, node) => {
+    const el = $(node)
+    removeClass(el, 'theme-v2-kicker')
+    removeClass(el, 'home-v2-kicker')
+    removeClass(el, 'sd-tl-num')
+    addClass(el, 'sd-eyebrow')
+    setAttr(el, 'data-gsap', 'fadeIn')
+    setAttr(el, 'data-gsap-delay', String(Math.min(0.05 + idx * 0.015, 0.24)))
+  })
+
+  $('.sd-pane-lead').each((_, node) => {
+    const el = $(node)
+    removeClass(el, 'theme-v2-kicker')
+    removeClass(el, 'home-v2-kicker')
+  })
 
   $(
     [
@@ -112,6 +173,7 @@ function annotateHtml(html: string) {
     else if (el.hasClass('solution-step')) addClass(el, 'product-solution-card')
     else if (el.hasClass('glass-blog-card') || el.hasClass('glass-blog-card-featured')) addClass(el, 'insight-glass-card')
     else if (el.hasClass('card') && !el.hasClass('content-card')) addClass(el, 'content-card')
+    addClass(el, 'theme-v2-card')
     setAttr(el, 'data-gsap', 'cardReveal')
     setAttr(el, 'data-gsap-delay', String(Math.min(idx * 0.04, 0.3)))
     setAttr(el, 'data-gsap-hover', 'lift')
@@ -132,6 +194,7 @@ function annotateHtml(html: string) {
 
     const className = el.hasClass('overflow-hidden') ? 'content-feature-card' : 'content-rounded-card'
     addClass(el, className)
+    addClass(el, 'theme-v2-card')
     setAttr(el, 'data-gsap', 'cardReveal')
     setAttr(el, 'data-gsap-delay', String(Math.min(idx * 0.05, 0.3)))
     setAttr(el, 'data-gsap-hover', 'lift')
@@ -168,6 +231,20 @@ function annotateHtml(html: string) {
   $('.sd-metric-val, .dbl-metric-val, .stat-number, .counter, [class*="metric-val"]').each((_, node) => {
     const el = $(node)
     setAttr(el, 'data-gsap', 'countUp')
+  })
+
+  $('.sd-metrics-bar').each((_, node) => {
+    const el = $(node)
+    addClass(el, 'theme-v2-section')
+    removeClass(el, 'home-v2-section--grid')
+    addClass(el, 'home-v2-image-band')
+  })
+  $('.sd-metric').each((idx, node) => {
+    const el = $(node)
+    addClass(el, 'theme-v2-card')
+    setAttr(el, 'data-gsap', 'scaleIn')
+    setAttr(el, 'data-gsap-delay', String(Math.min(0.08 + idx * 0.04, 0.28)))
+    setAttr(el, 'data-gsap-hover', 'lift')
   })
 
   return $.root().html() || html

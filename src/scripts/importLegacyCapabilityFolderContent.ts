@@ -456,6 +456,20 @@ function htmlBlock(label: string, html: string, fullBleed = true): LayoutBlock {
   return { blockType: 'htmlEmbed', label, html, fullBleed }
 }
 
+function implIconByTitle(title: string): string {
+  const t = title.toLowerCase()
+  if (t.includes('data') || t.includes('analytics') || t.includes('insight') || t.includes('lake')) return 'bi-bar-chart-line-fill'
+  if (t.includes('cloud') || t.includes('infrastructure') || t.includes('platform')) return 'bi-cloud-fill'
+  if (t.includes('security') || t.includes('risk') || t.includes('compliance') || t.includes('governance')) return 'bi-shield-lock-fill'
+  if (t.includes('ai') || t.includes('ml') || t.includes('genai') || t.includes('automation')) return 'bi-robot'
+  if (t.includes('mobile') || t.includes('app')) return 'bi-phone-fill'
+  if (t.includes('web') || t.includes('digital') || t.includes('experience') || t.includes('ui') || t.includes('ux')) return 'bi-window-stack'
+  if (t.includes('devops') || t.includes('delivery') || t.includes('engineering')) return 'bi-gear-wide-connected'
+  if (t.includes('integration') || t.includes('api')) return 'bi-diagram-3-fill'
+  if (t.includes('network')) return 'bi-diagram-3'
+  return 'bi-cpu-fill'
+}
+
 function buildServiceDetailLikeBlocks(params: {
   serviceItems: ServiceItem[]
   faqItems: Array<{ question?: string; answer?: string }>
@@ -471,15 +485,16 @@ function buildServiceDetailLikeBlocks(params: {
       const card = `<div class="impl-pane sd-tl-card ${isLeft ? 'sd-tl-card--left' : 'sd-tl-card--right'} ${
         idx === 0 ? 'active' : ''
       }" role="tabpanel" id="impl-panel-${idx}" aria-labelledby="impl-tab-${idx}" data-impl-index="${idx}" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.06, 0.3)}" data-gsap-hover="lift">
-        <span class="sd-tl-num" data-gsap="fadeIn" data-gsap-delay="0.05">${num} — ${escapeHtml(item.short)}</span>
+        <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">${num} — ${escapeHtml(item.short)}</span>
         <h3 class="sd-pane-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${escapeHtml(item.title)}</h3>
         <p class="sd-pane-lead mb-3" data-gsap="fadeIn" data-gsap-delay="0.16">${escapeHtml(item.description)}</p>
       </div>`
+      const dotIcon = implIconByTitle(item.title)
       const dot = `<div class="sd-tl-axis">
         <button type="button" class="service-stream-btn sd-tl-dot ${idx === 0 ? 'active' : ''}" role="tab" aria-selected="${
           idx === 0 ? 'true' : 'false'
         }" data-impl-index="${idx}" id="impl-tab-${idx}" aria-label="${escapeHtml(item.short)}">
-          <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+          <i class="bi ${dotIcon}" aria-hidden="true"></i>
         </button>
       </div>`
       const empty = `<div class="sd-tl-empty"></div>`

@@ -55,6 +55,41 @@
     })
   }
 
+  function iconClassForTitle(title) {
+    var t = String(title || '').toLowerCase()
+    if (!t) return 'bi-cpu-fill'
+    if (t.includes('data') || t.includes('analytics') || t.includes('insight') || t.includes('lake')) return 'bi-bar-chart-line-fill'
+    if (t.includes('cloud') || t.includes('infrastructure') || t.includes('platform')) return 'bi-cloud-fill'
+    if (t.includes('security') || t.includes('risk') || t.includes('compliance') || t.includes('governance')) return 'bi-shield-lock-fill'
+    if (t.includes('ai') || t.includes('ml') || t.includes('genai') || t.includes('automation')) return 'bi-robot'
+    if (t.includes('mobile') || t.includes('app')) return 'bi-phone-fill'
+    if (t.includes('web') || t.includes('digital') || t.includes('experience') || t.includes('ui') || t.includes('ux')) return 'bi-window-stack'
+    if (t.includes('devops') || t.includes('delivery') || t.includes('engineering')) return 'bi-gear-wide-connected'
+    if (t.includes('integration') || t.includes('api')) return 'bi-diagram-3-fill'
+    if (t.includes('network')) return 'bi-diagram-3'
+    return 'bi-cpu-fill'
+  }
+
+  function normalizeServiceStreamIcons() {
+    var roots = document.querySelectorAll('.sd-timeline')
+    if (!roots.length) return
+
+    roots.forEach(function (timeline) {
+      var items = timeline.querySelectorAll('.sd-tl-item')
+      items.forEach(function (item) {
+        var titleEl = item.querySelector('.sd-pane-title')
+        var iconWrap = item.querySelector('.service-stream-btn i.bi')
+        if (!titleEl || !iconWrap) return
+
+        var nextIcon = iconClassForTitle(titleEl.textContent || '')
+        Array.from(iconWrap.classList).forEach(function (cls) {
+          if (cls.indexOf('bi-') === 0) iconWrap.classList.remove(cls)
+        })
+        iconWrap.classList.add('bi', nextIcon)
+      })
+    })
+  }
+
   function wireServiceDetailIndustryTabs() {
     const sections = document.querySelectorAll('.sd-industries-section')
     if (!sections.length) return
@@ -134,6 +169,15 @@
       },
     }
 
+    const industryImageById = {
+      media: '/legacy/images/services-industries/industries/Media-and-Ent.jpg',
+      manufacturing: '/legacy/images/services-industries/industries/Manufacturing.jpg',
+      healthcare: '/legacy/images/services-industries/industries/Healthcare.jpg',
+      automotive: '/legacy/images/services-industries/industries/Automotive.jpg',
+      retail: '/legacy/images/services-industries/industries/Supply-Chain.jpg',
+      fintech: '/legacy/images/services-industries/industries/Fintech.jpg',
+    }
+
     function inferIndustryId(card) {
       const attrId = card.getAttribute('data-industry-id')
       if (attrId) return attrId
@@ -144,6 +188,8 @@
 
     function renderPanel(root, id, data) {
       if (!root || !data) return
+      const visual = industryImageById[id] || '/legacy/images/services-industries/industries/Media-and-Ent.jpg'
+      const label = id === 'media' ? 'Media & Ent.' : id.charAt(0).toUpperCase() + id.slice(1)
       root.innerHTML = `
         <div class="sd-industry-tab-panel">
           <div class="sd-industry-panel-copy">
@@ -170,10 +216,10 @@
             </div>
           </div>
           <aside class="sd-industry-panel-visual">
-            <img src="/legacy/images/page-bg.svg" alt="" loading="lazy" />
+            <img src="${visual}" alt="${label}" loading="lazy" />
             <div class="sd-industry-panel-badge">
               <i class="bi ${data.icon}" aria-hidden="true"></i>
-              <span>${id === 'media' ? 'Media & Ent.' : id.charAt(0).toUpperCase() + id.slice(1)}</span>
+              <span>${label}</span>
             </div>
           </aside>
         </div>
@@ -292,21 +338,17 @@
       }
     })
 
-    function update() {
-      var rect = timeline.getBoundingClientRect()
-      var winH = window.innerHeight
+    var raf = null
+    var targetProgress = 0
+    var currentProgress = 0
 
-      // Progress 0→1 as section scrolls from entering-bottom to leaving-top
-      var progress = Math.max(0, Math.min(1, (winH - rect.top) / rect.height))
+    function applyProgress(progress) {
       fill.style.height = progress * 100 + '%'
-
-      // Reveal each item when the line visually reaches its dot
       items.forEach(function (item) {
         var axis = item.querySelector('.sd-tl-axis')
         if (!axis) return
         var axisRect = axis.getBoundingClientRect()
         var tlRect = timeline.getBoundingClientRect()
-        // dot's centre Y relative to timeline top, as a fraction of timeline height
         var dotFraction = (axisRect.top + axisRect.height / 2 - tlRect.top) / tlRect.height
         if (progress >= dotFraction - 0.03) {
           item.classList.add('sd-tl-item--visible')
@@ -316,6 +358,31 @@
           if (card) card.classList.add('active')
         }
       })
+    }
+
+    function animate() {
+      var delta = targetProgress - currentProgress
+      currentProgress += delta * 0.18
+      if (Math.abs(delta) < 0.001) {
+        currentProgress = targetProgress
+      }
+
+      applyProgress(currentProgress)
+
+      if (Math.abs(targetProgress - currentProgress) >= 0.001) {
+        raf = window.requestAnimationFrame(animate)
+      } else {
+        raf = null
+      }
+    }
+
+    function update() {
+      var rect = timeline.getBoundingClientRect()
+      var winH = window.innerHeight
+
+      // Progress 0→1 as section scrolls from entering-bottom to leaving-top
+      targetProgress = Math.max(0, Math.min(1, (winH - rect.top) / rect.height))
+      if (!raf) raf = window.requestAnimationFrame(animate)
     }
 
     window.addEventListener('scroll', update, { passive: true })
@@ -330,6 +397,7 @@
     normalizeDatabricksCtaSection()
     upgradeDatabricksPage()
     addDatabricksImageFallbacks()
+    normalizeServiceStreamIcons()
     wireTimelineScrollFill()
   })
 })()

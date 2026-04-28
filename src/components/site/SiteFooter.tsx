@@ -138,19 +138,15 @@ export function SiteFooter({
     <>
       {/* ── GET IN TOUCH ───────────────────────────────────────────────── */}
       <section
-        className="py-5 position-relative"
+        className="py-5 position-relative home-v2-section--grid home-v2-dark-band"
         data-site-footer
         id="contact"
-        style={{ backgroundColor: a.background, borderTop: `1px solid ${a.borderTop}` }}
       >
         <div className="container py-4 py-md-5 position-relative z-2">
           <div className="row g-5 align-items-start">
             {/* Left — heading + global hubs */}
             <div className="col-lg-5 text-start">
-              <span
-                className="badge rounded-pill mb-3 px-3 py-2 fw-medium bg-transparent"
-                style={{ letterSpacing: '0.5px', border: '1px solid #3B96FF', color: '#3B96FF' }}
-              >
+              <span className="sd-eyebrow mb-3">
                 {contactSection?.eyebrow || 'GET IN TOUCH'}
               </span>
 

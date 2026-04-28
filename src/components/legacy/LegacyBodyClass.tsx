@@ -41,9 +41,10 @@ export function LegacyBodyClass() {
 
   useEffect(() => {
     const pageClass = bodyClassForPath(pathname)
-    document.body.className = ['legacy-php', pageClass].filter(Boolean).join(' ')
+    const managed = ['legacy-php', pageClass].filter(Boolean)
+    managed.forEach((c) => document.body.classList.add(c))
     return () => {
-      document.body.className = ''
+      managed.forEach((c) => document.body.classList.remove(c))
     }
   }, [pathname])
 

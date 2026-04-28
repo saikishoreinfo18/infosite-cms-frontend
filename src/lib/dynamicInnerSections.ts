@@ -25,6 +25,20 @@ function ensureHtmlBlock(label: string, html: string) {
   }
 }
 
+function implIconByTitle(title: string): string {
+  const t = title.toLowerCase()
+  if (t.includes('data') || t.includes('analytics') || t.includes('insight') || t.includes('lake')) return 'bi-bar-chart-line-fill'
+  if (t.includes('cloud') || t.includes('infrastructure') || t.includes('platform')) return 'bi-cloud-fill'
+  if (t.includes('security') || t.includes('risk') || t.includes('compliance') || t.includes('governance')) return 'bi-shield-lock-fill'
+  if (t.includes('ai') || t.includes('ml') || t.includes('genai') || t.includes('automation')) return 'bi-robot'
+  if (t.includes('mobile') || t.includes('app')) return 'bi-phone-fill'
+  if (t.includes('web') || t.includes('digital') || t.includes('experience') || t.includes('ui') || t.includes('ux')) return 'bi-window-stack'
+  if (t.includes('devops') || t.includes('delivery') || t.includes('engineering')) return 'bi-gear-wide-connected'
+  if (t.includes('integration') || t.includes('api')) return 'bi-diagram-3-fill'
+  if (t.includes('network')) return 'bi-diagram-3'
+  return 'bi-cpu-fill'
+}
+
 function navigatorHtmlFromItems(title: string, items: Array<{ title: string; body: string }>): string {
   const timelineItems = items
     .slice(0, 8)
@@ -34,14 +48,15 @@ function navigatorHtmlFromItems(title: string, items: Array<{ title: string; bod
       const card = `<div class="impl-pane sd-tl-card ${isLeft ? 'sd-tl-card--left' : 'sd-tl-card--right'} ${
         idx === 0 ? 'active' : ''
       }" role="tabpanel" id="impl-panel-${idx}" aria-labelledby="impl-tab-${idx}" data-impl-index="${idx}" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.06, 0.3)}" data-gsap-hover="lift">
-        <span class="sd-tl-num" data-gsap="fadeIn" data-gsap-delay="0.05">${num} — ${esc(item.title)}</span>
+        <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">${num} — ${esc(item.title)}</span>
         <h3 class="sd-pane-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${esc(item.title)}</h3>
         ${item.body ? `<p class="sd-pane-lead mb-3" data-gsap="fadeIn" data-gsap-delay="0.16">${esc(item.body)}</p>` : ''}
       </div>`
+      const dotIcon = implIconByTitle(item.title)
       const dot = `<div class="sd-tl-axis">
         <button type="button" class="service-stream-btn sd-tl-dot ${idx === 0 ? 'active' : ''}" role="tab" aria-selected="${
           idx === 0 ? 'true' : 'false'
-        }" data-impl-index="${idx}" id="impl-tab-${idx}" aria-label="${esc(item.title)}"><i class="bi bi-cpu-fill" aria-hidden="true"></i></button>
+        }" data-impl-index="${idx}" id="impl-tab-${idx}" aria-label="${esc(item.title)}"><i class="bi ${dotIcon}" aria-hidden="true"></i></button>
       </div>`
       const empty = `<div class="sd-tl-empty"></div>`
       return `<div class="sd-tl-item">${isLeft ? card : empty}${dot}${isLeft ? empty : card}</div>`
@@ -80,8 +95,8 @@ function caseStudiesSectionHtml(title: string, items: AnyDoc[]): string {
       const tag = esc(text(item.industry) || 'Case Study')
       const image =
         item.heroImage && typeof item.heroImage === 'object'
-          ? resolveMediaURL(item.heroImage) || '/legacy/images/placeholders/mega-card-placeholder.svg'
-          : text(item.legacyImageUrl) || '/legacy/images/placeholders/mega-card-placeholder.svg'
+          ? resolveMediaURL(item.heroImage) || '/legacy/images/services-industries/services/Business-Intelligence.jpg'
+          : text(item.legacyImageUrl) || '/legacy/images/services-industries/services/Business-Intelligence.jpg'
       return `<div class="col-md-4 d-flex">
   <article class="sd-case-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
     <div class="sd-case-image">

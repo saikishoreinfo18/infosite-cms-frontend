@@ -19,7 +19,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <BodyPageClass className="page-servicedel-v5" />
+      <BodyPageClass className="page-servicedel-v5 theme-v2-page" />
       <LiveServiceDetail initialData={service} serverURL={getPublicServerURL()} />
       <Script src="/legacy/js/service-tabs.js" strategy="afterInteractive" />
     </>

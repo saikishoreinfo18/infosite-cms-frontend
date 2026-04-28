@@ -68,50 +68,97 @@
     color: #e2e8f0;
 }
 
-.glass-card-premium {
-        background: rgba(255,255,255,0.02);
-        border: 1px solid rgba(255,255,255,0.05);
-        border-radius: 24px;
-        transition: 0.4s ease;
+.careers-location-select {
+    width: 220px;
+}
+
+.careers-lead-copy {
+    max-width: 760px;
+}
+
+.careers-value-card {
+    background:
+      radial-gradient(circle at 90% 12%, rgba(59, 150, 255, 0.1), transparent 42%),
+      linear-gradient(145deg, rgba(14, 20, 42, 0.82), rgba(7, 11, 28, 0.88));
+}
+
+.careers-mini-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    border: 1px solid rgba(59, 150, 255, 0.24);
+    border-radius: 999px;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.82);
+    background: rgba(59, 150, 255, 0.07);
+}
+
+.careers-mini-pill i {
+    color: #79c3ff;
+}
+
+.careers-image-card {
+    min-height: 360px;
+}
+
+.careers-stat-card {
+    min-height: 108px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.careers-stat-value {
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #5eead4 0%, #38bdf8 40%, #60a5fa 72%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.22rem;
+}
+
+.careers-stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+/* Careers — dark mode job cards */
+.careers-open-roles .job-item {
+    background:
+      radial-gradient(circle at 88% 10%, rgba(59, 150, 255, 0.08), transparent 38%),
+      linear-gradient(145deg, rgba(12, 16, 36, 0.94), rgba(9, 13, 30, 0.94)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.careers-open-roles .job-item:hover {
+    background:
+      radial-gradient(circle at 88% 10%, rgba(59, 150, 255, 0.14), transparent 40%),
+      linear-gradient(145deg, rgba(14, 20, 44, 0.96), rgba(10, 15, 35, 0.96)) !important;
+    border-color: rgba(59, 150, 255, 0.45) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 34px rgba(59, 150, 255, 0.16);
+}
+
+@media (max-width: 991.98px) {
+    .careers-location-select {
+        width: 100%;
+        max-width: 320px;
     }
-    .glass-card-premium:hover {
-        transform: translateY(-10px);
-        border-color: #4E8FFF;
-        background: rgba(255,255,255,0.04);
+    .careers-image-card {
+        min-height: 260px;
     }
-    .job-item {
-        transition: 0.3s;
-        background: #fdfdfd;
-    }
-    .job-item:hover {
-        background: #fff;
-        border-color: #4E8FFF !important;
-        transform: scale(1.005);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    }
-    /* Careers — dark mode: override light .job-item (white text on white card fix) */
-    .careers-open-roles .job-item {
-        background: rgba(255, 255, 255, 0.06) !important;
-        border: 1px solid rgba(255, 255, 255, 0.12) !important;
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
-    }
-    .careers-open-roles .job-item:hover {
-        background: rgba(255, 255, 255, 0.09) !important;
-        border-color: rgba(59, 150, 255, 0.45) !important;
-        transform: none;
-        box-shadow: 0 8px 32px rgba(59, 150, 255, 0.12);
-    }
-    .icon-box {
-        width: 60px;
-        height: 60px;
-        background: rgba(78, 143, 255, 0.1);
-        border-radius: 15px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .uppercase-spacing { letter-spacing: 2px; text-transform: uppercase; font-size: 0.75rem; }
-    .btn-outline-primary:hover { background-color: #4E8FFF; color: white; border-color: #4E8FFF; }
+}
 
 /* ===== ip-accelerators.php ===== */
 /* CLEAN AI-FOCUSED UI STYLES */
@@ -2978,7 +3025,8 @@
     .v5-timeline-card {
         position: relative;
         z-index: 2;
-        margin-top: 2%;
+        margin-top: 0;
+        padding-top: 56px;
     }
     .v5-timeline-card .v5-stat-value {
         font-size: clamp(1.5rem, 2.5vw, 2.25rem);
@@ -2989,50 +3037,112 @@
     }
     .v5-timeline-container {
         position: relative;
-        padding: 60px 0;
+        padding: 30px 0 14px;
     }
     .v5-timeline-track {
         position: absolute;
-        top: 60px;
+        top: 6px;
         left: 0;
         right: 0;
-        height: 2px;
-        border-radius: 2px;
-        background: linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(59, 150, 255, 0.35) 12%,
-            rgba(139, 92, 246, 0.35) 50%,
-            rgba(59, 150, 255, 0.35) 88%,
-            transparent 100%
-        );
+        height: 3px;
+        border-radius: 999px;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(59, 150, 255, 0.08) 0%,
+                rgba(59, 150, 255, 0.42) 18%,
+                rgba(139, 92, 246, 0.5) 50%,
+                rgba(59, 150, 255, 0.42) 82%,
+                rgba(59, 150, 255, 0.08) 100%
+            );
+        box-shadow:
+            0 0 0 1px rgba(255, 255, 255, 0.04),
+            0 0 20px rgba(59, 150, 255, 0.2);
         z-index: 1;
         pointer-events: none;
     }
+    .v5-timeline-track::before {
+        content: "";
+        position: absolute;
+        inset: -8px 0;
+        border-radius: 999px;
+        background: radial-gradient(circle at center, rgba(59, 150, 255, 0.2), transparent 70%);
+        opacity: 0.45;
+        filter: blur(10px);
+        pointer-events: none;
+    }
+    .v5-timeline-track::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-image: repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.24) 0 2px,
+            transparent 2px 24px
+        );
+        mix-blend-mode: screen;
+        opacity: 0.25;
+        pointer-events: none;
+    }
     .v5-timeline-node {
-        width: 16px;
-        height: 16px;
-        background: var(--bg-dark);
-        border: 2px solid var(--brand-blue);
+        width: 14px;
+        height: 14px;
+        background: linear-gradient(180deg, rgba(10, 14, 34, 0.95), rgba(7, 11, 28, 0.95));
+        border: 2px solid rgba(124, 194, 255, 0.95);
         border-radius: 50%;
         position: absolute;
-        top: -8px;
+        top: -1px;
         left: 50%;
         transform: translateX(-50%);
         z-index: 3;
-        transition: 0.3s;
-        box-shadow: 0 0 0 2px rgba(11, 11, 11, 0.9);
+        transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+        box-shadow:
+            0 0 0 3px rgba(7, 11, 27, 0.92),
+            0 0 14px rgba(59, 150, 255, 0.35);
+    }
+    .v5-timeline-node::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: calc(100% + 2px);
+        width: 1px;
+        height: 30px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+            180deg,
+            rgba(59, 150, 255, 0.72) 0%,
+            rgba(139, 92, 246, 0.45) 58%,
+            rgba(139, 92, 246, 0.1) 100%
+        );
+        box-shadow: 0 0 10px rgba(59, 150, 255, 0.25);
+        pointer-events: none;
     }
     .v5-timeline-card:hover .v5-timeline-node {
-        background: var(--brand-blue);
-        box-shadow: 0 0 0 2px rgba(11, 11, 11, 0.9), 0 0 18px rgba(59, 150, 255, 0.75);
-        transform: translateX(-50%) scale(1.2);
+        background: linear-gradient(135deg, rgba(59, 150, 255, 0.92), rgba(139, 92, 246, 0.92));
+        border-color: rgba(186, 230, 253, 0.98);
+        box-shadow:
+            0 0 0 3px rgba(7, 11, 27, 0.9),
+            0 0 22px rgba(59, 150, 255, 0.6);
+        transform: translateX(-50%) scale(1.14);
+    }
+    .v5-timeline-card:hover .v5-timeline-node::after {
+        box-shadow: 0 0 14px rgba(59, 150, 255, 0.4);
+        background: linear-gradient(
+            180deg,
+            rgba(59, 150, 255, 0.9) 0%,
+            rgba(139, 92, 246, 0.62) 58%,
+            rgba(139, 92, 246, 0.2) 100%
+        );
     }
 
     /* Below lg the horizontal track is hidden (Bootstrap d-none d-lg-block); nodes stay centered on each card */
     @media (max-width: 991.98px) {
         .v5-timeline-container {
             padding: 2.5rem 0;
+        }
+        .v5-timeline-card {
+            padding-top: 0;
         }
     }
 

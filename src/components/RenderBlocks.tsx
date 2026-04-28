@@ -25,7 +25,7 @@ function TrustedByContent({ block }: { block: Block }) {
   const logos = (block.logos || []) as { label?: string }[]
   const items = logos.length ? [...logos, ...logos] : logos
   return (
-    <section className="hero-trusted-by text-white">
+    <section className="hero-trusted-by theme-v2-section text-white">
       <div className="container-fluid px-0">
         <p className="trusted-text px-4 px-md-5 mb-0 text-white-50" data-gsap="fadeIn" data-gsap-delay="0.05">
           {block.eyebrow || 'Trusted by'}
@@ -148,7 +148,7 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
           }
           case 'richText':
             return (
-              <section key={keyOf(block, index)} className="section text-white">
+              <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container prose-block">
                   <LexicalContent data={block.content} />
                 </div>
@@ -156,22 +156,22 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             )
           case 'cardGrid':
             return (
-              <section key={keyOf(block, index)} className="section text-white">
+              <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container">
-                  {block.eyebrow ? <p className="eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">{block.eyebrow}</p> : null}
-                  <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.1">{block.title}</h2>
-                  <div className="card-grid">
+                  {block.eyebrow ? <p className="eyebrow theme-v2-kicker" data-gsap="fadeIn" data-gsap-delay="0.05">{block.eyebrow}</p> : null}
+                  <h2 className="text-white theme-v2-title" data-gsap="textReveal" data-gsap-delay="0.1">{block.title}</h2>
+                  <div className="card-grid theme-v2-card-grid">
                     {(block.cards || []).map((card: any, cardIndex: number) => (
                       <article
                         key={`${card.title}-${cardIndex}`}
-                        className="card-panel"
+                        className="card-panel theme-v2-card"
                         data-gsap="cardReveal"
                         data-gsap-delay={String(Math.min(cardIndex * 0.06, 0.3))}
                         data-gsap-hover="lift"
                       >
-                        {card.label ? <p className="eyebrow">{card.label}</p> : null}
-                        <h3 className="text-white">{card.title}</h3>
-                        {card.description ? <p className="text-white-50">{card.description}</p> : null}
+                        {card.label ? <p className="eyebrow theme-v2-kicker">{card.label}</p> : null}
+                        <h3 className="text-white theme-v2-title">{card.title}</h3>
+                        {card.description ? <p className="text-white-50 theme-v2-copy">{card.description}</p> : null}
                       </article>
                     ))}
                   </div>
@@ -180,29 +180,29 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             )
           case 'ctaSection':
             return (
-              <section key={keyOf(block, index)} className="section text-white">
-                <div className="container card-panel" data-gsap="cardReveal" data-gsap-delay="0.08">
-                  {block.eyebrow ? <p className="eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">{block.eyebrow}</p> : null}
-                  <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.1">{block.title}</h2>
-                  {block.body ? <p className="text-white-50">{block.body}</p> : null}
+              <section key={keyOf(block, index)} className="section theme-v2-section text-white">
+                <div className="container card-panel theme-v2-card" data-gsap="cardReveal" data-gsap-delay="0.08">
+                  {block.eyebrow ? <p className="eyebrow theme-v2-kicker" data-gsap="fadeIn" data-gsap-delay="0.05">{block.eyebrow}</p> : null}
+                  <h2 className="text-white theme-v2-title" data-gsap="textReveal" data-gsap-delay="0.1">{block.title}</h2>
+                  {block.body ? <p className="text-white-50 theme-v2-copy">{block.body}</p> : null}
                 </div>
               </section>
             )
           case 'faq':
             return (
-              <section key={keyOf(block, index)} className="section text-white">
+              <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container">
-                  {block.title ? <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
-                  <div className="faq-list">
+                  {block.title ? <h2 className="text-white theme-v2-title" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
+                  <div className="faq-list theme-v2-card-grid">
                     {(block.items || []).map((item: any, itemIndex: number) => (
                       <article
                         key={`${item.question}-${itemIndex}`}
-                        className="card-panel"
+                        className="card-panel theme-v2-card"
                         data-gsap="cardReveal"
                         data-gsap-delay={String(Math.min(itemIndex * 0.06, 0.3))}
                       >
-                        <h3 className="text-white">{item.question}</h3>
-                        <p className="text-white-50">{item.answer}</p>
+                        <h3 className="text-white theme-v2-title">{item.question}</h3>
+                        <p className="text-white-50 theme-v2-copy">{item.answer}</p>
                       </article>
                     ))}
                   </div>
@@ -211,14 +211,14 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             )
           case 'testimonialRow':
             return (
-              <section key={keyOf(block, index)} className="section text-white">
+              <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container">
-                  {block.title ? <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
-                  <div className="card-grid">
+                  {block.title ? <h2 className="text-white theme-v2-title" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
+                  <div className="card-grid theme-v2-card-grid">
                     {(block.items || []).map((item: any, itemIndex: number) => (
                       <article
                         key={`${item.name}-${itemIndex}`}
-                        className="card-panel"
+                        className="card-panel theme-v2-card"
                         data-gsap="cardReveal"
                         data-gsap-delay={String(Math.min(itemIndex * 0.06, 0.3))}
                       >
@@ -233,14 +233,14 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             )
           case 'logoGrid':
             return (
-              <section key={keyOf(block, index)} className="section text-white">
+              <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container">
-                  {block.title ? <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
+                  {block.title ? <h2 className="text-white theme-v2-title" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
                   <div className="logo-grid">
                     {(block.items || []).map((item: any, itemIndex: number) => (
                       <div
                         key={`${item.name}-${itemIndex}`}
-                        className="card-panel text-white"
+                        className="card-panel theme-v2-card text-white"
                         data-gsap="scaleIn"
                         data-gsap-delay={String(Math.min(itemIndex * 0.04, 0.24))}
                       >
@@ -253,21 +253,21 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             )
           case 'tabbedServices':
             return (
-              <section key={keyOf(block, index)} className="section text-white">
+              <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container">
-                  <h2 className="text-white" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2>
-                  <div className="card-grid">
+                  <h2 className="text-white theme-v2-title" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2>
+                  <div className="card-grid theme-v2-card-grid">
                     {(block.tabs || []).map((tab: any, tabIndex: number) => (
                       <article
                         key={`${tab.label}-${tabIndex}`}
-                        className="card-panel"
+                        className="card-panel theme-v2-card"
                         data-gsap="cardReveal"
                         data-gsap-delay={String(Math.min(tabIndex * 0.06, 0.3))}
                         data-gsap-hover="lift"
                       >
-                        <p className="eyebrow">{tab.label}</p>
-                        <h3 className="text-white">{tab.title}</h3>
-                        <p className="text-white-50">{tab.body}</p>
+                        <p className="eyebrow theme-v2-kicker">{tab.label}</p>
+                        <h3 className="text-white theme-v2-title">{tab.title}</h3>
+                        <p className="text-white-50 theme-v2-copy">{tab.body}</p>
                       </article>
                     ))}
                   </div>

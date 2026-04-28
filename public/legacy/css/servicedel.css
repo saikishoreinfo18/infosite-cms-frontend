@@ -76,21 +76,19 @@ body.page-servicedel-v5 .html-embed-fullbleed {
 .sd-metrics-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
-    overflow: hidden;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    gap: 1rem;
 }
 
 .sd-metric {
     padding: 2rem 1.75rem;
     background: rgba(12, 16, 38, 0.97);
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
     position: relative;
     transition: background 0.25s ease;
-}
-
-.sd-metric:last-child {
-    border-right: none;
 }
 
 .sd-metric::after {
@@ -143,14 +141,10 @@ body.page-servicedel-v5 .html-embed-fullbleed {
 
 @media (max-width: 767px) {
     .sd-metrics-grid { grid-template-columns: repeat(2, 1fr); }
-    .sd-metric:nth-child(2) { border-right: none; }
-    .sd-metric:nth-child(1), .sd-metric:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.08); }
 }
 
 @media (max-width: 479px) {
     .sd-metrics-grid { grid-template-columns: 1fr; }
-    .sd-metric { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .sd-metric:last-child { border-bottom: none; }
 }
 
 /* ══════════════════════════════════════════════════════
@@ -203,8 +197,9 @@ body.page-servicedel-v5 .html-embed-fullbleed {
         #7c6bfa 60%,
         #a78bfa 100%
     );
-    transition: height 0.12s linear;
+    transition: height 0.18s ease-out;
     border-radius: 2px;
+    will-change: height;
 }
 
 /* Each row: 3-column grid — content | dot | content */
@@ -278,10 +273,15 @@ body.page-servicedel-v5 .html-embed-fullbleed {
 
 /* Content cards — all fully visible, start hidden until animated */
 .sd-tl-card {
-    background: rgba(10, 14, 38, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 16px;
+    background:
+      radial-gradient(circle at 90% 12%, rgba(155, 77, 255, 0.12), transparent 40%),
+      linear-gradient(145deg, rgba(20, 26, 55, 0.95), rgba(10, 14, 34, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
     padding: 1.5rem 1.75rem;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     /* start invisible — JS reveals */
     opacity: 0;
     transform: translateY(20px);
@@ -303,7 +303,7 @@ body.page-servicedel-v5 .html-embed-fullbleed {
 /* Active card — subtle glow highlight (dot click bonus feature) */
 .sd-tl-card.active {
     border-color: rgba(59, 150, 255, 0.28);
-    box-shadow: 0 6px 32px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 12px 42px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(59, 150, 255, 0.12);
 }
 
 /* Left card — inner accent on right edge */
@@ -324,18 +324,6 @@ body.page-servicedel-v5 .html-embed-fullbleed {
 
 .sd-tl-card--right.active {
     border-left-color: rgba(59, 150, 255, 0.5);
-}
-
-/* Number label inside card */
-.sd-tl-num {
-    font-size: 0.6rem;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(59, 150, 255, 0.55);
-    -webkit-text-fill-color: rgba(59, 150, 255, 0.55);
-    margin-bottom: 0.5rem;
-    display: block;
 }
 
 /* All cards always visible — override any display:none from old JS */
@@ -384,9 +372,10 @@ body.page-servicedel-v5 .sd-tl-card.impl-pane {
 }
 
 .sd-pane-lead {
-    font-size: 0.975rem;
-    line-height: 1.72;
-    color: rgba(255, 255, 255, 0.55);
+    font-size: 1.02rem;
+    line-height: 1.74;
+    color: rgba(255, 255, 255, 0.76);
+    font-weight: 500;
     margin-bottom: 1.75rem;
 }
 
@@ -695,8 +684,9 @@ body.page-servicedel-v5 .sd-tl-card.impl-pane {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.42;
-    mix-blend-mode: screen;
+    opacity: 1;
+    mix-blend-mode: normal;
+    filter: saturate(1.02) contrast(1.03);
 }
 
 .sd-industry-panel-badge {
@@ -973,12 +963,22 @@ body.page-servicedel-v5 .sd-tl-card.impl-pane {
     border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
+body.page-servicedel-v5 .sd-faq-section .sd-section-title {
+    margin-bottom: 1.1rem;
+}
+
+body.page-servicedel-v5 .sd-faq-section .accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
 /* Scope Bootstrap overrides to avoid polluting other accordions */
 body.page-servicedel-v5 .sd-faq-section .accordion-item {
     background: rgba(12, 16, 38, 0.97) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
     border-radius: 14px !important;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0;
     overflow: visible;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
@@ -988,7 +988,7 @@ body.page-servicedel-v5 .sd-faq-section .accordion-button {
     color: #fff !important;
     font-weight: 600;
     font-size: 1rem;
-    padding: 1.3rem 1.5rem;
+    padding: 1.1rem 1.25rem;
     border-radius: 14px !important;
     box-shadow: none !important;
     line-height: 1.45;
@@ -1013,7 +1013,7 @@ body.page-servicedel-v5 .sd-faq-section .accordion-button:not(.collapsed)::after
 }
 
 body.page-servicedel-v5 .sd-faq-section .accordion-body {
-    padding: 1.25rem 1.5rem 1.75rem;
+    padding: 1rem 1.25rem 1.35rem;
     color: rgba(255, 255, 255, 0.55);
     font-size: 0.95rem;
     line-height: 1.72;

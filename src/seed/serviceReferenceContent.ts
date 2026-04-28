@@ -100,7 +100,7 @@ const industries = [
     tabName: 'Media & Entertainment',
     title: 'Powering Audience-Centric Decisions with Data Intelligence',
     desc: 'We enable media and entertainment enterprises to transform audience engagement through business intelligence and advanced analytics. Our solutions consolidate data across streaming platforms, campaigns, and content workflows to deliver actionable insights.',
-    image: '/legacy/images/resources/v5_media.png',
+    image: '/legacy/images/services-industries/industries/Media-and-Ent.jpg',
     metrics: [
       ['Audience Retention', '+35%'],
       ['Content ROI', '4x'],
@@ -111,7 +111,7 @@ const industries = [
     tabName: 'Manufacturing',
     title: 'Redefining Industrial Efficiency through Autonomous Observability',
     desc: 'Transforming legacy operations into smart factories of the future. Our AI-driven manufacturing solutions provide real-time visibility into machine health, production cycles, and supply chain logistics.',
-    image: '/legacy/images/resources/industries/Manufacturing-Industrial-1.jpg',
+    image: '/legacy/images/services-industries/industries/Manufacturing.jpg',
     metrics: [
       ['OEE Increase', '22%'],
       ['Downtime Reduction', '60%'],
@@ -122,7 +122,7 @@ const industries = [
     tabName: 'Healthcare',
     title: 'Enhancing Patient Outcomes with Predictive Intelligence',
     desc: 'Accelerating the transformation of healthcare delivery through data-driven diagnostics and automated administrative workflows. We help providers secure sensitive patient data while unlocking longitudinal insights that drive better care coordination.',
-    image: '/legacy/images/resources/industries/Healthcare-Life_Sciences-1.jpg',
+    image: '/legacy/images/services-industries/industries/Healthcare.jpg',
     metrics: [
       ['Accuracy', '99.8%'],
       ['Admin Savings', '40%'],
@@ -133,7 +133,7 @@ const industries = [
     tabName: 'Automotive',
     title: 'Accelerating the Journey to Autonomous Mobility',
     desc: 'Supporting the next generation of connected vehicles with cloud-native simulation platforms and edge intelligence. We process petabytes of sensor data to help automakers safe-test autonomous systems and personalize the in-cabin experience.',
-    image: '/legacy/images/resources/v5_automotive.png',
+    image: '/legacy/images/services-industries/industries/Automotive.jpg',
     metrics: [
       ['Simulation Speed', '10x'],
       ['Data Efficiency', '75%'],
@@ -144,7 +144,7 @@ const industries = [
     tabName: 'Supply Chain & Retail',
     title: 'Optimizing Global Fulfillment with AI Supply Chains',
     desc: 'Bridging the gap between inventory and demand with predictive replenishment and omnichannel analytics. Our retail solutions eliminate stockouts while reducing logistics waste.',
-    image: '/legacy/images/resources/industries/Retail-Consumer_Goods-1.jpg',
+    image: '/legacy/images/services-industries/industries/Supply-Chain.jpg',
     metrics: [
       ['Stockout Redux', '-45%'],
       ['Inventory Sav.', '$1.2M'],
@@ -155,7 +155,7 @@ const industries = [
     tabName: 'Fintech',
     title: 'Securing Transactions with Real-Time Fraud Prevention',
     desc: 'Empowering financial institutions with AI-driven compliance and risk assessment models. We deploy high-frequency transaction analysis that identifies anomalous patterns in milliseconds.',
-    image: '/legacy/images/resources/v5_fintech.png',
+    image: '/legacy/images/services-industries/industries/Fintech.jpg',
     metrics: [
       ['Fraud Detection', '99%'],
       ['Trust Score', '4.8x'],
@@ -229,14 +229,14 @@ const databricksCaseRows = [
 
 /** Parallax card art from services.php */
 const serviceImageBySlug: Record<string, string> = {
-  'ai-machine-learning': 'https://placehold.co/600x400/060a18/3B96FF?text=AI+%26+ML',
-  'cloud-native-engineering': 'https://placehold.co/600x400/060a18/3B96FF?text=Cloud+Native',
-  'business-intelligence': 'https://placehold.co/600x400/060a18/3B96FF?text=Business+Intelligence',
-  'data-engineering': 'https://placehold.co/600x400/060a18/3B96FF?text=Data+Engineering',
-  'salesforce-consulting': 'https://placehold.co/600x400/060a18/3B96FF?text=Salesforce',
-  'quality-engineering': 'https://placehold.co/600x400/060a18/3B96FF?text=Quality+Engineering',
-  'mobility-services': 'https://placehold.co/600x400/060a18/3B96FF?text=Mobility+Services',
-  'cyber-security': 'https://placehold.co/600x400/060a18/3B96FF?text=Cyber+Security',
+  'ai-machine-learning': '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg',
+  'cloud-native-engineering': '/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg',
+  'business-intelligence': '/legacy/images/services-industries/services/Business-Intelligence.jpg',
+  'data-engineering': '/legacy/images/services-industries/services/Data-Engineering.jpg',
+  'salesforce-consulting': '/legacy/images/services-industries/services/Business-Intelligence1.jpg',
+  'quality-engineering': '/legacy/images/services-industries/services/Business-Intelligence1.jpg',
+  'mobility-services': '/legacy/images/services-industries/services/Mobility-Services.jpg',
+  'cyber-security': '/legacy/images/services-industries/services/Cyber-Security.jpg',
 }
 
 function htmlBlock(label: string, html: string): HtmlBlock {
@@ -621,7 +621,7 @@ export function buildServiceDetailHtmlBlocks(slug: string): HtmlBlock[] | null {
         id=”impl-panel-${idx}”
         aria-labelledby=”impl-tab-${idx}”
         data-impl-index=”${idx}”>
-        <span class=”sd-tl-num”>${num} — ${h(short)}</span>
+        <span class=”sd-eyebrow”>${num} — ${h(short)}</span>
         <h3 class=”sd-pane-title mb-2”>${h(title)}</h3>
         <p class=”sd-pane-lead mb-3” style=”font-size:0.9rem;”>${h(lead)}</p>
         <a href=”/#contact” class=”sd-pane-cta text-decoration-none”>
@@ -1031,7 +1031,7 @@ function buildDatabricksImplHtml(): string {
         id="db-impl-panel-${idx}"
         aria-labelledby="db-impl-tab-${idx}"
         data-impl-index="${idx}">
-        <span class="sd-tl-num">${num} — ${h(short.replace(/^\d+\.\s*/, ''))}</span>
+        <span class="sd-eyebrow">${num} — ${h(short.replace(/^\d+\.\s*/, ''))}</span>
         <h3 class="sd-pane-title mb-2">${h(title)}</h3>
         <p class="sd-pane-lead mb-3" style="font-size:0.9rem;">${h(lead)}</p>
         ${feats ? `<ul class="dbl-pane-features mb-3">${feats}</ul>` : ''}
