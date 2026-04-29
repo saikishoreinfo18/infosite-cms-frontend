@@ -22,6 +22,7 @@ import { HomePageGlobal } from './globals/HomePage'
 import { NavigationGlobal } from './globals/Navigation'
 import { SiteSettingsGlobal } from './globals/SiteSettings'
 import { lexicalHtmlEmbedBlock } from './blocks/lexicalHtmlEmbedBlock'
+import { publicAssetPath } from './lib/publicAssetPath'
 import { resolveLivePreviewURL } from './lib/resolveLivePreviewURL'
 
 const filename = fileURLToPath(import.meta.url)
@@ -62,6 +63,29 @@ export default buildConfig({
   sharp,
   admin: {
     user: 'users',
+    meta: {
+      titleSuffix: '| Info Services',
+      defaultOGImageType: 'off',
+      description: 'Info Services content administration.',
+      icons: [
+        {
+          rel: 'icon',
+          type: 'image/x-icon',
+          url: publicAssetPath('/legacy/images/logos/favicon.ico'),
+        },
+      ],
+      openGraph: {
+        siteName: 'Info Services',
+        title: 'Info Services',
+        description: 'Manage site content, navigation, and marketing pages.',
+      },
+    },
+    components: {
+      graphics: {
+        Logo: '@/components/admin/AdminBrandingLogo#AdminBrandingLogo',
+        Icon: '@/components/admin/AdminBrandingIcon#AdminBrandingIcon',
+      },
+    },
     importMap: {
       baseDir: path.resolve(dirname, 'app/(payload)'),
     },

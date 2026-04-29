@@ -20,6 +20,39 @@ async function loadPost(slug: string): Promise<BlogPost | null> {
   return (result.docs[0] as BlogPost | undefined) ?? null
 }
 
+async function loadRelatedPosts(current: BlogPost): Promise<BlogPost[]> {
+  const payload = await getPayloadClient()
+  const currentTagIds = ((current.tags || []) as Array<number | { id?: number | string }>)
+    .map((t) => (typeof t === 'object' ? t.id : t))
+    .filter(Boolean)
+
+  const baseQuery = {
+    collection: 'blogPosts' as const,
+    limit: 8,
+    depth: 1,
+    sort: '-publishedAt',
+  }
+
+  if (currentTagIds.length) {
+    const related = await payload.find({
+      ...baseQuery,
+      where: {
+        and: [
+          { slug: { not_equals: current.slug } },
+          { tags: { in: currentTagIds as Array<number | string> } },
+        ],
+      },
+    })
+    if (related.docs.length >= 4) return related.docs.slice(0, 6) as BlogPost[]
+  }
+
+  const latest = await payload.find({
+    ...baseQuery,
+    where: { slug: { not_equals: current.slug } },
+  })
+  return latest.docs.slice(0, 6) as BlogPost[]
+}
+
 function pickOgImageUrl(post: BlogPost): string | undefined {
   const candidates: Array<number | Media | null | undefined> = [
     post.seo?.ogImage,
@@ -72,11 +105,12 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   const { slug } = await params
   const post = await loadPost(slug)
   if (!post) notFound()
+  const relatedItems = await loadRelatedPosts(post)
 
   return (
     <>
       <BodyPageClass className="resource-detail-page" />
-      <LiveBlogPost initialData={post} serverURL={getPublicServerURL()} />
+      <LiveBlogPost initialData={post} relatedItems={relatedItems} serverURL={getPublicServerURL()} />
     </>
   )
 }

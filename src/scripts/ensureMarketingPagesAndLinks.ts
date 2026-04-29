@@ -58,25 +58,137 @@ async function upsertPage(payload: PayloadClient, slug: string, data: Record<str
 
 function industriesHtml() {
   const industries = [
-    ['media', 'Media & Entertainment', 'AI-driven content operations, campaign intelligence, personalization, and digital platform scale.', 'bi-play-btn-fill', '/legacy/images/services-industries/industries/Media-and-Ent.jpg'],
-    ['manufacturing', 'Manufacturing', 'Connected factories, predictive quality, supply chain visibility, and modernized ERP workflows.', 'bi-gear-fill', '/legacy/images/services-industries/industries/Manufacturing.jpg'],
-    ['healthcare', 'Healthcare', 'Secure data platforms, clinical workflow automation, interoperability, and compliant AI adoption.', 'bi-heart-pulse', '/legacy/images/services-industries/industries/Healthcare.jpg'],
-    ['automotive', 'Automotive', 'Software-defined vehicle programs, connected operations, cloud migration, and analytics modernization.', 'bi-car-front-fill', '/legacy/images/services-industries/industries/Automotive.jpg'],
-    ['retail', 'Retail & Supply Chain', 'Unified customer data, intelligent inventory, fulfillment optimization, and omnichannel experiences.', 'bi-truck', '/legacy/images/services-industries/industries/Supply-Chain.jpg'],
-    ['fintech', 'Fintech & Financial Services', 'Risk-aware automation, cloud-native platforms, data governance, and customer intelligence.', 'bi-bank', '/legacy/images/services-industries/industries/Fintech.jpg'],
+    [
+      'media',
+      'Media & Entertainment',
+      'AI-driven content operations, campaign intelligence, personalization, and digital platform scale.',
+      'bi-play-btn-fill',
+      '/legacy/images/services-industries/industries/Media-and-Ent.jpg',
+      'Typical portfolio impact',
+      '22–35%',
+      'run-rate cost savings in year one',
+      [
+        ['31%', 'ad ops cost savings'],
+        ['2.4x', 'content throughput'],
+        ['38%', 'faster release cycles'],
+        ['26%', 'higher viewer retention'],
+      ],
+    ],
+    [
+      'manufacturing',
+      'Manufacturing',
+      'Connected factories, predictive quality, supply chain visibility, and modernized ERP workflows.',
+      'bi-gear-fill',
+      '/legacy/images/services-industries/industries/Manufacturing.jpg',
+      'Plant & asset programs',
+      '18–27%',
+      'OPEX reduction vs baseline',
+      [
+        ['27%', 'downtime reduction'],
+        ['18%', 'OEE uplift'],
+        ['22%', 'maintenance cost savings'],
+        ['34%', 'faster defect detection'],
+      ],
+    ],
+    [
+      'healthcare',
+      'Healthcare',
+      'Secure data platforms, clinical workflow automation, interoperability, and compliant AI adoption.',
+      'bi-heart-pulse',
+      '/legacy/images/services-industries/industries/Healthcare.jpg',
+      'Care delivery economics',
+      '15–22%',
+      'admin + workflow cost takeout',
+      [
+        ['19%', 'care delivery cost savings'],
+        ['32%', 'faster case resolution'],
+        ['99.95%', 'platform availability'],
+        ['28%', 'lower admin effort'],
+      ],
+    ],
+    [
+      'automotive',
+      'Automotive',
+      'Software-defined vehicle programs, connected operations, cloud migration, and analytics modernization.',
+      'bi-car-front-fill',
+      '/legacy/images/services-industries/industries/Automotive.jpg',
+      'Engineering & quality',
+      '20–30%',
+      'cycle-time + warranty savings',
+      [
+        ['24%', 'engineering cost savings'],
+        ['41%', 'faster diagnostics'],
+        ['30%', 'release acceleration'],
+        ['21%', 'warranty claim reduction'],
+      ],
+    ],
+    [
+      'retail',
+      'Retail & Supply Chain',
+      'Unified customer data, intelligent inventory, fulfillment optimization, and omnichannel experiences.',
+      'bi-truck',
+      '/legacy/images/services-industries/industries/Supply-Chain.jpg',
+      'Supply chain & CX',
+      '14–25%',
+      'inventory + logistics savings',
+      [
+        ['22%', 'inventory cost reduction'],
+        ['17%', 'basket value uplift'],
+        ['29%', 'faster fulfillment'],
+        ['14%', 'logistics cost savings'],
+      ],
+    ],
+    [
+      'fintech',
+      'Fintech & Financial Services',
+      'Risk-aware automation, cloud-native platforms, data governance, and customer intelligence.',
+      'bi-bank',
+      '/legacy/images/services-industries/industries/Fintech.jpg',
+      'Risk & operations',
+      '16–24%',
+      'fraud + compliance cost savings',
+      [
+        ['35%', 'onboarding time reduction'],
+        ['46%', 'fraud detection lift'],
+        ['18%', 'operations cost savings'],
+        ['27%', 'faster compliance reporting'],
+      ],
+    ],
   ]
 
   const cards = industries
     .map(
-      ([id, title, body, icon, image], idx) => `
-        <article id="industry-${id}" class="v5-glass-card industry-landing-card glass-panel-card h-100 p-4" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.05, 0.3)}" data-gsap-hover="lift">
+      ([id, title, body, icon, image, badgeLabel, badgeValue, badgeHint, stats], idx) => `
+        <article id="industry-${id}" class="v5-glass-card industry-landing-card glass-panel-card h-100 p-4 d-flex flex-column" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.05, 0.3)}" data-gsap-hover="lift">
           <div class="mb-3 rounded-4 overflow-hidden border border-white border-opacity-10">
-            <img src="${image}" alt="${title}" class="w-100" style="height: 170px; object-fit: cover;" loading="lazy" />
+            <img src="${image}" alt="${title}" class="w-100 industry-card-thumb" loading="lazy" />
           </div>
-          <div class="sd-industry-icon-box mb-3" data-gsap="scaleIn" data-gsap-delay="0.05"><i class="bi ${icon}" aria-hidden="true"></i></div>
-          <h3 class="text-white h4 fw-bold mb-3" data-gsap="textReveal" data-gsap-delay="0.1">${title}</h3>
-          <p class="text-white-50 mb-4" data-gsap="fadeIn" data-gsap-delay="0.16">${body}</p>
-          <a href="/services#industry-${id}" class="v5-btn-outline v5-btn-sm motion-cta-button text-decoration-none" data-gsap="scaleIn" data-gsap-delay="0.2" data-gsap-hover="lift">Explore Services <i class="bi bi-arrow-right ms-2"></i></a>
+          <div class="d-flex gap-3 align-items-start industry-card-head">
+            <div class="sd-industry-icon-box industry-card-icon flex-shrink-0" data-gsap="scaleIn" data-gsap-delay="0.05"><i class="bi ${icon}" aria-hidden="true"></i></div>
+            <div class="min-w-0 flex-grow-1 industry-card-copy">
+              <h3 class="text-white h5 fw-bold industry-card-title mb-0 lh-sm" data-gsap="textReveal" data-gsap-delay="0.1">${title}</h3>
+              <div class="industry-impact-block" data-gsap="fadeIn" data-gsap-delay="0.12">
+                <p class="industry-impact-kicker mb-0">
+                  <span class="industry-impact-kicker__value">${badgeValue}</span><span class="industry-impact-kicker__mid"> · ${badgeLabel}</span>
+                </p>
+                <p class="industry-impact-kicker__hint mb-0">${badgeHint}</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-white-50 small industry-card-body mb-3" data-gsap="fadeIn" data-gsap-delay="0.16">${body}</p>
+          <div class="row g-2 mt-auto industry-metric-grid" data-gsap="fadeIn" data-gsap-delay="0.22">
+            ${(stats as Array<[string, string]>)
+              .map(
+                ([value, label]) => `
+                <div class="col-6">
+                  <div class="contact-metric-chip industry-metric-chip d-flex flex-column align-items-start w-100 h-100">
+                    <strong>${value}</strong>
+                    <em>${label}</em>
+                  </div>
+                </div>`,
+              )
+              .join('')}
+          </div>
         </article>`,
     )
     .join('')

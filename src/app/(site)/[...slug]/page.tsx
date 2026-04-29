@@ -4,6 +4,7 @@ import Script from 'next/script'
 
 import { LiveCMSBlocks } from '@/components/LiveCMSBlocks'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
+import { applyFallbackMarketingLayout } from '@/lib/fallbackMarketingLayouts'
 import { withDynamicInnerSections } from '@/lib/dynamicInnerSections'
 import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
@@ -224,9 +225,13 @@ export default async function GenericPage({ params }: { params: Promise<{ slug: 
   const renderedPage = serviceDetailLike
     ? await withDynamicInnerSections(found.page as unknown as Record<string, unknown>, await getPayloadClient())
     : found.page
+  const hydratedPage = applyFallbackMarketingLayout(
+    renderedPage as unknown as Record<string, unknown>,
+    pathSlug,
+  )
   const normalizedPage = serviceDetailLike
-    ? normalizeInnerHero(renderedPage as Record<string, unknown>, pathSlug)
-    : renderedPage
+    ? normalizeInnerHero(hydratedPage as Record<string, unknown>, pathSlug)
+    : hydratedPage
 
   return (
     <>

@@ -7,6 +7,15 @@ import { LexicalContent } from '@/components/LexicalContent'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 
 import type { BlogAuthor, BlogPost, BlogTag, Media } from '@/payload-types'
+type RelatedBlog = {
+  id?: number | string
+  slug?: string | null
+  title?: string | null
+  category?: string | null
+  tags?: Array<number | BlogTag> | null
+  featureImage?: number | Media | null
+  heroImage?: number | Media | null
+}
 
 function esc(s: string | null | undefined) {
   if (s == null) return ''
@@ -63,7 +72,29 @@ const DEFAULT_ARTICLE = `
                     <p>If your organization is facing similar challenges, we'd be glad to discuss how we can help. <a href="/#contact" class="text-info">Get in touch</a> to start the conversation.</p>
 `
 
-export function LiveBlogPost({ initialData, serverURL }: { initialData: BlogPost; serverURL: string }) {
+function pickRelatedThumb(item: RelatedBlog): string {
+  const feat = item.featureImage
+  if (feat && typeof feat === 'object') {
+    const u = resolveMediaURL(feat)
+    if (u) return u
+  }
+  const hero = item.heroImage
+  if (hero && typeof hero === 'object') {
+    const u = resolveMediaURL(hero)
+    if (u) return u
+  }
+  return 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=320'
+}
+
+export function LiveBlogPost({
+  initialData,
+  relatedItems = [],
+  serverURL,
+}: {
+  initialData: BlogPost
+  relatedItems?: RelatedBlog[]
+  serverURL: string
+}) {
   const { data } = useLivePreview<BlogPost>({ initialData, serverURL, depth: 2 })
   const title = data.title || 'Article'
   const author = pickAuthor(data)
@@ -141,56 +172,83 @@ export function LiveBlogPost({ initialData, serverURL }: { initialData: BlogPost
             </div>
 
             <div className="col-lg-4">
-              {author ? (
-                <div className="detail-sidebar-card">
-                  <h4>Author</h4>
-                  {author.slug ? (
-                    <a
-                      href={`/blogs/author/${author.slug}`}
-                      className="d-flex align-items-center gap-3 text-decoration-none mb-2"
-                    >
-                      {resolveMediaURL(author.profileImage || undefined) ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={resolveMediaURL(author.profileImage || undefined)}
-                          alt={author.name || ''}
-                          width={56}
-                          height={56}
-                          style={{ borderRadius: '50%', objectFit: 'cover' }}
-                        />
-                      ) : null}
-                      <span className="text-white">{author.name}</span>
-                    </a>
-                  ) : (
-                    <p className="mb-0 text-white">{authorName}</p>
-                  )}
-                  {author.bio ? <p className="small text-white-50 mb-2">{author.bio}</p> : null}
-                  <p className="small text-white-50 mb-0">{formatDate(data.publishedAt)}</p>
-                </div>
-              ) : (
-                <div className="detail-sidebar-card">
-                  <h4>Author</h4>
-                  <p className="mb-0 text-white">{authorName}</p>
-                  <p className="small text-white-50 mb-0">{formatDate(data.publishedAt)}</p>
-                </div>
-              )}
-              <div className="detail-sidebar-card">
-                <h4>More</h4>
-                <ul className="list-unstyled mb-0">
-                  <li>
-                    <a href="/blogs" className="text-white-50 text-decoration-none">
-                      View all insights
-                    </a>
-                  </li>
-                  {tags.slice(0, 3).map((tag) => (
-                    <li key={tag.id}>
-                      <a href={`/blogs/tag/${tag.slug}`} className="text-white-50 text-decoration-none">
-                        #{tag.name}
+              <div className="case-sidebar-fixed-wrap mt-5 mt-lg-0">
+                {author ? (
+                  <div className="detail-sidebar-card">
+                    <h4>Author</h4>
+                    {author.slug ? (
+                      <a
+                        href={`/blogs/author/${author.slug}`}
+                        className="d-flex align-items-center gap-3 text-decoration-none mb-2"
+                      >
+                        {resolveMediaURL(author.profileImage || undefined) ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={resolveMediaURL(author.profileImage || undefined)}
+                            alt={author.name || ''}
+                            width={56}
+                            height={56}
+                            style={{ borderRadius: '50%', objectFit: 'cover' }}
+                          />
+                        ) : null}
+                        <span className="text-white">{author.name}</span>
                       </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                    ) : (
+                      <p className="mb-0 text-white">{authorName}</p>
+                    )}
+                    {author.bio ? <p className="small text-white-50 mb-2">{author.bio}</p> : null}
+                    <p className="small text-white-50 mb-0">{formatDate(data.publishedAt)}</p>
+                  </div>
+                ) : (
+                  <div className="detail-sidebar-card">
+                    <h4>Author</h4>
+                    <p className="mb-0 text-white">{authorName}</p>
+                    <p className="small text-white-50 mb-0">{formatDate(data.publishedAt)}</p>
+                  </div>
+                )}
+
+                {relatedItems.length ? (
+                  <nav
+                    className="case-related-nav ps-lg-4 border-start border-secondary border-opacity-10 mt-4"
+                    aria-label="Latest insights"
+                  >
+                    <p className="case-related-nav__label">Latest Insights</p>
+                    <ul className="case-related-nav__list list-unstyled mb-0">
+                      {relatedItems.map((item) => (
+                        <li key={item.id || item.slug} className="case-related-nav__item">
+                          <a href={`/blogs/${item.slug}`} className="case-related-card">
+                            <span className="case-related-card__thumb">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={pickRelatedThumb(item)}
+                                alt=""
+                                width={160}
+                                height={160}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </span>
+                            <span className="case-related-card__body">
+                              <span className="case-related-card__title">{item.title}</span>
+                              <span className="case-related-card__meta">
+                                {item.category ||
+                                  ((item.tags || [])
+                                    .filter((t): t is BlogTag => typeof t === 'object')
+                                    .map((t) => t.name)
+                                    .filter(Boolean)[0] ||
+                                    'Insights')}
+                              </span>
+                            </span>
+                            <span className="case-related-card__chev" aria-hidden="true">
+                              <i className="bi bi-chevron-right" />
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ) : null}
+                </div>
             </div>
           </div>
         </div>

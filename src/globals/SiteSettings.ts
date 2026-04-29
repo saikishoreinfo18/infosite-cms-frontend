@@ -22,7 +22,10 @@ export const SiteSettingsGlobal: GlobalConfig = {
       name: 'favicon',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Small square icon shown in browser tabs.' },
+      admin: {
+        description:
+          'Browser tab icon. If empty, the site uses `/legacy/images/logos/favicon.ico` (Info Services).',
+      },
     },
     {
       name: 'theme',

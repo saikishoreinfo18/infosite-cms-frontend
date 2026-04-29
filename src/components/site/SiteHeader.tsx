@@ -21,6 +21,27 @@ type Props = {
   cta: { label?: string | null; href?: string | null }
 }
 
+const BASE_PATH = (process.env.NEXT_BASE_PATH || '').trim()
+
+function toLinkHref(href: string): string {
+  const value = href.trim()
+  if (!value) return value
+  if (value.startsWith('http://') || value.startsWith('https://')) return value
+  if (value.startsWith('#') || value.startsWith('mailto:') || value.startsWith('tel:')) return value
+  if (!value.startsWith('/')) return value
+  if (!BASE_PATH || BASE_PATH === '/') return value
+  if (value === BASE_PATH) return '/'
+  if (value.startsWith(`${BASE_PATH}/`)) return value.slice(BASE_PATH.length) || '/'
+  return value
+}
+
+function toAnchorHref(href: string): string {
+  const value = toLinkHref(href)
+  if (!value.startsWith('/')) return value
+  if (!BASE_PATH || BASE_PATH === '/') return value
+  return `${BASE_PATH}${value}`
+}
+
 function navHrefFromItems(items: NavItem[], labels: string[], fallback: string) {
   const normalizedLabels = labels.map((label) => label.toLowerCase())
   const match = items.find((item) => {
@@ -28,7 +49,7 @@ function navHrefFromItems(items: NavItem[], labels: string[], fallback: string) 
     return normalizedLabels.some((candidate) => text.includes(candidate))
   })
   const href = String(match?.href || '').trim()
-  return href || fallback
+  return toLinkHref(href || fallback)
 }
 
 /** Capability groups surfaced in the "What we do" mega menu (left panel). */
@@ -129,7 +150,7 @@ function WhatWeDoMegaPanel() {
                         <ul className="mega-menu-white__bullet-list">
                           {group.links.map((link, lIdx) => (
                             <li key={`caplink-${colIdx}-${gIdx}-${lIdx}`}>
-                              <Link href={link.href}>{link.label}</Link>
+                              <Link href={toLinkHref(link.href)}>{link.label}</Link>
                             </li>
                           ))}
                         </ul>
@@ -147,7 +168,7 @@ function WhatWeDoMegaPanel() {
             <div className="row row-cols-2 row-cols-sm-3 g-3 mega-menu-white__accel-grid">
               {ACCELERATOR_CARDS.map((card) => (
                 <div className="col" key={`accel-${card.label}`}>
-                  <Link href={card.href} className="mega-menu-white__card">
+                  <Link href={toLinkHref(card.href)} className="mega-menu-white__card">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={card.image || '/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg'}
@@ -172,7 +193,7 @@ function WhatWeDoMegaPanel() {
             {PARTNER_CARDS.map((p) => (
               <Link
                 key={p.title}
-                href={p.href}
+                href={toLinkHref(p.href)}
                 className="mega-menu-white__partner-card"
                 title={p.title}
               >
@@ -200,17 +221,17 @@ function InsightsDropdown() {
       aria-labelledby="insightsDropdown"
     >
       <li>
-        <Link className="dropdown-item py-2" href="/blogs">
+        <Link className="dropdown-item py-2" href={toLinkHref('/blogs')}>
           Blogs
         </Link>
       </li>
       <li>
-        <Link className="dropdown-item py-2" href="/whitepapers">
+        <Link className="dropdown-item py-2" href={toLinkHref('/whitepapers')}>
           Whitepapers
         </Link>
       </li>
       <li>
-        <Link className="dropdown-item py-2" href="/case-studies">
+        <Link className="dropdown-item py-2" href={toLinkHref('/case-studies')}>
           Case Studies
         </Link>
       </li>
@@ -249,7 +270,7 @@ function MobileMenuPanel({
       aria-labelledby="siteMobileMenuPanelLabel"
     >
       <div className="offcanvas-header">
-        <Link href="/" className="site-mobile-menu__brand" aria-label={siteName}>
+        <Link href={toLinkHref('/')} className="site-mobile-menu__brand" aria-label={siteName}>
           <LogoWithFallback src={logoSrc} fallbackSrc="/legacy/images/logos/info-services-logo.png" alt={logoAlt || siteName} className="img-fluid" />
         </Link>
         <button type="button" className="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close" />
@@ -269,7 +290,7 @@ function MobileMenuPanel({
                     <p className="site-mobile-menu__subhead">{group.title}</p>
                     <div className="site-mobile-menu__subitems">
                       {group.links.map((link, linkIdx) => (
-                        <Link key={`mobile-cap-link-${colIdx}-${groupIdx}-${linkIdx}`} href={link.href} className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
+                        <Link key={`mobile-cap-link-${colIdx}-${groupIdx}-${linkIdx}`} href={toLinkHref(link.href)} className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
                           {link.label}
                         </Link>
                       ))}
@@ -282,7 +303,7 @@ function MobileMenuPanel({
                 <p className="site-mobile-menu__subhead">AI Accelerators</p>
                 <div className="site-mobile-menu__chip-list">
                   {ACCELERATOR_CARDS.map((card) => (
-                    <Link key={`mobile-acc-${card.label}`} href={card.href} className="site-mobile-menu__chip" data-bs-dismiss="offcanvas">
+                    <Link key={`mobile-acc-${card.label}`} href={toLinkHref(card.href)} className="site-mobile-menu__chip" data-bs-dismiss="offcanvas">
                       {card.label}
                     </Link>
                   ))}
@@ -293,7 +314,7 @@ function MobileMenuPanel({
                 <p className="site-mobile-menu__subhead">Partnered With</p>
                 <div className="site-mobile-menu__chip-list">
                   {PARTNER_CARDS.map((partner) => (
-                    <Link key={`mobile-partner-${partner.title}`} href={partner.href} className="site-mobile-menu__chip" data-bs-dismiss="offcanvas">
+                    <Link key={`mobile-partner-${partner.title}`} href={toLinkHref(partner.href)} className="site-mobile-menu__chip" data-bs-dismiss="offcanvas">
                       {partner.title}
                     </Link>
                   ))}
@@ -312,13 +333,13 @@ function MobileMenuPanel({
           <details className="site-mobile-menu__group">
             <summary>Insights</summary>
             <div className="site-mobile-menu__group-body">
-              <Link href="/blogs" className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
+              <Link href={toLinkHref('/blogs')} className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
                 Blogs
               </Link>
-              <Link href="/whitepapers" className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
+              <Link href={toLinkHref('/whitepapers')} className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
                 Whitepapers
               </Link>
-              <Link href="/case-studies" className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
+              <Link href={toLinkHref('/case-studies')} className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
                 Case Studies
               </Link>
             </div>
@@ -348,7 +369,7 @@ export function SiteHeader({
   const navBg = navAppearance?.navbarBackground || theme?.navbarBackground || '#05070d'
   const linkColor = navAppearance?.navbarLink || theme?.navbarLink || '#ffffff'
   const ctaLabel = cta.label || 'Contact Us'
-  const ctaHref = cta.href || '/contact'
+  const ctaHref = toLinkHref(cta.href || '/contact')
   const primaryLogoUrl = logoUrl || fallbackLogoUrl
   const whoWeAreHref = navHrefFromItems(items, ['who we are', 'about'], '/about-us')
   const whatWeDoHref = navHrefFromItems(items, ['what we do', 'services'], '/services')
@@ -360,7 +381,7 @@ export function SiteHeader({
     <nav className="navbar navbar-expand-lg site-mega-navbar" id="navbar" style={{ backgroundColor: navBg }}>
       <div className="container">
         <div className="navbar-left d-flex align-items-center">
-          <Link className="navbar-brand logo" href="/">
+          <Link className="navbar-brand logo" href={toLinkHref('/')}>
             {primaryLogoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <LogoWithFallback className="img-fluid" src={primaryLogoUrl} fallbackSrc={fallbackLogoUrl} alt={logoAlt || siteName} />
@@ -395,7 +416,7 @@ export function SiteHeader({
               <li className="nav-item dropdown position-static">
                 <a
                   className="nav-link dropdown-toggle px-3"
-                  href={whatWeDoHref}
+                  href={toAnchorHref(whatWeDoHref)}
                   id="whatWeDoDropdown"
                   role="button"
                   data-bs-toggle="dropdown"
@@ -423,7 +444,7 @@ export function SiteHeader({
               <li className="nav-item dropdown px-2">
                 <a
                   className="nav-link dropdown-toggle px-3"
-                  href={insightsHref}
+                  href={toAnchorHref(insightsHref)}
                   id="insightsDropdown"
                   role="button"
                   data-bs-toggle="dropdown"

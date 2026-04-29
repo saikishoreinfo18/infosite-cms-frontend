@@ -3,6 +3,16 @@
  * Migrated from inline scripts in services.php, service-detail.php, databricks.php.
  */
 ;(function () {
+  function withBasePath(path) {
+    var p = String(path || '')
+    if (!p || p.indexOf('/') !== 0) return p
+    var pathname = (window.location && window.location.pathname) || ''
+    var base = pathname.indexOf('/v2') === 0 ? '/v2' : ''
+    if (!base) return p
+    if (p === base || p.indexOf(base + '/') === 0) return p
+    return base + p
+  }
+
   function wireIndustryTabs() {
     const tabBtns = document.querySelectorAll('.industry-tab-btn')
     const contentPanes = document.querySelectorAll('.industry-content-pane')
@@ -170,12 +180,12 @@
     }
 
     const industryImageById = {
-      media: '/legacy/images/services-industries/industries/Media-and-Ent.jpg',
-      manufacturing: '/legacy/images/services-industries/industries/Manufacturing.jpg',
-      healthcare: '/legacy/images/services-industries/industries/Healthcare.jpg',
-      automotive: '/legacy/images/services-industries/industries/Automotive.jpg',
-      retail: '/legacy/images/services-industries/industries/Supply-Chain.jpg',
-      fintech: '/legacy/images/services-industries/industries/Fintech.jpg',
+      media: withBasePath('/legacy/images/services-industries/industries/Media-and-Ent.jpg'),
+      manufacturing: withBasePath('/legacy/images/services-industries/industries/Manufacturing.jpg'),
+      healthcare: withBasePath('/legacy/images/services-industries/industries/Healthcare.jpg'),
+      automotive: withBasePath('/legacy/images/services-industries/industries/Automotive.jpg'),
+      retail: withBasePath('/legacy/images/services-industries/industries/Supply-Chain.jpg'),
+      fintech: withBasePath('/legacy/images/services-industries/industries/Fintech.jpg'),
     }
 
     function inferIndustryId(card) {
@@ -188,7 +198,7 @@
 
     function renderPanel(root, id, data) {
       if (!root || !data) return
-      const visual = industryImageById[id] || '/legacy/images/services-industries/industries/Media-and-Ent.jpg'
+      const visual = industryImageById[id] || withBasePath('/legacy/images/services-industries/industries/Media-and-Ent.jpg')
       const label = id === 'media' ? 'Media & Ent.' : id.charAt(0).toUpperCase() + id.slice(1)
       root.innerHTML = `
         <div class="sd-industry-tab-panel">
@@ -296,7 +306,7 @@
 
   function addDatabricksImageFallbacks() {
     if (!document.body.classList.contains('page-databricks')) return
-    const fallbackSrc = '/legacy/images/placeholders/mega-card-placeholder.svg'
+    const fallbackSrc = withBasePath('/legacy/images/placeholders/mega-card-placeholder.svg')
     const imgs = document.querySelectorAll('.page-databricks .html-embed-root img')
     imgs.forEach((img) => {
       if (!(img instanceof HTMLImageElement)) return

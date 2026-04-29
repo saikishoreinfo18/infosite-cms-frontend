@@ -10,15 +10,27 @@ import { SitePageMotion } from '@/components/site/SitePageMotion'
 import { SiteThemeStyle } from '@/components/site/SiteThemeStyle'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPayloadClient } from '@/lib/payload'
+import { publicAssetPath as siteAsset } from '@/lib/publicAssetPath'
 
 export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayloadClient()
   const siteSettings = await payload.findGlobal({ slug: 'siteSettings', depth: 1 }).catch(() => null)
   const name = (siteSettings?.siteName as string) || 'Info Services'
   const desc = (siteSettings as { defaultSEO?: { description?: string } })?.defaultSEO?.description
+  const favicon = siteSettings?.favicon
+  const faviconFromCms =
+    typeof favicon === 'object' && favicon !== null && 'url' in favicon && favicon.url
+      ? resolveMediaURL(favicon)
+      : undefined
+  const defaultFavicon = siteAsset('/legacy/images/logos/favicon.ico')
   return {
     title: { default: name, template: `%s | ${name}` },
     description: desc || 'Intelligence. Impact.',
+    icons: faviconFromCms
+      ? { icon: [{ url: faviconFromCms }] }
+      : {
+          icon: [{ url: defaultFavicon, sizes: 'any' }],
+        },
   }
 }
 
@@ -30,17 +42,12 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
     payload.findGlobal({ slug: 'footer' }).catch(() => null),
   ])
 
-  const favicon = siteSettings?.favicon as { url?: string } | number | undefined
-  const faviconHref =
-    typeof favicon === 'object' && favicon?.url ? resolveMediaURL(favicon) : undefined
-
   const theme = siteSettings?.theme as Parameters<typeof SiteThemeStyle>[0]['theme']
   const customCss = siteSettings?.customCss as string | undefined
 
   return (
     <html lang="en">
       <head>
-        {faviconHref ? <link rel="icon" href={faviconHref} /> : null}
         <link
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
           rel="stylesheet"
@@ -49,24 +56,24 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
           rel="stylesheet"
         />
-        <link href="/legacy/css/design-tokens.css" rel="stylesheet" />
-        <link href="/legacy/css/styles.css" rel="stylesheet" />
-        <link href="/legacy/css/brand-override.css" rel="stylesheet" />
-        <link href="/legacy/css/components-layout.css" rel="stylesheet" />
-        <link href="/legacy/css/pages-extra.css" rel="stylesheet" />
-        <link href="/legacy/css/insights-common.css" rel="stylesheet" />
-        <link href="/legacy/css/inner-hero.css" rel="stylesheet" />
-        <link href="/legacy/css/inner-pages-polish.css" rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/design-tokens.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/styles.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/brand-override.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/components-layout.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/pages-extra.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/insights-common.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/inner-hero.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/inner-pages-polish.css')} rel="stylesheet" />
         {/* Legacy page skins (scoped via body classes — see BodyPageClass on routes) */}
-        <link href="/legacy/css/page-services-v5.css" rel="stylesheet" />
-        <link href="/legacy/css/servicedel.css" rel="stylesheet" />
-        <link href="/legacy/css/databricks.css" rel="stylesheet" />
-        <link href="/legacy/css/responsive-overrides.css" rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/page-services-v5.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/servicedel.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/databricks.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/responsive-overrides.css')} rel="stylesheet" />
         <SiteThemeStyle theme={theme} customCss={customCss} />
         <style>{`
           body {
             background-color: #05070d !important;
-            background-image: url(/legacy/images/page-bg.svg) !important;
+            background-image: url(${siteAsset('/legacy/images/page-bg.svg')}) !important;
             background-attachment: fixed !important;
             background-size: cover !important;
             background-position: center top !important;

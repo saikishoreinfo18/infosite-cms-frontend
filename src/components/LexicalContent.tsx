@@ -18,14 +18,30 @@ const lexicalToHtmlConverters: HTMLConvertersFunction = ({ defaultConverters }) 
 })
 
 export function LexicalContent({ data }: { data: unknown }) {
+  const prefixForBasePath = (path: string) => {
+    const p = String(path || '')
+    if (!p.startsWith('/')) return p
+    if (typeof window === 'undefined') return p
+    const base = window.location.pathname.startsWith('/v2') ? '/v2' : ''
+    if (!base) return p
+    if (p === base || p.startsWith(`${base}/`)) return p
+    return `${base}${p}`
+  }
+
+  const normalizeAssetHost = (inputHtml: string) => {
+    const localhostAsset = /https?:\/\/localhost:3000(\/(?:api\/media\/file|legacy|media)\/[^"'\s<]+)/gi
+    return inputHtml.replace(localhostAsset, (_full, path: string) => prefixForBasePath(path))
+  }
+
   const html = useMemo(() => {
     if (!data || typeof data !== 'object') return ''
     try {
-      return convertLexicalToHTML({
+      const converted = convertLexicalToHTML({
         data: data as Parameters<typeof convertLexicalToHTML>[0]['data'],
         converters: lexicalToHtmlConverters,
         disableContainer: true,
       })
+      return normalizeAssetHost(converted)
     } catch {
       return ''
     }

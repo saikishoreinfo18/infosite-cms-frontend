@@ -6,6 +6,14 @@ import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPayloadClient } from '@/lib/payload'
 
 type AnyDoc = Record<string, unknown>
+const BASE_PATH = (process.env.NEXT_BASE_PATH || '').trim()
+
+function siteAsset(path: string): string {
+  if (!path.startsWith('/')) return path
+  if (!BASE_PATH || BASE_PATH === '/') return path
+  if (path === BASE_PATH || path.startsWith(`${BASE_PATH}/`)) return path
+  return `${BASE_PATH}${path}`
+}
 
 function text(value: unknown): string {
   return String(value || '').trim()
@@ -14,35 +22,35 @@ function text(value: unknown): string {
 function serviceVisualBySlug(slug: string): string {
   const s = slug.toLowerCase()
   if (s.includes('ai') || s.includes('machine-learning') || s.includes('genai')) {
-    return '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg'
+    return siteAsset('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
   }
   if (s.includes('cloud')) {
-    return '/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg'
+    return siteAsset('/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg')
   }
   if (s.includes('business-intelligence') || s.includes('bi') || s.includes('salesforce') || s.includes('quality')) {
-    return '/legacy/images/services-industries/services/Business-Intelligence.jpg'
+    return siteAsset('/legacy/images/services-industries/services/Business-Intelligence.jpg')
   }
   if (s.includes('data')) {
-    return '/legacy/images/services-industries/services/Data-Engineering.jpg'
+    return siteAsset('/legacy/images/services-industries/services/Data-Engineering.jpg')
   }
   if (s.includes('cyber') || s.includes('security')) {
-    return '/legacy/images/services-industries/services/Cyber-Security.jpg'
+    return siteAsset('/legacy/images/services-industries/services/Cyber-Security.jpg')
   }
   if (s.includes('mobility') || s.includes('mobile')) {
-    return '/legacy/images/services-industries/services/Mobility-Services.jpg'
+    return siteAsset('/legacy/images/services-industries/services/Mobility-Services.jpg')
   }
-  return '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg'
+  return siteAsset('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
 }
 
 function industryVisualByLabel(label: string): string {
   const s = label.toLowerCase()
-  if (s.includes('media') || s.includes('entertain')) return '/legacy/images/services-industries/industries/Media-and-Ent.jpg'
-  if (s.includes('manuf')) return '/legacy/images/services-industries/industries/Manufacturing.jpg'
-  if (s.includes('health')) return '/legacy/images/services-industries/industries/Healthcare.jpg'
-  if (s.includes('auto')) return '/legacy/images/services-industries/industries/Automotive.jpg'
-  if (s.includes('retail') || s.includes('supply')) return '/legacy/images/services-industries/industries/Supply-Chain.jpg'
-  if (s.includes('fin')) return '/legacy/images/services-industries/industries/Fintech.jpg'
-  return '/legacy/images/services-industries/industries/Media-and-Ent.jpg'
+  if (s.includes('media') || s.includes('entertain')) return siteAsset('/legacy/images/services-industries/industries/Media-and-Ent.jpg')
+  if (s.includes('manuf')) return siteAsset('/legacy/images/services-industries/industries/Manufacturing.jpg')
+  if (s.includes('health')) return siteAsset('/legacy/images/services-industries/industries/Healthcare.jpg')
+  if (s.includes('auto')) return siteAsset('/legacy/images/services-industries/industries/Automotive.jpg')
+  if (s.includes('retail') || s.includes('supply')) return siteAsset('/legacy/images/services-industries/industries/Supply-Chain.jpg')
+  if (s.includes('fin')) return siteAsset('/legacy/images/services-industries/industries/Fintech.jpg')
+  return siteAsset('/legacy/images/services-industries/industries/Media-and-Ent.jpg')
 }
 
 function looksUsableImageUrl(url: string): boolean {
@@ -58,8 +66,9 @@ function looksUsableImageUrl(url: string): boolean {
 function normalizeImageUrl(url: string): string {
   const v = url.trim()
   if (!v) return ''
-  if (v.startsWith('images/')) return `/legacy/${v}`
-  if (v.startsWith('legacy/')) return `/${v}`
+  if (v.startsWith('images/')) return siteAsset(`/legacy/${v}`)
+  if (v.startsWith('legacy/')) return siteAsset(`/${v}`)
+  if (v.startsWith('/legacy/')) return siteAsset(v)
   return v
 }
 
@@ -117,7 +126,7 @@ export default async function ServicesArchivePage() {
         title: doc.title,
         excerpt: doc.excerpt,
         tag: doc.tag,
-        image: mapped || heroImage || doc.legacyImageUrl || '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg',
+        image: mapped || heroImage || doc.legacyImageUrl || siteAsset('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg'),
       }
     })
     .slice(0, 8)
@@ -164,12 +173,12 @@ export default async function ServicesArchivePage() {
   ] as const
 
   const industryVisualById: Record<(typeof industryCatalog)[number]['id'], string> = {
-    media: '/legacy/images/services-industries/industries/Media-and-Ent.jpg',
-    manufacturing: '/legacy/images/services-industries/industries/Manufacturing.jpg',
-    healthcare: '/legacy/images/services-industries/industries/Healthcare.jpg',
-    automotive: '/legacy/images/services-industries/industries/Automotive.jpg',
-    retail: '/legacy/images/services-industries/industries/Supply-Chain.jpg',
-    fintech: '/legacy/images/services-industries/industries/Fintech.jpg',
+    media: siteAsset('/legacy/images/services-industries/industries/Media-and-Ent.jpg'),
+    manufacturing: siteAsset('/legacy/images/services-industries/industries/Manufacturing.jpg'),
+    healthcare: siteAsset('/legacy/images/services-industries/industries/Healthcare.jpg'),
+    automotive: siteAsset('/legacy/images/services-industries/industries/Automotive.jpg'),
+    retail: siteAsset('/legacy/images/services-industries/industries/Supply-Chain.jpg'),
+    fintech: siteAsset('/legacy/images/services-industries/industries/Fintech.jpg'),
   }
 
   const mapIndustryId = (raw: string): (typeof industryCatalog)[number]['id'] | null => {
@@ -195,7 +204,7 @@ export default async function ServicesArchivePage() {
   const industryEntries = industryCatalog.filter((entry) => selectedIndustryIds.has(entry.id))
   const primaryIndustryImage = industryEntries.length
     ? industryVisualById[industryEntries[0].id]
-    : '/legacy/images/services-industries/industries/Media-and-Ent.jpg'
+    : siteAsset('/legacy/images/services-industries/industries/Media-and-Ent.jpg')
 
   const industryBullets = caseItems
     .flatMap((item) => [item.outcome, item.excerpt])
@@ -322,12 +331,6 @@ export default async function ServicesArchivePage() {
                           width={640}
                           height={360}
                           loading="lazy"
-                          onError={(e) => {
-                            const target = e.currentTarget
-                            if (target.dataset.fallbackApplied === 'true') return
-                            target.dataset.fallbackApplied = 'true'
-                            target.src = industryVisualByLabel(item.industry)
-                          }}
                         />
                         <div className="sd-case-image-overlay"></div>
                       </div>
@@ -568,7 +571,7 @@ export default async function ServicesArchivePage() {
           backdrop-filter: blur(5px);
         }
       `}</style>
-      <Script src="/legacy/js/service-tabs.js" strategy="afterInteractive" />
+      <Script src={siteAsset('/legacy/js/service-tabs.js')} strategy="afterInteractive" />
     </>
   )
 }

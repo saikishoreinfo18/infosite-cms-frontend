@@ -2001,7 +2001,7 @@ export interface SiteSetting {
    */
   logoAlt?: string | null;
   /**
-   * Small square icon shown in browser tabs.
+   * Browser tab icon. If empty, the site uses `/legacy/images/logos/favicon.ico` (Info Services).
    */
   favicon?: (number | null) | Media;
   /**

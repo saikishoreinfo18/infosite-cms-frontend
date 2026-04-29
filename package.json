@@ -30,7 +30,8 @@
     "extract:home": "node scripts/extract-home-from-index.mjs",
     "motion:annotate-content": "tsx src/scripts/applyManualGsapAttributes.ts",
     "pages:ensure-marketing": "tsx src/scripts/ensureMarketingPagesAndLinks.ts",
-    "pages:ensure-home-v2": "tsx src/scripts/ensureHomeV2Page.ts"
+    "pages:ensure-home-v2": "tsx src/scripts/ensureHomeV2Page.ts",
+    "pages:refresh-ip": "tsx src/scripts/refreshIpPages.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.82.1",
