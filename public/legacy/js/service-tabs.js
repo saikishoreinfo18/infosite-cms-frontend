@@ -331,6 +331,37 @@
     }
   }
 
+  function normalizeTimelineMarkup() {
+    var timelines = document.querySelectorAll('.sd-timeline')
+    if (!timelines.length) return
+
+    timelines.forEach(function (timeline) {
+      var items = timeline.querySelectorAll('.sd-tl-item')
+      items.forEach(function (item) {
+        var axis = item.querySelector('.sd-tl-axis')
+        var card = item.querySelector('.sd-tl-card')
+        if (!axis || !card) return
+
+        // Legacy timeline structure alternates empty placeholders and wastes card space.
+        // Normalize every row to: [axis][card] so CSS can render full-width cards.
+        var directChildren = Array.from(item.children)
+        var hasLegacySlots = directChildren.length > 2 || item.querySelector('.sd-tl-empty')
+        if (!hasLegacySlots) return
+
+        directChildren.forEach(function (child) {
+          if (child !== axis && child !== card) child.remove()
+        })
+        if (axis.parentElement !== item) item.appendChild(axis)
+        if (card.parentElement !== item) item.appendChild(card)
+
+        if (item.firstElementChild !== axis) item.insertBefore(axis, item.firstElementChild)
+        if (axis.nextElementSibling !== card) item.insertBefore(card, axis.nextElementSibling)
+
+        item.classList.add('sd-tl-item--normalized')
+      })
+    })
+  }
+
   function wireTimelineScrollFill() {
     var timeline = document.querySelector('.sd-timeline')
     var fill = timeline && timeline.querySelector('.sd-tl-line-fill')
@@ -401,6 +432,7 @@
   }
 
   onReady(function () {
+    normalizeTimelineMarkup()
     wireIndustryTabs()
     document.querySelectorAll('.section-enterprise-services, #db-enterprise-services').forEach(wireImplTabs)
     wireServiceDetailIndustryTabs()

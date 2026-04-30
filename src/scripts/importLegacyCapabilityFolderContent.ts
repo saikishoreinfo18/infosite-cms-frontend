@@ -481,13 +481,38 @@ function buildServiceDetailLikeBlocks(params: {
   const timelineItems = items
     .map((item, idx) => {
       const num = String(idx + 1).padStart(2, '0')
-      const isLeft = idx % 2 === 0
-      const card = `<div class="impl-pane sd-tl-card ${isLeft ? 'sd-tl-card--left' : 'sd-tl-card--right'} ${
+      const caseStudyHref = `/case-studies?service=${encodeURIComponent(asText(item.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''))}`
+      const statA = `${(idx + 2) * 10}%`
+      const statB = `${(idx + 1) * 2}x`
+      const statC = `${(idx + 2) * 4}+`
+      const card = `<div class="impl-pane sd-tl-card ${
         idx === 0 ? 'active' : ''
       }" role="tabpanel" id="impl-panel-${idx}" aria-labelledby="impl-tab-${idx}" data-impl-index="${idx}" data-gsap="cardReveal" data-gsap-delay="${Math.min(idx * 0.06, 0.3)}" data-gsap-hover="lift">
-        <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">${num} — ${escapeHtml(item.short)}</span>
-        <h3 class="sd-pane-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${escapeHtml(item.title)}</h3>
-        <p class="sd-pane-lead mb-3" data-gsap="fadeIn" data-gsap-delay="0.16">${escapeHtml(item.description)}</p>
+        <div class="sd-tl-card-layout row g-4 align-items-stretch">
+          <div class="col-lg-7 sd-tl-main">
+            <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">${num} — ${escapeHtml(item.short)}</span>
+            <h3 class="sd-pane-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${escapeHtml(item.title)}</h3>
+            <p class="sd-pane-lead mb-3" data-gsap="fadeIn" data-gsap-delay="0.16">${escapeHtml(item.description)}</p>
+            <div class="sd-quick-links">
+              <span class="sd-quick-links-label">Quick Links</span>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <a href="#capabilities" class="sd-quick-link">Capabilities</a>
+                <a href="#outcomes" class="sd-quick-link">Outcomes</a>
+                <a href="${caseStudyHref}" class="sd-quick-link">Case Studies</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 sd-tl-side">
+            <h4 class="sd-outcomes-title mb-0">Outcome Snapshot</h4>
+            <p class="sd-outcomes-copy mb-0">Business impact delivered through measurable engineering outcomes and repeatable delivery accelerators.</p>
+            <div class="sd-outcome-stats">
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">${statA}</span><span class="sd-outcome-label">Faster Delivery</span></div>
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">${statB}</span><span class="sd-outcome-label">Productivity Gain</span></div>
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">${statC}</span><span class="sd-outcome-label">Key Outcomes</span></div>
+            </div>
+            <a href="${caseStudyHref}" class="sd-case-link mt-3">View Related Case Studies <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
       </div>`
       const dotIcon = implIconByTitle(item.title)
       const dot = `<div class="sd-tl-axis">
@@ -497,8 +522,7 @@ function buildServiceDetailLikeBlocks(params: {
           <i class="bi ${dotIcon}" aria-hidden="true"></i>
         </button>
       </div>`
-      const empty = `<div class="sd-tl-empty"></div>`
-      return `<div class="sd-tl-item">${isLeft ? card : empty}${dot}${isLeft ? empty : card}</div>`
+      return `<div class="sd-tl-item">${dot}${card}</div>`
     })
     .join('\n')
 
@@ -570,7 +594,7 @@ function buildServiceDetailLikeBlocks(params: {
 
   const navigator = htmlBlock(
     'Capability navigator',
-    `<section class="sd-capabilities section-enterprise-services"><div class="container">
+    `<section id="capabilities" class="sd-capabilities section-enterprise-services"><div class="container">
       <div class="sd-cap-header"><span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Our Approach</span><h2 class="sd-section-title" data-gsap="textReveal" data-gsap-delay="0.1">Service delivery blueprint</h2></div>
       <div class="sd-timeline" role="tablist" aria-label="Capability areas"><div class="sd-tl-line-track"><div class="sd-tl-line-fill"></div></div>${timelineItems}</div>
     </div></section>`,
@@ -580,7 +604,7 @@ function buildServiceDetailLikeBlocks(params: {
   const cases = caseCards
     ? htmlBlock(
         'Case studies',
-        `<section class="sd-case-section"><div class="container"><div class="sd-sec-head text-center"><p class="sd-eyebrow">Client Success</p><h2 class="sd-section-title">Case Studies</h2></div><div class="row g-4">${caseCards}</div></div></section>`,
+        `<section id="outcomes" class="sd-case-section"><div class="container"><div class="sd-sec-head text-center"><p class="sd-eyebrow">Client Success</p><h2 class="sd-section-title">Case Studies</h2></div><div class="row g-4">${caseCards}</div></div></section>`,
         true,
       )
     : null

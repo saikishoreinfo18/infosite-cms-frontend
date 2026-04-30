@@ -133,8 +133,10 @@
         min-height: 0;
         z-index: 10;
         overflow: visible;
-        border-radius: 1.5rem;
+    border-radius: 40px;
         isolation: isolate;
+    width: 100%;
+    max-width: none;
     }
     body.page-index-v5 .ip-showcase-panel {
         position: relative;
@@ -142,7 +144,7 @@
         left: auto;
         top: auto;
         display: none;
-        border-radius: 1.5rem;
+    border-radius: 40px;
         overflow: hidden;
         opacity: 1;
         transform: none;
@@ -277,15 +279,6 @@
         white-space: nowrap;
     }
 
-    /* Contact form — send button fills column width */
-    body.page-index-v5 [data-site-footer] .contact-send-button {
-        display: flex;
-        width: 100%;
-        justify-content: center;
-        font-size: 1rem;
-        letter-spacing: 0.03em;
-        padding: 1rem 2rem;
-    }
 
     /* ===== HERO BANNER NEW ===== */
     .hero-banner-new {
@@ -323,12 +316,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background:
-            /* Lite black base overlay for depth - increased visibility */
-            linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-            radial-gradient(ellipse 75% 55% at 88% 38%, rgba(124, 58, 237, 0.42), transparent 58%),
-            radial-gradient(ellipse 45% 40% at 15% 75%, rgba(59, 130, 246, 0.12), transparent 50%),
-            linear-gradient(90deg, #030308 0%, rgba(3, 3, 12, 0.96) 42%, rgba(8, 5, 22, 0.55) 72%, transparent 100%);
+        background: linear-gradient(270.02deg, rgba(0, 0, 0, 0.27) 33.28%, rgba(0, 0, 0, 0.893614) 62.26%, rgba(0, 0, 0, 0.9) 92.25%);
         z-index: 1;
         pointer-events: none;
     }
@@ -370,7 +358,12 @@
         left: 0;
         width: 100%;
         z-index: 2;
-        overflow: hidden; /* Ensure scrolling logos don't overflow the page */
+        overflow: hidden;
+    }
+    .hero-trusted-by .container {
+        overflow: hidden;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
     }
     
     .trusted-text {
@@ -383,31 +376,66 @@
     }
     
     .trusted-scroll-container {
-        width: 100%;
+        width: 50%;
         overflow: hidden;
-        mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+        mask-image: none;
+        -webkit-mask-image: none;
+        position: relative;
     }
 
     .trusted-logos-track {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 60px;
+        gap: 34px;
         width: max-content;
-        animation: logo-scroll 40s linear infinite;
-        opacity: 0.8;
+        min-width: max-content;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        animation: trusted-logo-scroll 22s linear infinite;
+        opacity: 0.92;
+        will-change: transform;
     }
-
-    @keyframes logo-scroll {
+    .trusted-logos-track .trusted-logo-item {
+        flex: 0 0 auto;
+    }
+    @keyframes trusted-logo-scroll {
         0% { transform: translateX(0); }
         100% { transform: translateX(-50%); }
+    }
+    .trusted-logos-track img {
+        height: 40.12px;
+        width: auto;
+        max-width: 106.55px;
+        object-fit: contain;
+        opacity: 0.95;
+        filter: grayscale(1) brightness(1.06);
+    }
+    .trusted-logos-track .trusted-logo-item {
+        width: auto !important;
+        height: auto !important;
+        max-height: 40.12px;
+        max-width: 132px;
+        object-fit: contain;
+        opacity: 0.95;
+        filter: grayscale(1) brightness(1.06);
+    }
+    .trusted-text {
+        color: #949494 !important;
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 36.8px;
+        padding-left: 0 !important;
+        margin-left: 0 !important;
+        letter-spacing: 0;
     }
 
     /* Small Adjustments for Mobile */
     @media (max-width: 991px) {
         .hero-title-main { font-size: 2rem; }
         .text-blue-highlight { font-size: 3.2rem; }
-        .hero-overlay-gradient { background: linear-gradient(90deg, #02040a 0%, rgba(2, 4, 10, 0.95) 55%, rgba(2, 4, 10, 0.7) 80%, transparent 100%); }
+        .hero-overlay-gradient { background: linear-gradient(270.02deg, rgba(0, 0, 0, 0.27) 33.28%, rgba(0, 0, 0, 0.893614) 62.26%, rgba(0, 0, 0, 0.9) 92.25%); }
+        .hero-trusted-by { width: 100%; left: 0; transform: none; }
     }
     @media (max-width: 768px) {
         .hero-title-main { font-size: 1.6rem; }
@@ -420,7 +448,7 @@
         .hero-content-container { padding-top: 20px; flex: 1; display: flex; align-items: center; }
         .hero-title-main { font-size: 1.4rem; }
         .text-blue-highlight { font-size: 2.2rem; line-height: 1.2; margin-top: 5px; }
-        .hero-overlay-gradient { background: linear-gradient(90deg, #02040a 0%, rgba(2, 4, 10, 0.98) 60%, rgba(2, 4, 10, 0.85) 100%); }
+        .hero-overlay-gradient { background: linear-gradient(270.02deg, rgba(0, 0, 0, 0.27) 33.28%, rgba(0, 0, 0, 0.893614) 62.26%, rgba(0, 0, 0, 0.9) 92.25%); }
         .hero-trusted-by { position: relative; bottom: auto; padding-top: 30px; padding-bottom: 20px; width: 100%; }
     }
 
@@ -481,19 +509,13 @@
     .impact-img {
         height: 200px;
         background-size: cover;
-        background-position: center;
+        background-position: top center;
         position: relative;
     }
 
-    /* Gradient overlay on image */
+    /* Keep case-study images clean without extra dark layer */
     .impact-img::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(to bottom, transparent, rgba(10, 9, 46, 0.8));
+        content: none;
     }
 
     .impact-body {
@@ -703,73 +725,9 @@
     }
 }
 
-.industrues_block .bi-gear-fill, 
-.industrues_block .bi-play-btn-fill, 
-.industrues_block .bi-car-front-fill, 
-.industrues_block .bi-heart-pulse, 
-.industrues_block .bi-box-seam-fill, 
-.industrues_block .bi-bank2 {
-    margin: 0px !important;
-}
-.industrues_block .bi-gear-fill::before {
-    content: "";
-    display: inline-block;
-    width: 60px;
-    height: 60px;
-    background-image: url(../images/resources/manufacturing.png);
-    background-size: cover !important;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-.industrues_block .bi-play-btn-fill::before {
-    content: "";
-    display: inline-block;
-    width: 60px;
-    height: 60px;
-    background-image: url(../images/resources/media.png);
-    background-size: cover !important;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-.industrues_block .bi-car-front-fill::before {
-    content: "";
-    display: inline-block;
-    width: 60px;
-    height: 60px;
-    background-image: url(../images/resources/automotive.png);
-    background-size: cover !important;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-.industrues_block .bi-heart-pulse::before {
-    content: "";
-    display: inline-block;
-    width: 60px;
-    height: 60px;
-    background-image: url(../images/resources/healthcare.png);
-    background-size: cover !important;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-.industrues_block .bi-box-seam-fill::before {
-    content: "";
-    display: inline-block;
-    width: 60px;
-    height: 60px;
-    background-image: url(../images/resources/suply.png);
-    background-size: cover !important;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-.industrues_block .bi-bank2::before {
-    content: "";
-    display: inline-block;
-    width: 60px;
-    height: 60px;
-    background-image: url(../images/resources/fintech.png);
-    background-size: cover !important;
-    background-repeat: no-repeat;
-    background-position: center;
+.industries-icon-img {
+    max-height: 60px;
+    width: auto;
 }
 
 /* AI search strip — dark with bg-gradient.svg */
@@ -820,11 +778,11 @@
 }
 .figma-ai-search-input-wrap .figma-search-field {
     background: transparent !important;
-    color: #e2e8f0 !important;
+    color: #1f2937 !important;
     font-size: 1rem !important;
 }
 .figma-ai-search-input-wrap .figma-search-field::placeholder {
-    color: #94a3b8 !important;
+    color: #64748b !important;
     font-weight: 400;
 }
 .figma-ai-search-input-wrap .figma-search-field:focus {
@@ -908,13 +866,120 @@ body:not(.page-index-v5) .figma-search-strip .figma-search-icon-mag {
     box-shadow: 0 12px 40px rgba(0,0,0,0.4);
 }
 .partner-box {
-    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.3); 
-    border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    height: 120px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.02);
+    backdrop-filter: blur(9.2px);
+    -webkit-backdrop-filter: blur(9.2px);
+    border-radius: 9.33px; display: flex; align-items: center; justify-content: center;
+    height: 113px;
     transition: all 0.3s;
-    padding: 0px 30px;
+    padding: 0 16px;
 }
 .partner-box:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); }
+.partner-logo-item {
+    max-height: 70px;
+}
+.trusted-logos-carousel .item {
+    min-height: 46px;
+}
+.trusted-logos-carousel .trusted-logo-item {
+    max-height: 40px;
+    width: auto !important;
+}
+body.page-index-v5 #clientLogosCarousel.owl-carousel .owl-stage {
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 991.98px) {
+    .trusted-scroll-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .trusted-logos-track {
+        width: max-content;
+        min-width: 100%;
+        padding-right: 12px;
+    }
+    .trusted-logos-track .trusted-logo-item {
+        max-height: 28px;
+        max-width: 96px;
+    }
+    .trusted-logos-carousel .trusted-logo-item {
+        max-height: 28px;
+    }
+    .partner-box {
+        height: 96px;
+        padding: 0 12px;
+    }
+    .partner-logo-item {
+        max-height: 62px;
+    }
+    body.page-index-v5 #unique-ip .ip-showcase-panel .content-card {
+        min-height: 320px !important;
+    }
+    body.page-index-v5 #unique-ip .ip-showcase-panel > div > .row > .col-lg-6:last-child > .card.content-card {
+        min-height: 180px !important;
+    }
+    body.page-index-v5 #unique-ip .ip-showcase-panel .card-img-overlay {
+        padding: 1.1rem !important;
+    }
+}
+
+/* ClairAI card logo exact Figma frame size */
+body.page-index-v5 .clair-logo img {
+    width: 111px !important;
+    height: 49.5px !important;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* Home custom video modal (Bootstrap-independent) */
+.home-video-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 9999;
+}
+.home-video-modal.is-open {
+    display: block;
+}
+.home-video-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+}
+.home-video-modal__dialog {
+    position: relative;
+    width: min(1100px, 92vw);
+    margin: 4vh auto 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    background: #0b0b0f;
+    overflow: hidden;
+}
+.home-video-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.home-video-modal__title {
+    color: #fff;
+    margin: 0;
+    font-size: 1rem;
+}
+.home-video-modal__close {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+.home-video-modal__body {
+    padding: 0;
+}
 
 /* Homepage — fluid section titles (replaces fixed 70px / 40px inline styles) */
 body.page-index-v5 .home-section-title {
@@ -981,13 +1046,25 @@ body.page-index-v5 .testimonial-avatar-wrap img {
     object-fit: cover;
 }
 
-body.page-index-v5 .testimonials-quotes-carousel .item {
+body.page-index-v5 .testimonials-quotes-carousel.owl-loaded .item {
     display: flex;
+    width: 100%;
 }
-body.page-index-v5 .testimonials-quotes-carousel .owl-stage-outer {
+body.page-index-v5 .testimonials-quotes-carousel.owl-loaded .owl-stage-outer {
     overflow: hidden;
+    padding-top: 10px;
     padding-bottom: 8px;
 }
+/* Prevent generic Owl flex rule from breaking quote slide widths */
+body.page-index-v5 .testimonials-quotes-carousel.owl-loaded .owl-item {
+    flex: 0 0 auto !important;
+}
+body.page-index-v5 .testimonials-quotes-carousel.owl-loaded .item .testimonial-quote-card {
+    width: 100%;
+}
+
+/* Fallback when Owl is unavailable/not initialized: show horizontal card track */
+/* (no owl fallback needed now; testimonials use css-track markup directly) */
 body.page-index-v5 .testimonials-quotes-carousel .owl-nav button.owl-prev,
 body.page-index-v5 .testimonials-quotes-carousel .owl-nav button.owl-next {
     width: 42px;
@@ -1040,7 +1117,6 @@ body.page-index-v5 .testimonials-quotes-carousel .owl-dot.active span {
     box-shadow: 0 0 12px rgba(59, 150, 255, 0.55);
 }
 
-/* Testimonials — CSS scroll-snap track (replaces Owl Carousel) */
 .testimonials-css-track {
     display: flex;
     gap: 1.25rem;
@@ -1048,8 +1124,8 @@ body.page-index-v5 .testimonials-quotes-carousel .owl-dot.active span {
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     scroll-padding-left: 0;
+    padding-top: 12px;
     padding-bottom: 1.25rem;
-    /* negative margin so cards reach container edge on mobile */
     margin-left: -0.5rem;
     margin-right: -0.5rem;
     padding-left: 0.5rem;
@@ -1069,25 +1145,30 @@ body.page-index-v5 .testimonials-quotes-carousel .owl-dot.active span {
 .testimonials-css-track::-webkit-scrollbar-thumb:hover {
     background: rgba(59, 150, 255, 0.75);
 }
+.testimonials-css-track {
+    cursor: grab;
+}
+.testimonials-css-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+}
 .testimonial-css-slide {
     flex: 0 0 min(360px, 88vw);
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
+    padding-top: 2px;
 }
 .testimonial-css-slide .testimonial-quote-card {
     display: flex;
     flex-direction: column;
+    width: 100%;
 }
 @media (min-width: 992px) {
-    .testimonial-css-slide {
-        flex-basis: 340px;
-    }
+    .testimonial-css-slide { flex-basis: 340px; }
 }
 @media (min-width: 1200px) {
-    .testimonial-css-slide {
-        flex-basis: 360px;
-    }
+    .testimonial-css-slide { flex-basis: 360px; }
 }
 
 /* ── Page-gradient transparency overrides ────────────────────────────── */
@@ -1128,10 +1209,87 @@ body.page-index-v5 .py-5.text-white .rounded-4 {
 
 /* IP panel inner wrapper — exact Figma gradient, border, and glow */
 body.page-index-v5 .ip-showcase-panel > div {
-    background: linear-gradient(155deg, rgba(88, 28, 135, 0.22) 0%, rgba(15, 23, 42, 0.75) 45%, #0a0a10 100%) !important;
-    border: 1px solid rgba(139, 92, 246, 0.28) !important;
-    box-shadow: 0 0 80px rgba(88, 28, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
-    border-radius: 1.5rem !important;
+    background: linear-gradient(150deg, rgba(43, 20, 87, 0.42) 0%, rgba(16, 24, 42, 0.78) 48%, rgba(8, 8, 14, 0.95) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 0 65px rgba(69, 26, 141, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    border-radius: 40px !important;
+}
+
+/* Figma layout split: ~16% nav + ~84% showcase */
+@media (min-width: 992px) {
+    body.page-index-v5 .ip-showcase-layout {
+        --ip-gap: 22px;
+        display: flex;
+        align-items: flex-start;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    body.page-index-v5 .ip-showcase-layout > [class*="col-"] {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    body.page-index-v5 .ip-showcase-nav-col {
+        flex: 0 0 calc(16.04% - var(--ip-gap));
+        max-width: calc(16.04% - var(--ip-gap));
+        margin-right: var(--ip-gap);
+    }
+    body.page-index-v5 .ip-showcase-panel-col {
+        flex: 0 0 83.96%;
+        max-width: 83.96%;
+        padding-left: 24px !important;
+    }
+}
+
+/* Unique IP section: micro Figma parity pass */
+body.page-index-v5 #unique-ip .ip-showcase-panels-container,
+body.page-index-v5 #unique-ip .ip-showcase-panel,
+body.page-index-v5 #unique-ip .ip-showcase-panel > div {
+    border-radius: 40px !important;
+}
+
+/* panel frame padding around inner cards */
+body.page-index-v5 #unique-ip .ip-showcase-panel > div {
+    padding: 18px !important;
+}
+@media (min-width: 992px) {
+    body.page-index-v5 #unique-ip .ip-showcase-panel > div {
+        padding: 20px !important;
+    }
+}
+
+/* big feature card radius (left) */
+body.page-index-v5 #unique-ip .ip-showcase-panel > div > .row > .col-lg-6:first-child .card.content-card {
+    border-radius: 35px !important;
+}
+
+/* right-top media card radius */
+body.page-index-v5 #unique-ip .ip-showcase-panel > div > .row > .col-lg-6:last-child > .card.content-card {
+    border-radius: 18px !important;
+}
+
+/* right-bottom article cards radius */
+body.page-index-v5 #unique-ip .ip-showcase-panel > div > .row > .col-lg-6:last-child .row .card.content-card {
+    border-radius: 32px !important;
+}
+
+/* Desktop nav text parity */
+@media (min-width: 768px) {
+    body.page-index-v5 #ip-showcase-nav-desktop .ip-nav-btn {
+        font-size: 20px;
+        line-height: 15px;
+        color: #797d86 !important;
+        font-weight: 400;
+        padding: 10px 0;
+        letter-spacing: -0.018em;
+    }
+    body.page-index-v5 #ip-showcase-nav-desktop .ip-nav-btn.active {
+        color: #ffffff !important;
+        font-weight: 800;
+    }
+    body.page-index-v5 #ip-showcase-nav-desktop .ip-nav-btn .ip-nav-arrow {
+        font-size: 22px;
+        margin-left: 8px;
+    }
 }
 
 /* Image & video cards (overflow-hidden) — no blur, dark fallback only */
@@ -1164,23 +1322,10 @@ body.page-index-v5 .sections-glass-wrap {
     overflow: clip !important;
 }
 
+
 /* Footer link hover */
 .footer-link-item:hover {
     color: #fff !important;
-}
-
-/* Contact form inputs — consistent dark pill style */
-[data-site-footer] .form-control {
-    color: #e2e8f0 !important;
-}
-[data-site-footer] .form-control::placeholder {
-    color: rgba(148, 163, 184, 0.6) !important;
-}
-[data-site-footer] .form-control:focus {
-    box-shadow: 0 0 0 3px rgba(59, 150, 255, 0.15) !important;
-    border-color: rgba(59, 150, 255, 0.4) !important;
-    background: rgba(255, 255, 255, 0.07) !important;
-    outline: none;
 }
 
 /* Industries left column — sticky while right column scrolls */

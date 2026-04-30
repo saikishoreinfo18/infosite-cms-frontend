@@ -160,7 +160,7 @@ body.page-servicedel-v5 .html-embed-fullbleed {
 }
 
 .sd-cap-header {
-    text-align: center;
+    text-align: left;
     margin-bottom: 3.5rem;
 }
 
@@ -174,8 +174,8 @@ body.page-servicedel-v5 .html-embed-fullbleed {
 /* Track (always visible, faint) */
 .sd-tl-line-track {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 28px;
+    transform: none;
     top: 0;
     bottom: 0;
     width: 2px;
@@ -205,7 +205,7 @@ body.page-servicedel-v5 .html-embed-fullbleed {
 /* Each row: 3-column grid — content | dot | content */
 .sd-tl-item {
     display: grid;
-    grid-template-columns: 1fr 72px 1fr;
+    grid-template-columns: 56px 1fr;
     align-items: center;
     margin-bottom: 2.5rem;
     position: relative;
@@ -220,7 +220,7 @@ body.page-servicedel-v5 .html-embed-fullbleed {
 .sd-tl-axis {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     position: relative;
     z-index: 2;
 }
@@ -286,6 +286,7 @@ body.page-servicedel-v5 .html-embed-fullbleed {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    margin-left: 1rem;
 }
 
 .sd-tl-item--visible .sd-tl-card {
@@ -306,24 +307,122 @@ body.page-servicedel-v5 .html-embed-fullbleed {
     box-shadow: 0 12px 42px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(59, 150, 255, 0.12);
 }
 
-/* Left card — inner accent on right edge */
-.sd-tl-card--left {
-    margin-right: 1.5rem;
-    border-right: 2px solid rgba(59, 150, 255, 0.1);
-}
-
-.sd-tl-card--left.active {
-    border-right-color: rgba(59, 150, 255, 0.5);
-}
-
-/* Right card — inner accent on left edge */
-.sd-tl-card--right {
-    margin-left: 1.5rem;
+/* Unified card accent edge facing timeline */
+.sd-tl-card--left,
+.sd-tl-card--right,
+.sd-tl-card {
     border-left: 2px solid rgba(59, 150, 255, 0.1);
 }
 
-.sd-tl-card--right.active {
+.sd-tl-card--left.active,
+.sd-tl-card--right.active,
+.sd-tl-card.active {
     border-left-color: rgba(59, 150, 255, 0.5);
+}
+
+.sd-tl-card-layout {
+    min-height: 100%;
+}
+
+.sd-tl-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.sd-tl-side {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.sd-quick-links-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.sd-quick-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.38rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(59, 150, 255, 0.28);
+    color: rgba(191, 219, 254, 0.95);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.sd-quick-link:hover {
+    border-color: rgba(59, 150, 255, 0.6);
+    color: #ffffff;
+    background: rgba(59, 150, 255, 0.12);
+}
+
+.sd-outcome-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.sd-outcomes-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.sd-outcomes-copy {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.sd-outcome-stat {
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.7rem 0.65rem;
+}
+
+.sd-outcome-num {
+    display: block;
+    font-size: 1.08rem;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #7dc2ff;
+    letter-spacing: -0.01em;
+}
+
+.sd-outcome-label {
+    display: block;
+    margin-top: 0.24rem;
+    font-size: 0.66rem;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.sd-case-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #7dc2ff;
+    text-decoration: none;
+}
+
+.sd-case-link:hover {
+    color: #cde8ff;
 }
 
 /* All cards always visible — override any display:none from old JS */
@@ -349,6 +448,14 @@ body.page-servicedel-v5 .sd-tl-card.impl-pane {
     .sd-tl-card--left.active { border-left-color: rgba(59, 150, 255, 0.45); }
     .sd-tl-empty { display: none; }
     .sd-tl-card--right { margin-left: 1rem; }
+    .sd-tl-side {
+        border-left: none;
+        padding-left: 0.75rem;
+        margin-top: 0.6rem;
+    }
+    .sd-outcome-stats {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Pane content styles (reused) */

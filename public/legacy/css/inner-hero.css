@@ -53,15 +53,12 @@
 }
 
 .inner-hero-grid-overlay {
+    display: none;
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background-image:
-        linear-gradient(rgba(59, 150, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59, 150, 255, 0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(circle at center, black, transparent 90%);
+    background: linear-gradient(270.02deg, rgba(0, 0, 0, 0.27) 33.28%, rgba(0, 0, 0, 0.893614) 62.26%, rgba(0, 0, 0, 0.9) 92.25%);
 }
 
 .inner-hero-ambient {

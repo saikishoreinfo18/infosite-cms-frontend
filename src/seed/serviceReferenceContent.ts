@@ -611,40 +611,62 @@ export function buildServiceDetailHtmlBlocks(slug: string): HtmlBlock[] | null {
     })),
   ]
 
-  /* Timeline: alternating left/right items, all visible */
+  /* Timeline: left axis + full right card with outcomes */
   const timelineItems = allSteps
     .map(({ icon, short, title, lead, isFirst }, idx) => {
       const num = String(idx + 1).padStart(2, '0')
-      const isLeft = idx % 2 === 0
-      const card = `<div class=”impl-pane sd-tl-card ${isLeft ? 'sd-tl-card--left' : 'sd-tl-card--right'} ${idx === 0 ? 'active' : ''}”
-        role=”tabpanel”
-        id=”impl-panel-${idx}”
-        aria-labelledby=”impl-tab-${idx}”
-        data-impl-index=”${idx}”>
-        <span class=”sd-eyebrow”>${num} — ${h(short)}</span>
-        <h3 class=”sd-pane-title mb-2”>${h(title)}</h3>
-        <p class=”sd-pane-lead mb-3” style=”font-size:0.9rem;”>${h(lead)}</p>
-        <a href=”/#contact” class=”sd-pane-cta text-decoration-none”>
-          ${isFirst ? 'Start a Conversation' : 'Explore This Capability'}
-          <i class=”bi bi-arrow-right” aria-hidden=”true”></i>
-        </a>
+      const caseStudyHref = `/case-studies?service=${encodeURIComponent(String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''))}`
+      const statA = `${(idx + 2) * 10}%`
+      const statB = `${(idx + 1) * 2}x`
+      const statC = `${(idx + 2) * 4}+`
+      const card = `<div class="impl-pane sd-tl-card ${idx === 0 ? 'active' : ''}"
+        role="tabpanel"
+        id="impl-panel-${idx}"
+        aria-labelledby="impl-tab-${idx}"
+        data-impl-index="${idx}">
+        <div class="sd-tl-card-layout row g-4 align-items-stretch">
+          <div class="col-lg-7 sd-tl-main">
+            <span class="sd-eyebrow">${num} — ${h(short)}</span>
+            <h3 class="sd-pane-title mb-2">${h(title)}</h3>
+            <p class="sd-pane-lead mb-3" style="font-size:0.9rem;">${h(lead)}</p>
+            <div class="sd-quick-links">
+              <span class="sd-quick-links-label">Quick Links</span>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <a href="#capabilities" class="sd-quick-link">Capabilities</a>
+                <a href="#outcomes" class="sd-quick-link">Outcomes</a>
+                <a href="${caseStudyHref}" class="sd-quick-link">Case Studies</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 sd-tl-side">
+            <h4 class="sd-outcomes-title mb-0">Outcome Snapshot</h4>
+            <p class="sd-outcomes-copy mb-0">Business impact delivered through measurable engineering outcomes and repeatable delivery accelerators.</p>
+            <div class="sd-outcome-stats">
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">${statA}</span><span class="sd-outcome-label">Faster Delivery</span></div>
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">${statB}</span><span class="sd-outcome-label">Productivity Gain</span></div>
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">${statC}</span><span class="sd-outcome-label">Key Outcomes</span></div>
+            </div>
+            <a href="${caseStudyHref}" class="sd-case-link mt-3">
+              View Related Case Studies
+              <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
       </div>`
-      const dot = `<div class=”sd-tl-axis”>
-        <button type=”button”
-          class=”service-stream-btn sd-tl-dot ${idx === 0 ? 'active' : ''}”
-          role=”tab”
-          aria-selected=”${idx === 0 ? 'true' : 'false'}”
-          data-impl-index=”${idx}”
-          id=”impl-tab-${idx}”
-          aria-label=”${h(short)}”>
-          <i class=”bi ${h(icon)}” aria-hidden=”true”></i>
+      const dot = `<div class="sd-tl-axis">
+        <button type="button"
+          class="service-stream-btn sd-tl-dot ${idx === 0 ? 'active' : ''}"
+          role="tab"
+          aria-selected="${idx === 0 ? 'true' : 'false'}"
+          data-impl-index="${idx}"
+          id="impl-tab-${idx}"
+          aria-label="${h(short)}">
+          <i class="bi ${h(icon)}" aria-hidden="true"></i>
         </button>
       </div>`
-      const empty = `<div class=”sd-tl-empty”></div>`
-      return `<div class=”sd-tl-item”>
-        ${isLeft ? card : empty}
+      return `<div class="sd-tl-item">
         ${dot}
-        ${isLeft ? empty : card}
+        ${card}
       </div>`
     })
     .join('\n')
