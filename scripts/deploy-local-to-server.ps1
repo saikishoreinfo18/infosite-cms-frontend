@@ -17,13 +17,13 @@ $ErrorActionPreference = "Stop"
 function Invoke-CheckedCommand {
   param(
     [string]$Exe,
-    [string[]]$Args
+    [string[]]$CmdArgs
   )
 
-  Write-Host ">>> $Exe $($Args -join ' ')"
-  & $Exe @Args
+  Write-Host ">>> $Exe $($CmdArgs -join ' ')"
+  & $Exe @CmdArgs
   if ($LASTEXITCODE -ne 0) {
-    throw "Command failed: $Exe $($Args -join ' ')"
+    throw "Command failed: $Exe $($CmdArgs -join ' ')"
   }
 }
 
@@ -57,9 +57,9 @@ $tarArgs = @(
   "."
 )
 
-Invoke-CheckedCommand -Exe "tar" -Args $tarArgs
+Invoke-CheckedCommand -Exe "tar" -CmdArgs $tarArgs
 
-Invoke-CheckedCommand -Exe "scp" -Args @(
+Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
   "-P", "$RemotePort",
   $ArchivePath,
   "$RemoteUser@$RemoteHost`:$RemoteArchivePath"
@@ -73,7 +73,7 @@ $remoteScript = @"
 set -euo pipefail
 mkdir -p '$RemotePath'
 tar -xzf '$RemoteArchivePath' -C '$RemotePath'
-chown -R $RemoteAppUser:$RemoteAppUser '$RemotePath'
+chown -R ${RemoteAppUser}:${RemoteAppUser} '$RemotePath'
 $InstallStep
 $BuildStep
 $RestartStep
@@ -81,7 +81,7 @@ rm -f '$RemoteArchivePath'
 curl -I --max-time 20 http://127.0.0.1/admin/login | sed -n '1,6p'
 "@
 
-Invoke-CheckedCommand -Exe "ssh" -Args @(
+Invoke-CheckedCommand -Exe "ssh" -CmdArgs @(
   "-p", "$RemotePort",
   "$RemoteUser@$RemoteHost",
   $remoteScript

@@ -19,13 +19,13 @@ $ErrorActionPreference = "Stop"
 function Invoke-CheckedCommand {
   param(
     [string]$Exe,
-    [string[]]$Args
+    [string[]]$CmdArgs
   )
 
-  Write-Host ">>> $Exe $($Args -join ' ')"
-  & $Exe @Args
+  Write-Host ">>> $Exe $($CmdArgs -join ' ')"
+  & $Exe @CmdArgs
   if ($LASTEXITCODE -ne 0) {
-    throw "Command failed: $Exe $($Args -join ' ')"
+    throw "Command failed: $Exe $($CmdArgs -join ' ')"
   }
 }
 
@@ -53,20 +53,20 @@ fi
 systemctl start pm2-infoservices
 "@
 
-  Invoke-CheckedCommand -Exe "ssh" -Args @(
+  Invoke-CheckedCommand -Exe "ssh" -CmdArgs @(
     "-p", "$RemotePort",
     "$RemoteUser@$RemoteHost",
     $remotePullScript
   )
 
-  Invoke-CheckedCommand -Exe "scp" -Args @(
+  Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
     "-P", "$RemotePort",
     "$RemoteUser@$RemoteHost`:$RemoteDbExport",
     $LocalDbPath
   )
 
   if ($IncludeMedia) {
-    Invoke-CheckedCommand -Exe "scp" -Args @(
+    Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
       "-P", "$RemotePort",
       "$RemoteUser@$RemoteHost`:$RemoteMediaTar",
       $LocalTempMediaTar
@@ -76,14 +76,14 @@ systemctl start pm2-infoservices
       Remove-Item -Recurse -Force (Join-Path $ResolvedLocalPath "media")
     }
 
-    Invoke-CheckedCommand -Exe "tar" -Args @(
+    Invoke-CheckedCommand -Exe "tar" -CmdArgs @(
       "-xzf", $LocalTempMediaTar,
       "-C", $ResolvedLocalPath
     )
     Remove-Item -Force $LocalTempMediaTar
   }
 
-  Invoke-CheckedCommand -Exe "ssh" -Args @(
+  Invoke-CheckedCommand -Exe "ssh" -CmdArgs @(
     "-p", "$RemotePort",
     "$RemoteUser@$RemoteHost",
     "rm -f '$RemoteDbExport' '$RemoteMediaTar'"
@@ -98,7 +98,7 @@ if (-not (Test-Path $LocalDbPath)) {
   throw "Local SQLite file not found: $LocalDbPath"
 }
 
-Invoke-CheckedCommand -Exe "scp" -Args @(
+Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
   "-P", "$RemotePort",
   $LocalDbPath,
   "$RemoteUser@$RemoteHost`:$RemoteDbImport"
@@ -114,13 +114,13 @@ if ($IncludeMedia) {
     Remove-Item -Force $LocalTempMediaTar
   }
 
-  Invoke-CheckedCommand -Exe "tar" -Args @(
+  Invoke-CheckedCommand -Exe "tar" -CmdArgs @(
     "-czf", $LocalTempMediaTar,
     "-C", $ResolvedLocalPath,
     "media"
   )
 
-  Invoke-CheckedCommand -Exe "scp" -Args @(
+  Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
     "-P", "$RemotePort",
     $LocalTempMediaTar,
     "$RemoteUser@$RemoteHost`:$RemoteMediaTar"
@@ -141,14 +141,14 @@ set -euo pipefail
 systemctl stop pm2-infoservices
 cp '$RemoteDbImport' '$RemotePath/payload.db'
 $mediaExtract
-chown -R $RemoteAppUser:$RemoteAppUser '$RemotePath'
+chown -R ${RemoteAppUser}:${RemoteAppUser} '$RemotePath'
 rm -f '$RemoteDbImport' '$RemoteMediaTar'
 systemctl start pm2-infoservices
 systemctl is-active pm2-infoservices
 curl -I --max-time 20 http://127.0.0.1/admin/login | sed -n '1,6p'
 "@
 
-Invoke-CheckedCommand -Exe "ssh" -Args @(
+Invoke-CheckedCommand -Exe "ssh" -CmdArgs @(
   "-p", "$RemotePort",
   "$RemoteUser@$RemoteHost",
   $remotePushScript

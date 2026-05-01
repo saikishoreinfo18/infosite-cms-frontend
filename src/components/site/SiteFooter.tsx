@@ -71,28 +71,33 @@ function SocialLinks({
   links: { label?: string | null; href?: string | null; icon?: string | null }[]
 }) {
   if (!links.length) return null
+  const getSocialIconSrc = (label?: string | null) => {
+    const key = (label || '').trim().toLowerCase()
+    if (key === 'linkedin') return '/figma-images/social-media-icons/linkedin.png'
+    if (key === 'x' || key === 'twitter') return '/figma-images/social-media-icons/twitter.png'
+    if (key === 'facebook') return '/figma-images/social-media-icons/facebook.png'
+    return ''
+  }
   return (
-    <div className="d-flex gap-3 mt-3">
+    <div className="footer-social-list d-flex gap-3 mt-3">
       {links.map((s, i) => {
         const iconClass =
           s.icon ||
           (s.label ? SOCIAL_ICON_MAP[s.label.toLowerCase()] : undefined) ||
           'bi bi-link-45deg'
+        const imgSrc = getSocialIconSrc(s.label)
         return (
           <Link
             key={`${s.href}-${i}`}
             href={s.href || '#'}
-            className="social-icon-box d-flex align-items-center justify-content-center text-white rounded-circle"
+            className="social-icon-box footer-social-link d-flex align-items-center justify-content-center text-white"
             aria-label={s.label || 'Social link'}
-            style={{
-              width: 38,
-              height: 38,
-              background: 'rgba(255,255,255,0.08)',
-              border: '1px solid rgba(255,255,255,0.12)',
-              fontSize: '1rem',
-            }}
           >
-            <i className={iconClass} />
+            {imgSrc ? (
+              <img src={imgSrc} alt={s.label || 'Social'} className="footer-social-icon-img" />
+            ) : (
+              <i className={iconClass} />
+            )}
           </Link>
         )
       })}
@@ -133,24 +138,25 @@ export function SiteFooter({
   const brandText =
     brand?.description ||
     'A Women-Owned Minority Business Enterprise enabling clients\' transition to a Digital Enterprise by leveraging Cloud, Analytics, Digital, Infrastructure & Security paradigms'
+  const footerLogoSrc = '/figma-images/footer-logo.gif'
 
   return (
     <>
       {/* ── GET IN TOUCH ───────────────────────────────────────────────── */}
       <section
-        className="py-5 position-relative home-v2-section--grid home-v2-dark-band"
+        className="py-5 position-relative home-v2-section--grid home-v2-dark-band get-touch-section"
         data-site-footer
         id="contact"
       >
         <div className="container py-4 py-md-5 position-relative z-2">
           <div className="row g-5 align-items-start">
             {/* Left — heading + global hubs */}
-            <div className="col-lg-5 text-start">
-              <span className="sd-eyebrow mb-3">
+            <div className="col-lg-5 text-start get-touch-left">
+              <span className="badge rounded-pill v5-badge-outline get-touch-badge mb-3">
                 {contactSection?.eyebrow || 'GET IN TOUCH'}
               </span>
 
-              <h2 className="display-3 fw-bold text-white mb-4 lh-sm">
+              <h2 className="display-3 fw-bold text-white mb-4 lh-sm get-touch-title">
                 {contactSection?.title || 'Start a Conversation'}{' '}
                 <span className="d-block">
                   that Drive{' '}
@@ -160,23 +166,20 @@ export function SiteFooter({
                 </span>
               </h2>
 
-              <p className="text-white-50 mb-5 pe-lg-4" style={{ fontSize: '1rem', lineHeight: 1.65 }}>
+              <p className="text-white-50 mb-5 pe-lg-4 get-touch-copy">
                 {contactSection?.description ||
                   'Ready to accelerate your digital transformation? Our experts are here to help you navigate the future'}
               </p>
 
               {/* Global Hubs grid */}
-              <p
-                className="text-white fw-bold mb-3"
-                style={{ fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}
-              >
+              <p className="text-white fw-bold mb-3 get-touch-hubs-title">
                 Global Hubs
               </p>
               <div className="row g-2 g-md-3">
                 {hubs.map((city) => (
                   <div key={city} className="col-6 d-flex align-items-center gap-2">
                     <i className="bi bi-geo-alt-fill flex-shrink-0" style={{ color: '#3B96FF', fontSize: '0.8rem' }} />
-                    <span className="text-white-50 small">{city}</span>
+                    <span className="text-white-50 small get-touch-hub">{city}</span>
                   </div>
                 ))}
               </div>
@@ -186,21 +189,21 @@ export function SiteFooter({
             {(contactSection?.form?.enabled ?? true) ? (
               <div className="col-lg-7">
                 <div
-                  className="p-4 p-md-5 rounded-4"
+                  className="p-4 rounded-4 get-touch-form-panel"
                   style={{
-                    background: 'rgba(10, 12, 28, 0.65)',
+                    background: 'rgba(255, 255, 255, 0.05)',
                     border: '1px solid rgba(255,255,255,0.10)',
                     backdropFilter: 'blur(16px)',
                     WebkitBackdropFilter: 'blur(16px)',
                   }}
                 >
                   <form>
-                    <div className="row g-4 text-start">
+                    <div className="row text-start get-touch-form-grid">
                       <div className="col-md-6">
-                        <label className="form-label text-white fw-semibold small mb-2">First Name</label>
+                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">First Name</label>
                         <input
                           type="text"
-                          className="form-control text-white py-3 rounded-3"
+                          className="form-control text-white py-3 rounded-3 get-touch-input"
                           placeholder="John"
                           suppressHydrationWarning
                           style={{
@@ -211,10 +214,10 @@ export function SiteFooter({
                         />
                       </div>
                       <div className="col-md-6">
-                        <label className="form-label text-white fw-semibold small mb-2">Last Name</label>
+                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">Last Name</label>
                         <input
                           type="text"
-                          className="form-control text-white py-3 rounded-3"
+                          className="form-control text-white py-3 rounded-3 get-touch-input"
                           placeholder="Doe"
                           suppressHydrationWarning
                           style={{
@@ -225,10 +228,10 @@ export function SiteFooter({
                         />
                       </div>
                       <div className="col-12">
-                        <label className="form-label text-white fw-semibold small mb-2">Work Email</label>
+                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">Work Email</label>
                         <input
                           type="email"
-                          className="form-control text-white py-3 rounded-3"
+                          className="form-control text-white py-3 rounded-3 get-touch-input"
                           placeholder="john@company.com"
                           suppressHydrationWarning
                           style={{
@@ -239,10 +242,10 @@ export function SiteFooter({
                         />
                       </div>
                       <div className="col-md-6">
-                        <label className="form-label text-white fw-semibold small mb-2">Company</label>
+                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">Company</label>
                         <input
                           type="text"
-                          className="form-control text-white py-3 rounded-3"
+                          className="form-control text-white py-3 rounded-3 get-touch-input"
                           placeholder="Company Name"
                           suppressHydrationWarning
                           style={{
@@ -253,10 +256,10 @@ export function SiteFooter({
                         />
                       </div>
                       <div className="col-md-6">
-                        <label className="form-label text-white fw-semibold small mb-2">Job Title</label>
+                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">Job Title</label>
                         <input
                           type="text"
-                          className="form-control text-white py-3 rounded-3"
+                          className="form-control text-white py-3 rounded-3 get-touch-input"
                           placeholder="Manager"
                           suppressHydrationWarning
                           style={{
@@ -267,9 +270,9 @@ export function SiteFooter({
                         />
                       </div>
                       <div className="col-12">
-                        <label className="form-label text-white fw-semibold small mb-2">How can we help?</label>
+                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">How can we help?</label>
                         <textarea
-                          className="form-control text-white py-3 rounded-3"
+                          className="form-control text-white py-3 rounded-3 get-touch-input"
                           rows={4}
                           placeholder="Tell us about your project..."
                           suppressHydrationWarning
@@ -281,10 +284,10 @@ export function SiteFooter({
                           }}
                         />
                       </div>
-                      <div className="col-12 mt-2">
+                      <div className="col-12">
                         <button
                           type="submit"
-                          className="v5-btn-outline text-decoration-none w-100 contact-send-button"
+                          className="v5-btn-outline text-decoration-none w-100 contact-send-button get-touch-submit"
                           suppressHydrationWarning
                           style={{ justifyContent: 'center' }}
                         >
@@ -314,22 +317,23 @@ export function SiteFooter({
             {/* Brand + GLOBAL LOCATIONS */}
             <div className="col-lg-4 col-md-12">
               <div className="mb-4">
-                {logoUrl ? (
-                  <img src={logoUrl} alt={logoAlt || siteName} className="img-fluid footer-logo-img" style={{ maxHeight: 44 }} />
+                {footerLogoSrc || logoUrl ? (
+                  <img
+                    src={footerLogoSrc || logoUrl}
+                    alt={logoAlt || siteName}
+                    className="img-fluid footer-logo-img"
+                  />
                 ) : (
                   <span className="text-white fw-semibold fs-5">{siteName}</span>
                 )}
               </div>
-              <p className="text-white-50 mb-4 lh-lg" style={{ maxWidth: 340, fontSize: '0.9rem' }}>
+              <p className="text-white-50 mb-4 lh-lg footer-brand-copy">
                 {brandText}
               </p>
-              <p
-                className="text-white fw-bold mb-2"
-                style={{ fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}
-              >
+              <p className="text-white fw-bold mb-2 footer-locations-title">
                 Global Locations
               </p>
-              <p className="text-white-50 mb-0" style={{ fontSize: '0.88rem', lineHeight: 1.7 }}>
+              <p className="text-white-50 mb-0 footer-locations-copy">
                 {locations}
               </p>
             </div>
@@ -343,21 +347,27 @@ export function SiteFooter({
                       className={isLast ? 'col-lg-3 col-md-4' : 'col-lg-2 col-md-4 col-6'}
                       key={`${col.title}-${idx}`}
                     >
-                      <h5 className="text-white fw-bold mb-4 h6" style={{ letterSpacing: '0.02em' }}>
+                      <h5 className="text-white fw-bold mb-4 footer-col-title">
                         {col.title}
                       </h5>
-                      <ul className="list-unstyled footer-links mb-0">
-                        {(col.links || []).map((l, i) => (
-                          <li key={`${l.href}-${i}`} className="mb-3">
-                            <Link
-                              href={l.href || '#'}
-                              className="text-white-50 text-decoration-none footer-link-item"
-                            >
-                              {l.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
+                      {String(col.title || '').trim().toLowerCase() === 'contact' ? (
+                        <p className="mb-0 footer-contact-address">
+                          Detroit (HQ) 123 Innovation Dr, Detroit, MI
+                        </p>
+                      ) : (
+                        <ul className="list-unstyled footer-links mb-0">
+                          {(col.links || []).map((l, i) => (
+                            <li key={`${l.href}-${i}`} className="mb-3">
+                              <Link
+                                href={l.href || '#'}
+                                className="text-white-50 text-decoration-none footer-link-item"
+                              >
+                                {l.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       {/* Social icons appear after the last column (Contact) */}
                       {isLast && socialLinks && socialLinks.length > 0 ? (
                         <SocialLinks links={socialLinks} />
@@ -375,12 +385,12 @@ export function SiteFooter({
 
           {/* Legal bar */}
           <div
-            className="mt-5 pt-4"
+            className="mt-5 pt-4 footer-legal-row"
             style={{ borderTop: `1px solid ${a.borderTop}` }}
           >
             <div className="row align-items-center">
               <div className="col-md-6 text-center text-md-start">
-                <p className="small text-white-50 mb-0">
+                <p className="small text-white-50 mb-0 footer-legal-copy">
                   {copyright || `© ${year} ${siteName}. All rights reserved`}
                 </p>
               </div>
@@ -389,7 +399,7 @@ export function SiteFooter({
                   <Link
                     key={`${l.href}-${i}`}
                     href={l.href || '#'}
-                    className={`small text-white-50 text-decoration-none${i < legal.length - 1 ? ' me-4' : ''}`}
+                    className={`small text-white-50 text-decoration-none footer-legal-link${i < legal.length - 1 ? ' me-4' : ''}`}
                   >
                     {l.label}
                   </Link>

@@ -3251,6 +3251,120 @@ body {
     color: var(--brand-blue) !important;
 }
 
+/* Shared GET IN TOUCH section (site footer top block) */
+[data-site-footer].get-touch-section .get-touch-badge {
+    min-height: 30px;
+    padding: 6px 16px !important;
+    border-radius: 999px;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+}
+[data-site-footer].get-touch-section .get-touch-title {
+    font-size: clamp(1.85rem, 3.8vw, 4.375rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.6rem !important;
+}
+[data-site-footer].get-touch-section .get-touch-copy {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: clamp(1rem, 0.2vw + 0.98rem, 1.08rem);
+    line-height: 1.45 !important;
+    max-width: 520px;
+    margin-bottom: 2rem !important;
+}
+[data-site-footer].get-touch-section .get-touch-hubs-title {
+    font-size: 0.88rem !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase;
+}
+[data-site-footer].get-touch-section .get-touch-hub {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 1.03rem !important;
+}
+[data-site-footer].get-touch-section .get-touch-form-panel {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    padding: 2.1rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+/* Inner pages: increase contrast for GET IN TOUCH form block */
+body:not(.page-index-v5) [data-site-footer].get-touch-section .get-touch-form-panel {
+    background: rgba(11, 16, 38, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+body:not(.page-index-v5) [data-site-footer].get-touch-section .get-touch-input {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+}
+[data-site-footer].get-touch-section .get-touch-form-grid {
+    row-gap: 1.35rem;
+}
+[data-site-footer].get-touch-section .get-touch-form-grid > [class*='col-'] {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+}
+[data-site-footer].get-touch-section .get-touch-form-grid {
+    margin-left: -0.6rem;
+    margin-right: -0.6rem;
+}
+[data-site-footer].get-touch-section .get-touch-label {
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #ffffff !important;
+}
+[data-site-footer].get-touch-section .get-touch-input {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    min-height: 50px;
+}
+[data-site-footer].get-touch-section textarea.get-touch-input {
+    min-height: 120px;
+}
+[data-site-footer].get-touch-section .get-touch-input::placeholder {
+    color: rgba(255, 255, 255, 0.45) !important;
+}
+[data-site-footer].get-touch-section .get-touch-input:focus {
+    box-shadow: none !important;
+    border-color: rgba(59, 150, 255, 0.45) !important;
+}
+[data-site-footer].get-touch-section .get-touch-submit {
+    width: 44% !important;
+    min-width: 220px;
+    justify-content: center;
+}
+@media (max-width: 991.98px) {
+    [data-site-footer].get-touch-section .get-touch-title {
+        font-size: clamp(1.95rem, 5.5vw, 3rem) !important;
+        line-height: 1.12 !important;
+    }
+    [data-site-footer].get-touch-section .get-touch-form-panel {
+        padding: 1.25rem !important;
+    }
+    [data-site-footer].get-touch-section .get-touch-form-grid {
+        row-gap: 1rem;
+    }
+    [data-site-footer].get-touch-section .get-touch-submit {
+        width: 100% !important;
+        min-width: 0;
+    }
+}
+@media (max-width: 575.98px) {
+    [data-site-footer].get-touch-section .get-touch-title {
+        font-size: clamp(1.7rem, 8.2vw, 2.35rem) !important;
+        line-height: 1.14 !important;
+    }
+}
+
 .mega-menu-content .fs-2 {
     font-size: 2rem !important;
     transition: all 0.3s ease;

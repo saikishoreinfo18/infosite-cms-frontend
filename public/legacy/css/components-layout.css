@@ -810,39 +810,45 @@ body:not(.insights-page) .card .card-body {
 }
 
 .footer-links a {
-    color: rgba(255, 255, 255, .5) !important;
+    color: rgba(255, 255, 255, 0.5) !important;
     text-decoration: none;
     transition: 0.3s;
-    font-size: 0.95rem;
+    font-size: 0.98rem;
+    line-height: 1.4;
 }
 .footer-links a:hover {
     color: #4E8FFF;
-    padding-left: 5px;
+    padding-left: 4px;
 }
 
 .letter-spacing-1 { letter-spacing: 1px; }
 .footer-brand img { filter: brightness(1); }
 .social-icon-box {
-    width: 36px;
-    height: 36px;
-    background: rgba(255,255,255,0.05);
+    width: 28px;
+    height: 28px;
+    background: transparent;
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
+    border-radius: 0;
     transition: 0.3s;
     text-decoration: none;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-size: 1.5rem;
+    opacity: 0.95;
 }
 .social-icon-box:hover {
-    background: #4E8FFF;
-    color: white;
-    transform: translateY(-3px);
+    background: transparent;
+    color: #8ccfff;
+    transform: translateY(-1px);
+    opacity: 1;
 }
 .border-white-10 { border-color: rgba(255,255,255,0.1) !important; }
 
-/* Footer shell (was inline on <footer>) */
-.footer.site-footer-main {
+/* Footer shell (global) */
+.site-footer-main {
     background:
         radial-gradient(circle at 8% 0%, rgba(59, 150, 255, 0.12), transparent 38%),
         linear-gradient(180deg, rgba(3, 6, 14, 0.98) 0%, rgba(2, 4, 10, 0.98) 100%) !important;
@@ -850,8 +856,36 @@ body:not(.insights-page) .card .card-body {
 }
 .footer-brand-wrap { margin: 0 !important; }
 .footer-logo-img {
-    max-height: 44px;
-    width: auto;
+    max-height: 66px;
+    width: 320px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+    margin-bottom: 0.15rem;
+}
+.footer-brand-copy {
+    max-width: 480px;
+    font-size: 0.98rem !important;
+    line-height: 1.5 !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+.footer-locations-title {
+    font-size: 1.02rem !important;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    margin-bottom: 0.8rem !important;
+}
+.footer-locations-copy {
+    font-size: 0.98rem !important;
+    line-height: 1.65 !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+.footer-contact-address {
+    font-size: 0.98rem !important;
+    line-height: 1.5 !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    max-width: 300px;
 }
 .footer-contact-card {
     background: rgba(255,255,255,0.03);
@@ -862,15 +896,16 @@ body:not(.insights-page) .card .card-body {
 .social-icon-box.social-float { float: left; }
 
 .site-footer-main h5 {
-    font-size: 0.92rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-size: 1.22rem;
+    text-transform: none;
+    letter-spacing: 0.01em;
     color: #f8fafc !important;
+    font-weight: 600 !important;
 }
 
 .site-footer-main .footer-link-item {
-    color: rgba(255, 255, 255, 0.72) !important;
-    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 0.98rem;
 }
 
 .site-footer-main .footer-link-item:hover {
@@ -879,7 +914,29 @@ body:not(.insights-page) .card .card-body {
 
 .site-footer-main .small.text-white-50,
 .site-footer-main .text-white-50 {
-    color: rgba(255, 255, 255, 0.62) !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+.footer-social-list {
+    gap: 0.95rem !important;
+}
+.footer-social-link i,
+.footer-social-icon-fallback {
+    font-size: 1.1rem;
+}
+.footer-social-icon-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: inline-block;
+}
+.footer-legal-row {
+    margin-top: 2.4rem !important;
+    padding-top: 1.45rem !important;
+}
+.footer-legal-copy,
+.footer-legal-link {
+    font-size: 1.08rem !important;
+    color: rgba(255, 255, 255, 0.5) !important;
 }
 
 @media (max-width: 767.98px) {
@@ -889,6 +946,22 @@ body:not(.insights-page) .card .card-body {
 
     [data-site-footer] .rounded-4 {
         padding: 1rem !important;
+    }
+    .footer-brand-copy {
+        font-size: 0.94rem !important;
+    }
+    .footer-locations-title {
+        font-size: 0.92rem !important;
+    }
+    .footer-locations-copy,
+    .site-footer-main .footer-link-item,
+    .footer-links a,
+    .footer-legal-copy,
+    .footer-legal-link {
+        font-size: 0.98rem !important;
+    }
+    .site-footer-main h5 {
+        font-size: 1.05rem;
     }
 }
 
