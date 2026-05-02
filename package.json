@@ -11,7 +11,7 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "tsc --noEmit",
     "payload": "payload",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
@@ -28,9 +28,9 @@
     "import:legacy:all": "pnpm import:legacy:casestudies && pnpm import:legacy:whitepapers && pnpm import:legacy:pages && pnpm import:legacy:capabilities && pnpm import:legacy:aws && pnpm import:legacy:locations && pnpm import:legacy:aaro && pnpm import:legacy:seo",
     "db:reset-sqlite": "node scripts/reset-sqlite-db.mjs",
     "extract:home": "node scripts/extract-home-from-index.mjs",
+    "audit:public-assets": "node scripts/public-asset-audit.mjs --db ./payload.db --out ./asset-audit-report.md",
     "motion:annotate-content": "tsx src/scripts/applyManualGsapAttributes.ts",
     "pages:ensure-marketing": "tsx src/scripts/ensureMarketingPagesAndLinks.ts",
-    "pages:ensure-home-v2": "tsx src/scripts/ensureHomeV2Page.ts",
     "pages:refresh-ip": "tsx src/scripts/refreshIpPages.ts"
   },
   "dependencies": {

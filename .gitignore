@@ -31,3 +31,6 @@ pnpm-debug.log*
 # local archives/build artifacts
 *.zip
 *.tsbuildinfo
+
+# Generated asset audit (regenerate with pnpm audit:public-assets)
+asset-audit-report.md
