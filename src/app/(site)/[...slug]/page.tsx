@@ -4,6 +4,7 @@ import Script from 'next/script'
 
 import { LiveCMSBlocks } from '@/components/LiveCMSBlocks'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
+import { applyCanonicalIpMarketingLayout } from '@/lib/canonicalIpMarketingLayout'
 import { applyFallbackMarketingLayout } from '@/lib/fallbackMarketingLayouts'
 import { withDynamicInnerSections } from '@/lib/dynamicInnerSections'
 import { getPayloadClient } from '@/lib/payload'
@@ -210,7 +211,6 @@ export default async function GenericPage({ params }: { params: Promise<{ slug: 
     'about-us',
     'careers',
     'ip-clair-ai',
-    'ip-accelerators',
   ])
   const serviceDetailLike =
     pathSlug.startsWith('capability/') ||
@@ -220,11 +220,17 @@ export default async function GenericPage({ params }: { params: Promise<{ slug: 
     pathSlug.startsWith('us/detroit/') ||
     pathSlug === 'us/detroit' ||
     pathSlug === 'in/chennai' ||
-    pathSlug === 'product/observability-accelerator'
+    pathSlug === 'product/observability-accelerator' ||
+    pathSlug === 'ip-clair-ai' ||
+    pathSlug === 'ip-accelerators'
 
+  const pageForRender = applyCanonicalIpMarketingLayout(
+    pathSlug,
+    found.page as unknown as Record<string, unknown>,
+  )
   const renderedPage = serviceDetailLike
-    ? await withDynamicInnerSections(found.page as unknown as Record<string, unknown>, await getPayloadClient())
-    : found.page
+    ? await withDynamicInnerSections(pageForRender, await getPayloadClient())
+    : pageForRender
   const hydratedPage = applyFallbackMarketingLayout(
     renderedPage as unknown as Record<string, unknown>,
     pathSlug,

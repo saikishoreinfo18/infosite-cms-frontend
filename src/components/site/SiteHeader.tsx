@@ -62,8 +62,8 @@ const CAPABILITY_COLUMNS: Array<{
         title: 'AI, Data & Intelligence',
         links: [
           { label: 'AI & ML Engineering', href: '/capability/ai-and-ml-services' },
-          { label: 'Data & Analytics Engineering', href: '/services' },
-          { label: 'Intelligent Operations', href: '/services' },
+          { label: 'Data & Analytics Engineering', href: '/capability/data-engineering-analytics' },
+          { label: 'Intelligent Operations', href: '/capability/xops' },
         ],
       },
       {
@@ -85,17 +85,17 @@ const CAPABILITY_COLUMNS: Array<{
       {
         title: 'Cloud & Engineering Platforms',
         links: [
-          { label: 'Cloud Native Engineering', href: '/services' },
-          { label: 'Application Modernization', href: '/services' },
+          { label: 'Cloud Native Engineering', href: '/capability/cloud-native' },
+          { label: 'Application Modernization', href: '/capability/cloud-migration-services' },
           { label: 'Digital Manufacturing', href: '/services' },
         ],
       },
       {
         title: 'Run, Secure & Scale',
         links: [
-          { label: 'Managed Services', href: '/services' },
-          { label: 'Cyber Security', href: '/services' },
-          { label: 'Global Capability Centers', href: '/services' },
+          { label: 'Managed Services', href: '/capability/managed-service-providers' },
+          { label: 'Cyber Security', href: '/capability/cybersecurity' },
+          { label: 'Global Capability Centers', href: '/capability/gcc' },
         ],
       },
     ],
@@ -120,7 +120,7 @@ const PARTNER_CARDS: Array<{ title: string; href: string; image: string; isSvg?:
   { title: 'Databricks Partner', href: '/technology/databricks', image: '/figma-images/menu-logos/databricks.png' },
   { title: 'SAP', href: '/technology/sap', image: '/figma-images/menu-logos/SAP.png' },
   { title: 'ServiceNow', href: '/technology/servicenow', image: '/figma-images/menu-logos/ServiceNow.png' },
-  { title: 'Salesforce', href: '/technology/salesforce', image: '/figma-images/menu-logos/Salesforce.png' },
+  { title: 'Salesforce', href: '/capability/salesforce', image: '/figma-images/menu-logos/Salesforce.png' },
 ]
 
 function WhatWeDoMegaPanel() {

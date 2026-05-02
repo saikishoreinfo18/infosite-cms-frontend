@@ -706,7 +706,11 @@ body.page-servicedel-v5 .contact-channel-card:hover {
 
 /* ----- IP Clair / IP Accelerators: eyebrow rhythm, legible muted copy, non-red accents ----- */
 body.page-ip-clair.theme-v2-page .sd-eyebrow + .sd-section-title,
-body.page-ip-accelerators.theme-v2-page .sd-eyebrow + .sd-section-title {
+body.page-ip-accelerators.theme-v2-page .sd-eyebrow + .sd-section-title,
+body.page-ip-clair.theme-v2-page .sd-eyebrow + .display-5,
+body.page-ip-accelerators.theme-v2-page .sd-eyebrow + .display-5,
+body.page-ip-clair.theme-v2-page .sd-eyebrow + .display-6,
+body.page-ip-accelerators.theme-v2-page .sd-eyebrow + .display-6 {
   margin-top: 0 !important;
 }
 

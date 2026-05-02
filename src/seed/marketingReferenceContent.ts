@@ -229,14 +229,36 @@ export function getIpClairAiHeroBlock(): Record<string, unknown> {
       'Stop flying blind. Clair-AI illuminates your entire data ecosystem, detecting anomalies and healing pipelines before impact.',
     backgroundVideo: '/legacy/images/media/Banner1.mp4',
     ctas: [
-      { label: 'Initialize Scan', href: '#', variant: 'v5-primary' },
-      { label: 'View Demo', href: '#', variant: 'v5-outline' },
+      { label: 'Why Clair-AI', href: '#why-clair', variant: 'v5-primary' },
+      { label: 'How it works', href: '#how-it-works', variant: 'v5-outline' },
     ],
   }
 }
 
+/** Placeholders replaced at render time by `withDynamicInnerSections` when labels match. */
+function ipInnerDynamicStubs(): HtmlEmbedBlock[] {
+  const empty = (cls: string) =>
+    `<section class="${cls}"><div class="container py-2" aria-hidden="true"></div></section>`
+  return [
+    embed('Case studies', empty('sd-cases-section')),
+    embed('Industry Focus', empty('sd-industries-section')),
+    embed('Insights', empty('sd-insights-section')),
+  ]
+}
+
+/** IP accelerators: industry tabs (sd-industries-section) immediately after static body; then case studies and knowledge hub. */
+function ipAcceleratorsDynamicStubs(): HtmlEmbedBlock[] {
+  const empty = (cls: string) =>
+    `<section class="${cls}"><div class="container py-2" aria-hidden="true"></div></section>`
+  return [
+    embed('Industry Focus', empty('sd-industries-section')),
+    embed('Case studies', empty('sd-cases-section')),
+    embed('Insights', empty('sd-insights-section')),
+  ]
+}
+
 export function buildIpClairAiHtmlBlocks(): HtmlEmbedBlock[] {
-  return [embed('Clair-AI — product sections', loadSnippet('ip-clair-ai-body.html'))]
+  return [embed('Clair-AI — product sections', loadSnippet('ip-clair-ai-body.html')), ...ipInnerDynamicStubs()]
 }
 
 export function getIpAcceleratorsHeroBlock(): Record<string, unknown> {
@@ -252,14 +274,17 @@ export function getIpAcceleratorsHeroBlock(): Record<string, unknown> {
       'Pre-built AI platforms and digital accelerators that transform enterprise operations. Deploy in weeks, not years.',
     backgroundVideo: '/legacy/images/media/Banner1.mp4',
     ctas: [
-      { label: 'Explore Solutions', href: '#products', variant: 'v5-primary' },
-      { label: 'Schedule Demo', href: '#contact', variant: 'v5-outline' },
+      { label: 'Explore solutions', href: '#accelerators-products', variant: 'v5-primary' },
+      { label: 'Meet AI agents', href: '#meet-ai-agents', variant: 'v5-outline' },
     ],
   }
 }
 
 export function buildIpAcceleratorsHtmlBlocks(): HtmlEmbedBlock[] {
-  return [embed('IP & Accelerators — full page', loadSnippet('ip-accelerators-body.html'))]
+  return [
+    embed('IP & Accelerators — overview', loadSnippet('ip-accelerators-body.html')),
+    ...ipAcceleratorsDynamicStubs(),
+  ]
 }
 
 function insightsToolbarHtml(
