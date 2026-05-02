@@ -964,6 +964,15 @@ body.page-index-v5 .clair-logo img {
     object-position: left center;
 }
 
+/* Unique IP — main card overlay lead (all showcase tabs; .ip-clair-lead kept for older CMS HTML) */
+body.page-index-v5 .ip-panel-lead,
+body.page-index-v5 .ip-clair-lead {
+    max-width: 421px;
+    font-size: clamp(0.98rem, 1.12vw, 1.125rem);
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.96);
+}
+
 /* Home custom video modal (Bootstrap-independent) */
 .home-video-modal {
     position: fixed;
@@ -1399,12 +1408,29 @@ body.page-index-v5 .ip-showcase-panel > div {
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
+.ip-blog-copy-sm, 
 .ip-blog-copy-md {
-    font-size: 0.78rem;
+    font-size: 0.9rem;
+    font-weight: 300;
 }
+/*
 .ip-blog-copy-sm {
     font-size: 0.75rem;
 }
+*/
+
+/* Unique IP — blog card body: max 3 lines (all tabs, md + sm copy) */
+body.page-index-v5 .ip-showcase-panel .ip-blog-copy-md,
+body.page-index-v5 .ip-showcase-panel .ip-blog-copy-sm {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+}
+
 body.page-index-v5 .ip-showcase-panel .ip-blog-card h6 {
     display: -webkit-box;
     -webkit-box-orient: vertical;

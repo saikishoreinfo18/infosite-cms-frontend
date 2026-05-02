@@ -2877,7 +2877,7 @@ body.page-ip-clair.theme-v2-page {
 /* STAGE 1: OBSIDIAN DESIGN SYSTEM (STRICT V5) */
     :root {
         --bg-dark: #0B0B0B;
-        --bg-card: #161616;
+        --bg-card: rgba(255, 255, 255, 0.05);
         --brand-blue: #3B96FF;
         --brand-purple: #8B5CF6;
         --text-primary: #FFFFFF;
