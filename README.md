@@ -85,16 +85,32 @@ More examples and flags: [`scripts/DEPLOY_SYNC_USAGE.md`](scripts/DEPLOY_SYNC_US
 
 ### 4. Deploy content (database + optional media)
 
-When you need the same **SQLite** data and/or **uploaded media** as your local machine:
+After **code** is on the server, push **SQLite** (and optionally `media/`) so production CMS content matches your machine:
 
-**Push local → server**
+1. **Check** local DB counts and freshness:
+
+   ```bash
+   pnpm run db:verify
+   ```
+
+2. **Push** database (stops PM2 briefly, copies `payload.db`, restarts):
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\sync-content.ps1 `
+     -Direction push `
+     -RemoteHost "YOUR_SERVER_IP_OR_HOST"
+   ```
+
+   Add `-IncludeMedia` to also replace remote `media/` from your project (larger upload).
+
+**One-shot (code + build + DB verify + DB push)** — run from a shell where **SSH keys** for the server are loaded:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\sync-content.ps1 `
-  -Direction push `
-  -RemoteHost "YOUR_SERVER_IP_OR_HOST" `
-  -IncludeMedia
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy-code-and-content.ps1 `
+  -RemoteHost "YOUR_SERVER_IP_OR_HOST"
 ```
+
+Optional: `-IncludeMedia`, `-SkipLintBuild`, `-SkipCodeDeploy`, `-SkipDbVerify`.
 
 **Pull server → local**
 

@@ -24,6 +24,16 @@ git commit -m "chore(db): refresh payload snapshot"
 git push
 ```
 
+## Verify local DB before pushing to the server
+
+After code deploy, confirm the SQLite file you are about to copy matches expectations:
+
+```bash
+pnpm run db:verify
+```
+
+This prints file size, last modified time, and row counts for main tables. If `payload.db` is newer than `db/payload-snapshot.sql`, refresh the git snapshot with `pnpm run db:dump` before committing.
+
 ## Restore locally (SQLite)
 
 Back up any existing DB, then:

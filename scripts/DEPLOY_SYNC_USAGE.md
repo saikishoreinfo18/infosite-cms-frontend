@@ -19,6 +19,23 @@ Optional flags:
 - `-SkipBuild`
 - `-NoRestart`
 
+## 1b) One-shot: code deploy + DB check + DB push
+
+From `payload-site/` (SSH key loaded for `root@` host):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy-code-and-content.ps1 `
+  -RemoteHost "168.144.95.99"
+```
+
+Optional: `-IncludeMedia`, `-SkipLintBuild`, `-SkipCodeDeploy`, `-SkipDbVerify`.
+
+## 1c) Verify local DB only
+
+```bash
+pnpm run db:verify
+```
+
 ## 2) Content sync (SQLite + optional media)
 
 ### Pull server content -> local

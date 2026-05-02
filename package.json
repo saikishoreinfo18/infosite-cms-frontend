@@ -28,6 +28,7 @@
     "import:legacy:all": "pnpm import:legacy:casestudies && pnpm import:legacy:whitepapers && pnpm import:legacy:pages && pnpm import:legacy:capabilities && pnpm import:legacy:aws && pnpm import:legacy:locations && pnpm import:legacy:aaro && pnpm import:legacy:seo",
     "db:reset-sqlite": "node scripts/reset-sqlite-db.mjs",
     "db:dump": "node scripts/db-dump.mjs",
+    "db:verify": "node scripts/db-verify-local.mjs",
     "extract:home": "node scripts/extract-home-from-index.mjs",
     "audit:public-assets": "node scripts/public-asset-audit.mjs --db ./payload.db --out ./asset-audit-report.md",
     "motion:annotate-content": "tsx src/scripts/applyManualGsapAttributes.ts",
