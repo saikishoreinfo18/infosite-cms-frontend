@@ -362,6 +362,64 @@
     })
   }
 
+  /** Rail + step panels + sub-tabs (.sd-approach-v2). Data mirrors standard AI/ML Our Approach streams. */
+  function wireApproachV2(root) {
+    if (!root || !root.classList || !root.classList.contains('sd-approach-v2')) return
+
+    var railBtns = root.querySelectorAll('.sd-approach-v2-rail-btn[data-v2-step]')
+    var stepHeads = root.querySelectorAll('.sd-approach-v2-stephead[data-v2-stephead]')
+    if (railBtns.length && stepHeads.length) {
+      function activateStep(index) {
+        var idx = String(index)
+        railBtns.forEach(function (btn) {
+          var on = btn.getAttribute('data-v2-step') === idx
+          btn.classList.toggle('active', on)
+          if (on) btn.setAttribute('aria-current', 'step')
+          else btn.removeAttribute('aria-current')
+        })
+        stepHeads.forEach(function (head) {
+          var on = head.getAttribute('data-v2-stephead') === idx
+          head.classList.toggle('active', on)
+        })
+      }
+
+      railBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateStep(btn.getAttribute('data-v2-step'))
+        })
+      })
+
+      activateStep('0')
+    }
+
+    var tabBtns = root.querySelectorAll('.sd-approach-v2-tab[data-v2-tab]')
+    var tabPanels = root.querySelectorAll('.sd-approach-v2-tabpanel[data-v2-tabpanel]')
+    if (tabBtns.length && tabPanels.length) {
+      function activateTab(id) {
+        tabBtns.forEach(function (t) {
+          var on = t.getAttribute('data-v2-tab') === id
+          t.classList.toggle('active', on)
+          t.setAttribute('aria-selected', on ? 'true' : 'false')
+        })
+        tabPanels.forEach(function (p) {
+          var on = p.getAttribute('data-v2-tabpanel') === id
+          p.classList.toggle('active', on)
+          if (on) p.removeAttribute('hidden')
+          else p.setAttribute('hidden', 'hidden')
+        })
+      }
+
+      tabBtns.forEach(function (t) {
+        t.addEventListener('click', function () {
+          activateTab(t.getAttribute('data-v2-tab'))
+        })
+      })
+
+      var firstTab = tabBtns[0] && tabBtns[0].getAttribute('data-v2-tab')
+      if (firstTab) activateTab(firstTab)
+    }
+  }
+
   function wireTimelineScrollFill() {
     var timeline = document.querySelector('.sd-timeline')
     var fill = timeline && timeline.querySelector('.sd-tl-line-fill')
@@ -441,5 +499,6 @@
     addDatabricksImageFallbacks()
     normalizeServiceStreamIcons()
     wireTimelineScrollFill()
+    document.querySelectorAll('.sd-approach-v2').forEach(wireApproachV2)
   })
 })()

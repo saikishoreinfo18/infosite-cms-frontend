@@ -2,7 +2,7 @@ import Script from 'next/script'
 
 import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
-import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolveCaseStudyCoverUrl, resolveMediaURL } from '@/lib/mediaUrl'
 import { getPayloadClient } from '@/lib/payload'
 
 type AnyDoc = Record<string, unknown>
@@ -133,10 +133,9 @@ export default async function ServicesArchivePage() {
 
   const caseItems = (caseStudiesRes.docs as AnyDoc[])
     .map((doc) => {
-      const heroImage = doc.heroImage && typeof doc.heroImage === 'object' ? resolveMediaURL(doc.heroImage as AnyDoc) : ''
       const industry = text(doc.industry) || 'Case Study'
       const fallbackImage = industryVisualByLabel(industry)
-      const preferredImage = normalizeImageUrl(heroImage || text(doc.legacyImageUrl))
+      const preferredImage = normalizeImageUrl(resolveCaseStudyCoverUrl(doc as any) || '')
       return {
         slug: text(doc.slug),
         title: text(doc.title) || 'Case Study',

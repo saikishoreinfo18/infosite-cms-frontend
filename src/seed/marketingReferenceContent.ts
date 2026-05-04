@@ -16,117 +16,216 @@ function loadSnippet(name: string): string {
   return fs.readFileSync(path.join(__dirname, 'snippets', name), 'utf8')
 }
 
-/** Leadership + ecosystem (from who-we-are.php), static HTML. */
-const WHO_WE_ARE_TEAM: { name: string; title: string; img: string }[] = [
+const LEADERSHIP_IMAGES = '/figma-images/leadership-images'
+
+type WhoWeAreLeader = { name: string; title: string; file: string; linkedin: string }
+
+/** Leadership roster aligned with legacy /about-us leadership grid (local assets under public/). */
+const WHO_WE_ARE_TEAM: WhoWeAreLeader[] = [
   {
     name: 'Madhava Kota',
     title: 'President & CEO',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fmadhav.webp&w=384&q=75',
+    file: 'madhav.webp',
+    linkedin: 'https://www.linkedin.com/in/madhava-kota-05957644/',
   },
   {
     name: 'Steve Balaj',
     title: 'Chief Business Officer',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fsteve.webp&w=384&q=75',
+    file: 'steve.webp',
+    linkedin: 'https://www.linkedin.com/in/stevebalaj/',
   },
   {
-    name: 'Nivi Lekkala',
-    title: 'VP - Finance',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fnivi.webp&w=384&q=75',
-  },
-  {
-    name: 'Kamesh Regulagedda',
-    title: 'Sr. VP – Technology Leader',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fkamlesh.webp&w=384&q=75',
+    name: 'Jotsna Lekkala',
+    title: 'Director - Solution Architecture',
+    file: 'jysotna.webp',
+    linkedin: 'https://www.linkedin.com/in/jotsna-lekkala/',
   },
   {
     name: 'John Lubig',
     title: 'VP - Head of Digital Strategy',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fjohn.webp&w=384&q=75',
-  },
-  {
-    name: 'Srinivas Konduru',
-    title: 'VP - Head of Digital & Cloud Technologies',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fsrinivasa.webp&w=384&q=75',
+    file: 'john.webp',
+    linkedin: 'https://www.linkedin.com/in/johnlubig',
   },
   {
     name: 'Raghavan Madabusi',
     title: 'VP - Architecture',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fraghavanambassador.png&w=384&q=75',
-  },
-  {
-    name: 'Amit Chaudhary',
-    title: 'SFDC MVP & Chief Architect',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Famitchaudhary.webp&w=384&q=75',
-  },
-  {
-    name: 'Mohan Kuradi',
-    title: 'VP - Business Solutions',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fmohan.webp&w=384&q=75',
+    file: 'raghavanambassador.png',
+    linkedin: 'https://www.linkedin.com/in/rmadabusi/',
   },
   {
     name: 'Tasneem Kagal',
     title: 'VP - Sales & Marketing',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Ftasneem.webp&w=384&q=75',
+    file: 'tasneem.webp',
+    linkedin: 'https://www.linkedin.com/in/tasneem-kagal-a3b62b3b/',
+  },
+  {
+    name: 'Mohan Kuradi',
+    title: 'VP - Business Solutions',
+    file: 'mohan.webp',
+    linkedin: 'https://www.linkedin.com/in/mohan-kuradi-40a6a61',
+  },
+  {
+    name: 'Jaya Kiran Pagadala',
+    title: 'Corporate Strategy',
+    file: 'jp.webp',
+    linkedin: 'https://www.linkedin.com/in/jayakiran/',
+  },
+  {
+    name: 'Kimberly (Pardo) Arnoldi',
+    title: 'Director - Business Development',
+    file: 'kimberly.webp',
+    linkedin: 'https://www.linkedin.com/in/kimberly-pardo-arnoldi-66715022/',
+  },
+  {
+    name: 'Nivi Lekkala',
+    title: 'VP - Finance',
+    file: 'nivi.webp',
+    linkedin: 'https://www.linkedin.com/in/nivi-lekkala-73826389/',
   },
   {
     name: 'Linga Reddy Nathala',
     title: 'VP - Business Development',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Flingareddy.webp&w=384&q=75',
+    file: 'lingareddy.webp',
+    linkedin: 'https://www.linkedin.com/in/linga-reddy-nathala-36786819/',
+  },
+  {
+    name: 'Srinivas Konduru',
+    title: 'VP - Head of Digital & Cloud Technologies',
+    file: 'srinivasa.webp',
+    linkedin: 'https://www.linkedin.com/in/konduru/',
   },
   {
     name: 'Mohanraj Naidu',
     title: 'VP - SaaS Products & Platforms',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fmohanrajnaidu.webp&w=384&q=75',
+    file: 'mohanrajnaidu.webp',
+    linkedin: 'https://www.linkedin.com/in/mohanrajnaidu/',
   },
   {
-    name: 'Vamsidhar Vavilikolanu',
-    title: 'Head - Human Resources',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fvamshi.webp&w=384&q=75',
+    name: 'Sekar Satagopan',
+    title: 'Sr. Director - Business Development',
+    file: 'sekarsatagopan.webp',
+    linkedin: 'https://www.linkedin.com/in/sekarsatagopan/',
+  },
+  {
+    name: 'Venugopal Devarapalli',
+    title: 'Director - Technology',
+    file: 'venugopal.webp',
+    linkedin: 'https://www.linkedin.com/in/dvgopal/',
+  },
+  {
+    name: 'Amit Chaudhary',
+    title: 'SFDC MVP & Chief Architect',
+    file: 'amitchaudhary.webp',
+    linkedin: 'https://www.linkedin.com/in/amitchaudhary21/',
+  },
+  {
+    name: 'Shanthala Baleger',
+    title: 'Director - Engineering',
+    file: 'shantala.webp',
+    linkedin: 'https://www.linkedin.com/in/shanthala-baleger-487b8985',
+  },
+  {
+    name: 'Sukesh Nandella',
+    title: 'Head - Salesforce Competency',
+    file: 'sukesh.webp',
+    linkedin: 'https://www.linkedin.com/in/sukeshnandella/',
+  },
+  {
+    name: 'Prasanna Balaji',
+    title: 'Director - Technology',
+    file: 'prasannabalaji.webp',
+    linkedin: 'https://www.linkedin.com/in/prasanna-balaji-766110122/',
+  },
+  {
+    name: 'Ramya Kuradi',
+    title: 'Director - Finance',
+    file: 'ramya.webp',
+    linkedin: 'https://www.linkedin.com/in/ramya-kalkura-kuradi-a4725b22a/',
+  },
+  {
+    name: 'Sterlyn Reynolds',
+    title: 'Sr. Program Manager',
+    file: 'sterlyn.webp',
+    linkedin: 'https://www.linkedin.com/in/sterlyn-reynolds-mba-pmp-pmi-acp-csp-sa-sdp-705718b',
+  },
+  {
+    name: 'Chandrashekar Reddy',
+    title: 'Director - Operations',
+    file: 'chandrashekar.webp',
+    linkedin: 'https://www.linkedin.com/in/chandrashekarmudiam/',
+  },
+  {
+    name: 'Neha Zaveri',
+    title: 'Director - Big Data & AI Technologies',
+    file: 'neha.webp',
+    linkedin: 'https://www.linkedin.com/in/neha-zaveri-39552093/',
   },
   {
     name: 'Alvin Paul',
     title: 'Head - Digital Talent Acquisition',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Falvin.webp&w=384&q=75',
+    file: 'alvin.webp',
+    linkedin: 'https://www.linkedin.com/in/alvinpaul247/',
+  },
+  {
+    name: 'Vamsidhar Vavilikolanu',
+    title: 'Head - Human Resources',
+    file: 'vamshi.webp',
+    linkedin: 'https://www.linkedin.com/in/vamsidhar-vavilikolanu-2792602/',
   },
   {
     name: 'Kiran Kumar Ramadurgam',
     title: 'Head - Digital Marketing',
-    img: 'https://www.infoservices.com/_next/image?url=%2Fleaders%2Fkiran.webp&w=384&q=75',
+    file: 'kiran.webp',
+    linkedin: 'https://www.linkedin.com/in/kirankumarramadurgam/',
   },
 ]
 
+function attrEscape(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+}
+
+const PARTNER_LOGOS = '/figma-images/partner-logos'
+
+/** Full-color logos served from `public/` (no remote hotlinking). */
 const ECOSYSTEM_PARTNERS: { name: string; logo: string }[] = [
-  { name: 'AWS', logo: 'https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg' },
-  { name: 'Microsoft Azure', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a8/Microsoft_Azure_Logo.svg' },
-  { name: 'Google Cloud', logo: 'https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg' },
-  { name: 'Salesforce', logo: 'https://www.vectorlogo.zone/logos/salesforce/salesforce-ar21.svg' },
-  { name: 'Databricks', logo: 'https://www.vectorlogo.zone/logos/databricks/databricks-ar21.svg' },
-  { name: 'ServiceNow', logo: 'https://www.vectorlogo.zone/logos/servicenow/servicenow-ar21.svg' },
-  { name: 'Snowflake', logo: 'https://www.vectorlogo.zone/logos/snowflake/snowflake-ar21.svg' },
-  { name: 'SAP', logo: 'https://www.vectorlogo.zone/logos/sap/sap-ar21.svg' },
+  { name: 'AWS', logo: `${PARTNER_LOGOS}/aws.png` },
+  { name: 'Microsoft Azure', logo: `${PARTNER_LOGOS}/azure.png` },
+  { name: 'Google Cloud', logo: `${PARTNER_LOGOS}/gcp.png` },
+  { name: 'Salesforce', logo: `${PARTNER_LOGOS}/Salesforce.png` },
+  { name: 'Databricks', logo: `${PARTNER_LOGOS}/databricks.png` },
+  { name: 'ServiceNow', logo: `${PARTNER_LOGOS}/ServiceNow_logo.png` },
+  { name: 'Snowflake', logo: `${PARTNER_LOGOS}/snowflake.svg` },
+  { name: 'SAP', logo: `${PARTNER_LOGOS}/SAP.png` },
 ]
 
 function buildLeadershipAndEcosystemHtml(): string {
   const cards = WHO_WE_ARE_TEAM.map(
-    (m) => `
+    (m) => {
+      const imgSrc = `${LEADERSHIP_IMAGES}/${m.file}`
+      const alt = attrEscape(m.name)
+      return `
                 <div class="col-lg-4 col-md-6">
                     <div class="v5-glass-card theme-v2-card p-4 d-flex align-items-center gap-4 h-100 leader-profile-card">
                         <div class="flex-shrink-0 leader-profile-card__media" style="width: 88px; height: 108px; border-radius: 14px; overflow: hidden; background: #222; border: 1px solid rgba(255,255,255,0.12);">
-                            <img src="${m.img}" alt="${m.name.replace(/"/g, '&quot;')}" class="w-100 h-100 object-fit-cover shadow-sm">
+                            <img src="${imgSrc}" alt="${alt}" width="140" height="140" loading="lazy" decoding="async" class="w-100 h-100 object-fit-cover shadow-sm">
                         </div>
-                        <div class="leader-info">
+                        <div class="leader-info flex-grow-1 min-w-0">
                             <h5 class="text-white fw-bold mb-1 fs-5">${m.name}</h5>
                             <p class="sd-eyebrow leader-role-eyebrow mb-0">${m.title}</p>
+                            <a href="${m.linkedin}" target="_blank" rel="noopener noreferrer" class="d-block mt-2 text-white text-decoration-none" aria-label="LinkedIn profile">
+                              <i class="bi bi-linkedin fs-5" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </div>
-                </div>`,
+                </div>`
+    },
   ).join('')
 
   const logos = ECOSYSTEM_PARTNERS.map(
     (p) => `
                 <div class="col-lg-3 col-md-4 col-6">
                     <div class="v5-glass-card theme-v2-card p-4 text-center h-100 d-flex align-items-center justify-content-center" style="min-height: 120px;">
-                        <img src="${p.logo}" alt="${p.name.replace(/"/g, '&quot;')}" class="ecosystem-logo">
+                        <img src="${p.logo}" alt="${attrEscape(p.name)}" class="ecosystem-logo" loading="lazy" decoding="async">
                     </div>
                 </div>`,
   ).join('')

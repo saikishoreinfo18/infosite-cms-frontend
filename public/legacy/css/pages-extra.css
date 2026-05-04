@@ -2303,6 +2303,57 @@ body.page-ip-clair.theme-v2-page {
         }
     }
 
+    /* How Clair-AI works — equal column / tile heights (ip-clair-ai-body.html) */
+    body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__visuals {
+        min-height: 0;
+    }
+
+    /* Override global .careers-image-card min-heights so this row can align evenly */
+    body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__image-wrap.careers-image-card {
+        min-height: 220px !important;
+    }
+
+    body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__image-wrap {
+        min-height: 220px;
+    }
+
+    body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__image {
+        display: block;
+        object-fit: cover;
+        align-self: stretch;
+        flex: 1 1 auto;
+        min-height: 220px;
+    }
+
+    @media (min-width: 768px) {
+        body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__visuals {
+            min-height: 380px;
+        }
+
+        body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__image-wrap.careers-image-card {
+            min-height: 0 !important;
+        }
+
+        body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__image-wrap {
+            min-height: 100%;
+        }
+
+        body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__image {
+            min-height: 100%;
+        }
+
+        body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__stats > .ip-how-works__stat {
+            flex: 1 1 0;
+            min-height: 0;
+        }
+    }
+
+    @media (min-width: 992px) {
+        body.page-ip-clair.theme-v2-page .ip-how-works .ip-how-works__visuals {
+            min-height: 440px;
+        }
+    }
+
 /* ===== service-detail.php ===== */
 /* HERO STYLES (MATCHING INDEX.PHP) */
     .service-detail-hero {
@@ -3175,13 +3226,83 @@ body.page-ip-clair.theme-v2-page {
     .col-span-4 { grid-column: span 4 / span 4; }
 
     .ecosystem-logo {
-        max-width: 150px;
-        max-height: 45px;
+        max-width: 160px;
+        max-height: 56px;
+        width: auto;
+        height: auto;
         object-fit: contain;
-        filter: brightness(0) invert(1) opacity(0.6);
-        transition: all 0.4s ease;
+        transition: transform 0.35s ease;
     }
     .v5-glass-card:hover .ecosystem-logo {
-        filter: brightness(1) invert(0) opacity(1);
-        transform: scale(1.05);
+        transform: scale(1.06);
     }
+
+/* /about-us — Our Mission: one shell, four equal pillars, horizontal stats (aligned) */
+#mission .about-mission-shell {
+    background: linear-gradient(160deg, rgba(8, 11, 26, 0.96) 0%, rgba(5, 8, 20, 0.94) 100%);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#mission .about-mission-pillars > [class*='col-'] {
+    display: flex;
+}
+
+#mission .about-mission-pillar {
+    min-height: 100%;
+    background: rgba(255, 255, 255, 0.035) !important;
+    transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+#mission .about-mission-pillar:hover {
+    border-color: rgba(59, 150, 255, 0.38) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+#mission .about-mission-pillar__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+#mission .about-mission-pillar__icon .about-section-icon {
+    font-size: 1.28rem;
+}
+
+#mission .about-mission-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 0.5rem;
+    align-items: stretch;
+}
+
+@media (min-width: 992px) {
+    #mission .about-mission-stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+    }
+
+    #mission .about-mission-stat:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+#mission .about-mission-stat__icon {
+    font-size: 1.2rem;
+    line-height: 1;
+    opacity: 0.95;
+}
+
+#mission .about-mission-stat__value {
+    font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+}
+
+#mission .about-mission-stat__label {
+    margin-top: 0.35rem;
+    letter-spacing: 0.1em;
+    font-size: 0.62rem;
+    line-height: 1.35;
+}

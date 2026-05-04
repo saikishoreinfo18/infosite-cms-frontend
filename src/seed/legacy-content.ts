@@ -68,9 +68,11 @@ export const footerSeed = {
       ],
     },
     {
-      title: 'Contact',
+      title: 'Company',
       links: [
-        { label: 'Contact Us', href: '/contact' },
+        { label: 'Who We Are', href: '/about-us' },
+        { label: 'Careers', href: '/careers' },
+        { label: 'Contact', href: '/contact' },
       ],
     },
   ],
@@ -195,7 +197,9 @@ export const caseStudySeed = [
     publishedAt: '2025-04-01T00:00:00.000Z',
     excerpt:
       'Modernizing legacy CRM architectures to handle massive metadata scale with AWS serverless and OpenSearch.',
-    legacyImageUrl: 'images/resources/case-study/global-data-center.jpg',
+    legacyImageUrl:
+      'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1600&q=80',
+    heroImage: null,
     background:
       'Disney’s Content Rights Management team needed a future-ready platform to ensure accurate and high-speed metadata delivery across global distribution channels.',
     challenge:

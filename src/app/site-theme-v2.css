@@ -487,6 +487,13 @@ body.page-servicedel-v5 .contact-location-card h3 {
   font-size: clamp(1.35rem, 2.4vw, 1.8rem);
 }
 
+body.theme-v2-page .contact-location-card h4,
+body.insights-page .contact-location-card h4,
+body.page-servicedel-v5 .contact-location-card h4 {
+  font-size: clamp(1.05rem, 1.6vw, 1.15rem);
+  letter-spacing: -0.01em;
+}
+
 body.theme-v2-page .contact-meta-link,
 body.insights-page .contact-meta-link,
 body.page-servicedel-v5 .contact-meta-link {
@@ -661,6 +668,104 @@ body.theme-v2-page .contact-locations-band,
 body.insights-page .contact-locations-band,
 body.page-servicedel-v5 .contact-locations-band {
   padding-top: 0.75rem !important;
+}
+
+@media (min-width: 992px) {
+  body.theme-v2-page .contact-locations-split .contact-inline-form-root,
+  body.insights-page .contact-locations-split .contact-inline-form-root,
+  body.page-servicedel-v5 .contact-locations-split .contact-inline-form-root {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+/* Contact page inline form — scoped names (not get-touch-*) so footer GET IN TOUCH rules never apply here */
+body.theme-v2-page .contact-locations-band .contact-inline-form-badge,
+body.insights-page .contact-locations-band .contact-inline-form-badge,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-form-badge {
+  min-height: 30px;
+  padding: 6px 16px !important;
+  border-radius: 999px;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-form-grid,
+body.insights-page .contact-locations-band .contact-inline-form-grid,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-form-grid {
+  row-gap: 1.35rem;
+  margin-left: -0.6rem;
+  margin-right: -0.6rem;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-form-grid > [class*='col-'],
+body.insights-page .contact-locations-band .contact-inline-form-grid > [class*='col-'],
+body.page-servicedel-v5 .contact-locations-band .contact-inline-form-grid > [class*='col-'] {
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-label,
+body.insights-page .contact-locations-band .contact-inline-label,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-label {
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffffff !important;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-input,
+body.insights-page .contact-locations-band .contact-inline-input,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-input {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  min-height: 50px;
+}
+
+body.theme-v2-page .contact-locations-band textarea.contact-inline-input,
+body.insights-page .contact-locations-band textarea.contact-inline-input,
+body.page-servicedel-v5 .contact-locations-band textarea.contact-inline-input {
+  min-height: 120px;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-input::placeholder,
+body.insights-page .contact-locations-band .contact-inline-input::placeholder,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-input::placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-input:focus,
+body.insights-page .contact-locations-band .contact-inline-input:focus,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-input:focus {
+  box-shadow: none !important;
+  border-color: rgba(59, 150, 255, 0.45) !important;
+}
+
+@media (max-width: 991.98px) {
+  body.theme-v2-page .contact-locations-band .contact-inline-form-panel,
+  body.insights-page .contact-locations-band .contact-inline-form-panel,
+  body.page-servicedel-v5 .contact-locations-band .contact-inline-form-panel {
+    padding: 1.25rem !important;
+  }
+
+  body.theme-v2-page .contact-locations-band .contact-inline-form-grid,
+  body.insights-page .contact-locations-band .contact-inline-form-grid,
+  body.page-servicedel-v5 .contact-locations-band .contact-inline-form-grid {
+    row-gap: 1rem;
+  }
+}
+
+/* Contact page: compact hub cards next to inline form */
+body.theme-v2-page .contact-location-card--compact {
+  border-radius: 14px !important;
+}
+
+body.theme-v2-page .contact-location-card--compact .contact-meta-link {
+  line-height: 1.35;
 }
 
 body.theme-v2-page .contact-channels-band,

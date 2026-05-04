@@ -67,6 +67,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         {/* Legacy page skins (scoped via body classes — see BodyPageClass on routes) */}
         <link href={siteAsset('/legacy/css/page-services-v5.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/servicedel.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/service-approach-v2.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/databricks.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/responsive-overrides.css')} rel="stylesheet" />
         <SiteThemeStyle theme={theme} customCss={customCss} />

@@ -1,4 +1,4 @@
-import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolveCaseStudyCoverUrl, resolveMediaURL } from '@/lib/mediaUrl'
 
 type AnyDoc = Record<string, any>
 
@@ -125,9 +125,8 @@ function caseStudiesSectionHtml(title: string, items: AnyDoc[]): string {
       const heading = esc(text(item.title) || 'Case Study')
       const tag = esc(text(item.industry) || 'Case Study')
       const image =
-        item.heroImage && typeof item.heroImage === 'object'
-          ? resolveMediaURL(item.heroImage) || '/legacy/images/services-industries/services/Business-Intelligence.jpg'
-          : text(item.legacyImageUrl) || '/legacy/images/services-industries/services/Business-Intelligence.jpg'
+        resolveCaseStudyCoverUrl(item) ||
+        '/legacy/images/services-industries/services/Business-Intelligence.jpg'
       return `<div class="col-md-4 d-flex">
   <article class="sd-case-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
     <div class="sd-case-image">
@@ -327,11 +326,18 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
   const industryFocusEnabled = cfg.industryFocusEnabled !== false
   const knowledgeHubEnabled = cfg.knowledgeHubEnabled !== false
 
+  const slugStr = String(page.slug || '')
+  const hasApproachV2Embed = layout.some(
+    (b) =>
+      String(b?.html || '').includes('sd-approach-v2') || String(b?.html || '').includes('sd-approach-v2-inner-tabs'),
+  )
+  const skipCapabilityNavigator = slugStr.endsWith('-v2') || hasApproachV2Embed
+
   const hasTimeline = layout.some((b) => {
     const html = String(b?.html || '')
     return html.includes('sd-timeline') || String(b?.label || b?.blockName || '') === 'Capability navigator'
   })
-  if (!hasTimeline) {
+  if (!hasTimeline && !skipCapabilityNavigator) {
     const firstCardGrid = layout.find((b) => b?.blockType === 'cardGrid' && Array.isArray(b?.cards))
     const cards = Array.isArray(firstCardGrid?.cards) ? firstCardGrid.cards : []
     const mapped = cards

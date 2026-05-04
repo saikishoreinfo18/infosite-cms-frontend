@@ -196,6 +196,9 @@ export async function generateMetadata({
 export default async function GenericPage({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params
   const pathSlug = pathFromParams(slug)
+  if (pathSlug === 'contact-us') {
+    redirect('/contact')
+  }
   const found = await findPageByPath(pathSlug)
   if (!found?.page) notFound()
 

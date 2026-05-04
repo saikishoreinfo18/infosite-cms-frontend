@@ -1362,3 +1362,214 @@ export function buildDatabricksHtmlBlocks(): HtmlBlock[] {
     ),
   ]
 }
+
+/**
+ * AI/ML Our Approach — rail + detail panel layout, using the same step titles, copy, and icons as
+ * `buildServiceDetailHtmlBlocks('ai-machine-learning')` / the live capability navigator card grid.
+ */
+export function buildAiMlApproachV2SectionHtml(): string {
+  const config = detailConfigBySlug['ai-machine-learning']
+  if (!config) return ''
+
+  const allSteps: Array<{ icon: string; short: string; title: string; lead: string }> = [
+    { icon: 'bi-cpu-fill', short: config.name, title: config.name, lead: config.implLead },
+    ...sharedImplStreams.map(([icon, short, title, lead]) => ({
+      icon,
+      short: short.replace(/^\d+\.\s*/, ''),
+      title,
+      lead,
+    })),
+  ]
+
+  const sectionH2 = config.enterpriseH2
+  const slugify = (title: string) =>
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+
+  const railDesc = (lead: string) => {
+    const t = lead.trim()
+    if (t.length <= 155) return h(t)
+    return `${h(t.slice(0, 152))}…`
+  }
+
+  const railHtml = allSteps
+    .map((s, idx) => {
+      const num = String(idx + 1).padStart(2, '0')
+      return `<button type="button" class="sd-approach-v2-rail-btn${idx === 0 ? ' active' : ''}" data-v2-step="${idx}" id="v2-rail-${idx}">
+              <span class="sd-approach-v2-rail-num">${num}</span>
+              <span class="sd-approach-v2-rail-icon"><i class="bi ${h(s.icon)}" aria-hidden="true"></i></span>
+              <span class="sd-approach-v2-rail-text">
+                <span class="sd-approach-v2-rail-title">${h(s.title)}</span>
+                <span class="sd-approach-v2-rail-desc">${railDesc(s.lead)}</span>
+              </span>
+            </button>`
+    })
+    .join('\n            ')
+
+  const stepHeadsHtml = allSteps
+    .map((s, idx) => {
+      const num = String(idx + 1).padStart(2, '0')
+      const caseHref = `/case-studies?service=${encodeURIComponent(slugify(s.title))}`
+      return `<div class="sd-approach-v2-stephead${idx === 0 ? ' active' : ''}" data-v2-stephead="${idx}">
+            <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">${num} — ${h(s.short)}</span>
+            <h3 class="sd-pane-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${h(s.title)}</h3>
+            <p class="sd-pane-lead mb-0" data-gsap="fadeIn" data-gsap-delay="0.16">${h(s.lead)}</p>
+            <div class="sd-quick-links mt-4">
+              <span class="sd-quick-links-label">Quick Links</span>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <a href="#our-approach-v2" class="sd-quick-link">Services</a>
+                <a href="#outcomes" class="sd-quick-link">Outcomes</a>
+                <a href="${h(caseHref)}" class="sd-quick-link">Case studies</a>
+              </div>
+            </div>
+          </div>`
+    })
+    .join('\n          ')
+
+  const capabilityLi = allSteps
+    .map(
+      (s) =>
+        `<li><span class="sd-bullet-dot"></span><strong class="text-white">${h(s.title)}.</strong> ${h(s.lead)}</li>`,
+    )
+    .join('\n                ')
+
+  return `<section class="sd-approach-v2 legacy-inner-section py-5" id="our-approach-v2" aria-label="Services">
+  <div class="container">
+    <div class="sd-cap-header mb-4 mb-lg-5">
+      <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Our Approach</span>
+      <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">${h(sectionH2)}</h2>
+    </div>
+    <div class="sd-approach-v2-shell">
+      <div class="row g-0 flex-lg-nowrap align-items-lg-stretch">
+        <div class="col-lg-4 col-xl-3 sd-approach-v2-rail border-bottom border-lg-bottom-0 border-lg-end border-white border-opacity-10 position-relative">
+          <div class="sd-approach-v2-rail-track d-none d-lg-block" aria-hidden="true"></div>
+          <div class="sd-approach-v2-rail-inner">
+            <p class="sd-approach-v2-rail-kicker small text-uppercase text-white-50 mb-0 px-1">Services</p>
+            <div class="sd-approach-v2-rail-scroll">
+            ${railHtml}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8 col-xl-9 sd-approach-v2-main">
+          <div class="sd-approach-v2-service-panel">
+          ${stepHeadsHtml}
+          </div>
+          <div class="sd-approach-v2-shared">
+            <div class="sd-approach-v2-tablist" role="tablist" aria-label="Service detail tabs">
+              <button type="button" class="sd-approach-v2-tab active" role="tab" aria-selected="true" data-v2-tab="approach" id="v2-tab-approach">Delivery model</button>
+              <button type="button" class="sd-approach-v2-tab" role="tab" aria-selected="false" data-v2-tab="capabilities" id="v2-tab-capabilities">Key capabilities</button>
+              <button type="button" class="sd-approach-v2-tab" role="tab" aria-selected="false" data-v2-tab="outcomes" id="v2-tab-outcomes">Outcomes</button>
+              <button type="button" class="sd-approach-v2-tab" role="tab" aria-selected="false" data-v2-tab="tools" id="v2-tab-tools">Tools &amp; tech</button>
+            </div>
+            <div class="sd-approach-v2-tabpanel active" role="tabpanel" data-v2-tabpanel="approach" id="v2-panel-approach" aria-labelledby="v2-tab-approach">
+              <span class="sd-eyebrow d-block mb-3">How we deliver impact</span>
+              <div class="row g-3 g-lg-4 sd-approach-v2-flow-row">
+                <div class="col-md-6 col-xl-3 d-flex">
+                <div class="sd-approach-v2-flow-card w-100">
+                  <div class="sd-approach-v2-flow-icon"><i class="bi bi-search" aria-hidden="true"></i></div>
+                  <h3 class="sd-pane-title mb-2">Discover &amp; prioritize</h3>
+                  <p class="sd-pane-lead mb-0">Align use cases to ROI, risk, and readiness—so teams invest where signal is strongest.</p>
+                </div>
+                </div>
+                <div class="col-md-6 col-xl-3 d-flex">
+                <div class="sd-approach-v2-flow-card w-100">
+                  <div class="sd-approach-v2-flow-icon"><i class="bi bi-layout-text-window-reverse" aria-hidden="true"></i></div>
+                  <h3 class="sd-pane-title mb-2">Design &amp; validate</h3>
+                  <p class="sd-pane-lead mb-0">Architecture, data contracts, and evaluation harnesses before production commits.</p>
+                </div>
+                </div>
+                <div class="col-md-6 col-xl-3 d-flex">
+                <div class="sd-approach-v2-flow-card w-100">
+                  <div class="sd-approach-v2-flow-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></div>
+                  <h3 class="sd-pane-title mb-2">Build &amp; integrate</h3>
+                  <p class="sd-pane-lead mb-0">Ship into your SDLC, IAM, and observability stack with patterns operators already trust.</p>
+                </div>
+                </div>
+                <div class="col-md-6 col-xl-3 d-flex">
+                <div class="sd-approach-v2-flow-card w-100">
+                  <div class="sd-approach-v2-flow-icon"><i class="bi bi-share" aria-hidden="true"></i></div>
+                  <h3 class="sd-pane-title mb-2">Optimize &amp; scale</h3>
+                  <p class="sd-pane-lead mb-0">Tune cost/latency, harden controls, and expand safely across business units.</p>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="sd-approach-v2-tabpanel" role="tabpanel" data-v2-tabpanel="capabilities" id="v2-panel-capabilities" aria-labelledby="v2-tab-capabilities" hidden>
+              <ul class="sd-bullet-list">
+                ${capabilityLi}
+              </ul>
+            </div>
+            <div class="sd-approach-v2-tabpanel" role="tabpanel" data-v2-tabpanel="outcomes" id="v2-panel-outcomes" aria-labelledby="v2-tab-outcomes" hidden>
+              <ul class="sd-bullet-list">
+                <li><span class="sd-bullet-dot"></span>Faster cycle times from idea to production inference with governed releases.</li>
+                <li><span class="sd-bullet-dot"></span>Lower unit cost per prediction through right-sized architectures and autoscaling.</li>
+                <li><span class="sd-bullet-dot"></span>Higher trust from audit-ready monitoring, drift detection, and human oversight hooks.</li>
+                <li><span class="sd-bullet-dot"></span>Clear business attribution through KPIs mapped to each model and workflow.</li>
+              </ul>
+            </div>
+            <div class="sd-approach-v2-tabpanel" role="tabpanel" data-v2-tabpanel="tools" id="v2-panel-tools" aria-labelledby="v2-tab-tools" hidden>
+              <ul class="sd-bullet-list">
+                <li><span class="sd-bullet-dot"></span>AWS, Azure, and Google Cloud AI/ML services, Kubernetes, and eventing platforms.</li>
+                <li><span class="sd-bullet-dot"></span>Databricks, Snowflake, and open lakehouse patterns for governed data science.</li>
+                <li><span class="sd-bullet-dot"></span>MLOps with leading experiment tracking, registries, and CI/CD integrations.</li>
+                <li><span class="sd-bullet-dot"></span>Secure integration with ServiceNow, Salesforce, and custom enterprise APIs.</li>
+              </ul>
+            </div>
+
+            <div id="outcomes" class="row align-items-end sd-section-header mb-0 mt-5 pt-4">
+              <div class="col-lg-7">
+                <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Client Impact</span>
+                <h3 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">Case studies</h3>
+              </div>
+              <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+                <a href="/case-studies" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
+                  View All Case Studies <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+              </div>
+            </div>
+            <div class="row g-4 mt-4 align-items-stretch sd-approach-v2-case-row">
+              <div class="col-12 col-lg-6 d-flex">
+                <article class="sd-case-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                  <div class="sd-case-image">
+                    <img src="/legacy/images/services-industries/industries/Supply-Chain.jpg" alt="Retail supply chain" width="640" height="360" loading="lazy" />
+                    <div class="sd-case-image-overlay"></div>
+                  </div>
+                  <div class="sd-case-body">
+                    <span class="sd-case-tag">Retail</span>
+                    <h3 class="sd-case-title">Demand forecasting at scale</h3>
+                    <p class="text-white-50 mb-0 small">Unified demand signals and ML pipelines that cut stockouts while protecting margins.</p>
+                    <a href="/case-studies?service=${h(slugify('Demand forecasting at scale'))}" class="sd-case-cta stretched-link">Read full story <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                  </div>
+                </article>
+              </div>
+              <div class="col-12 col-lg-6 d-flex">
+                <article class="sd-case-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.1" data-gsap-hover="lift">
+                  <div class="sd-case-image">
+                    <img src="/legacy/images/services-industries/industries/Healthcare.jpg" alt="Healthcare analytics" width="640" height="360" loading="lazy" />
+                    <div class="sd-case-image-overlay"></div>
+                  </div>
+                  <div class="sd-case-body">
+                    <span class="sd-case-tag">Healthcare</span>
+                    <h3 class="sd-case-title">Clinical operations intelligence</h3>
+                    <p class="text-white-50 mb-0 small">Predictive capacity and documentation assist workflows with HIPAA-aware guardrails.</p>
+                    <a href="/case-studies" class="sd-case-cta stretched-link">Read full story <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="sd-outcome-stats sd-approach-v2-metrics mt-4 pt-4 border-top border-white border-opacity-10" aria-label="Delivery metrics">
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">120+</span><span class="sd-outcome-label">Successful projects</span></div>
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">50+</span><span class="sd-outcome-label">Enterprise clients</span></div>
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">98%</span><span class="sd-outcome-label">Client satisfaction</span></div>
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">25+</span><span class="sd-outcome-label">Industries served</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`
+}

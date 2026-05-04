@@ -1,88 +1,77 @@
-﻿<!-- SECTION 1: MISSION & PURPOSE (V5 Refined) -->
+﻿<!-- SECTION 1: MISSION — single shell (reference layout): intro + image, 4 aligned pillars, stats bar -->
 <section class="py-10" id="mission" style="background: var(--bg-dark);">
-    <div class="container py-5">
-        <div class="row align-items-center g-5 mb-5">
-            <div class="col-lg-6">
-                <div class="v5-reveal v5-delay-1">
-                    <span class="sd-eyebrow">Our Mission</span>
-                    <h2 class="display-4 fw-bold mb-4 mt-2">Empowering Growth through <span class="v5-gradient-text">Intelligent Outcomes.</span></h2>
-                    <p class="v5-lead mb-5">
-                        Our mission is to empower enterprises to modernize, automate, and scale through outcome-focused engineering and intelligent technology solutions.
-                    </p>
-                </div>
-                
-                <div class="row g-4">
-                    <div class="col-md-6 v5-reveal v5-delay-2">
-                        <div class="v5-glass-card p-3 p-md-5 h-100">
-                            <span class="about-icon-badge mb-4"><i class="bi bi-bullseye about-section-icon"></i></span>
-                            <h5 class="fw-bold mb-3">Outcome-Driven</h5>
-                            <p class="text-white-50 small mb-0">Focusing on measurable business success and performance indicators.</p>
-                        </div>
+    <div class="container py-4">
+        <div class="about-mission-shell v5-glass-card theme-v2-card border border-white border-opacity-10 rounded-4 p-4 p-lg-5">
+            <div class="row align-items-center g-4 g-lg-5 mb-4 mb-lg-5">
+                <div class="col-lg-8">
+                    <div class="v5-reveal v5-delay-1">
+                        <span class="sd-eyebrow">Our Mission</span>
+                        <h2 class="display-4 fw-bold mb-3 mt-2 text-white">Empowering Growth through <span class="v5-gradient-text">Intelligent Outcomes.</span></h2>
+                        <p class="v5-lead mb-0">
+                            Our mission is to empower enterprises to modernize, automate, and scale through outcome-focused engineering and intelligent technology solutions.
+                        </p>
                     </div>
-                    <div class="col-md-6 v5-reveal v5-delay-3">
-                        <div class="v5-glass-card p-3 p-md-5 h-100">
-                            <span class="about-icon-badge mb-4"><i class="bi bi-shield-check about-section-icon"></i></span>
-                            <h5 class="fw-bold mb-3">Built on Trust</h5>
-                            <p class="text-white-50 small mb-0">Unwavering transparency and architectural excellence in every deploy.</p>
-                        </div>
+                </div>
+                <div class="col-lg-4 v5-reveal v5-delay-2">
+                    <div class="position-relative rounded-4 overflow-hidden border border-secondary border-opacity-25 about-mission-hero-img">
+                        <div class="position-absolute bg-primary w-100 h-100 top-0 start-0" style="filter: blur(80px); opacity: 0.12; z-index: 0;"></div>
+                        <img src="/legacy/images/misc/who-we-are-intro.png" alt="Engineering team collaborating in a modern delivery environment" class="img-fluid w-100 position-relative" style="z-index: 1; box-shadow: 0 24px 60px rgba(0,0,0,0.45);">
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6 v5-reveal v5-delay-2">
-                <div class="position-relative ms-lg-4">
-                    <div class="position-absolute bg-primary w-100 h-100 top-0 start-0 rounded-4" style="filter: blur(80px); opacity: 0.1; z-index: -1;"></div>
-                    <img src="/legacy/images/misc/who-we-are-intro.png" alt="Engineering Team" class="img-fluid rounded-4 border border-secondary border-opacity-25" style="box-shadow: 0 40px 80px rgba(0,0,0,0.6);">
-                </div>
-            </div>
-        </div>
 
-        <!-- BENTO VALUES & IMPACT STATS -->
-        <div class="row g-4 mt-5">
-            <div class="col-lg-8">
-                <div class="row g-4 h-100">
-                    <div class="col-md-6 v5-reveal v5-delay-1">
-                        <div class="v5-glass-card p-3 p-md-5 h-100">
-                            <span class="about-icon-badge mb-4"><i class="bi bi-cpu-fill about-section-icon"></i></span>
-                            <h3 class="h4 fw-bold text-white mb-3">Engineered Innovation</h3>
-                            <p class="text-white-50">Not just building tech, but engineering future-ready platforms that redefine standards.</p>
-                        </div>
+            <div class="row g-3 about-mission-pillars align-items-stretch">
+                <div class="col-6 col-lg-3 d-flex" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="about-mission-pillar v5-glass-card border border-white border-opacity-10 rounded-4 p-3 p-md-4 w-100 h-100 d-flex flex-column">
+                        <span class="about-icon-badge about-mission-pillar__icon mb-3"><i class="bi bi-bullseye about-section-icon" aria-hidden="true"></i></span>
+                        <h3 class="h6 fw-bold text-white mb-2">Outcome-Driven</h3>
+                        <p class="text-white-50 small mb-0 flex-grow-1">Measurable business success and performance indicators you can track quarter over quarter.</p>
                     </div>
-                    <div class="col-md-6 v5-reveal v5-delay-2">
-                        <div class="v5-glass-card p-3 p-md-5 h-100">
-                            <span class="about-icon-badge mb-4"><i class="bi bi-people-fill about-section-icon"></i></span>
-                            <h3 class="h4 fw-bold text-white mb-3">Strategic Collaboration</h3>
-                            <p class="text-white-50">Deeply committed to understanding and solving complex business challenges with precision.</p>
-                        </div>
+                </div>
+                <div class="col-6 col-lg-3 d-flex" data-gsap="cardReveal" data-gsap-delay="0.1" data-gsap-hover="lift">
+                    <div class="about-mission-pillar v5-glass-card border border-white border-opacity-10 rounded-4 p-3 p-md-4 w-100 h-100 d-flex flex-column">
+                        <span class="about-icon-badge about-mission-pillar__icon mb-3"><i class="bi bi-shield-check about-section-icon" aria-hidden="true"></i></span>
+                        <h3 class="h6 fw-bold text-white mb-2">Built on Trust</h3>
+                        <p class="text-white-50 small mb-0 flex-grow-1">Transparency, governance, and architectural excellence in every program we deliver.</p>
                     </div>
-                    <div class="col-md-12 v5-reveal v5-delay-3">
-                        <div class="v5-glass-card p-3 p-md-5">
-                            <div class="row align-items-center">
-                                <div class="col-md-2 text-center text-md-start">
-                                    <span class="about-icon-badge mb-0"><i class="bi bi-award-fill about-section-icon"></i></span>
-                                </div>
-                                <div class="col-md-10">
-                                    <h3 class="h4 fw-bold text-white mb-2">Unwavering Excellence</h3>
-                                    <p class="text-white-50 mb-0">Delivering peak performance and reliable scale for every enterprise mission we undertake.</p>
-                                </div>
-                            </div>
-                        </div>
+                </div>
+                <div class="col-6 col-lg-3 d-flex" data-gsap="cardReveal" data-gsap-delay="0.12" data-gsap-hover="lift">
+                    <div class="about-mission-pillar v5-glass-card border border-white border-opacity-10 rounded-4 p-3 p-md-4 w-100 h-100 d-flex flex-column">
+                        <span class="about-icon-badge about-mission-pillar__icon mb-3"><i class="bi bi-cpu-fill about-section-icon" aria-hidden="true"></i></span>
+                        <h3 class="h6 fw-bold text-white mb-2">Engineered Innovation</h3>
+                        <p class="text-white-50 small mb-0 flex-grow-1">Future-ready platforms and patterns that raise the bar for reliability and scale.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 d-flex" data-gsap="cardReveal" data-gsap-delay="0.14" data-gsap-hover="lift">
+                    <div class="about-mission-pillar v5-glass-card border border-white border-opacity-10 rounded-4 p-3 p-md-4 w-100 h-100 d-flex flex-column">
+                        <span class="about-icon-badge about-mission-pillar__icon mb-3"><i class="bi bi-people-fill about-section-icon" aria-hidden="true"></i></span>
+                        <h3 class="h6 fw-bold text-white mb-2">Strategic Collaboration</h3>
+                        <p class="text-white-50 small mb-0 flex-grow-1">Deep partnership with your teams to untangle complexity and ship outcomes, not slide decks.</p>
                     </div>
                 </div>
             </div>
-            <!-- High Impact Vertical Stats -->
-            <div class="col-lg-4 v5-reveal v5-delay-1">
-                <div class="v5-glass-card p-3 p-md-5 h-100 d-flex flex-column justify-content-center text-center">
-                    <div class="mb-5">
-                        <div class="v5-display-1 v5-gradient-text mb-1" style="font-size: 3.5rem;">3000+</div>
-                        <div class="text-uppercase letter-spacing-2 fw-bold text-white-50 small">Experts Globally</div>
+
+            <div class="about-mission-stats-bar mt-4 pt-4 border-top border-white border-opacity-10" data-gsap="fadeIn" data-gsap-delay="0.16">
+                <div class="about-mission-stats-grid">
+                    <div class="about-mission-stat text-center px-2 py-2">
+                        <div class="about-mission-stat__icon text-info mb-2"><i class="bi bi-people-fill" aria-hidden="true"></i></div>
+                        <div class="about-mission-stat__value v5-gradient-text">3000+</div>
+                        <div class="about-mission-stat__label text-uppercase small text-white-50">Experts Globally</div>
                     </div>
-                    <div class="mb-5">
-                        <div class="v5-display-1 v5-gradient-text mb-1" style="font-size: 3.5rem;">20+</div>
-                        <div class="text-uppercase letter-spacing-2 fw-bold text-white-50 small">Fortune 500 Partners</div>
+                    <div class="about-mission-stat text-center px-2 py-2">
+                        <div class="about-mission-stat__icon text-info mb-2"><i class="bi bi-building" aria-hidden="true"></i></div>
+                        <div class="about-mission-stat__value v5-gradient-text">20+</div>
+                        <div class="about-mission-stat__label text-uppercase small text-white-50">Fortune 500 Partners</div>
                     </div>
-                    <div>
-                        <div class="v5-display-1 v5-gradient-text mb-1" style="font-size: 3.5rem;">15+</div>
-                        <div class="text-uppercase letter-spacing-2 fw-bold text-white-50 small">Years of Innovation</div>
+                    <div class="about-mission-stat text-center px-2 py-2">
+                        <div class="about-mission-stat__icon text-info mb-2"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
+                        <div class="about-mission-stat__value v5-gradient-text">15+</div>
+                        <div class="about-mission-stat__label text-uppercase small text-white-50">Years of Innovation</div>
+                    </div>
+                    <div class="about-mission-stat text-center px-2 py-2">
+                        <div class="about-mission-stat__icon text-info mb-2"><i class="bi bi-globe2" aria-hidden="true"></i></div>
+                        <div class="about-mission-stat__value v5-gradient-text">7+</div>
+                        <div class="about-mission-stat__label text-uppercase small text-white-50">Global Delivery Hubs</div>
                     </div>
                 </div>
             </div>

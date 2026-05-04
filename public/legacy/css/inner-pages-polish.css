@@ -118,3 +118,34 @@ body.page-servicedel-v5 .legacy-inner-section a.text-primary:hover {
     padding-bottom: 2rem !important;
   }
 }
+
+/* Inner pages only (footer is outside <main>; home uses .page-index-v5): headings at semibold (600) or bold → normal (400) */
+body:not(.page-index-v5) main h1:not(.inner-hero-title):not(.hero-title-v5),
+body:not(.page-index-v5) main h2,
+body:not(.page-index-v5) main h3,
+body:not(.page-index-v5) main h4,
+body:not(.page-index-v5) main h5,
+body:not(.page-index-v5) main h6 {
+  font-weight: 400 !important;
+}
+
+body:not(.page-index-v5) main .sd-section-title,
+body:not(.page-index-v5) main .sd-pane-title,
+body:not(.page-index-v5) main .parallax-title {
+  font-weight: 400 !important;
+}
+
+body:not(.page-index-v5) main .display-1,
+body:not(.page-index-v5) main .display-2,
+body:not(.page-index-v5) main .display-3,
+body:not(.page-index-v5) main .display-4,
+body:not(.page-index-v5) main .display-5,
+body:not(.page-index-v5) main .display-6 {
+  font-weight: 400 !important;
+}
+
+body:not(.page-index-v5) main .insights-hero-title,
+body:not(.page-index-v5) main .insights-hero-title .gradient-text-cyan,
+body:not(.page-index-v5) main .detail-title {
+  font-weight: 400 !important;
+}

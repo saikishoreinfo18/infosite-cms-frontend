@@ -3,22 +3,14 @@ import Link from 'next/link'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { getPayloadClient } from '@/lib/payload'
-import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolveCaseStudyCoverUrl } from '@/lib/mediaUrl'
 
-import type { CaseStudy, Media } from '@/payload-types'
+import type { CaseStudy } from '@/payload-types'
 import type { Where } from 'payload'
 
 const ITEMS_PER_PAGE = 12
 
 type Search = { industry?: string; page?: string; q?: string }
-
-function isMedia(value: number | Media | null | undefined): value is Media {
-  return value != null && typeof value === 'object'
-}
-
-function heroMedia(item: CaseStudy): Media | null {
-  return isMedia(item.heroImage) ? item.heroImage : null
-}
 
 async function loadCases(search: Search) {
   const payload = await getPayloadClient()
@@ -149,10 +141,10 @@ async function CaseStudiesArchive({ searchParams }: { searchParams: Promise<Sear
                         className="rounded-4 overflow-hidden mb-4 mb-lg-0 shadow-lg d-block"
                       >
                         <div className="ratio ratio-16x9" style={{ background: '#0b1220' }}>
-                          {resolveMediaURL(heroMedia(featured) || undefined) ? (
+                          {resolveCaseStudyCoverUrl(featured) ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
-                              src={resolveMediaURL(heroMedia(featured) || undefined) || ''}
+                              src={resolveCaseStudyCoverUrl(featured) || ''}
                               alt={featured.title}
                               style={{ objectFit: 'cover', width: '100%', height: '100%' }}
                             />
@@ -203,10 +195,10 @@ async function CaseStudiesArchive({ searchParams }: { searchParams: Promise<Sear
                 >
                   <div className="d-block overflow-hidden" style={{ borderRadius: '20px 20px 0 0' }}>
                     <div className="ratio ratio-16x9" style={{ background: '#0b1220' }}>
-                      {resolveMediaURL(heroMedia(item) || undefined) ? (
+                      {resolveCaseStudyCoverUrl(item) ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={resolveMediaURL(heroMedia(item) || undefined) || ''}
+                          src={resolveCaseStudyCoverUrl(item) || ''}
                           alt={item.title || 'Case study'}
                           loading="lazy"
                           style={{ objectFit: 'cover', width: '100%', height: '100%' }}

@@ -277,19 +277,57 @@ function contactHtml() {
   const locationCards = locations
     .map(
       (loc, idx) => `
-      <div class="col-lg-6 d-flex">
-        <article class="contact-location-card v5-glass-card theme-v2-card p-4 h-100 w-100" data-gsap="cardReveal" data-gsap-delay="${Math.min(0.06 + idx * 0.04, 0.28)}" data-gsap-hover="lift">
-          <span class="sd-eyebrow mb-2">${loc.region}</span>
-          <h3 class="text-white fw-bold mb-2"><a href="${loc.href}" class="text-white text-decoration-none">${loc.city}</a></h3>
-          <p class="text-white-50 mb-3">${loc.address}</p>
-          <div class="d-flex flex-column gap-2">
-            <a href="tel:${loc.phone.replace(/\s+/g, '')}" class="text-decoration-none contact-meta-link"><i class="bi bi-telephone-fill me-2"></i>${loc.phone}</a>
-            <a href="mailto:${loc.email}" class="text-decoration-none contact-meta-link"><i class="bi bi-envelope-fill me-2"></i>${loc.email}</a>
+      <div class="col-md-6 d-flex">
+        <article class="contact-location-card contact-location-card--compact v5-glass-card theme-v2-card p-3 h-100 w-100" data-gsap="cardReveal" data-gsap-delay="${Math.min(0.06 + idx * 0.04, 0.28)}" data-gsap-hover="lift">
+          <span class="sd-eyebrow mb-1 d-block" style="font-size: 0.65rem; letter-spacing: 0.08em;">${loc.region}</span>
+          <h4 class="text-white fw-bold mb-1 fs-6"><a href="${loc.href}" class="text-white text-decoration-none">${loc.city}</a></h4>
+          <p class="text-white-50 small mb-2 contact-loc-address" style="line-height: 1.35;">${loc.address}</p>
+          <div class="d-flex flex-column gap-1">
+            <a href="tel:${loc.phone.replace(/\s+/g, '')}" class="text-decoration-none contact-meta-link small"><i class="bi bi-telephone-fill me-1" style="font-size:0.85em;"></i>${loc.phone}</a>
+            <a href="mailto:${loc.email}" class="text-decoration-none contact-meta-link small"><i class="bi bi-envelope-fill me-1" style="font-size:0.85em;"></i>${loc.email}</a>
           </div>
         </article>
       </div>`,
     )
     .join('')
+
+  const getInTouchForm = `
+    <div class="p-4 rounded-4 contact-inline-form-panel contact-inline-form-root h-100" id="contact-page-form" style="background: rgba(11, 16, 38, 0.72); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+      <span class="badge rounded-pill v5-badge-outline contact-inline-form-badge mb-3 d-inline-block">GET IN TOUCH</span>
+      <h3 class="text-white fw-bold mb-3 fs-4">Start a conversation</h3>
+      <p class="text-white-50 small mb-4">Share a few details and our team will follow up.</p>
+      <form>
+        <div class="row text-start contact-inline-form-grid g-3">
+          <div class="col-md-6">
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">First Name</label>
+            <input type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="John" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">Last Name</label>
+            <input type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Doe" />
+          </div>
+          <div class="col-12">
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">Work Email</label>
+            <input type="email" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="john@company.com" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">Company</label>
+            <input type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Company Name" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">Job Title</label>
+            <input type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Manager" />
+          </div>
+          <div class="col-12">
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">How can we help?</label>
+            <textarea class="form-control text-white py-3 rounded-3 contact-inline-input" rows="4" placeholder="Tell us about your project..." style="resize: none;"></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="v5-btn-outline text-decoration-none w-100 contact-send-button contact-inline-submit" style="justify-content: center;">Sent Message</button>
+          </div>
+        </div>
+      </form>
+    </div>`
 
   const channels = [
     ['Project Inquiries', 'Discuss cloud, AI, data, application modernization, or managed services programs.', 'bi-chat-dots-fill'],
@@ -311,8 +349,15 @@ function contactHtml() {
     <div class="contact-metric-row" data-gsap="fadeIn" data-gsap-delay="0.12">
       ${metrics.map(([value, label]) => `<span class="contact-metric-chip"><strong>${value}</strong><em>${label}</em></span>`).join('')}
     </div>
-    <div class="row g-4 contact-location-stack mt-1">
-      ${locationCards}
+    <div class="row g-3 g-lg-4 align-items-start mt-2 contact-locations-split">
+      <div class="col-lg-7">
+        <div class="row g-3 contact-location-stack">
+          ${locationCards}
+        </div>
+      </div>
+      <div class="col-lg-5 mt-3 mt-lg-0">
+        ${getInTouchForm}
+      </div>
     </div>
   </div>
 </section>
@@ -334,11 +379,6 @@ function contactHtml() {
             </div>`,
         )
         .join('')}
-    </div>
-    <div class="v5-glass-card glass-panel-card mt-5 p-4 p-lg-5" data-gsap="cardReveal" data-gsap-delay="0.1">
-      <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Start Here</span>
-      <h2 class="text-white fw-bold mb-3" data-gsap="textReveal" data-gsap-delay="0.1">Send us a message using the form below</h2>
-      <p class="text-white-50 mb-0" data-gsap="fadeIn" data-gsap-delay="0.16">The footer contact form is available on this page. Share a few details and our team will follow up.</p>
     </div>
   </div>
 </section>`
@@ -433,35 +473,36 @@ async function updateNavigation(payload: PayloadClient) {
 async function updateFooterLinks(payload: PayloadClient) {
   const footer = await payload.findGlobal({ slug: 'footer', depth: 0 }).catch(() => null)
   const current = (footer && typeof footer === 'object' ? footer : {}) as Record<string, unknown>
-  const columns = Array.isArray(current.columns) ? [...(current.columns as Array<Record<string, unknown>>)] : []
 
-  const ensureColumn = (title: string, links: Array<{ label: string; href: string }>) => {
-    const index = columns.findIndex((column) => String(column.title || '').toLowerCase() === title.toLowerCase())
-    const nextColumn = {
-      title,
-      links,
-    }
-    if (index >= 0) columns[index] = { ...columns[index], ...nextColumn }
-    else columns.push(nextColumn)
-  }
-
-  ensureColumn('Offerings', [
-    { label: 'Services', href: '/services' },
-    { label: 'Industries', href: '/industries' },
-    { label: 'Technology', href: '/technology' },
-    { label: 'Case Studies', href: '/case-studies' },
-  ])
-  ensureColumn('Products', [
-    { label: 'Products', href: '/product' },
-    { label: 'Clair-AI', href: '/ip-clair-ai' },
-    { label: 'IP & Accelerators', href: '/ip-accelerators' },
-    { label: 'Observability Accelerator', href: '/product/observability-accelerator' },
-  ])
-  ensureColumn('Company', [
-    { label: 'Who We Are', href: '/about-us' },
-    { label: 'Careers', href: '/careers' },
-    { label: 'Contact', href: '/contact' },
-  ])
+  /** Replace columns entirely so legacy "Contact" (or other) columns are not left alongside "Company" (4+ cols broke the footer row). */
+  const columns = [
+    {
+      title: 'Offerings',
+      links: [
+        { label: 'Services', href: '/services' },
+        { label: 'Industries', href: '/industries' },
+        { label: 'Technology', href: '/technology' },
+        { label: 'Case Studies', href: '/case-studies' },
+      ],
+    },
+    {
+      title: 'Products',
+      links: [
+        { label: 'Products', href: '/product' },
+        { label: 'Clair-AI', href: '/ip-clair-ai' },
+        { label: 'IP & Accelerators', href: '/ip-accelerators' },
+        { label: 'Observability Accelerator', href: '/product/observability-accelerator' },
+      ],
+    },
+    {
+      title: 'Company',
+      links: [
+        { label: 'Who We Are', href: '/about-us' },
+        { label: 'Careers', href: '/careers' },
+        { label: 'Contact', href: '/contact' },
+      ],
+    },
+  ]
 
   await payload.updateGlobal({
     slug: 'footer',
@@ -507,7 +548,7 @@ async function run() {
         subtitle: 'Reach out for AI, cloud, data, product engineering, and enterprise modernization programs.',
         breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Contact' }],
         ctas: [
-          { label: 'Use Contact Form', href: '#contact', variant: 'v5-primary' },
+          { label: 'Use Contact Form', href: '#contact-page-form', variant: 'v5-primary' },
           { label: 'Explore Services', href: '/services', variant: 'v5-outline' },
         ],
       }),

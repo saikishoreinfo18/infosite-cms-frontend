@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useLivePreview } from '@payloadcms/live-preview-react'
 
 import { InnerPageHero } from '@/components/site/InnerPageHero'
+import { resolveCaseStudyCoverUrl } from '@/lib/mediaUrl'
 
 type Result = { result?: string | null }
 type MediaLike = { url?: string | null } | number | null | undefined
@@ -53,20 +54,13 @@ function formatDate(d?: string | null) {
   }
 }
 
-function resolvePath(path: string, serverURL: string) {
-  if (path.startsWith('http://') || path.startsWith('https://')) return path
-  const base = serverURL.replace(/\/$/, '')
-  return `${base}${path.startsWith('/') ? '' : '/'}${path}`
-}
-
 function heroImageSrc(doc: Doc, serverURL: string): string {
-  if (doc.heroImage && typeof doc.heroImage === 'object' && doc.heroImage.url) {
-    return resolvePath(doc.heroImage.url, serverURL)
-  }
-  const u = doc.legacyImageUrl
-  if (u?.startsWith('http://') || u?.startsWith('https://')) return u
-  if (u) return resolvePath(u.startsWith('/') ? u : `/legacy/${u.replace(/^\//, '')}`, serverURL)
-  return 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200'
+  return (
+    resolveCaseStudyCoverUrl(
+      { heroImage: doc.heroImage, legacyImageUrl: doc.legacyImageUrl },
+      serverURL,
+    ) || 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200'
+  )
 }
 
 function awsIcon(serviceName?: string | null) {

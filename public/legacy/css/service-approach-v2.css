@@ -1,0 +1,352 @@
+/* AI/ML Our Approach v2 — rail + panel; scoped to .sd-approach-v2. */
+
+.sd-approach-v2 {
+    --sd-v2-rail-bg: rgba(6, 9, 22, 0.92);
+    --sd-v2-main-bg: rgba(8, 11, 28, 0.55);
+    --sd-v2-line: rgba(124, 194, 255, 0.35);
+    --sd-v2-glow: rgba(168, 85, 247, 0.45);
+    position: relative;
+}
+
+.sd-approach-v2 .container > .sd-cap-header {
+    max-width: 52rem;
+}
+
+.sd-approach-v2 .sd-cap-header .sd-section-title {
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.sd-approach-v2-shell {
+    background: linear-gradient(165deg, rgba(10, 14, 34, 0.98) 0%, rgba(5, 7, 18, 0.96) 55%, rgba(8, 10, 24, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(59, 150, 255, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    border-radius: 1.15rem;
+}
+
+.sd-approach-v2-rail {
+    background: var(--sd-v2-rail-bg);
+    padding: 1.25rem 1rem;
+}
+
+.sd-approach-v2-rail-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+}
+
+.sd-approach-v2-rail-kicker {
+    flex-shrink: 0;
+    letter-spacing: 0.12em !important;
+    font-size: 0.65rem !important;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.65rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sd-approach-v2-rail-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.35rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 150, 255, 0.4) transparent;
+}
+
+.sd-approach-v2-rail-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sd-approach-v2-rail-scroll::-webkit-scrollbar-thumb {
+    background: rgba(59, 150, 255, 0.35);
+    border-radius: 999px;
+}
+
+@media (min-width: 992px) {
+    .sd-approach-v2-shell .row.g-0.flex-lg-nowrap.align-items-lg-stretch {
+        align-items: stretch;
+        min-height: min(78vh, 920px);
+    }
+
+    .sd-approach-v2-shell .sd-approach-v2-rail {
+        position: relative;
+        top: auto;
+        align-self: stretch;
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-height: 100%;
+    }
+
+    .sd-approach-v2-rail-track {
+        top: 3.1rem;
+        bottom: 0.65rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .sd-approach-v2-rail-scroll {
+        max-height: 340px;
+    }
+}
+
+.sd-approach-v2-rail-track {
+    position: absolute;
+    left: 1.65rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(59, 150, 255, 0.15), rgba(168, 85, 247, 0.35), rgba(59, 150, 255, 0.12));
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.sd-approach-v2-rail-btn {
+    display: flex;
+    gap: 0.85rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.65rem 0.5rem 0.65rem 0.25rem;
+    margin-bottom: 0.15rem;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: rgba(248, 250, 252, 0.88);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sd-approach-v2-rail-btn:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.sd-approach-v2-rail-btn.active {
+    background: rgba(59, 150, 255, 0.1);
+    box-shadow: 0 0 0 1px rgba(59, 150, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.sd-approach-v2-rail-btn.active .sd-approach-v2-rail-num {
+    color: #7dc2ff;
+    text-shadow: none;
+}
+
+.sd-approach-v2-rail-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: rgba(148, 163, 184, 0.95);
+    min-width: 2rem;
+    text-align: right;
+    padding-top: 0.35rem;
+}
+
+.sd-approach-v2-rail-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(12, 16, 42, 0.95);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    color: rgba(148, 197, 253, 0.55);
+    font-size: 1rem;
+}
+
+.sd-approach-v2-rail-btn.active .sd-approach-v2-rail-icon {
+    border-color: #3b96ff;
+    color: #3b96ff;
+    box-shadow: 0 0 0 4px rgba(59, 150, 255, 0.12);
+}
+
+.sd-approach-v2-rail-text {
+    min-width: 0;
+}
+
+.sd-approach-v2-rail-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 0.15rem;
+}
+
+.sd-approach-v2-rail-desc {
+    font-size: 0.68rem;
+    color: rgba(203, 213, 225, 0.72);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.sd-approach-v2-main {
+    background:
+        radial-gradient(circle at 92% 8%, rgba(59, 150, 255, 0.08), transparent 42%),
+        linear-gradient(145deg, rgba(20, 26, 55, 0.96), rgba(10, 14, 34, 0.98));
+    padding: 1.5rem 1.25rem 2rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sd-approach-v2-service-panel {
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 2px solid rgba(59, 150, 255, 0.12);
+    padding: 1.5rem 1.35rem 1.75rem;
+    margin-bottom: 1.5rem;
+    background:
+        radial-gradient(circle at 90% 12%, rgba(155, 77, 255, 0.08), transparent 40%),
+        linear-gradient(145deg, rgba(20, 26, 55, 0.92), rgba(10, 14, 34, 0.95));
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+.sd-approach-v2-service-panel .sd-pane-lead {
+    max-width: 44rem;
+}
+
+.sd-approach-v2-shared {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 0;
+    padding-top: 0.35rem;
+}
+
+.sd-approach-v2-case-row {
+    --bs-gutter-x: 1.5rem;
+}
+
+.sd-approach-v2-case-row .sd-case-card {
+    border-radius: 18px;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sd-approach-v2 .sd-bullet-list li {
+    color: rgba(226, 232, 240, 0.82);
+}
+
+@media (min-width: 992px) {
+    .sd-approach-v2-main {
+        padding: 2rem 2.25rem 2.5rem;
+    }
+}
+
+.sd-approach-v2-stephead {
+    display: none;
+}
+
+.sd-approach-v2-stephead.active {
+    display: block;
+}
+
+.sd-approach-v2-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 1.5rem;
+    padding-bottom: 0.15rem;
+}
+
+.sd-approach-v2-tab {
+    background: none;
+    border: none;
+    color: rgba(203, 213, 225, 0.75);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.5rem 0;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sd-approach-v2-tab:hover {
+    color: #e2e8f0;
+}
+
+.sd-approach-v2-tab.active {
+    color: #7dc2ff;
+    border-bottom-color: #3b96ff;
+}
+
+.sd-approach-v2-tabpanel {
+    display: none;
+    padding-top: 1.25rem;
+}
+
+.sd-approach-v2-tabpanel.active {
+    display: block;
+}
+
+.sd-approach-v2-flow-row {
+    align-items: stretch;
+}
+
+.sd-approach-v2-flow-card {
+    background:
+        radial-gradient(circle at 90% 12%, rgba(155, 77, 255, 0.12), transparent 40%),
+        linear-gradient(145deg, rgba(20, 26, 55, 0.95), rgba(10, 14, 34, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 2px solid rgba(59, 150, 255, 0.1);
+    border-radius: 18px;
+    padding: 1.35rem 1.25rem 1.4rem;
+    height: 100%;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.sd-approach-v2-flow-card .sd-pane-title {
+    font-size: clamp(1rem, 1.35vw, 1.12rem);
+    margin-bottom: 0.5rem;
+}
+
+.sd-approach-v2-flow-card .sd-pane-lead {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin-bottom: 0;
+}
+
+.sd-approach-v2-flow-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(59, 150, 255, 0.12);
+    border: 1px solid rgba(59, 150, 255, 0.22);
+    color: #7dc2ff;
+    font-size: 1.05rem;
+    margin-bottom: 0.75rem;
+}
+
+.sd-approach-v2-metrics.sd-outcome-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .sd-approach-v2-metrics.sd-outcome-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .sd-approach-v2-metrics.sd-outcome-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sd-approach-v2-metrics .sd-outcome-stat {
+    padding: 0.35rem 0.25rem;
+}
