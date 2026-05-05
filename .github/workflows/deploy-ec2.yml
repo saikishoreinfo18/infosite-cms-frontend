@@ -1,0 +1,32 @@
+name: Deploy to EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to EC2 over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: ${{ secrets.EC2_PORT }}
+          script: |
+            set -e
+            export PATH="$HOME/.local/share/pnpm:$PATH:/usr/bin"
+            cd /var/www/infoservices
+            git pull origin main
+            pnpm install --frozen-lockfile
+            NODE_OPTIONS=--max-old-space-size=3072 pnpm build
+            if pm2 describe infoservices >/dev/null 2>&1; then
+              pm2 restart infoservices --update-env
+            else
+              pm2 start "pnpm start" --name infoservices
+            fi
+            pm2 save
