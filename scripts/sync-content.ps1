@@ -16,6 +16,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+$backend = Join-Path $PSScriptRoot "putty-ssh-backend.ps1"
+. $backend
+
 function Invoke-CheckedCommand {
   param(
     [string]$Exe,
@@ -37,6 +40,13 @@ $ResolvedLocalPath = (Resolve-Path $LocalProjectPath).Path
 $LocalDbPath = Join-Path $ResolvedLocalPath "payload.db"
 $Timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
 
+if (Test-PuttySshPasswordMode) {
+  Write-Host "Transport: PuTTY (INFOSERVICES_SSH_PASSWORD set)" -ForegroundColor Cyan
+}
+else {
+  Write-Host "Transport: OpenSSH scp/ssh" -ForegroundColor Cyan
+}
+
 $RemoteDbExport = "/tmp/payload-db-export-$Timestamp.db"
 $RemoteDbImport = "/tmp/payload-db-import-$Timestamp.db"
 $RemoteMediaTar = "/tmp/payload-media-sync-$Timestamp.tar.gz"
@@ -53,24 +63,12 @@ fi
 systemctl start pm2-infoservices
 "@
 
-  Invoke-CheckedCommand -Exe "ssh" -CmdArgs @(
-    "-p", "$RemotePort",
-    "$RemoteUser@$RemoteHost",
-    $remotePullScript
-  )
+  Invoke-RemoteBashViaSsh -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort -ScriptBody $remotePullScript -Label "pull-prep"
 
-  Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
-    "-P", "$RemotePort",
-    "$RemoteUser@$RemoteHost`:$RemoteDbExport",
-    $LocalDbPath
-  )
+  Invoke-ScpDownload -RemoteSpec "${RemoteUser}@${RemoteHost}:$RemoteDbExport" -LocalPath $LocalDbPath -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort
 
   if ($IncludeMedia) {
-    Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
-      "-P", "$RemotePort",
-      "$RemoteUser@$RemoteHost`:$RemoteMediaTar",
-      $LocalTempMediaTar
-    )
+    Invoke-ScpDownload -RemoteSpec "${RemoteUser}@${RemoteHost}:$RemoteMediaTar" -LocalPath $LocalTempMediaTar -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort
 
     if (Test-Path (Join-Path $ResolvedLocalPath "media")) {
       Remove-Item -Recurse -Force (Join-Path $ResolvedLocalPath "media")
@@ -83,11 +81,8 @@ systemctl start pm2-infoservices
     Remove-Item -Force $LocalTempMediaTar
   }
 
-  Invoke-CheckedCommand -Exe "ssh" -CmdArgs @(
-    "-p", "$RemotePort",
-    "$RemoteUser@$RemoteHost",
-    "rm -f '$RemoteDbExport' '$RemoteMediaTar'"
-  )
+  $rmScript = "rm -f '$RemoteDbExport' '$RemoteMediaTar'"
+  Invoke-RemoteBashViaSsh -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort -ScriptBody $rmScript -Label "pull-cleanup"
 
   Write-Host "Pull completed successfully."
   return
@@ -98,11 +93,14 @@ if (-not (Test-Path $LocalDbPath)) {
   throw "Local SQLite file not found: $LocalDbPath"
 }
 
-Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
-  "-P", "$RemotePort",
-  $LocalDbPath,
-  "$RemoteUser@$RemoteHost`:$RemoteDbImport"
-)
+$dbCopy = Join-Path $env:TEMP "payload-db-upload-$Timestamp.db"
+Copy-Item -LiteralPath $LocalDbPath -Destination $dbCopy -Force
+try {
+  Invoke-ScpUpload -LocalPath $dbCopy -RemoteSpec "${RemoteUser}@${RemoteHost}:$RemoteDbImport" -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort
+}
+finally {
+  Remove-Item -LiteralPath $dbCopy -Force -ErrorAction SilentlyContinue
+}
 
 if ($IncludeMedia) {
   $LocalMediaPath = Join-Path $ResolvedLocalPath "media"
@@ -120,11 +118,7 @@ if ($IncludeMedia) {
     "media"
   )
 
-  Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
-    "-P", "$RemotePort",
-    $LocalTempMediaTar,
-    "$RemoteUser@$RemoteHost`:$RemoteMediaTar"
-  )
+  Invoke-ScpUpload -LocalPath $LocalTempMediaTar -RemoteSpec "${RemoteUser}@${RemoteHost}:$RemoteMediaTar" -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort
 }
 
 $mediaExtract = if ($IncludeMedia) {
@@ -132,7 +126,8 @@ $mediaExtract = if ($IncludeMedia) {
 rm -rf '$RemotePath/media'
 tar -xzf '$RemoteMediaTar' -C '$RemotePath'
 "@
-} else {
+}
+else {
   "echo 'Skipping media sync'"
 }
 
@@ -145,14 +140,10 @@ chown -R ${RemoteAppUser}:${RemoteAppUser} '$RemotePath'
 rm -f '$RemoteDbImport' '$RemoteMediaTar'
 systemctl start pm2-infoservices
 systemctl is-active pm2-infoservices
-curl -I --max-time 20 http://127.0.0.1/admin/login | sed -n '1,6p'
+curl -sS -I --max-time 20 http://127.0.0.1/admin/login | head -n 6
 "@
 
-Invoke-CheckedCommand -Exe "ssh" -CmdArgs @(
-  "-p", "$RemotePort",
-  "$RemoteUser@$RemoteHost",
-  $remotePushScript
-)
+Invoke-RemoteBashViaSsh -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort -ScriptBody $remotePushScript -Label "push"
 
 if (Test-Path $LocalTempMediaTar) {
   Remove-Item -Force $LocalTempMediaTar

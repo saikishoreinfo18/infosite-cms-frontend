@@ -33,6 +33,8 @@
     "audit:public-assets": "node scripts/public-asset-audit.mjs --db ./payload.db --out ./asset-audit-report.md",
     "motion:annotate-content": "tsx src/scripts/applyManualGsapAttributes.ts",
     "pages:ensure-marketing": "tsx src/scripts/ensureMarketingPagesAndLinks.ts",
+    "pages:ensure-ai-ml-v2": "tsx src/scripts/ensureAiMlServicesV2Page.ts",
+    "pages:refresh-about": "tsx src/scripts/refreshAboutUsPage.ts",
     "pages:refresh-ip": "tsx src/scripts/refreshIpPages.ts"
   },
   "dependencies": {

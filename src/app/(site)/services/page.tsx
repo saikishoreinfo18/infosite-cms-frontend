@@ -76,12 +76,12 @@ export default async function ServicesArchivePage() {
   const payload = await getPayloadClient()
   const [servicesRes, caseStudiesRes, blogPostsRes] = await Promise.all([
     payload
-      .find({
-        collection: 'services',
-        limit: 100,
-        depth: 0,
-        overrideAccess: true,
-        includeLockStatus: false,
+    .find({
+      collection: 'services',
+      limit: 100,
+      depth: 0,
+      overrideAccess: true,
+      includeLockStatus: false,
         sort: 'title',
       })
       .catch(() => ({ docs: [] })),
@@ -292,7 +292,7 @@ export default async function ServicesArchivePage() {
 
         {topCaseStudies.length ? (
           <section className="sd-cases-section theme-v2-section">
-            <div className="container">
+      <div className="container">
               <div className="row align-items-end sd-section-header mb-0">
                 <div className="col-lg-7">
                   <span className="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">
@@ -485,10 +485,10 @@ export default async function ServicesArchivePage() {
                       </div>
                     </article>
                   </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          ))}
+        </div>
+      </div>
+    </section>
         ) : null}
       </div>
       <style>{`
