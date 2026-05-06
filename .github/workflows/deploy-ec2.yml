@@ -21,8 +21,22 @@ jobs:
             set -e
             export PATH="$HOME/.local/share/pnpm:$PATH:/usr/bin"
             cd /var/www/infoservices
-            git pull origin main
+            git pull --ff-only origin main
             pnpm install --frozen-lockfile
+            mkdir -p backups/db
+            if pm2 describe infoservices >/dev/null 2>&1; then
+              pm2 stop infoservices || true
+            fi
+            if [ -f payload.db ]; then
+              cp payload.db "backups/db/payload-$(date +%F-%H%M%S).db"
+            fi
+            rm -f payload.db payload.db-wal payload.db-shm
+            if [ -f db/payload.db ]; then
+              cp db/payload.db payload.db
+            else
+              echo "db/payload.db not found"
+              exit 1
+            fi
             NODE_OPTIONS=--max-old-space-size=3072 pnpm build
             if pm2 describe infoservices >/dev/null 2>&1; then
               pm2 restart infoservices --update-env
