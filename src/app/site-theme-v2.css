@@ -354,11 +354,11 @@ body.page-servicedel-v5 .v5-btn-outline {
 }
 
 body.theme-v2-page .v5-btn-outline,
-body.theme-v2-page .v5-btn-outline :not(.v5-btn-label-fill),
+body.theme-v2-page .v5-btn-outline :not(.v5-btn-label-fill):not(.v5-btn-label-old),
 body.insights-page .v5-btn-outline,
-body.insights-page .v5-btn-outline :not(.v5-btn-label-fill),
+body.insights-page .v5-btn-outline :not(.v5-btn-label-fill):not(.v5-btn-label-old),
 body.page-servicedel-v5 .v5-btn-outline,
-body.page-servicedel-v5 .v5-btn-outline :not(.v5-btn-label-fill) {
+body.page-servicedel-v5 .v5-btn-outline :not(.v5-btn-label-fill):not(.v5-btn-label-old) {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   opacity: 1 !important;
