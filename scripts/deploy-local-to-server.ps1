@@ -14,6 +14,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+$backend = Join-Path $PSScriptRoot "putty-ssh-backend.ps1"
+. $backend
+
 function Invoke-CheckedCommand {
   param(
     [string]$Exe,
@@ -39,6 +42,12 @@ $RemoteArchivePath = "/tmp/$ArchiveName"
 
 Write-Host "Local project: $ResolvedLocalPath"
 Write-Host "Remote target: $RemoteUser@$RemoteHost`:$RemotePath"
+if (Test-PuttySshPasswordMode) {
+  Write-Host "Transport: PuTTY (INFOSERVICES_SSH_PASSWORD set)" -ForegroundColor Cyan
+}
+else {
+  Write-Host "Transport: OpenSSH scp/ssh" -ForegroundColor Cyan
+}
 
 if (Test-Path $ArchivePath) {
   Remove-Item -Force $ArchivePath
@@ -59,11 +68,8 @@ $tarArgs = @(
 
 Invoke-CheckedCommand -Exe "tar" -CmdArgs $tarArgs
 
-Invoke-CheckedCommand -Exe "scp" -CmdArgs @(
-  "-P", "$RemotePort",
-  $ArchivePath,
-  "$RemoteUser@$RemoteHost`:$RemoteArchivePath"
-)
+$remoteSpec = "${RemoteUser}@${RemoteHost}:$RemoteArchivePath"
+Invoke-ScpUpload -LocalPath $ArchivePath -RemoteSpec $remoteSpec -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort
 
 $InstallStep = if ($SkipInstall) { "echo 'Skipping pnpm install'" } else { "sudo -u $RemoteAppUser bash -lc 'cd $RemotePath && pnpm install --frozen-lockfile'" }
 $BuildStep = if ($SkipBuild) { "echo 'Skipping pnpm build'" } else { "sudo -u $RemoteAppUser bash -lc 'cd $RemotePath && export NODE_OPTIONS=--max-old-space-size=1024 && pnpm build'" }
@@ -78,14 +84,10 @@ $InstallStep
 $BuildStep
 $RestartStep
 rm -f '$RemoteArchivePath'
-curl -I --max-time 20 http://127.0.0.1/admin/login | sed -n '1,6p'
+curl -sS -I --max-time 20 http://127.0.0.1/admin/login | head -n 6
 "@
 
-Invoke-CheckedCommand -Exe "ssh" -CmdArgs @(
-  "-p", "$RemotePort",
-  "$RemoteUser@$RemoteHost",
-  $remoteScript
-)
+Invoke-RemoteBashViaSsh -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort -ScriptBody $remoteScript -Label "deploy"
 
 Remove-Item -Force $ArchivePath
 Write-Host "Deploy completed successfully."

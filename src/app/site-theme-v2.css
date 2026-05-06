@@ -295,11 +295,39 @@ body.page-servicedel-v5 .v5-btn-sm {
 body.theme-v2-page .v5-btn-primary,
 body.insights-page .v5-btn-primary,
 body.page-servicedel-v5 .v5-btn-primary {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
   background: linear-gradient(90deg, var(--v2-blue), var(--v2-purple));
   border-color: transparent;
   box-shadow: 0 14px 30px rgba(59, 150, 255, 0.22);
   color: #fff !important;
   padding: 1rem 2.5rem;
+  overflow: hidden;
+}
+
+body.theme-v2-page .v5-btn-primary::after,
+body.insights-page .v5-btn-primary::after,
+body.page-servicedel-v5 .v5-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02));
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body.theme-v2-page .v5-btn-primary:hover::after,
+body.theme-v2-page .v5-btn-primary:focus-visible::after,
+body.insights-page .v5-btn-primary:hover::after,
+body.insights-page .v5-btn-primary:focus-visible::after,
+body.page-servicedel-v5 .v5-btn-primary:hover::after,
+body.page-servicedel-v5 .v5-btn-primary:focus-visible::after {
+  transform: scaleY(1);
 }
 
 body.theme-v2-page .v5-btn-outline,
@@ -310,20 +338,27 @@ body.page-servicedel-v5 .v5-btn-outline {
   z-index: 0;
   border: none;
   padding: 1rem 2.5rem;
+  overflow: hidden;
   background: transparent;
   background-image: linear-gradient(90deg, #e040fb 0%, #00e5ff 100%);
+  background-size: 100% 100%;
+  background-position: 0% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
   -webkit-text-fill-color: transparent;
+  transition:
+    background-size 0.32s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-position 0.32s cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 0.25s ease;
 }
 
 body.theme-v2-page .v5-btn-outline,
-body.theme-v2-page .v5-btn-outline *,
+body.theme-v2-page .v5-btn-outline :not(.v5-btn-label-fill),
 body.insights-page .v5-btn-outline,
-body.insights-page .v5-btn-outline *,
+body.insights-page .v5-btn-outline :not(.v5-btn-label-fill),
 body.page-servicedel-v5 .v5-btn-outline,
-body.page-servicedel-v5 .v5-btn-outline * {
+body.page-servicedel-v5 .v5-btn-outline :not(.v5-btn-label-fill) {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   opacity: 1 !important;
@@ -347,23 +382,134 @@ body.page-servicedel-v5 .v5-btn-outline::before {
   pointer-events: none;
 }
 
+body.theme-v2-page .v5-btn-outline::after,
+body.insights-page .v5-btn-outline::after,
+body.page-servicedel-v5 .v5-btn-outline::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e040fb 0%, #00e5ff 100%);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+  z-index: -2;
+  pointer-events: none;
+}
+
 body.theme-v2-page .v5-btn-outline:hover,
 body.theme-v2-page .v5-btn-outline:focus-visible,
 body.insights-page .v5-btn-outline:hover,
 body.insights-page .v5-btn-outline:focus-visible,
 body.page-servicedel-v5 .v5-btn-outline:hover,
 body.page-servicedel-v5 .v5-btn-outline:focus-visible {
-  filter: brightness(1.12);
+  filter: none;
+  background-size: 0% 0%;
+  background-position: 100% 0%;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+body.theme-v2-page .v5-btn-outline:hover::after,
+body.theme-v2-page .v5-btn-outline:focus-visible::after,
+body.insights-page .v5-btn-outline:hover::after,
+body.insights-page .v5-btn-outline:focus-visible::after,
+body.page-servicedel-v5 .v5-btn-outline:hover::after,
+body.page-servicedel-v5 .v5-btn-outline:focus-visible::after {
+  transform: scaleY(1);
 }
 
 body.theme-v2-page .v5-btn-outline i,
 body.insights-page .v5-btn-outline i,
 body.page-servicedel-v5 .v5-btn-outline i {
   background-image: linear-gradient(90deg, #e040fb 0%, #00e5ff 100%);
+  background-size: 100% 100%;
+  background-position: 0% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
+  transition:
+    background-size 0.32s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-position 0.32s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+body.theme-v2-page .v5-btn-outline .v5-btn-label-old,
+body.insights-page .v5-btn-outline .v5-btn-label-old,
+body.page-servicedel-v5 .v5-btn-outline .v5-btn-label-old {
+  display: inline-block;
+  background-image: linear-gradient(90deg, #e040fb 0%, #00e5ff 100%);
+  background-size: 100% 100%;
+  background-position: 0% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  will-change: transform;
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0s linear 0.32s;
+}
+
+body.theme-v2-page .v5-btn-outline .v5-btn-label-fill,
+body.insights-page .v5-btn-outline .v5-btn-label-fill,
+body.page-servicedel-v5 .v5-btn-outline .v5-btn-label-fill {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  will-change: transform, opacity;
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.28s ease;
+}
+
+body.theme-v2-page .v5-btn-outline:hover .v5-btn-label-old,
+body.theme-v2-page .v5-btn-outline:focus-visible .v5-btn-label-old,
+body.insights-page .v5-btn-outline:hover .v5-btn-label-old,
+body.insights-page .v5-btn-outline:focus-visible .v5-btn-label-old,
+body.page-servicedel-v5 .v5-btn-outline:hover .v5-btn-label-old,
+body.page-servicedel-v5 .v5-btn-outline:focus-visible .v5-btn-label-old,
+body.theme-v2-page .v5-btn-outline:hover i,
+body.theme-v2-page .v5-btn-outline:focus-visible i,
+body.insights-page .v5-btn-outline:hover i,
+body.insights-page .v5-btn-outline:focus-visible i,
+body.page-servicedel-v5 .v5-btn-outline:hover i,
+body.page-servicedel-v5 .v5-btn-outline:focus-visible i {
+  transform: translate3d(6px, -118%, 0);
+}
+
+body.theme-v2-page .v5-btn-outline:hover .v5-btn-label-old,
+body.theme-v2-page .v5-btn-outline:focus-visible .v5-btn-label-old,
+body.insights-page .v5-btn-outline:hover .v5-btn-label-old,
+body.insights-page .v5-btn-outline:focus-visible .v5-btn-label-old,
+body.page-servicedel-v5 .v5-btn-outline:hover .v5-btn-label-old,
+body.page-servicedel-v5 .v5-btn-outline:focus-visible .v5-btn-label-old {
+  opacity: 0;
+}
+
+body.theme-v2-page .v5-btn-outline:hover .v5-btn-label-fill,
+body.theme-v2-page .v5-btn-outline:focus-visible .v5-btn-label-fill,
+body.insights-page .v5-btn-outline:hover .v5-btn-label-fill,
+body.insights-page .v5-btn-outline:focus-visible .v5-btn-label-fill,
+body.page-servicedel-v5 .v5-btn-outline:hover .v5-btn-label-fill,
+body.page-servicedel-v5 .v5-btn-outline:focus-visible .v5-btn-label-fill {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+body.theme-v2-page .v5-btn-outline:hover i,
+body.theme-v2-page .v5-btn-outline:focus-visible i,
+body.insights-page .v5-btn-outline:hover i,
+body.insights-page .v5-btn-outline:focus-visible i,
+body.page-servicedel-v5 .v5-btn-outline:hover i,
+body.page-servicedel-v5 .v5-btn-outline:focus-visible i {
+  background-size: 0% 0%;
+  background-position: 100% 0%;
 }
 
 body.theme-v2-page .v5-btn-outline,
