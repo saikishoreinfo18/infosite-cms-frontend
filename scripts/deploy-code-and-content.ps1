@@ -9,7 +9,8 @@ param(
   [switch]$SkipLintBuild,
   [switch]$SkipCodeDeploy,
   [switch]$SkipDbVerify,
-  [switch]$IncludeMedia
+  [switch]$IncludeMedia,
+  [switch]$RunRemoteEnsure
 )
 
 $ErrorActionPreference = "Stop"
@@ -51,6 +52,19 @@ try {
     -RemotePath $RemotePath `
     -RemoteAppUser $RemoteAppUser `
     @mediaArg
+
+  if ($RunRemoteEnsure) {
+    if ([string]::IsNullOrWhiteSpace($env:INFOSERVICES_SSH_PASSWORD)) {
+      throw "-RunRemoteEnsure requires INFOSERVICES_SSH_PASSWORD (same PuTTY path as deploy/sync)."
+    }
+    Write-Host "=== Remote CMS ensure (Postgres / live DB) ===" -ForegroundColor Cyan
+    & powershell -ExecutionPolicy Bypass -File (Join-Path $here "remote-ensure-cms-content.ps1") `
+      -RemoteHost $RemoteHost `
+      -RemoteUser $RemoteUser `
+      -RemotePort $RemotePort `
+      -RemotePath $RemotePath `
+      -RemoteAppUser $RemoteAppUser
+  }
 
   Write-Host "=== All steps completed ===" -ForegroundColor Green
 }

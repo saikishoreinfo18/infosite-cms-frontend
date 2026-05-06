@@ -79,10 +79,13 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
             background-size: cover !important;
             background-position: center top !important;
             background-repeat: no-repeat !important;
+          }
+
+          body:not(.page-index-v5) {
             animation: page-bg-drift 14s ease-in-out infinite alternate;
           }
 
-          /* body::before {
+          body:not(.page-index-v5)::before {
             content: '';
             position: fixed;
             inset: 0;
@@ -93,9 +96,9 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
               radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.24), transparent 42%),
               radial-gradient(circle at 50% 78%, rgba(56, 189, 248, 0.18), transparent 48%);
             animation: page-aurora-shift 12s ease-in-out infinite alternate;
-          } */
+          }
 
-          body::after {
+          body:not(.page-index-v5)::after {
             content: '';
             position: fixed;
             inset: 0;
@@ -137,13 +140,13 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           }
 
           @media (prefers-reduced-motion: reduce) {
-            body {
+            body:not(.page-index-v5) {
               animation: none !important;
             }
-            body::before {
+            body:not(.page-index-v5)::before {
               animation: none !important;
             }
-            body::after {
+            body:not(.page-index-v5)::after {
               animation: none !important;
             }
           }

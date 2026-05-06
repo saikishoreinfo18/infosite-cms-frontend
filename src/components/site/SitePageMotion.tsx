@@ -113,6 +113,55 @@ function hasAnimatedAncestor(el: HTMLElement) {
   return ancestorType !== 'countUp'
 }
 
+function enhanceOutlineButtons(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>('.v5-btn-outline').forEach((btn) => {
+    if (btn.dataset.v5OutlineEnhanced === '1') return
+
+    const existingOld = btn.querySelector<HTMLElement>('.v5-btn-label-old')
+    const existingFill = btn.querySelector<HTMLElement>('.v5-btn-label-fill')
+    if (existingOld && existingFill) {
+      btn.dataset.v5OutlineEnhanced = '1'
+      return
+    }
+
+    const rawTextNodes = Array.from(btn.childNodes).filter(
+      (n): n is Text => n.nodeType === Node.TEXT_NODE && Boolean(n.textContent?.trim()),
+    )
+    const rawLabel = rawTextNodes
+      .map((n) => n.textContent || '')
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+
+    const existingSpanLabel = btn.querySelector<HTMLElement>('span:not(.v5-btn-label-fill):not(.v5-btn-label-old)')
+    const fallbackLabel = existingSpanLabel?.textContent?.trim() || ''
+    const label = rawLabel || fallbackLabel
+    if (!label) return
+
+    rawTextNodes.forEach((n) => n.remove())
+
+    const old = existingSpanLabel || document.createElement('span')
+    old.className = 'v5-btn-label-old'
+    old.textContent = label
+
+    if (!existingSpanLabel) {
+      const firstIcon = btn.querySelector<HTMLElement>('i, svg, .bi')
+      if (firstIcon && firstIcon.parentElement === btn) btn.insertBefore(old, firstIcon)
+      else btn.insertBefore(old, btn.firstChild)
+    }
+
+    if (!existingFill) {
+      const fill = document.createElement('span')
+      fill.className = 'v5-btn-label-fill'
+      fill.textContent = label
+      fill.setAttribute('aria-hidden', 'true')
+      btn.appendChild(fill)
+    }
+
+    btn.dataset.v5OutlineEnhanced = '1'
+  })
+}
+
 function collectTargets(root: HTMLElement) {
   const reveal: HTMLElement[] = []
   const counters: HTMLElement[] = []
@@ -207,6 +256,9 @@ export function SitePageMotion() {
       void loadGsap().then((gsap) => {
         wiring = false
         if (cancelled) return
+
+        const bodyRoot = document.body
+        if (bodyRoot) enhanceOutlineButtons(bodyRoot)
 
         const root = document.querySelector<HTMLElement>('main')
         if (!root) return
