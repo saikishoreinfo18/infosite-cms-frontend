@@ -1463,72 +1463,37 @@ export function buildAiMlApproachV2SectionHtml(): string {
     })
     .join('\n            ')
 
-  const activitySets = [
-    [
-      ['bi-people', 'Stakeholder Workshops', 'Align sponsors, business owners, and technical leads on measurable priorities.'],
-      ['bi-diagram-3', 'Current State Assessment', 'Evaluate data quality, process bottlenecks, and integration readiness.'],
-      ['bi-bullseye', 'Success Criteria Definition', 'Define KPIs, governance guardrails, and delivery milestones up front.'],
-    ],
-    [
-      ['bi-layout-text-window-reverse', 'Reference Architecture', 'Design secure target-state architecture across cloud and data layers.'],
-      ['bi-database-gear', 'Data Contract Planning', 'Establish trusted schemas, lineage, and model input standards.'],
-      ['bi-clipboard2-check', 'Validation Blueprint', 'Set evaluation harnesses before committing production engineering effort.'],
-    ],
-    [
-      ['bi-box-seam', 'Product Build Streams', 'Implement APIs, model services, and workflow automations in parallel.'],
-      ['bi-plug', 'Enterprise Integration', 'Connect IAM, observability, and existing platform controls from day one.'],
-      ['bi-shield-check', 'Release Hardening', 'Test for reliability, compliance, and rollback safety ahead of go-live.'],
-    ],
-    [
-      ['bi-speedometer2', 'Performance Tuning', 'Optimize latency and throughput based on real usage patterns.'],
-      ['bi-cash-coin', 'Cost Governance', 'Continuously right-size compute and inference spending with visibility controls.'],
-      ['bi-arrow-repeat', 'Scale Operations', 'Expand across teams with reusable playbooks, monitoring, and retraining loops.'],
-    ],
-  ] as const
-  const outcomeStats = [
-    ['Vision', '100% aligned'],
-    ['Time to value', '2-4x faster'],
-    ['Reliability', '99.99%'],
-    ['Cost profile', '40% lower'],
-  ] as const
+  const caseStudyLinks: Array<[string, string]> = [
+    ['Read Case Study: Global Retail Cloud Transformation', `/case-studies?service=${slugify('Demand forecasting at scale')}`],
+    ['Read Case Study: Healthcare Data Platform Modernization', '/case-studies'],
+  ]
 
   const stepHeadsHtml = allSteps
     .map((s, idx) => {
-      const num = String(idx + 1).padStart(2, '0')
-      const activitySet = activitySets[Math.min(idx, activitySets.length - 1)]
-      const activitiesHtml = activitySet
+      const linksHtml = caseStudyLinks
         .map(
-          ([icon, title, copy]) => `<li class="sd-approach-v2-activity-item">
-                  <span class="sd-approach-v2-activity-icon"><i class="bi ${icon}" aria-hidden="true"></i></span>
-                  <div>
-                    <h4>${title}</h4>
-                    <p>${copy}</p>
-                  </div>
-                </li>`,
+          ([label, href]) => `<a href="${h(href)}" class="sd-approach-v2-case-link">
+                    <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                    <span>${h(label)}</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>`,
         )
         .join('\n                ')
-      const outcomeHtml = outcomeStats
-        .map(
-          ([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`,
-        )
-        .join('')
       return `<div class="sd-approach-v2-stephead${idx === 0 ? ' active' : ''}" data-v2-stephead="${idx}">
-            <span class="sd-approach-v2-step-tag">SERVICE ${num}</span>
             <h3 class="sd-pane-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${h(s.title)}</h3>
             <p class="sd-pane-lead mb-0" data-gsap="fadeIn" data-gsap-delay="0.16">${h(s.lead)}</p>
-            <div class="row g-4 mt-2">
-              <div class="col-xl-8">
-                <h4 class="sd-approach-v2-subtitle">Key Activities</h4>
-                <ul class="sd-approach-v2-activity-list">
-                ${activitiesHtml}
-                </ul>
+            <div class="sd-approach-v2-quick-links">
+              <span class="sd-approach-v2-quick-links-label">Quick Links</span>
+              <div class="sd-approach-v2-quick-links-grid">
+                ${linksHtml}
               </div>
-              <div class="col-xl-4">
-                <article class="sd-approach-v2-outcome-card">
-                  <span class="sd-approach-v2-outcome-kicker">Outcome</span>
-                  <ul class="sd-approach-v2-outcome-stats">${outcomeHtml}</ul>
-                </article>
-              </div>
+            </div>
+            <div class="sd-approach-v2-cta-row">
+              <span class="sd-approach-v2-cta-text">Ready to drive impact with this blueprint?</span>
+              <a href="/contact" class="sd-approach-v2-journey-btn text-decoration-none">
+                <span>Start Your Journey</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
             </div>
           </div>`
     })
@@ -1550,46 +1515,8 @@ export function buildAiMlApproachV2SectionHtml(): string {
           </div>
         </div>
         <div class="col-lg-7 col-xl-8 sd-approach-v2-main">
-          <div class="sd-approach-v2-service-panel">
+          <div class="sd-approach-v2-service-panel" id="outcomes">
           ${stepHeadsHtml}
-          </div>
-          <div class="sd-approach-v2-shared">
-            <div class="sd-approach-v2-impact">
-              <span class="sd-approach-v2-subtitle">Case Study Impact</span>
-              <div class="sd-outcome-stats sd-approach-v2-metrics" aria-label="Delivery metrics">
-                <div class="sd-outcome-stat"><span class="sd-outcome-num">100%</span><span class="sd-outcome-label">Clarity achieved</span></div>
-                <div class="sd-outcome-stat"><span class="sd-outcome-num">2-4x</span><span class="sd-outcome-label">Faster time to market</span></div>
-                <div class="sd-outcome-stat"><span class="sd-outcome-num">40%</span><span class="sd-outcome-label">Infra cost savings</span></div>
-                <div class="sd-outcome-stat"><span class="sd-outcome-num">99.99%</span><span class="sd-outcome-label">System reliability</span></div>
-              </div>
-            </div>
-
-            <div id="outcomes" class="sd-approach-v2-case-links mt-4">
-              <h3>Case Studies</h3>
-              <div class="row g-3">
-                <div class="col-lg-6">
-                  <a href="/case-studies?service=${h(slugify('Demand forecasting at scale'))}" class="sd-approach-v2-case-link">
-                    <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                    <span>Read Case Study: Global Retail Cloud Transformation</span>
-                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                  </a>
-                </div>
-                <div class="col-lg-6">
-                  <a href="/case-studies" class="sd-approach-v2-case-link">
-                    <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                    <span>Read Case Study: Healthcare Data Platform Modernization</span>
-                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="sd-approach-v2-bottom-cta mt-4">
-              <span>Ready to drive impact with this blueprint?</span>
-              <a href="/contact" class="v5-btn-primary text-decoration-none">
-                Start Your Journey <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-              </a>
-            </div>
           </div>
         </div>
       </div>
