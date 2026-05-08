@@ -362,15 +362,24 @@
     })
   }
 
-  /** Rail + step panels + sub-tabs (.sd-approach-v2). Data mirrors standard AI/ML Our Approach streams. */
+  /** Rail + step panels (.sd-approach-v2): main page scroll drives the active service.
+   *  The shell is sticky while this section scrolls, and each scroll segment maps to one rail item. */
   function wireApproachV2(root) {
     if (!root || !root.classList || !root.classList.contains('sd-approach-v2')) return
 
     var railBtns = root.querySelectorAll('.sd-approach-v2-rail-btn[data-v2-step]')
     var stepHeads = root.querySelectorAll('.sd-approach-v2-stephead[data-v2-stephead]')
+
     if (railBtns.length && stepHeads.length) {
-      function activateStep(index) {
+      root.style.setProperty('--sd-v2-step-count', String(stepHeads.length))
+      var lastActive = null
+      var scrollSnapTimer = null
+      var programmaticScroll = false
+
+      function setActive(index) {
         var idx = String(index)
+        if (idx === lastActive) return
+        lastActive = idx
         railBtns.forEach(function (btn) {
           var on = btn.getAttribute('data-v2-step') === idx
           btn.classList.toggle('active', on)
@@ -378,18 +387,76 @@
           else btn.removeAttribute('aria-current')
         })
         stepHeads.forEach(function (head) {
-          var on = head.getAttribute('data-v2-stephead') === idx
-          head.classList.toggle('active', on)
+          head.classList.toggle('active', head.getAttribute('data-v2-stephead') === idx)
         })
+
+        var activeRail = root.querySelector('.sd-approach-v2-rail-btn.active')
+        var railScroll = root.querySelector('.sd-approach-v2-rail-scroll')
+        if (activeRail && railScroll) {
+          var btnRect = activeRail.getBoundingClientRect()
+          var scrollRect = railScroll.getBoundingClientRect()
+          if (btnRect.top < scrollRect.top || btnRect.bottom > scrollRect.bottom) {
+            activeRail.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+          }
+        }
+      }
+
+      function scrollRange() {
+        var rootTop = root.getBoundingClientRect().top + window.pageYOffset
+        var max = rootTop + root.offsetHeight - window.innerHeight
+        return {
+          start: rootTop,
+          end: Math.max(rootTop + 1, max),
+        }
+      }
+
+      function indexFromScroll() {
+        var range = scrollRange()
+        var progress = (window.pageYOffset - range.start) / (range.end - range.start)
+        progress = Math.max(0, Math.min(1, progress))
+        return String(Math.round(progress * (stepHeads.length - 1)))
+      }
+
+      function scrollToIndex(index) {
+        var range = scrollRange()
+        var idx = Math.max(0, Math.min(stepHeads.length - 1, Number(index) || 0))
+        var progress = stepHeads.length <= 1 ? 0 : idx / (stepHeads.length - 1)
+        programmaticScroll = true
+        window.scrollTo({
+          top: range.start + progress * (range.end - range.start),
+          behavior: 'smooth',
+        })
+        setActive(String(idx))
+        window.setTimeout(function () {
+          programmaticScroll = false
+        }, 500)
+      }
+
+      function updateFromPageScroll() {
+        var rect = root.getBoundingClientRect()
+        var inSection = rect.top <= window.innerHeight * 0.35 && rect.bottom >= window.innerHeight * 0.55
+        if (!inSection) return
+        var idx = indexFromScroll()
+        setActive(idx)
+
+        if (window.matchMedia && !window.matchMedia('(min-width: 992px)').matches) return
+        if (programmaticScroll) return
+        window.clearTimeout(scrollSnapTimer)
+        scrollSnapTimer = window.setTimeout(function () {
+          scrollToIndex(indexFromScroll())
+        }, 160)
       }
 
       railBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activateStep(btn.getAttribute('data-v2-step'))
+          scrollToIndex(btn.getAttribute('data-v2-step'))
         })
       })
 
-      activateStep('0')
+      window.addEventListener('scroll', updateFromPageScroll, { passive: true })
+      window.addEventListener('resize', updateFromPageScroll, { passive: true })
+      setActive('0')
+      updateFromPageScroll()
     }
 
     var tabBtns = root.querySelectorAll('.sd-approach-v2-tab[data-v2-tab]')

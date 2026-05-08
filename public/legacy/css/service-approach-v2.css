@@ -182,6 +182,7 @@
 
 .sd-approach-v2-rail-text {
     min-width: 0;
+    flex: 1;
 }
 
 .sd-approach-v2-rail-title {
@@ -390,41 +391,44 @@
 
 .sd-approach-v2-rail-btn {
     position: relative;
-    gap: 0.78rem;
+    gap: 0.9rem;
     align-items: center;
-    min-height: 6rem;
-    padding: 1rem 0.95rem 1rem 0.2rem;
-    margin-bottom: 0.44rem;
-    border: 1px solid rgba(126, 140, 255, 0.16);
+    min-height: 4.45rem;
+    padding: 0.72rem 1.05rem 0.72rem 0.95rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(104, 126, 255, 0.22);
     border-radius: 14px;
-    background: linear-gradient(130deg, rgba(8, 12, 35, 0.82), rgba(6, 10, 28, 0.75));
+    background: linear-gradient(130deg, rgba(8, 12, 35, 0.68), rgba(6, 10, 28, 0.62));
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
 }
 
 .sd-approach-v2-rail-btn.active {
-    background: linear-gradient(100deg, rgba(65, 63, 214, 0.3), rgba(34, 22, 97, 0.3));
-    border-color: rgba(139, 108, 255, 0.55);
-    box-shadow: 0 8px 20px rgba(7, 7, 26, 0.5), 0 0 0 1px rgba(143, 96, 255, 0.18);
+    background: linear-gradient(100deg, rgba(71, 54, 184, 0.36), rgba(38, 24, 101, 0.34));
+    border-color: rgba(139, 108, 255, 0.78);
+    box-shadow:
+        0 10px 24px rgba(7, 7, 26, 0.5),
+        0 0 0 1px rgba(143, 96, 255, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .sd-approach-v2-rail-btn::before {
     content: '';
     position: absolute;
-    left: 1.15rem;
-    top: -0.45rem;
-    bottom: -0.45rem;
+    left: calc(0.95rem + 20px);
+    top: -0.5rem;
+    bottom: -0.5rem;
     width: 1px;
-    background: rgba(102, 127, 255, 0.2);
+    background: linear-gradient(180deg, rgba(92, 135, 255, 0.05), rgba(104, 126, 255, 0.38), rgba(92, 135, 255, 0.05));
     z-index: 0;
 }
 
 .sd-approach-v2-rail-btn:first-child::before {
-    top: 1.15rem;
+    top: calc(50% + 20px);
 }
 
 .sd-approach-v2-rail-btn:last-child::before {
-    bottom: 1.15rem;
+    bottom: calc(50% + 20px);
 }
 
 .sd-approach-v2-rail-icon {
@@ -436,6 +440,7 @@
     background: linear-gradient(145deg, rgba(11, 17, 52, 0.95), rgba(7, 12, 36, 0.92));
     border-width: 1px;
     border-color: rgba(128, 150, 255, 0.24);
+    color: rgba(139, 172, 255, 0.62);
 }
 
 .sd-approach-v2-rail-btn.active .sd-approach-v2-rail-icon {
@@ -445,20 +450,7 @@
 }
 
 .sd-approach-v2-rail-num {
-    position: relative;
-    z-index: 1;
-    width: 2.1rem;
-    min-width: 2.1rem;
-    height: 2.1rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    text-align: center;
-    padding-top: 0;
-    background: rgba(15, 18, 44, 0.9);
-    border: 1px solid rgba(115, 129, 255, 0.35);
-    font-size: 0.74rem;
+    display: none !important;
 }
 
 .sd-approach-v2-rail-btn.active .sd-approach-v2-rail-num {
@@ -479,21 +471,16 @@
 }
 
 .sd-approach-v2-rail-title {
-    font-size: 1.02rem;
+    display: block;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.2;
-    margin-bottom: 0.34rem;
+    margin-bottom: 0;
     color: rgba(255, 255, 255, 0.96);
 }
 
 .sd-approach-v2-rail-desc {
-    font-size: 0.9rem;
-    color: rgba(204, 216, 241, 0.84);
-    line-height: 1.36;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: none !important;
 }
 
 .sd-approach-v2-rail-btn.active .sd-approach-v2-rail-desc {
@@ -502,17 +489,18 @@
 
 @media (max-width: 991.98px) {
     .sd-approach-v2-rail-btn {
-        min-height: 5.4rem;
-        padding: 0.82rem 0.82rem 0.82rem 0.2rem;
+        min-height: 4.25rem;
+        padding: 0.68rem 0.85rem 0.68rem 0.8rem;
+    }
+
+    .sd-approach-v2-rail-btn::before {
+        left: calc(0.8rem + 20px);
     }
 
     .sd-approach-v2-rail-title {
         font-size: 0.95rem;
     }
 
-    .sd-approach-v2-rail-desc {
-        font-size: 0.8rem;
-    }
 }
 
 .sd-approach-v2-main {
@@ -527,7 +515,178 @@
     background:
         radial-gradient(circle at 93% 10%, rgba(126, 78, 255, 0.18), transparent 42%),
         linear-gradient(145deg, rgba(12, 16, 42, 0.94), rgba(8, 12, 31, 0.95));
-    margin-bottom: 1rem;
+    margin-bottom: 0;
+    padding: 1.75rem 1.5rem 1.5rem;
+    overflow: visible;
+}
+
+.sd-approach-v2-service-panel .sd-approach-v2-stephead {
+    min-height: clamp(320px, 42vh, 430px);
+}
+
+@media (min-width: 992px) {
+    .sd-approach-v2 {
+        --sd-v2-step-count: 10;
+        --sd-v2-step-scroll: 45vh;
+    }
+
+    .sd-approach-v2 > .container {
+        min-height: calc((var(--sd-v2-step-count) - 1) * var(--sd-v2-step-scroll) + 100vh);
+    }
+
+    .sd-approach-v2-shell {
+        position: sticky;
+        top: 96px;
+        align-self: flex-start;
+    }
+
+    .sd-approach-v2-main {
+        position: static;
+    }
+
+    .sd-approach-v2-service-panel {
+        padding: 2rem 1.85rem 1.6rem;
+    }
+}
+
+.sd-approach-v2-stephead .sd-pane-title {
+    font-size: clamp(1.5rem, 1.5vw + 1rem, 1.95rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.65rem !important;
+    letter-spacing: -0.01em;
+}
+
+.sd-approach-v2-stephead .sd-pane-lead {
+    font-size: clamp(0.95rem, 0.25vw + 0.9rem, 1.02rem);
+    line-height: 1.6;
+    color: rgba(214, 222, 245, 0.82);
+    margin-bottom: 0;
+    max-width: 44rem;
+}
+
+.sd-approach-v2-quick-links {
+    margin-top: 1.65rem;
+}
+
+.sd-approach-v2-quick-links-label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.005em;
+}
+
+.sd-approach-v2-quick-links-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .sd-approach-v2-quick-links-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+}
+
+.sd-approach-v2-quick-links-grid .sd-approach-v2-case-link {
+    background: transparent;
+    border: 0 !important;
+    padding: 0.45rem 0;
+    grid-template-columns: 20px 1fr 16px;
+    gap: 0.65rem;
+    border-radius: 0;
+    transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.sd-approach-v2-quick-links-grid .sd-approach-v2-case-link i {
+    color: rgba(167, 178, 255, 0.85);
+    font-size: 1rem;
+}
+
+.sd-approach-v2-quick-links-grid .sd-approach-v2-case-link i:last-child {
+    color: rgba(167, 178, 255, 0.6);
+    font-size: 0.9rem;
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.sd-approach-v2-quick-links-grid .sd-approach-v2-case-link:hover {
+    background: transparent;
+    transform: translateX(2px);
+}
+
+.sd-approach-v2-quick-links-grid .sd-approach-v2-case-link:hover i:last-child {
+    color: #cdb7ff;
+    transform: translateX(3px);
+}
+
+.sd-approach-v2-quick-links-grid .sd-approach-v2-case-link span {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: rgba(232, 238, 255, 0.92);
+}
+
+.sd-approach-v2-quick-links-grid .sd-approach-v2-case-link:hover span {
+    color: #ffffff;
+}
+
+.sd-approach-v2-cta-row {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1rem;
+}
+
+.sd-approach-v2-cta-text {
+    color: rgba(218, 227, 255, 0.82);
+    font-size: 0.95rem;
+}
+
+.sd-approach-v2-journey-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(95deg, #3b96ff 0%, #8b5cf6 60%, #b061ff 100%);
+    color: #ffffff !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 24px rgba(94, 51, 220, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.sd-approach-v2-journey-btn:hover,
+.sd-approach-v2-journey-btn:focus-visible {
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(94, 51, 220, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    filter: brightness(1.05);
+}
+
+.sd-approach-v2-journey-btn i {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+    .sd-approach-v2-cta-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sd-approach-v2-journey-btn {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
 .sd-approach-v2-step-tag {
