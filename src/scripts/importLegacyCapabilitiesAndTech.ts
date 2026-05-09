@@ -85,6 +85,8 @@ async function upsertCapabilities() {
           eyebrow: 'CAPABILITY',
           title: cleanText(cap.capability),
           subtitle: cleanText(cap.description).slice(0, 220),
+          backgroundType: 'image',
+          backgroundImageUrl: '/generic-banner.jpg',
         },
         {
           blockType: 'htmlEmbed',
@@ -135,6 +137,8 @@ async function upsertTechnologyLandingPages() {
           eyebrow: 'TECHNOLOGY',
           title,
           subtitle: `Legacy ${target.folder} technology content migrated for CMS editing.`,
+          backgroundType: 'image',
+          backgroundImageUrl: '/generic-banner.jpg',
         },
         {
           blockType: 'htmlEmbed',

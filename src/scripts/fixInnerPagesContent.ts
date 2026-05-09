@@ -79,6 +79,8 @@ function upgradeCapabilityLayout(page: PageDoc): Array<Record<string, unknown>> 
       eyebrow: 'CAPABILITY',
       title: page.title || routeSlug.replace(/-/g, ' '),
       subtitle: '',
+      backgroundType: 'image',
+      backgroundImageUrl: '/generic-banner.jpg',
     } as Record<string, unknown>)
 
   return [hero, ...detailBlocks]

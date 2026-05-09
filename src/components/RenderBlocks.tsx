@@ -127,6 +127,12 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
             const cleanTitle = stripMarkup(block.title)
             const cleanHighlight = stripMarkup(block.highlight)
             const cleanSubtitle = stripMarkup(block.subtitle)
+            const backgroundType: 'video' | 'image' = block.backgroundType === 'image' ? 'image' : 'video'
+            const videoUploadUrl = (block.backgroundVideoFile && typeof block.backgroundVideoFile === 'object' && (block.backgroundVideoFile as any).url) || null
+            const imageUploadUrl = (block.backgroundImage && typeof block.backgroundImage === 'object' && (block.backgroundImage as any).url) || null
+            const imageUploadAlt = (block.backgroundImage && typeof block.backgroundImage === 'object' && (block.backgroundImage as any).alt) || null
+            const videoSrc = videoUploadUrl || (typeof block.backgroundVideo === 'string' ? block.backgroundVideo : null)
+            const imageSrc = imageUploadUrl || (typeof block.backgroundImageUrl === 'string' ? block.backgroundImageUrl : null)
             return (
               <InnerPageHero
                 key={keyOf(block, index)}
@@ -140,7 +146,10 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
                 subtitle={cleanSubtitle}
                 subtitleHtml={false}
                 metaHtml={block.metaHtml}
-                video={block.backgroundVideo}
+                backgroundType={backgroundType}
+                video={videoSrc}
+                image={imageSrc}
+                imageAlt={imageUploadAlt}
                 ctas={block.ctas}
                 trustedBySlot={trustedByBlock ? <TrustedByContent block={trustedByBlock} /> : undefined}
               />

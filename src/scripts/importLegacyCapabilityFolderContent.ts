@@ -723,6 +723,8 @@ function buildHeroBlock(params: {
     title: cleanText(titleFromBanner || fallbackTitle),
     highlight: useLogoPlaceholderTitle ? null : highlight ? cleanText(highlight) : kept.highlight,
     subtitle: cleanText(banner.description || String(kept.subtitle || '')),
+    backgroundType: kept.backgroundType || 'image',
+    backgroundImageUrl: kept.backgroundImageUrl || '/generic-banner.jpg',
   }
 }
 

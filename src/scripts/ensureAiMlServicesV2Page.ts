@@ -85,6 +85,17 @@ async function main() {
     ? stripLegacyDuplicateBlocksForV2([...source.layout])
     : []
   const heroIdx = layout.findIndex((b) => (b as { blockType?: string })?.blockType === 'hero')
+  if (heroIdx >= 0) {
+    /** Force the v2 hero to the new image background (generic banner) — overrides any legacy backgroundVideo carried in from the source page. */
+    const heroAny = layout[heroIdx] as Record<string, unknown>
+    layout[heroIdx] = {
+      ...heroAny,
+      backgroundType: 'image',
+      backgroundImageUrl: '/generic-banner.jpg',
+      backgroundVideo: null,
+      backgroundVideoFile: null,
+    }
+  }
   const embed = {
     blockType: 'htmlEmbed' as const,
     label: 'Our Approach',

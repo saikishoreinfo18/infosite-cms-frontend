@@ -106,6 +106,8 @@ export function LiveCaseStudy({
     <div className="cms-page-content">
       <InnerPageHero
         overlay="v5"
+        backgroundType="image"
+        image="/generic-banner.jpg"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Case Studies', href: '/case-studies' },
