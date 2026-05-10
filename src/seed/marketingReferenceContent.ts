@@ -276,6 +276,7 @@ export function getWhoWeAreHeroBlock(): Record<string, unknown> {
     heroTitleClass: 'inner-hero-title',
     subtitle:
       'A global digital transformation firm engineering intelligent outcomes through AI, Cloud, and innovation-driven collaboration.',
+    backgroundType: 'video',
     backgroundVideo: '/legacy/images/media/Banner1-1.mp4',
     ctas: [
       { label: 'Our Capabilities', href: '/services', variant: 'v5-primary' },
@@ -302,7 +303,8 @@ export function getCareersHeroBlock(): Record<string, unknown> {
     heroTitleClass: 'inner-hero-title',
     subtitle:
       'We are looking for bold thinkers, specialized engineers, and visionary strategists to help us build the next generation of autonomous enterprise intelligence.',
-    backgroundVideo: '/legacy/images/media/Banner1.mp4',
+    backgroundType: 'image',
+    backgroundImageUrl: '/generic-banner.jpg',
     ctas: [{ label: 'View Open Roles', href: '#open-roles', variant: 'v5-primary' }],
   }
 }
@@ -326,6 +328,7 @@ export function getIpClairAiHeroBlock(): Record<string, unknown> {
     heroTitleClass: 'inner-hero-title',
     subtitle:
       'Stop flying blind. Clair-AI illuminates your entire data ecosystem, detecting anomalies and healing pipelines before impact.',
+    backgroundType: 'video',
     backgroundVideo: '/legacy/images/media/Banner1.mp4',
     ctas: [
       { label: 'Why Clair-AI', href: '#why-clair', variant: 'v5-primary' },
@@ -371,6 +374,7 @@ export function getIpAcceleratorsHeroBlock(): Record<string, unknown> {
     heroTitleClass: 'inner-hero-title',
     subtitle:
       'Pre-built AI platforms and digital accelerators that transform enterprise operations. Deploy in weeks, not years.',
+    backgroundType: 'video',
     backgroundVideo: '/legacy/images/media/Banner1.mp4',
     ctas: [
       { label: 'Explore solutions', href: '#accelerators-products', variant: 'v5-primary' },
@@ -632,6 +636,7 @@ export function getBlogsHeroBlock(): Record<string, unknown> {
     heroTitleClass: 'inner-hero-title',
     subtitle:
       'Stay ahead with the latest industry insights, strategic technology trends, and real-world success stories from the front lines of digital transformation.',
+    backgroundType: 'video',
     backgroundVideo: '/legacy/images/media/Banner1.mp4',
   }
 }
@@ -647,6 +652,7 @@ export function getWhitepapersHeroBlock(): Record<string, unknown> {
     heroTitleClass: 'inner-hero-title',
     subtitle:
       'Deep-dive research, architectural blueprints, and executive guidance on the technologies shaping the future of global enterprise.',
+    backgroundType: 'video',
     backgroundVideo: '/legacy/images/media/Banner1.mp4',
   }
 }
@@ -662,6 +668,7 @@ export function getCaseStudiesHeroBlock(): Record<string, unknown> {
     heroTitleClass: 'inner-hero-title',
     subtitle:
       'Explore how we partner with global enterprises to solve complex challenges through AI-driven engineering and cloud-scale modernization.',
+    backgroundType: 'video',
     backgroundVideo: '/legacy/images/media/Banner1.mp4',
   }
 }

@@ -58,11 +58,53 @@ export const HeroBlock: Block = {
       admin: { description: 'Optional HTML below the title (e.g. meta row). Trusted admin content.' },
     },
     {
+      name: 'backgroundType',
+      type: 'select',
+      defaultValue: 'video',
+      options: [
+        { label: 'Video', value: 'video' },
+        { label: 'Image', value: 'image' },
+      ],
+      admin: {
+        description: 'Choose whether this hero shows a looping video or a static image background.',
+      },
+    },
+    {
+      name: 'backgroundVideoFile',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'video' } },
+      admin: {
+        description: 'Upload a video (MP4 recommended). Used when Background type = Video. Takes precedence over the URL field below.',
+        condition: (_data, siblingData) => (siblingData?.backgroundType ?? 'video') === 'video',
+      },
+    },
+    {
       name: 'backgroundVideo',
       type: 'text',
-      admin: { description: 'MP4 path or URL (default: /legacy/images/media/Banner1.mp4).' },
+      admin: {
+        description: 'Or paste a video URL/path (default: /legacy/images/media/Banner1.mp4). Ignored when an upload is set.',
+        condition: (_data, siblingData) => (siblingData?.backgroundType ?? 'video') === 'video',
+      },
     },
-    { name: 'backgroundImage', type: 'relationship', relationTo: 'media' },
+    {
+      name: 'backgroundImage',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'image' } },
+      admin: {
+        description: 'Upload an image. Used when Background type = Image. Takes precedence over the URL field below.',
+        condition: (_data, siblingData) => siblingData?.backgroundType === 'image',
+      },
+    },
+    {
+      name: 'backgroundImageUrl',
+      type: 'text',
+      admin: {
+        description: 'Or paste an image URL/path (e.g. /generic-banner.jpg). Ignored when an upload is set.',
+        condition: (_data, siblingData) => siblingData?.backgroundType === 'image',
+      },
+    },
     {
       name: 'ctas',
       type: 'array',

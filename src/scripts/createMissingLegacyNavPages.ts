@@ -40,6 +40,8 @@ async function run() {
           eyebrow: page.eyebrow,
           title: page.title,
           subtitle: page.subtitle,
+          backgroundType: 'image',
+          backgroundImageUrl: '/generic-banner.jpg',
         },
         {
           blockType: 'htmlEmbed',

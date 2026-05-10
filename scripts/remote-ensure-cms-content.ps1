@@ -69,6 +69,8 @@ set -euo pipefail
 sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/ensureAiMlServicesV2Page.ts'
 sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/ensureMarketingPagesAndLinks.ts'
 sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/refreshAboutUsPage.ts'
+sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/refreshCareersPage.ts'
+sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/refreshIpPages.ts'
 RESTART_BLOCK
 curl -sS -I --max-time 20 http://127.0.0.1/contact | head -n 5
 '@

@@ -32,6 +32,8 @@ export function LiveServiceDetail({
     <div className="cms-page-content">
       <InnerPageHero
         overlay="v5"
+        backgroundType="image"
+        image="/generic-banner.jpg"
         breadcrumbs={breadcrumbs}
         tag={data.tag || undefined}
         title="Enterprise-Grade"
