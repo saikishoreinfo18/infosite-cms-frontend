@@ -37,6 +37,8 @@ jobs:
               echo "db/payload.db not found"
               exit 1
             fi
+            pnpm seed:legacy
+            rm -f payload.db-wal payload.db-shm
             NODE_OPTIONS=--max-old-space-size=3072 pnpm build
             if pm2 describe infoservices >/dev/null 2>&1; then
               pm2 restart infoservices --update-env
