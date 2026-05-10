@@ -11,6 +11,12 @@ export type InnerHeroCTA = {
 
 export type InnerPageHeroProps = {
   video?: string | null
+  /** Static image background (used when `backgroundType === 'image'`). */
+  image?: string | null
+  /** Optional alt text for the static image background. */
+  imageAlt?: string | null
+  /** 'video' shows a looping `<video>` background; 'image' shows a static `<img>` background. Defaults to 'video'. */
+  backgroundType?: 'video' | 'image' | null
   overlay?: 'default' | 'v5' | null
   breadcrumbs?: InnerHeroBreadcrumb[] | null
   /** CMS eyebrow metadata; breadcrumbs provide the visible page context. */
@@ -41,14 +47,27 @@ export function defaultInnerHeroVideoSrc(): string {
   return '/legacy/images/media/Banner1.mp4'
 }
 
-export function normalizeInnerHeroVideoSrc(src: string | null | undefined): string {
-  const fallback = defaultInnerHeroVideoSrc()
-  if (src == null || String(src).trim() === '') return fallback
-  const s = String(src).trim()
+/** Default static image used when an editor switches the background to "Image" without uploading one. */
+export function defaultInnerHeroImageSrc(): string {
+  return '/generic-banner.jpg'
+}
+
+function normalizeMediaPath(src: string): string {
+  const s = src.trim()
   if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('/')) return s
   if (s.startsWith('legacy/')) return `/${s}`
   if (s.startsWith('images/')) return `/legacy/${s}`
   return `/${s.replace(/^\/+/, '')}`
+}
+
+export function normalizeInnerHeroVideoSrc(src: string | null | undefined): string {
+  if (src == null || String(src).trim() === '') return defaultInnerHeroVideoSrc()
+  return normalizeMediaPath(String(src))
+}
+
+export function normalizeInnerHeroImageSrc(src: string | null | undefined): string {
+  if (src == null || String(src).trim() === '') return defaultInnerHeroImageSrc()
+  return normalizeMediaPath(String(src))
 }
 
 function stripMarkup(value: string | null | undefined): string {
@@ -83,7 +102,10 @@ function BreadcrumbsNav({ items }: { items: InnerHeroBreadcrumb[] }) {
 
 export function InnerPageHero({
   video,
-  overlay = 'v5',
+  image,
+  imageAlt,
+  backgroundType,
+  overlay: _overlay,
   breadcrumbs,
   tag: _tag,
   title,
@@ -96,8 +118,7 @@ export function InnerPageHero({
   ctas,
   trustedBySlot,
 }: InnerPageHeroProps) {
-  const overlayVariant = overlay === 'default' ? 'default' : 'v5'
-  const videoSrc = normalizeInnerHeroVideoSrc(video)
+  const resolvedType: 'video' | 'image' = backgroundType === 'image' ? 'image' : 'video'
   const h1Class = titleClass?.trim() || 'inner-hero-title'
   const safeTitle = stripMarkup(title)
   const safeHighlight = stripMarkup(highlight || '')
@@ -106,20 +127,20 @@ export function InnerPageHero({
   return (
     <section className="inner-page-hero">
       <div className="inner-hero-video-wrap" aria-hidden="true">
-        <video autoPlay muted loop playsInline preload="auto">
-          <source src={videoSrc} type="video/mp4" />
-        </video>
+        {resolvedType === 'image' ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={normalizeInnerHeroImageSrc(image)}
+            alt={imageAlt || ''}
+            loading="eager"
+            decoding="async"
+          />
+        ) : (
+          <video autoPlay muted loop playsInline preload="auto">
+            <source src={normalizeInnerHeroVideoSrc(video)} type="video/mp4" />
+          </video>
+        )}
       </div>
-
-      {overlayVariant === 'v5' ? (
-        <>
-          <div className="inner-hero-overlay inner-hero-overlay--v5" />
-          <div className="inner-hero-grid-overlay" aria-hidden="true" />
-          <div className="inner-hero-ambient" aria-hidden="true" />
-        </>
-      ) : (
-        <div className="inner-hero-overlay inner-hero-overlay--standard" />
-      )}
 
       <div className="container inner-hero-inner">
         <div className="row">

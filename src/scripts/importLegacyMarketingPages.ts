@@ -62,7 +62,8 @@ async function upsertCareersPage() {
         eyebrow: 'CAREERS',
         title: cleanText(title) || 'Join Our Team',
         subtitle: 'Build the future with us.',
-        backgroundVideo: '/capabilities/aiml/GettyImages-1394624845.mp4',
+        backgroundType: 'image',
+        backgroundImageUrl: '/generic-banner.jpg',
       },
       {
         blockType: 'htmlEmbed',
@@ -99,6 +100,8 @@ async function upsertContactPageAndFooter() {
         eyebrow: 'GET IN TOUCH',
         title: 'Contact Us',
         subtitle: 'Reach out to us for expert IT solutions, cloud services, and AI-driven innovation.',
+        backgroundType: 'image',
+        backgroundImageUrl: '/generic-banner.jpg',
       },
       {
         blockType: 'htmlEmbed',
@@ -159,6 +162,8 @@ async function upsertPrivacyPolicyPage() {
         eyebrow: 'LEGAL',
         title: 'Privacy Policy',
         subtitle: 'How we protect and process your information.',
+        backgroundType: 'image',
+        backgroundImageUrl: '/generic-banner.jpg',
       },
       { blockType: 'htmlEmbed', label: 'Privacy body', html, fullBleed: false },
     ],
@@ -196,6 +201,8 @@ async function upsertObservabilityProductPage() {
         eyebrow: 'PRODUCT',
         title: cleanText(heroTitle) || 'Observability Accelerator',
         subtitle: cleanText(heroSubtitle) || 'Transform your multi-cloud monitoring.',
+        backgroundType: 'image',
+        backgroundImageUrl: '/generic-banner.jpg',
       },
       {
         blockType: 'cardGrid',

@@ -23,7 +23,8 @@ function pageHero({
     titleIsHtml: true,
     heroTitleClass: 'inner-hero-title',
     subtitle,
-    backgroundVideo: '/legacy/images/media/Banner1.mp4',
+    backgroundType: 'image',
+    backgroundImageUrl: '/generic-banner.jpg',
     breadcrumbs,
     ctas,
   }

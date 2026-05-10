@@ -318,10 +318,25 @@ export interface Page {
              */
             metaHtml?: string | null;
             /**
-             * MP4 path or URL (default: /legacy/images/media/Banner1.mp4).
+             * Choose whether this hero shows a looping video or a static image background.
+             */
+            backgroundType?: ('video' | 'image') | null;
+            /**
+             * Upload a video (MP4 recommended). Used when Background type = Video. Takes precedence over the URL field below.
+             */
+            backgroundVideoFile?: (number | null) | Media;
+            /**
+             * Or paste a video URL/path (default: /legacy/images/media/Banner1.mp4). Ignored when an upload is set.
              */
             backgroundVideo?: string | null;
+            /**
+             * Upload an image. Used when Background type = Image. Takes precedence over the URL field below.
+             */
             backgroundImage?: (number | null) | Media;
+            /**
+             * Or paste an image URL/path (e.g. /generic-banner.jpg). Ignored when an upload is set.
+             */
+            backgroundImageUrl?: string | null;
             ctas?:
               | {
                   label: string;
@@ -577,10 +592,25 @@ export interface Service {
              */
             metaHtml?: string | null;
             /**
-             * MP4 path or URL (default: /legacy/images/media/Banner1.mp4).
+             * Choose whether this hero shows a looping video or a static image background.
+             */
+            backgroundType?: ('video' | 'image') | null;
+            /**
+             * Upload a video (MP4 recommended). Used when Background type = Video. Takes precedence over the URL field below.
+             */
+            backgroundVideoFile?: (number | null) | Media;
+            /**
+             * Or paste a video URL/path (default: /legacy/images/media/Banner1.mp4). Ignored when an upload is set.
              */
             backgroundVideo?: string | null;
+            /**
+             * Upload an image. Used when Background type = Image. Takes precedence over the URL field below.
+             */
             backgroundImage?: (number | null) | Media;
+            /**
+             * Or paste an image URL/path (e.g. /generic-banner.jpg). Ignored when an upload is set.
+             */
+            backgroundImageUrl?: string | null;
             ctas?:
               | {
                   label: string;
@@ -1169,8 +1199,11 @@ export interface PagesSelect<T extends boolean = true> {
               subtitle?: T;
               subtitleIsHtml?: T;
               metaHtml?: T;
+              backgroundType?: T;
+              backgroundVideoFile?: T;
               backgroundVideo?: T;
               backgroundImage?: T;
+              backgroundImageUrl?: T;
               ctas?:
                 | T
                 | {
@@ -1393,8 +1426,11 @@ export interface ServicesSelect<T extends boolean = true> {
               subtitle?: T;
               subtitleIsHtml?: T;
               metaHtml?: T;
+              backgroundType?: T;
+              backgroundVideoFile?: T;
               backgroundVideo?: T;
               backgroundImage?: T;
+              backgroundImageUrl?: T;
               ctas?:
                 | T
                 | {
@@ -1811,10 +1847,25 @@ export interface HomePage {
              */
             metaHtml?: string | null;
             /**
-             * MP4 path or URL (default: /legacy/images/media/Banner1.mp4).
+             * Choose whether this hero shows a looping video or a static image background.
+             */
+            backgroundType?: ('video' | 'image') | null;
+            /**
+             * Upload a video (MP4 recommended). Used when Background type = Video. Takes precedence over the URL field below.
+             */
+            backgroundVideoFile?: (number | null) | Media;
+            /**
+             * Or paste a video URL/path (default: /legacy/images/media/Banner1.mp4). Ignored when an upload is set.
              */
             backgroundVideo?: string | null;
+            /**
+             * Upload an image. Used when Background type = Image. Takes precedence over the URL field below.
+             */
             backgroundImage?: (number | null) | Media;
+            /**
+             * Or paste an image URL/path (e.g. /generic-banner.jpg). Ignored when an upload is set.
+             */
+            backgroundImageUrl?: string | null;
             ctas?:
               | {
                   label: string;
@@ -2191,8 +2242,11 @@ export interface HomePageSelect<T extends boolean = true> {
               subtitle?: T;
               subtitleIsHtml?: T;
               metaHtml?: T;
+              backgroundType?: T;
+              backgroundVideoFile?: T;
               backgroundVideo?: T;
               backgroundImage?: T;
+              backgroundImageUrl?: T;
               ctas?:
                 | T
                 | {

@@ -373,8 +373,7 @@
     if (railBtns.length && stepHeads.length) {
       root.style.setProperty('--sd-v2-step-count', String(stepHeads.length))
       var lastActive = null
-      var scrollSnapTimer = null
-      var programmaticScroll = false
+      var rafPending = false
 
       function setActive(index) {
         var idx = String(index)
@@ -421,30 +420,27 @@
         var range = scrollRange()
         var idx = Math.max(0, Math.min(stepHeads.length - 1, Number(index) || 0))
         var progress = stepHeads.length <= 1 ? 0 : idx / (stepHeads.length - 1)
-        programmaticScroll = true
         window.scrollTo({
           top: range.start + progress * (range.end - range.start),
           behavior: 'smooth',
         })
         setActive(String(idx))
-        window.setTimeout(function () {
-          programmaticScroll = false
-        }, 500)
       }
 
       function updateFromPageScroll() {
         var rect = root.getBoundingClientRect()
         var inSection = rect.top <= window.innerHeight * 0.35 && rect.bottom >= window.innerHeight * 0.55
         if (!inSection) return
-        var idx = indexFromScroll()
-        setActive(idx)
+        setActive(indexFromScroll())
+      }
 
-        if (window.matchMedia && !window.matchMedia('(min-width: 992px)').matches) return
-        if (programmaticScroll) return
-        window.clearTimeout(scrollSnapTimer)
-        scrollSnapTimer = window.setTimeout(function () {
-          scrollToIndex(indexFromScroll())
-        }, 160)
+      function onScroll() {
+        if (rafPending) return
+        rafPending = true
+        window.requestAnimationFrame(function () {
+          rafPending = false
+          updateFromPageScroll()
+        })
       }
 
       railBtns.forEach(function (btn) {
@@ -453,8 +449,8 @@
         })
       })
 
-      window.addEventListener('scroll', updateFromPageScroll, { passive: true })
-      window.addEventListener('resize', updateFromPageScroll, { passive: true })
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('resize', onScroll, { passive: true })
       setActive('0')
       updateFromPageScroll()
     }

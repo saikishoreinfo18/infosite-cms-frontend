@@ -132,6 +132,8 @@ export function LiveWhitepaper({
     <div className="cms-page-content">
       <InnerPageHero
         overlay="v5"
+        backgroundType="image"
+        image="/generic-banner.jpg"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Whitepapers', href: '/whitepapers' },

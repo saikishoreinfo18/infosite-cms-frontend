@@ -133,12 +133,31 @@ else {
 
 $remotePushScript = @"
 set -euo pipefail
+TS=`$(date '+%Y%m%d-%H%M%S')
 systemctl stop pm2-infoservices
-cp '$RemoteDbImport' '$RemotePath/payload.db'
+sleep 2
+
+mkdir -p '$RemotePath/db-backups'
+if [ -f '$RemotePath/payload.db' ]; then
+  mv '$RemotePath/payload.db' "$RemotePath/db-backups/payload.db.pre-push-`$TS"
+fi
+rm -f '$RemotePath/payload.db-wal' '$RemotePath/payload.db-shm'
+
+mv '$RemoteDbImport' '$RemotePath/payload.db'
 $mediaExtract
 chown -R ${RemoteAppUser}:${RemoteAppUser} '$RemotePath'
-rm -f '$RemoteDbImport' '$RemoteMediaTar'
+chmod 664 '$RemotePath/payload.db'
+rm -f '$RemoteMediaTar'
+
+INTEGRITY=`$(sqlite3 '$RemotePath/payload.db' 'PRAGMA integrity_check;' | head -n 1)
+echo "integrity_check=`$INTEGRITY"
+if [ "`$INTEGRITY" != "ok" ]; then
+  echo "FATAL: pushed payload.db failed integrity_check (`$INTEGRITY); aborting" >&2
+  exit 1
+fi
+
 systemctl start pm2-infoservices
+sleep 5
 systemctl is-active pm2-infoservices
 curl -sS -I --max-time 20 http://127.0.0.1/admin/login | head -n 6
 "@

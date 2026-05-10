@@ -67,6 +67,8 @@ async function run() {
           eyebrow: 'AARO HIVE',
           title,
           subtitle: description || undefined,
+          backgroundType: 'image',
+          backgroundImageUrl: '/generic-banner.jpg',
         },
         {
           blockType: 'htmlEmbed',

@@ -46,6 +46,8 @@ async function upsertDetroit() {
         eyebrow: 'LOCATION',
         title: 'Detroit',
         subtitle: 'Managed IT services for business in Detroit.',
+        backgroundType: 'image',
+        backgroundImageUrl: '/generic-banner.jpg',
       },
       {
         blockType: 'tabbedServices',
@@ -95,6 +97,8 @@ async function upsertDetroit() {
           eyebrow: 'DETROIT SERVICES',
           title: heading,
           subtitle: `Migrated from /us/detroit/${item.slug}`,
+          backgroundType: 'image',
+          backgroundImageUrl: '/generic-banner.jpg',
         },
         {
           blockType: 'htmlEmbed',
@@ -130,6 +134,8 @@ async function upsertChennai() {
         eyebrow: 'LOCATION',
         title: 'Chennai',
         subtitle: 'Cloud and digital transformation services in Chennai.',
+        backgroundType: 'image',
+        backgroundImageUrl: '/generic-banner.jpg',
       },
       {
         blockType: 'tabbedServices',

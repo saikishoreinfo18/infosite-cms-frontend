@@ -34,6 +34,8 @@ async function upsertAwsRoute(
         eyebrow,
         title: heading || fallbackTitle,
         subtitle: `Migrated from legacy route ${legacyPath}.`,
+        backgroundType: 'image',
+        backgroundImageUrl: '/generic-banner.jpg',
       },
       {
         blockType: 'htmlEmbed',
