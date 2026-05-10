@@ -3,6 +3,10 @@ import '../globals.css'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
+import { AiSearchStripBridge } from '@/components/chat/AiSearchStripBridge'
+import { ChatLauncher } from '@/components/chat/ChatLauncher'
+import { ChatModal } from '@/components/chat/ChatModal'
+import { ChatProvider } from '@/components/chat/ChatProvider'
 import { BootstrapScripts } from '@/components/legacy/BootstrapScripts'
 import { buildSiteFooterProps, SiteFooter } from '@/components/site/SiteFooter'
 import { buildSiteHeaderProps, SiteHeader } from '@/components/site/SiteHeader'
@@ -70,6 +74,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <link href={siteAsset('/legacy/css/service-approach-v2.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/databricks.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/responsive-overrides.css')} rel="stylesheet" />
+        <link href={siteAsset('/legacy/css/chat.css')} rel="stylesheet" />
         <SiteThemeStyle theme={theme} customCss={customCss} />
         <style>{`
           body {
@@ -305,11 +310,16 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         `}</style>
       </head>
       <body>
-        <SiteHeader {...buildSiteHeaderProps({ siteSettings, navigation })} />
-        <main>{children}</main>
-        <SiteFooter {...buildSiteFooterProps({ footer, siteSettings })} />
-        <BootstrapScripts />
-        <SitePageMotion />
+        <ChatProvider>
+          <SiteHeader {...buildSiteHeaderProps({ siteSettings, navigation })} />
+          <main>{children}</main>
+          <SiteFooter {...buildSiteFooterProps({ footer, siteSettings })} />
+          <BootstrapScripts />
+          <SitePageMotion />
+          <AiSearchStripBridge />
+          <ChatModal />
+          <ChatLauncher />
+        </ChatProvider>
       </body>
     </html>
   )
