@@ -73,11 +73,13 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
                       </span>
                     ))}
                   </h2>
-                  <div
+                  <form
                     className="figma-ai-search-input-wrap d-flex align-items-center mx-auto"
                     style={{ maxWidth: 720 }}
                     data-gsap="scaleIn"
                     data-gsap-delay="0.16"
+                    role="search"
+                    action="#"
                   >
                     <div className="figma-search-icon-wrap d-flex align-items-center justify-content-center flex-shrink-0 me-2">
                       <div
@@ -93,22 +95,23 @@ export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
                     </div>
                     <input
                       type="text"
+                      name="prompt"
                       className="form-control border-0 shadow-none py-2 flex-grow-1 rounded-0 figma-search-field"
                       placeholder={block.placeholder || 'Ask a question'}
-                      readOnly
                       aria-label="AI search"
+                      autoComplete="off"
                     />
                     <div className="d-flex align-items-center px-2">
                       <div className="vr figma-search-vr" />
                     </div>
                     <button
-                      type="button"
+                      type="submit"
                       className="btn d-flex align-items-center justify-content-center flex-shrink-0 me-1 figma-search-btn"
                       aria-label="Search"
                     >
                       <i className="bi bi-search figma-search-icon-mag" />
                     </button>
-                  </div>
+                  </form>
                 </div>
               </section>
             )

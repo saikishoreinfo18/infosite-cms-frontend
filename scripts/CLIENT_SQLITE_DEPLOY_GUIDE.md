@@ -63,6 +63,34 @@ Check these pages in browser:
 - `/contact`
 - `/admin/login`
 
+## 8) (Optional) Configure AI Chat Bot
+
+The home AI search strip and the global floating chat bubble both call
+`/api/chat`, which proxies to a Lambda endpoint. The default upstream is
+hardcoded so the chat works out of the box, but you can override it by
+exporting:
+
+```bash
+LAMBDA_CHAT_URL=https://your-lambda-url.example.com/api/chat
+```
+
+Place the value in the same `.env` (or `pm2 ecosystem` file) you use for the
+rest of the app, then restart the service:
+
+```bash
+systemctl restart pm2-infoservices
+```
+
+Verify the route responds:
+
+```bash
+curl -s -X POST http://127.0.0.1:3000/api/chat \
+  -H 'content-type: application/json' \
+  -d '{"prompt":"Hello"}'
+```
+
+Expected: a JSON body of the form `{"reply":"…"}`.
+
 ## Fastest Recommended Method (From Local Machine)
 
 From local project `payload-site/`, run:
