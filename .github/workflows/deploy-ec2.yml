@@ -36,55 +36,22 @@ jobs:
             log "Step 2: Install dependencies"
             pnpm install --frozen-lockfile
 
-            log "Step 3: Prepare DB backup directory"
-            mkdir -p backups/db
+            log "Step 3: Skip DB sync"
+            echo "DB sync/restore/seed is intentionally disabled in this workflow."
+            echo "The live EC2 SQLite database will be left untouched during deploys."
 
-            log "Step 4: Stop PM2 app if running"
-            if pm2 describe infoservices >/dev/null 2>&1; then
-              pm2 stop infoservices || true
-            else
-              echo "PM2 app infoservices not currently running"
-            fi
-
-            log "Step 5: Backup existing payload.db if present"
-            if [ -f payload.db ]; then
-              BACKUP_PATH="backups/db/payload-$(date +%F-%H%M%S).db"
-              cp payload.db "$BACKUP_PATH"
-              echo "Backed up live DB to $BACKUP_PATH"
-            else
-              echo "No existing payload.db found to back up"
-            fi
-
-            log "Step 6: Remove current SQLite DB and sidecar files"
-            rm -f payload.db payload.db-wal payload.db-shm
-
-            log "Step 7: Restore committed DB from db/payload.db"
-            if [ -f db/payload.db ]; then
-              cp db/payload.db payload.db
-              ls -lh db/payload.db payload.db
-            else
-              echo "db/payload.db not found"
-              exit 1
-            fi
-
-            log "Step 8: Seed legacy content"
-            pnpm seed:legacy
-
-            log "Step 9: Clean SQLite WAL/SHM files after seed"
-            rm -f payload.db-wal payload.db-shm
-
-            log "Step 10: Build application"
+            log "Step 4: Build application"
             NODE_OPTIONS=--max-old-space-size=3072 pnpm build
 
-            log "Step 11: Restart PM2 app"
+            log "Step 5: Restart PM2 app"
             if pm2 describe infoservices >/dev/null 2>&1; then
               pm2 restart infoservices --update-env
             else
               pm2 start "pnpm start" --name infoservices
             fi
 
-            log "Step 12: Persist PM2 process list"
+            log "Step 6: Persist PM2 process list"
             pm2 save
 
-            log "Step 13: Verify PM2 status"
+            log "Step 7: Verify PM2 status"
             pm2 status
