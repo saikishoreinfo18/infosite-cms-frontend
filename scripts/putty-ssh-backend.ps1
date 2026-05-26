@@ -20,14 +20,6 @@ function Get-PuttyPaths {
   return @{ Plink = $plink; Pscp = $pscp }
 }
 
-# Optional: set INFOSERVICES_PUTTY_HOSTKEY for batch mode on new hosts, e.g.
-# ssh-ed25519 255 SHA256:...
-function Get-PuttyHostKeyArgs {
-  $key = $env:INFOSERVICES_PUTTY_HOSTKEY
-  if ([string]::IsNullOrWhiteSpace($key)) { return @() }
-  return @('-hostkey', $key.Trim())
-}
-
 function Write-LfUtf8File {
   param([string]$Path, [string]$Content)
   $norm = $Content -replace "`r`n", "`n" -replace "`r", ""
@@ -53,11 +45,11 @@ function Invoke-RemoteBashViaSsh {
       $pt = Get-PuttyPaths
       $remoteSh = "/tmp/remote-$Label-$ts.sh"
       Write-Host ">>> pscp (putty) upload $Label" -ForegroundColor DarkGray
-      & $pt.Pscp -batch @((Get-PuttyHostKeyArgs)) -P $RemotePort -pw $pw $localSh "${RemoteUser}@${RemoteHost}:$remoteSh"
+      & $pt.Pscp -batch -P $RemotePort -pw $pw $localSh "${RemoteUser}@${RemoteHost}:$remoteSh"
       if ($LASTEXITCODE -ne 0) { throw "pscp failed ($Label)" }
       $wrap = 'bash ' + $remoteSh + '; ec=$?; rm -f ' + $remoteSh + '; exit $ec'
       Write-Host ">>> plink (putty) $Label" -ForegroundColor DarkGray
-      & $pt.Plink -ssh -batch @((Get-PuttyHostKeyArgs)) -P $RemotePort -pw $pw "${RemoteUser}@${RemoteHost}" $wrap
+      & $pt.Plink -ssh -batch -P $RemotePort -pw $pw "${RemoteUser}@${RemoteHost}" $wrap
       if ($LASTEXITCODE -ne 0) { throw "plink failed ($Label)" }
     }
     else {
@@ -86,7 +78,7 @@ function Invoke-ScpUpload {
     $pw = Get-PuttyPassword
     $pt = Get-PuttyPaths
     Write-Host ">>> pscp (putty) $LocalPath -> $RemoteSpec" -ForegroundColor DarkGray
-    & $pt.Pscp -batch @((Get-PuttyHostKeyArgs)) -P $RemotePort -pw $pw $LocalPath $RemoteSpec
+    & $pt.Pscp -batch -P $RemotePort -pw $pw $LocalPath $RemoteSpec
     if ($LASTEXITCODE -ne 0) { throw "pscp upload failed" }
   }
   else {
@@ -109,7 +101,7 @@ function Invoke-ScpDownload {
     $pw = Get-PuttyPassword
     $pt = Get-PuttyPaths
     Write-Host ">>> pscp (putty) $RemoteSpec -> $LocalPath" -ForegroundColor DarkGray
-    & $pt.Pscp -batch @((Get-PuttyHostKeyArgs)) -P $RemotePort -pw $pw $RemoteSpec $LocalPath
+    & $pt.Pscp -batch -P $RemotePort -pw $pw $RemoteSpec $LocalPath
     if ($LASTEXITCODE -ne 0) { throw "pscp download failed" }
   }
   else {

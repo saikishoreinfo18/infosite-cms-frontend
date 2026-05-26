@@ -11,10 +11,7 @@ param(
   [string]$RemotePath = "/var/www/infoservices",
   [string]$RemoteAppUser = "infoservices",
   [string]$LocalProjectPath = "",
-  [switch]$IncludeMedia,
-  [ValidateSet("systemctl", "sqliteBackup")]
-  [string]$PullMethod = "systemctl",
-  [switch]$CopyToDbFolder
+  [switch]$IncludeMedia
 )
 
 $ErrorActionPreference = "Stop"
@@ -56,84 +53,19 @@ $RemoteMediaTar = "/tmp/payload-media-sync-$Timestamp.tar.gz"
 $LocalTempMediaTar = Join-Path $env:TEMP "payload-media-sync-$Timestamp.tar.gz"
 
 if ($Direction -eq "pull") {
-  $mediaStep = if ($IncludeMedia) {
-    @"
-if [ -d '$RemotePath/media' ]; then
-  tar -czf '$RemoteMediaTar' -C '$RemotePath' media
-fi
-"@
-  }
-  else { "echo 'Skipping media archive'" }
-
-  if ($PullMethod -eq "sqliteBackup") {
-    # Live app uses WAL mode: copy main DB only via .backup while writing can miss WAL
-    # and produce a corrupt pull. Bundle payload.db + -wal + -shm instead.
-    $RemoteDbBundle = "/tmp/payload-db-bundle-$Timestamp.tar.gz"
-    $remotePullScript = @"
-set -euo pipefail
-cd '$RemotePath'
-FILES='payload.db'
-[ -f payload.db-wal ] && FILES="`$FILES payload.db-wal"
-[ -f payload.db-shm ] && FILES="`$FILES payload.db-shm"
-tar -czf '$RemoteDbBundle' `$FILES
-ls -la '$RemoteDbBundle'
-$mediaStep
-"@
-  }
-  else {
-    $remotePullScript = @"
+  $remotePullScript = @"
 set -euo pipefail
 systemctl stop pm2-infoservices
 cp '$RemotePath/payload.db' '$RemoteDbExport'
-$mediaStep
+if [ -d '$RemotePath/media' ] && [ '$($IncludeMedia.IsPresent)' = 'True' ]; then
+  tar -czf '$RemoteMediaTar' -C '$RemotePath' media
+fi
 systemctl start pm2-infoservices
 "@
-  }
-
-  $RemoteDbBundle = if ($PullMethod -eq "sqliteBackup") {
-    "/tmp/payload-db-bundle-$Timestamp.tar.gz"
-  } else {
-    $null
-  }
 
   Invoke-RemoteBashViaSsh -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort -ScriptBody $remotePullScript -Label "pull-prep"
 
-  if ($PullMethod -eq "sqliteBackup") {
-    $pullTemp = Join-Path $env:TEMP "payload-db-pull-$Timestamp"
-    if (Test-Path $pullTemp) { Remove-Item -Recurse -Force $pullTemp }
-    New-Item -ItemType Directory -Path $pullTemp -Force | Out-Null
-    $localBundle = Join-Path $env:TEMP "payload-db-bundle-$Timestamp.tar.gz"
-    Invoke-ScpDownload -RemoteSpec "${RemoteUser}@${RemoteHost}:$RemoteDbBundle" -LocalPath $localBundle -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort
-    Invoke-CheckedCommand -Exe "tar" -CmdArgs @("-xzf", $localBundle, "-C", $pullTemp)
-    Remove-Item -Force $localBundle -ErrorAction SilentlyContinue
-    $sqlite3 = Get-Command sqlite3 -ErrorAction SilentlyContinue
-    if (-not $sqlite3) { throw "sqliteBackup pull requires sqlite3 on PATH to checkpoint WAL locally" }
-    $pulledDb = Join-Path $pullTemp "payload.db"
-    Push-Location $pullTemp
-    try {
-      & $sqlite3.Path "payload.db" "PRAGMA wal_checkpoint(TRUNCATE);"
-      $integrity = (& $sqlite3.Path "payload.db" "PRAGMA integrity_check;") | Select-Object -First 1
-      if ($integrity -ne "ok") { throw "integrity_check failed after WAL bundle pull: $integrity" }
-      Write-Host "Pulled DB integrity_check=ok (WAL merged)" -ForegroundColor Green
-    }
-    finally {
-      Pop-Location
-    }
-    $liveDb = Join-Path $ResolvedLocalPath "payload.db"
-    try {
-      if (Test-Path $liveDb) { Remove-Item -Force $liveDb -ErrorAction Stop }
-      Copy-Item -LiteralPath $pulledDb -Destination $liveDb
-      Remove-Item -Force (Join-Path $ResolvedLocalPath "payload.db-wal") -ErrorAction SilentlyContinue
-      Remove-Item -Force (Join-Path $ResolvedLocalPath "payload.db-shm") -ErrorAction SilentlyContinue
-    }
-    catch {
-      Write-Host "Could not replace locked $liveDb — stop pnpm dev, then copy from $pulledDb or re-run pull." -ForegroundColor Yellow
-    }
-    Remove-Item -Recurse -Force $pullTemp -ErrorAction SilentlyContinue
-  }
-  else {
-    Invoke-ScpDownload -RemoteSpec "${RemoteUser}@${RemoteHost}:$RemoteDbExport" -LocalPath $LocalDbPath -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort
-  }
+  Invoke-ScpDownload -RemoteSpec "${RemoteUser}@${RemoteHost}:$RemoteDbExport" -LocalPath $LocalDbPath -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort
 
   if ($IncludeMedia) {
     Invoke-ScpDownload -RemoteSpec "${RemoteUser}@${RemoteHost}:$RemoteMediaTar" -LocalPath $LocalTempMediaTar -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort
@@ -149,33 +81,8 @@ systemctl start pm2-infoservices
     Remove-Item -Force $LocalTempMediaTar
   }
 
-  $rmBundle = if ($PullMethod -eq "sqliteBackup" -and $RemoteDbBundle) { " '$RemoteDbBundle'" } else { "" }
-  $rmScript = "rm -f '$RemoteDbExport'$rmBundle '$RemoteMediaTar'"
+  $rmScript = "rm -f '$RemoteDbExport' '$RemoteMediaTar'"
   Invoke-RemoteBashViaSsh -RemoteHost $RemoteHost -RemoteUser $RemoteUser -RemotePort $RemotePort -ScriptBody $rmScript -Label "pull-cleanup"
-
-  if ($CopyToDbFolder) {
-    $gitDbPath = Join-Path $ResolvedLocalPath "db\payload.db"
-    $gitDbDir = Split-Path -Parent $gitDbPath
-    if (-not (Test-Path $gitDbDir)) {
-      New-Item -ItemType Directory -Path $gitDbDir -Force | Out-Null
-    }
-    $sqlite3 = Get-Command sqlite3 -ErrorAction SilentlyContinue
-    if (-not $sqlite3) {
-      throw "CopyToDbFolder requires sqlite3 on PATH for a consistent .backup copy"
-    }
-    if (-not (Test-Path $LocalDbPath)) {
-      throw "Local payload.db not found for CopyToDbFolder: $LocalDbPath"
-    }
-    $tmpGitDb = Join-Path $env:TEMP "payload-db-git-$Timestamp.db"
-    if (Test-Path $tmpGitDb) { Remove-Item -Force $tmpGitDb }
-    & $sqlite3.Path $LocalDbPath ".backup '$tmpGitDb'"
-    if ($LASTEXITCODE -ne 0) { throw "sqlite3 .backup to db/payload.db failed" }
-    if (Test-Path $gitDbPath) { Remove-Item -Force $gitDbPath }
-    Move-Item -LiteralPath $tmpGitDb -Destination $gitDbPath
-    $integrity = (& $sqlite3.Path $gitDbPath "PRAGMA integrity_check;") | Select-Object -First 1
-    if ($integrity -ne "ok") { throw "db/payload.db integrity_check failed: $integrity" }
-    Write-Host "Copied checkpoint to $gitDbPath (integrity ok)" -ForegroundColor Green
-  }
 
   Write-Host "Pull completed successfully."
   return
