@@ -23,7 +23,7 @@ pnpm-debug.log*
 .env.local
 .env.*.local
 
-# CMS uploads (sync via UAT/media pull, not git)
+# Untracked files under media/ are not added by git add (tracked files remain in the repo)
 media/
 
 # local databases (db/payload.db is tracked for deploy handoff)
