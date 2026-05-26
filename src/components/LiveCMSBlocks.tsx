@@ -23,14 +23,22 @@ function mergePreviewDoc(initialData: Doc, live: Doc | undefined | null): Doc {
   }
 }
 
-export function LiveCMSBlocks({ initialData, serverURL }: { initialData: Doc; serverURL: string }) {
+export function LiveCMSBlocks({
+  initialData,
+  serverURL,
+  aiSearchEnabled = false,
+}: {
+  initialData: Doc
+  serverURL: string
+  aiSearchEnabled?: boolean
+}) {
   const { data: live } = useLivePreview<Doc>({ initialData, serverURL, depth: 2 })
   const data = useMemo(() => mergePreviewDoc(initialData, live), [initialData, live])
   const hasLayout = Array.isArray(data.layout) && data.layout.length > 0
 
   return (
     <div className="cms-page-content">
-      <RenderBlocks blocks={data.layout as any} />
+      <RenderBlocks blocks={data.layout as any} aiSearchEnabled={aiSearchEnabled} />
       {data.mainContent && !hasLayout ? (
         <section className="legacy-main-body text-white" style={{ background: 'var(--bg-dark, #05070d)' }}>
           <div className="html-embed-fullbleed html-embed-root text-white-50">

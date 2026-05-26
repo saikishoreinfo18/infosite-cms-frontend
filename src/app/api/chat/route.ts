@@ -10,6 +10,9 @@
  *           { error: string }  on validation/upstream failure (400 / 502 / 504)
  */
 
+import { resolveAiSearchEnabled } from '@/lib/aiSearch'
+import { getPayloadClient } from '@/lib/payload'
+
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
@@ -24,6 +27,12 @@ function jsonError(message: string, status: number) {
 }
 
 export async function POST(request: Request) {
+  const payload = await getPayloadClient()
+  const siteSettings = await payload.findGlobal({ slug: 'siteSettings', depth: 0 }).catch(() => null)
+  if (!resolveAiSearchEnabled(siteSettings)) {
+    return jsonError('AI search is disabled', 403)
+  }
+
   let body: unknown
   try {
     body = await request.json()

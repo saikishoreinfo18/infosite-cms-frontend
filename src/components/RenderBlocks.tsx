@@ -11,6 +11,15 @@ function keyOf(block: Block, index: number) {
   return block.id || `${block.blockType || 'block'}-${index}`
 }
 
+function isAiSearchBlock(block: Block): boolean {
+  if (block.blockType === 'aiSearchStrip') return true
+  if (block.blockType === 'htmlEmbed') {
+    const markup = getHtmlEmbedMarkup(block.html)
+    return /figma-search-strip/i.test(markup)
+  }
+  return false
+}
+
 function stripMarkup(value: unknown): string {
   if (typeof value !== 'string') return ''
   return value
@@ -44,12 +53,21 @@ function TrustedByContent({ block }: { block: Block }) {
   )
 }
 
-export function RenderBlocks({ blocks }: { blocks?: Block[] | null }) {
+export function RenderBlocks({
+  blocks,
+  aiSearchEnabled = false,
+}: {
+  blocks?: Block[] | null
+  aiSearchEnabled?: boolean
+}) {
   if (!blocks?.length) return null
 
   return (
     <>
       {blocks.map((block, index) => {
+        if (!aiSearchEnabled && isAiSearchBlock(block)) {
+          return null
+        }
         // Skip trustedByMarquee blocks that were already embedded inside a preceding hero
         if (block.blockType === 'trustedByMarquee' && index > 0 && blocks[index - 1]?.blockType === 'hero') {
           return null

@@ -30,20 +30,16 @@ async function run() {
   const footerPaths = extractFooterUrls(footerSource)
   const legacyPaths = Array.from(new Set([...dropdownPaths, ...footerPaths].map(normalizePath).filter(Boolean)))
 
-  const [pages, services, caseStudies, whitepapers, blogPosts] = await Promise.all([
+  const [pages, caseStudies, whitepapers, blogPosts] = await Promise.all([
     payload.find({ collection: 'pages', limit: 1000, depth: 0 }),
-    payload.find({ collection: 'services', limit: 1000, depth: 0 }),
     payload.find({ collection: 'caseStudies', limit: 1000, depth: 0 }),
     payload.find({ collection: 'whitepapers', limit: 1000, depth: 0 }),
     payload.find({ collection: 'blogPosts', limit: 1000, depth: 0 }),
   ])
 
-  const current = new Set<string>(['/', '/services', '/blogs', '/case-studies', '/whitepapers', '/about-us', '/contact', '/careers'])
+  const current = new Set<string>(['/', '/capabilities', '/blogs', '/case-studies', '/whitepapers', '/about-us', '/contact', '/careers'])
   for (const doc of pages.docs as Array<{ slug?: string | null }>) {
     if (doc.slug) current.add(normalizePath(`/${doc.slug}`))
-  }
-  for (const doc of services.docs as Array<{ slug?: string | null }>) {
-    if (doc.slug) current.add(normalizePath(`/services/${doc.slug}`))
   }
   for (const doc of caseStudies.docs as Array<{ slug?: string | null }>) {
     if (doc.slug) current.add(normalizePath(`/case-studies/${doc.slug}`))

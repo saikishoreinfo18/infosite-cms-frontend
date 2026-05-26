@@ -268,7 +268,7 @@ export function buildServicesLandingHtmlBlocks(): HtmlBlock[] {
   const parallaxCards = servicesSeed
     .map((service, index) => {
       const sid = serviceSlugId(service.slug)
-      const href = `/services/${service.slug}`
+      const href = `/capability/${service.slug}`
       const stats = service.stats ?? []
       const sub = (service.subServices ?? []).slice(0, 2)
       const imagePath = serviceImageBySlug[service.slug] ?? '/legacy/images/resources/isometric_ai_ml.png'
@@ -330,7 +330,7 @@ export function buildServicesLandingHtmlBlocks(): HtmlBlock[] {
                                         </div>`,
         )
         .join('')
-      const detailHref = `/services#industry-${h(industry.id)}`
+      const detailHref = `/industries#industry-${h(industry.id)}`
       return `<div class="industry-content-pane ${index === 0 ? 'active' : ''}" id="industry-${h(industry.id)}">
                     <div class="row align-items-center g-5">
                         <div class="col-lg-6">
@@ -590,7 +590,7 @@ function buildImplStreamsHtml(params: { implHeading: string; implLead: string })
   }
 }
 
-/** service-detail.php body sections (hero is still rendered by LiveServiceDetail). */
+/** Capability/service detail body sections (hero is a CMS block on `pages` capability routes). */
 export function buildServiceDetailHtmlBlocks(slug: string): HtmlBlock[] | null {
   const config = detailConfigBySlug[slug]
   if (!config) return null
@@ -797,33 +797,33 @@ export function buildServiceDetailHtmlBlocks(slug: string): HtmlBlock[] | null {
         <h2 class=”sd-section-title mb-0”>${h(config.tailoredH2)}</h2>
       </div>
       <div class=”col-lg-5 text-lg-end mt-3 mt-lg-0”>
-        <a href=”/services” class=”v5-btn-outline text-decoration-none”>
+        <a href=”/capabilities” class=”v5-btn-outline text-decoration-none”>
           Explore All Industries <i class=”bi bi-arrow-right ms-2”></i>
         </a>
       </div>
     </div>
     <div class=”sd-industry-grid”>
-      <a href=”/services#industry-healthcare” class=”sd-industry-card”>
+      <a href=”/industries#industry-healthcare” class=”sd-industry-card”>
         <div class=”sd-industry-icon-box”><i class=”bi bi-heart-pulse” aria-hidden=”true”></i></div>
         <span class=”sd-industry-name”>Healthcare</span>
       </a>
-      <a href=”/services#industry-automotive” class=”sd-industry-card”>
+      <a href=”/industries#industry-automotive” class=”sd-industry-card”>
         <div class=”sd-industry-icon-box”><i class=”bi bi-car-front-fill” aria-hidden=”true”></i></div>
         <span class=”sd-industry-name”>Automotive</span>
       </a>
-      <a href=”/services#industry-fintech” class=”sd-industry-card”>
+      <a href=”/industries#industry-fintech” class=”sd-industry-card”>
         <div class=”sd-industry-icon-box”><i class=”bi bi-bank” aria-hidden=”true”></i></div>
         <span class=”sd-industry-name”>Fintech</span>
       </a>
-      <a href=”/services#industry-retail” class=”sd-industry-card”>
+      <a href=”/industries#industry-retail” class=”sd-industry-card”>
         <div class=”sd-industry-icon-box”><i class=”bi bi-truck” aria-hidden=”true”></i></div>
         <span class=”sd-industry-name”>Supply Chain</span>
       </a>
-      <a href=”/services#industry-manufacturing” class=”sd-industry-card”>
+      <a href=”/industries#industry-manufacturing” class=”sd-industry-card”>
         <div class=”sd-industry-icon-box”><i class=”bi bi-gear-fill” aria-hidden=”true”></i></div>
         <span class=”sd-industry-name”>Manufacturing</span>
       </a>
-      <a href=”/services#industry-media” class=”sd-industry-card”>
+      <a href=”/industries#industry-media” class=”sd-industry-card”>
         <div class=”sd-industry-icon-box”><i class=”bi bi-play-btn-fill” aria-hidden=”true”></i></div>
         <span class=”sd-industry-name”>Media &amp; Ent.</span>
       </a>
@@ -1363,15 +1363,38 @@ export function buildDatabricksHtmlBlocks(): HtmlBlock[] {
   ]
 }
 
-/**
- * AI/ML Our Approach — rail + detail panel layout, using the same step titles, copy, and icons as
- * `buildServiceDetailHtmlBlocks('ai-machine-learning')` / the live capability navigator card grid.
- */
-export function buildAiMlApproachV2SectionHtml(): string {
-  const config = detailConfigBySlug['ai-machine-learning']
-  if (!config) return ''
+function slugifyServiceTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
 
-  const allSteps: Array<{ icon: string; short: string; title: string; lead: string }> = [
+/** Outcome Snapshot block (from v1 timeline side panel) for Our Approach v2 step panels. */
+export function buildOutcomeSnapshotHtml(stepIndex: number, serviceTitle: string): string {
+  const caseStudyHref = `/case-studies?service=${encodeURIComponent(slugifyServiceTitle(serviceTitle))}`
+  const statA = `${(stepIndex + 2) * 10}%`
+  const statB = `${(stepIndex + 1) * 2}x`
+  const statC = `${(stepIndex + 2) * 4}+`
+  return `<div class="sd-approach-v2-outcome-snapshot">
+            <h4 class="sd-outcomes-title mb-0">Outcome Snapshot</h4>
+            <p class="sd-outcomes-copy mb-0">Business impact delivered through measurable engineering outcomes and repeatable delivery accelerators.</p>
+            <div class="sd-outcome-stats">
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">${statA}</span><span class="sd-outcome-label">Faster Delivery</span></div>
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">${statB}</span><span class="sd-outcome-label">Productivity Gain</span></div>
+              <div class="sd-outcome-stat"><span class="sd-outcome-num">${statC}</span><span class="sd-outcome-label">Key Outcomes</span></div>
+            </div>
+            <a href="${h(caseStudyHref)}" class="sd-case-link mt-3">
+              View Related Case Studies
+              <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </a>
+          </div>`
+}
+
+type ApproachV2Step = { icon: string; short: string; title: string; lead: string }
+
+function getAiMlApproachV2Steps(config: DetailConfig): ApproachV2Step[] {
+  return [
     {
       icon: 'bi-cpu-fill',
       short: 'Generative AI',
@@ -1434,13 +1457,37 @@ export function buildAiMlApproachV2SectionHtml(): string {
         'We apply reasoning-aware AI patterns that combine domain memory, context, and feedback loops for higher-confidence enterprise decisions.',
     },
   ]
+}
 
+function getDefaultApproachV2Steps(config: DetailConfig): ApproachV2Step[] {
+  return [
+    { icon: 'bi-cpu-fill', short: config.name, title: config.name, lead: config.implLead },
+    ...sharedImplStreams.map(([icon, short, title, lead]) => ({
+      icon,
+      short: short.replace(/^\d+\.\s*/, ''),
+      title,
+      lead,
+    })),
+  ]
+}
+
+function buildDefaultCaseStudyQuickLinks(): Array<[string, string]> {
+  return stripCases.slice(0, 2).map(([, , title]) => [`Read Case Study: ${title}`, '/case-studies'] as [string, string])
+}
+
+/**
+ * Our Approach v2 — rail + detail panel (Outcome Snapshot above Quick Links per step).
+ */
+export function buildCapabilityApproachV2SectionHtml(
+  serviceSlug: string,
+  options?: { useAiMlSteps?: boolean },
+): string {
+  const config = detailConfigBySlug[serviceSlug]
+  if (!config) return ''
+
+  const useAiMlSteps = options?.useAiMlSteps ?? serviceSlug === 'ai-machine-learning'
+  const allSteps = useAiMlSteps ? getAiMlApproachV2Steps(config) : getDefaultApproachV2Steps(config)
   const sectionH2 = config.enterpriseH2
-  const slugify = (title: string) =>
-    title
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
 
   const railDesc = (lead: string) => {
     const t = lead.trim()
@@ -1463,10 +1510,15 @@ export function buildAiMlApproachV2SectionHtml(): string {
     })
     .join('\n            ')
 
-  const caseStudyLinks: Array<[string, string]> = [
-    ['Read Case Study: Global Retail Cloud Transformation', `/case-studies?service=${slugify('Demand forecasting at scale')}`],
-    ['Read Case Study: Healthcare Data Platform Modernization', '/case-studies'],
-  ]
+  const caseStudyLinks: Array<[string, string]> = useAiMlSteps
+    ? [
+        [
+          'Read Case Study: Global Retail Cloud Transformation',
+          `/case-studies?service=${slugifyServiceTitle('Demand forecasting at scale')}`,
+        ],
+        ['Read Case Study: Healthcare Data Platform Modernization', '/case-studies'],
+      ]
+    : buildDefaultCaseStudyQuickLinks()
 
   const stepHeadsHtml = allSteps
     .map((s, idx) => {
@@ -1479,9 +1531,11 @@ export function buildAiMlApproachV2SectionHtml(): string {
                   </a>`,
         )
         .join('\n                ')
+      const outcomeHtml = buildOutcomeSnapshotHtml(idx, s.title)
       return `<div class="sd-approach-v2-stephead${idx === 0 ? ' active' : ''}" data-v2-stephead="${idx}">
             <h3 class="sd-pane-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${h(s.title)}</h3>
             <p class="sd-pane-lead mb-0" data-gsap="fadeIn" data-gsap-delay="0.16">${h(s.lead)}</p>
+            ${outcomeHtml}
             <div class="sd-approach-v2-quick-links">
               <span class="sd-approach-v2-quick-links-label">Quick Links</span>
               <div class="sd-approach-v2-quick-links-grid">
@@ -1523,4 +1577,9 @@ export function buildAiMlApproachV2SectionHtml(): string {
     </div>
   </div>
 </section>`
+}
+
+/** AI/ML capability pages — 10-step rail matching the approved v2 preview. */
+export function buildAiMlApproachV2SectionHtml(): string {
+  return buildCapabilityApproachV2SectionHtml('ai-machine-learning', { useAiMlSteps: true })
 }

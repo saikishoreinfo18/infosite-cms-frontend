@@ -1,6 +1,7 @@
 export const siteSettingsSeed = {
   siteName: 'Info Services',
   logoAlt: 'Info Services',
+  aiSearchEnabled: false,
   theme: {
     primary: '#0d6efd',
     navbarBackground: '#05070d',
@@ -12,7 +13,7 @@ export const siteSettingsSeed = {
 
 export const navigationSeed = {
   items: [
-    { label: 'Services', href: '/services' },
+    { label: 'Capabilities', href: '/capabilities' },
     { label: 'Industries', href: '/industries' },
     { label: 'Technology', href: '/technology' },
     { label: 'IP & Accelerators', href: '/ip-accelerators' },
@@ -52,10 +53,10 @@ export const footerSeed = {
     {
       title: 'Offerings',
       links: [
-        { label: 'Cloud Native', href: '/services/cloud-native-engineering' },
-        { label: 'Data & Analytics', href: '/services/data-engineering' },
-        { label: 'AI & Agentic', href: '/services/ai-machine-learning' },
-        { label: 'Managed Services', href: '/services' },
+        { label: 'AI & ML Engineering', href: '/capability/ai-and-ml-services' },
+        { label: 'Data & Analytics Engineering', href: '/capability/data-engineering-analytics' },
+        { label: 'Cloud Native Engineering', href: '/capability/cloud-native' },
+        { label: 'Managed Services', href: '/capability/managed-service-providers' },
         { label: 'Industries', href: '/industries' },
       ],
     },
@@ -97,7 +98,7 @@ export const homePageSeed = {
       highlight: 'AI, Cloud & Enterprise Platforms',
       subtitle:
         'Manage every homepage section from the admin: hero, blocks, and the Main page body tab for long-form content.',
-      ctas: [{ label: 'Explore Services', href: '/services' }],
+      ctas: [{ label: 'Explore Capabilities', href: '/capabilities' }],
     },
     {
       blockType: 'cardGrid',

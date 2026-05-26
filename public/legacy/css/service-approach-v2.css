@@ -241,6 +241,22 @@
     max-width: 44rem;
 }
 
+/* ---------------- Outcome Snapshot (from v1 timeline) ---------------- */
+
+.sd-approach-v2-outcome-snapshot {
+    margin-top: 1.65rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sd-approach-v2-outcome-snapshot .sd-outcomes-copy {
+    margin-top: 0.45rem;
+}
+
+.sd-approach-v2-outcome-snapshot .sd-outcome-stats {
+    margin-top: 0.85rem;
+}
+
 /* ---------------- Quick links inside each panel ---------------- */
 
 .sd-approach-v2-quick-links {

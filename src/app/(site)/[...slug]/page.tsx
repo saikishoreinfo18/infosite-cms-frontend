@@ -7,8 +7,10 @@ import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { applyCanonicalIpMarketingLayout } from '@/lib/canonicalIpMarketingLayout'
 import { applyFallbackMarketingLayout } from '@/lib/fallbackMarketingLayouts'
 import { withDynamicInnerSections } from '@/lib/dynamicInnerSections'
+import { resolveAiSearchEnabled } from '@/lib/aiSearch'
 import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
+import { getSiteSettings } from '@/lib/siteSettings'
 
 function pathFromParams(slug: string | string[]) {
   return Array.isArray(slug) ? slug.join('/') : slug
@@ -63,7 +65,7 @@ function deriveEyebrow(pathSlug: string): string {
 function deriveBreadcrumbs(pathSlug: string) {
   const knownLinks = new Set([
     '/',
-    '/services',
+    '/capabilities',
     '/blogs',
     '/case-studies',
     '/whitepapers',
@@ -84,7 +86,7 @@ function deriveBreadcrumbs(pathSlug: string) {
   ])
 
   const aliasByPath: Record<string, string | undefined> = {
-    '/capability': '/services',
+    '/capability': '/capabilities',
     '/aws': '/technology/aws',
     '/aws/services': undefined,
     '/aws/sdp': undefined,
@@ -242,13 +244,20 @@ export default async function GenericPage({ params }: { params: Promise<{ slug: 
     ? normalizeInnerHero(hydratedPage as Record<string, unknown>, pathSlug)
     : hydratedPage
 
+  const siteSettings = await getSiteSettings()
+  const aiSearchEnabled = resolveAiSearchEnabled(siteSettings)
+
   return (
     <>
       <BodyPageClass className="theme-v2-page" />
       {pathSlug === 'databricks' ? <BodyPageClass className="page-databricks" /> : null}
       {insightsSkin.has(pathSlug) ? <BodyPageClass className="insights-page" /> : null}
       {serviceDetailLike ? <BodyPageClass className="page-servicedel-v5" /> : null}
-      <LiveCMSBlocks initialData={normalizedPage} serverURL={getPublicServerURL()} />
+      <LiveCMSBlocks
+        initialData={normalizedPage}
+        serverURL={getPublicServerURL()}
+        aiSearchEnabled={aiSearchEnabled}
+      />
       {pathSlug === 'databricks' || serviceDetailLike ? (
         <Script src="/legacy/js/service-tabs.js" strategy="afterInteractive" />
       ) : null}

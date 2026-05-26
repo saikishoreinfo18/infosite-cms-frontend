@@ -66,6 +66,16 @@ export const SiteSettingsGlobal: GlobalConfig = {
       ],
     },
     {
+      name: 'aiSearchEnabled',
+      type: 'checkbox',
+      label: 'Enable AI search',
+      defaultValue: false,
+      admin: {
+        description:
+          'When enabled, shows the homepage AI search section, the Ask AI launcher, and the chat modal. Disabled by default.',
+      },
+    },
+    {
       name: 'customCss',
       type: 'textarea',
       admin: {

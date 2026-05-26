@@ -35,8 +35,6 @@ export function resolveLivePreviewURL(args: {
       return docSlug ? `${root}/case-studies/${encodeURIComponent(docSlug)}` : `${root}/case-studies`
     case 'whitepapers':
       return docSlug ? `${root}/whitepapers/${encodeURIComponent(docSlug)}` : `${root}/whitepapers`
-    case 'services':
-      return docSlug ? `${root}/services/${encodeURIComponent(docSlug)}` : `${root}/services`
     default:
       return root
   }

@@ -14,7 +14,7 @@ import {
 import type { ChatContextValue, ChatMessage } from './types'
 
 const STORAGE_KEY = 'is.chat.v1'
-const STORAGE_VERSION = 1
+const STORAGE_VERSION = 2
 
 const ChatContext = createContext<ChatContextValue | null>(null)
 
@@ -42,7 +42,11 @@ function loadFromStorage(): ChatMessage[] {
     }
     return parsed.messages.filter(
       (m): m is ChatMessage =>
-        !!m && typeof m.id === 'string' && typeof m.text === 'string' && typeof m.role === 'string',
+        !!m &&
+        m.id !== 'greet' &&
+        typeof m.id === 'string' &&
+        typeof m.text === 'string' &&
+        typeof m.role === 'string',
     )
   } catch {
     return []

@@ -25,7 +25,7 @@ function readPrompt(strip: HTMLElement, hint?: HTMLElement | null): string {
 }
 
 export function AiSearchStripBridge() {
-  const { openWith, open } = useChat()
+  const { openWith } = useChat()
 
   useEffect(() => {
     if (typeof document === 'undefined') return undefined
@@ -49,7 +49,6 @@ export function AiSearchStripBridge() {
       event.preventDefault()
       const value = readPrompt(strip, trigger as HTMLElement | null)
       if (value.trim()) openWith(value)
-      else open()
     }
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -66,7 +65,6 @@ export function AiSearchStripBridge() {
       event.preventDefault()
       const value = readPrompt(strip, target)
       if (value.trim()) openWith(value)
-      else open()
     }
 
     document.addEventListener('submit', onSubmit, true)
@@ -78,7 +76,7 @@ export function AiSearchStripBridge() {
       document.removeEventListener('click', onClick, true)
       document.removeEventListener('keydown', onKeyDown, true)
     }
-  }, [open, openWith])
+  }, [openWith])
 
   return null
 }

@@ -1,12 +1,18 @@
 import Script from 'next/script'
 
 import { LiveCMSBlocks } from '@/components/LiveCMSBlocks'
+import { resolveAiSearchEnabled } from '@/lib/aiSearch'
 import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
+import { getSiteSettings } from '@/lib/siteSettings'
 
 export default async function HomePage() {
   const payload = await getPayloadClient()
-  const home = await payload.findGlobal({ slug: 'homePage', depth: 2 }).catch(() => null)
+  const [home, siteSettings] = await Promise.all([
+    payload.findGlobal({ slug: 'homePage', depth: 2 }).catch(() => null),
+    getSiteSettings(),
+  ])
+  const aiSearchEnabled = resolveAiSearchEnabled(siteSettings)
   if (!home) {
     return (
       <div className="container py-5 text-white">
@@ -21,7 +27,11 @@ export default async function HomePage() {
 
   return (
     <>
-      <LiveCMSBlocks initialData={home} serverURL={getPublicServerURL()} />
+      <LiveCMSBlocks
+        initialData={home}
+        serverURL={getPublicServerURL()}
+        aiSearchEnabled={aiSearchEnabled}
+      />
       <Script src="/legacy/js/home-unique-ip.js" strategy="afterInteractive" />
     </>
   )

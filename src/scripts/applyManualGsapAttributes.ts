@@ -352,7 +352,7 @@ async function run() {
     updated += 1
   }
 
-  for (const collection of ['pages', 'services'] as const) {
+  for (const collection of ['pages'] as const) {
     const result = await payload.find({
       collection,
       depth: 0,
@@ -384,7 +384,7 @@ async function run() {
     }
   }
 
-  console.log(`Scanned ${scanned} DB documents across pages/services.`)
+  console.log(`Scanned ${scanned} DB documents across pages.`)
   console.log(`Updated ${updated} content documents with manual data-gsap attributes.`)
   if (pagesWithoutStoredMotion.length) {
     console.log(`Pages without stored HTML motion markers: ${pagesWithoutStoredMotion.join(', ')}`)
