@@ -23,10 +23,14 @@ pnpm-debug.log*
 .env.local
 .env.*.local
 
-# local databases
+# Untracked files under media/ are not added by git add (tracked files remain in the repo)
+media/
+
+# local databases (db/payload.db is tracked for deploy handoff)
 *.db
 *.db-shm
 *.db-wal
+!db/payload.db
 
 # local archives/build artifacts
 *.zip
@@ -34,3 +38,6 @@ pnpm-debug.log*
 
 # Generated asset audit (regenerate with pnpm audit:public-assets)
 asset-audit-report.md
+/scripts
+/scripts
+/scripts

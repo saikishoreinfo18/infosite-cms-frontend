@@ -6,6 +6,7 @@ import { useEffect } from 'react'
 const EXTRA: { test: (p: string) => boolean; href: string }[] = [
   { test: (p) => p === '/', href: '/legacy/css/page-index-v5.css' },
   { test: (p) => p === '/services', href: '/legacy/css/page-services-v5.css' },
+  { test: (p) => p === '/capabilities', href: '/legacy/css/page-services-v5.css' },
   { test: (p) => p.startsWith('/services/'), href: '/legacy/css/servicedel.css' },
   { test: (p) => p.includes('/blogs') || p.includes('/case-studies') || p.includes('/whitepapers'), href: '/legacy/css/insights-common.css' },
   { test: (p) => p === '/databricks', href: '/legacy/css/databricks.css' },

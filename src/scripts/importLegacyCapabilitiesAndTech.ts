@@ -51,26 +51,6 @@ async function upsertCapabilities() {
     const fallbackSlug = capabilitySlugOverrides[cleanText(cap.capability)]
     const normalizedSlug = routeSlug || fallbackSlug || ''
     if (!normalizedSlug) continue
-    const existingService = await payload.find({
-      collection: 'services',
-      where: { slug: { equals: normalizedSlug } } as never,
-      limit: 1,
-    })
-
-    if (existingService.docs[0]) {
-      await payload.update({
-        collection: 'services',
-        id: existingService.docs[0].id as never,
-        data: {
-          title: cleanText(cap.capability),
-          excerpt: cleanText(cap.description).slice(0, 300),
-          jsonLd: undefined,
-        } as never,
-      })
-      console.log(`[legacy:capabilities] merged into services/${normalizedSlug}`)
-      continue
-    }
-
     const pageSlug = `capability/${normalizedSlug}`
     const legacyLink = cap.link || `/capability/${normalizedSlug}`
     const html = `<p>${cleanText(cap.description)}</p><p><a href="${legacyLink}">Legacy route: ${legacyLink}</a></p>`

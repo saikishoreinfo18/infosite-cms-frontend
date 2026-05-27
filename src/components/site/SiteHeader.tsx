@@ -76,7 +76,7 @@ const CAPABILITY_COLUMNS: Array<{
       },
       {
         title: 'Strategy & Transformation',
-        links: [{ label: 'IT Strategy & Advisory', href: '/services' }],
+        links: [{ label: 'IT Strategy & Advisory', href: '/capabilities' }],
       },
     ],
   },
@@ -87,7 +87,7 @@ const CAPABILITY_COLUMNS: Array<{
         links: [
           { label: 'Cloud Native Engineering', href: '/capability/cloud-native' },
           { label: 'Application Modernization', href: '/capability/cloud-migration-services' },
-          { label: 'Digital Manufacturing', href: '/services' },
+          { label: 'Digital Manufacturing', href: '/capabilities' },
         ],
       },
       {
@@ -372,7 +372,7 @@ export function SiteHeader({
   const ctaHref = toLinkHref(cta.href || '/contact')
   const primaryLogoUrl = logoUrl || fallbackLogoUrl
   const whoWeAreHref = navHrefFromItems(items, ['who we are', 'about'], '/about-us')
-  const whatWeDoHref = navHrefFromItems(items, ['what we do', 'services'], '/services')
+  const whatWeDoHref = navHrefFromItems(items, ['what we do', 'capabilities', 'services'], '/capabilities')
   const industriesHref = navHrefFromItems(items, ['industries'], '/industries')
   const careersHref = navHrefFromItems(items, ['careers'], '/careers')
   const insightsHref = navHrefFromItems(items, ['insights', 'blogs'], '/blogs')

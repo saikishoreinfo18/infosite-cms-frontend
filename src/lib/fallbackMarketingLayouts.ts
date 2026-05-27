@@ -93,7 +93,7 @@ export function applyFallbackMarketingLayout(page: Record<string, unknown>, slug
           title: 'Industry-Focused Digital Transformation',
           subtitle: 'AI, cloud, data, and platform engineering programs shaped around sector needs.',
           breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Industries' }],
-          ctas: [{ label: 'Explore Services', href: '/services', variant: 'v5-primary' }],
+          ctas: [{ label: 'Explore Capabilities', href: '/capabilities', variant: 'v5-primary' }],
         }),
         htmlEmbed('Industry fallback content', industriesHtml),
       ],

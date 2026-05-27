@@ -32,11 +32,7 @@ import {
   getWhitepapersHeroBlock,
   getWhoWeAreHeroBlock,
 } from '../seed/marketingReferenceContent'
-import {
-  buildDatabricksHtmlBlocks,
-  buildServiceDetailHtmlBlocks,
-  buildServicesLandingHtmlBlocks,
-} from '../seed/serviceReferenceContent'
+import { buildDatabricksHtmlBlocks, buildServicesLandingHtmlBlocks } from '../seed/serviceReferenceContent'
 
 const seedDir = path.dirname(fileURLToPath(import.meta.url))
 
@@ -153,11 +149,6 @@ async function run() {
 
   await payload.updateGlobal({ slug: 'homePage', data: homePageData as any })
 
-  const servicesWithLayouts = servicesSeed.map((service) => {
-    const layout = buildServiceDetailHtmlBlocks(service.slug)
-    return layout ? { ...service, layout } : { ...service }
-  })
-
   const pagesWithLayouts = marketingPagesSeed.map((page) => {
     if (page.slug === 'services') {
       return {
@@ -230,7 +221,6 @@ async function run() {
   await upsertBySlug(payload, 'blogPosts', blogPostSeed)
   await upsertBySlug(payload, 'caseStudies', caseStudySeed)
   await upsertBySlug(payload, 'whitepapers', whitepaperSeed)
-  await upsertBySlug(payload, 'services', servicesWithLayouts)
   await upsertBySlug(payload, 'pages', pagesWithLayouts)
 
   console.log('Legacy content seed complete.')

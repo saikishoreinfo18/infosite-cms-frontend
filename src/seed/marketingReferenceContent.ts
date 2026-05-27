@@ -279,7 +279,7 @@ export function getWhoWeAreHeroBlock(): Record<string, unknown> {
     backgroundType: 'video',
     backgroundVideo: '/legacy/images/media/Banner1-1.mp4',
     ctas: [
-      { label: 'Our Capabilities', href: '/services', variant: 'v5-primary' },
+      { label: 'Our Capabilities', href: '/capabilities', variant: 'v5-primary' },
       { label: 'Our Mission', href: '#mission', variant: 'v5-outline' },
     ],
   }

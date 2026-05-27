@@ -6,7 +6,7 @@ type SeoEntry = {
   keywords?: string
 }
 
-type Target = { collection: 'pages' | 'caseStudies' | 'services' | 'whitepapers'; slug: string }
+type Target = { collection: 'pages' | 'caseStudies' | 'whitepapers'; slug: string }
 
 function normalizePath(rawPath: string): string {
   const trimmed = rawPath.trim()
@@ -30,7 +30,9 @@ function matchPath(pathname: string): Target | null {
     '/case-studies': { collection: 'pages', slug: 'case-studies' },
     '/technology': { collection: 'pages', slug: 'technology' },
     '/product': { collection: 'pages', slug: 'product' },
-    '/capability': { collection: 'pages', slug: 'services' },
+    '/capability': { collection: 'pages', slug: 'capabilities' },
+    '/capabilities': { collection: 'pages', slug: 'capabilities' },
+    '/services': { collection: 'pages', slug: 'capabilities' },
     '/us/detroit': { collection: 'pages', slug: 'us/detroit' },
     '/india/chennai': { collection: 'pages', slug: 'in/chennai' },
     '/in/chennai': { collection: 'pages', slug: 'in/chennai' },
@@ -112,14 +114,6 @@ async function run() {
         id: doc.id as never,
         data: {
           title: seo.title || (doc as { title?: string }).title,
-          excerpt: seo.description || (doc as { excerpt?: string }).excerpt,
-        } as never,
-      })
-    } else if (target.collection === 'services') {
-      await payload.update({
-        collection: 'services',
-        id: doc.id as never,
-        data: {
           excerpt: seo.description || (doc as { excerpt?: string }).excerpt,
         } as never,
       })

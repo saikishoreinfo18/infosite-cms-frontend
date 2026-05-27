@@ -72,7 +72,6 @@ export interface Config {
     users: User;
     media: Media;
     pages: Page;
-    services: Service;
     blogPosts: BlogPost;
     blogTags: BlogTag;
     blogAuthors: BlogAuthor;
@@ -88,7 +87,6 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
-    services: ServicesSelect<false> | ServicesSelect<true>;
     blogPosts: BlogPostsSelect<false> | BlogPostsSelect<true>;
     blogTags: BlogTagsSelect<false> | BlogTagsSelect<true>;
     blogAuthors: BlogAuthorsSelect<false> | BlogAuthorsSelect<true>;
@@ -523,266 +521,6 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services".
- */
-export interface Service {
-  id: number;
-  title: string;
-  slug: string;
-  tag?: string | null;
-  excerpt?: string | null;
-  heroImage?: (number | null) | Media;
-  stats?:
-    | {
-        label: string;
-        value: string;
-        id?: string | null;
-      }[]
-    | null;
-  subServices?:
-    | {
-        title: string;
-        description?: string | null;
-        icon?: string | null;
-        stat?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  layout?:
-    | (
-        | {
-            /**
-             * Optional trail above the title (matches includes/hero-inner.php).
-             */
-            breadcrumbs?:
-              | {
-                  label: string;
-                  /**
-                   * URL for this crumb; omit on the last item (current page).
-                   */
-                  href?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            overlay?: ('default' | 'v5') | null;
-            /**
-             * Small label above the title.
-             */
-            eyebrow?: string | null;
-            title: string;
-            /**
-             * Trusted HTML only — renders title field as raw markup inside h1.
-             */
-            titleIsHtml?: boolean | null;
-            /**
-             * Optional h1 class list (default: inner-hero-title).
-             */
-            heroTitleClass?: string | null;
-            /**
-             * Second line with gradient styling.
-             */
-            highlight?: string | null;
-            subtitle?: string | null;
-            /**
-             * Trusted HTML only.
-             */
-            subtitleIsHtml?: boolean | null;
-            /**
-             * Optional HTML below the title (e.g. meta row). Trusted admin content.
-             */
-            metaHtml?: string | null;
-            /**
-             * Choose whether this hero shows a looping video or a static image background.
-             */
-            backgroundType?: ('video' | 'image') | null;
-            /**
-             * Upload a video (MP4 recommended). Used when Background type = Video. Takes precedence over the URL field below.
-             */
-            backgroundVideoFile?: (number | null) | Media;
-            /**
-             * Or paste a video URL/path (default: /legacy/images/media/Banner1.mp4). Ignored when an upload is set.
-             */
-            backgroundVideo?: string | null;
-            /**
-             * Upload an image. Used when Background type = Image. Takes precedence over the URL field below.
-             */
-            backgroundImage?: (number | null) | Media;
-            /**
-             * Or paste an image URL/path (e.g. /generic-banner.jpg). Ignored when an upload is set.
-             */
-            backgroundImageUrl?: string | null;
-            ctas?:
-              | {
-                  label: string;
-                  href?: string | null;
-                  variant?: ('v5-primary' | 'v5-outline' | 'primary' | 'outline') | null;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'hero';
-          }
-        | {
-            eyebrow?: string | null;
-            logos?:
-              | {
-                  label: string;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'trustedByMarquee';
-          }
-        | {
-            /**
-             * Use a line break for two lines.
-             */
-            heading: string;
-            placeholder?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'aiSearchStrip';
-          }
-        | {
-            content: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'richText';
-          }
-        | {
-            eyebrow?: string | null;
-            title: string;
-            body?: string | null;
-            primaryCTA?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            secondaryCTA?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'ctaSection';
-          }
-        | {
-            eyebrow?: string | null;
-            title: string;
-            cards?:
-              | {
-                  label?: string | null;
-                  title: string;
-                  description?: string | null;
-                  image?: (number | null) | Media;
-                  link?: {
-                    label?: string | null;
-                    href?: string | null;
-                  };
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'cardGrid';
-          }
-        | {
-            title?: string | null;
-            items?:
-              | {
-                  question: string;
-                  answer: string;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'faq';
-          }
-        | {
-            title?: string | null;
-            items?:
-              | {
-                  quote: string;
-                  name: string;
-                  role?: string | null;
-                  company?: string | null;
-                  logo?: (number | null) | Media;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'testimonialRow';
-          }
-        | {
-            title?: string | null;
-            items?:
-              | {
-                  name: string;
-                  logo?: (number | null) | Media;
-                  href?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'logoGrid';
-          }
-        | {
-            title: string;
-            tabs?:
-              | {
-                  label: string;
-                  title: string;
-                  body: string;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'tabbedServices';
-          }
-        | {
-            /**
-             * Editorial label (not shown on site).
-             */
-            label?: string | null;
-            /**
-             * Markup only — no <script> tags (behaviors live in public/legacy/js, e.g. home-unique-ip.js). Regenerate: pnpm run extract:home
-             */
-            html: string;
-            /**
-             * When on, no outer container wrapper (use for full-width homepage sections).
-             */
-            fullBleed?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'htmlEmbed';
-          }
-      )[]
-    | null;
-  jsonLd?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "blogPosts".
  */
 export interface BlogPost {
@@ -1022,10 +760,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: number | Page;
-      } | null)
-    | ({
-        relationTo: 'services';
-        value: number | Service;
       } | null)
     | ({
         relationTo: 'blogPosts';
@@ -1375,217 +1109,6 @@ export interface PagesSelect<T extends boolean = true> {
         knowledgeHubFilterBy?: T;
         knowledgeHubFilterValue?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services_select".
- */
-export interface ServicesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  tag?: T;
-  excerpt?: T;
-  heroImage?: T;
-  stats?:
-    | T
-    | {
-        label?: T;
-        value?: T;
-        id?: T;
-      };
-  subServices?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        icon?: T;
-        stat?: T;
-        id?: T;
-      };
-  layout?:
-    | T
-    | {
-        hero?:
-          | T
-          | {
-              breadcrumbs?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                    id?: T;
-                  };
-              overlay?: T;
-              eyebrow?: T;
-              title?: T;
-              titleIsHtml?: T;
-              heroTitleClass?: T;
-              highlight?: T;
-              subtitle?: T;
-              subtitleIsHtml?: T;
-              metaHtml?: T;
-              backgroundType?: T;
-              backgroundVideoFile?: T;
-              backgroundVideo?: T;
-              backgroundImage?: T;
-              backgroundImageUrl?: T;
-              ctas?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                    variant?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        trustedByMarquee?:
-          | T
-          | {
-              eyebrow?: T;
-              logos?:
-                | T
-                | {
-                    label?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        aiSearchStrip?:
-          | T
-          | {
-              heading?: T;
-              placeholder?: T;
-              id?: T;
-              blockName?: T;
-            };
-        richText?:
-          | T
-          | {
-              content?: T;
-              id?: T;
-              blockName?: T;
-            };
-        ctaSection?:
-          | T
-          | {
-              eyebrow?: T;
-              title?: T;
-              body?: T;
-              primaryCTA?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              secondaryCTA?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        cardGrid?:
-          | T
-          | {
-              eyebrow?: T;
-              title?: T;
-              cards?:
-                | T
-                | {
-                    label?: T;
-                    title?: T;
-                    description?: T;
-                    image?: T;
-                    link?:
-                      | T
-                      | {
-                          label?: T;
-                          href?: T;
-                        };
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        faq?:
-          | T
-          | {
-              title?: T;
-              items?:
-                | T
-                | {
-                    question?: T;
-                    answer?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        testimonialRow?:
-          | T
-          | {
-              title?: T;
-              items?:
-                | T
-                | {
-                    quote?: T;
-                    name?: T;
-                    role?: T;
-                    company?: T;
-                    logo?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        logoGrid?:
-          | T
-          | {
-              title?: T;
-              items?:
-                | T
-                | {
-                    name?: T;
-                    logo?: T;
-                    href?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        tabbedServices?:
-          | T
-          | {
-              title?: T;
-              tabs?:
-                | T
-                | {
-                    label?: T;
-                    title?: T;
-                    body?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        htmlEmbed?:
-          | T
-          | {
-              label?: T;
-              html?: T;
-              fullBleed?: T;
-              id?: T;
-              blockName?: T;
-            };
-      };
-  jsonLd?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2081,6 +1604,10 @@ export interface SiteSetting {
     bodyText?: string | null;
   };
   /**
+   * When enabled, shows the homepage AI search section, the Ask AI launcher, and the chat modal. Disabled by default.
+   */
+  aiSearchEnabled?: boolean | null;
+  /**
    * Optional raw CSS appended after theme variables (for advanced tweaks). Invalid CSS may break styling.
    */
   customCss?: string | null;
@@ -2424,6 +1951,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         pageBackground?: T;
         bodyText?: T;
       };
+  aiSearchEnabled?: T;
   customCss?: T;
   defaultSEO?:
     | T

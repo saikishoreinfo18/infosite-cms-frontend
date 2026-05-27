@@ -448,7 +448,7 @@ async function updateNavigation(payload: PayloadClient) {
   const current = (navigation && typeof navigation === 'object' ? navigation : {}) as Record<string, unknown>
   const existing = Array.isArray(current.items) ? (current.items as Array<{ label?: string; href?: string }>) : []
   const desired = [
-    { label: 'Services', href: '/services' },
+    { label: 'Capabilities', href: '/capabilities' },
     { label: 'Industries', href: '/industries' },
     { label: 'Technology', href: '/technology' },
     { label: 'IP & Accelerators', href: '/ip-accelerators' },
@@ -459,7 +459,12 @@ async function updateNavigation(payload: PayloadClient) {
     { label: 'Careers', href: '/careers' },
   ]
 
-  const extra = existing.filter((item) => item.href && !desired.some((next) => next.href === item.href))
+  const extra = existing.filter((item) => {
+    const href = String(item.href || '').trim()
+    if (!href) return false
+    if (href === '/services' || href.startsWith('/services/')) return false
+    return !desired.some((next) => next.href === href)
+  })
 
   await payload.updateGlobal({
     slug: 'navigation',
@@ -480,7 +485,7 @@ async function updateFooterLinks(payload: PayloadClient) {
     {
       title: 'Offerings',
       links: [
-        { label: 'Services', href: '/services' },
+        { label: 'Capabilities', href: '/capabilities' },
         { label: 'Industries', href: '/industries' },
         { label: 'Technology', href: '/technology' },
         { label: 'Case Studies', href: '/case-studies' },
@@ -529,7 +534,7 @@ async function run() {
         subtitle: 'AI, cloud, data, and platform engineering programs shaped around the realities of each sector.',
         breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Industries' }],
         ctas: [
-          { label: 'Explore Services', href: '/services', variant: 'v5-primary' },
+          { label: 'Explore Capabilities', href: '/capabilities', variant: 'v5-primary' },
           { label: 'View Case Studies', href: '/case-studies', variant: 'v5-outline' },
         ],
       }),
@@ -550,7 +555,7 @@ async function run() {
         breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Contact' }],
         ctas: [
           { label: 'Use Contact Form', href: '#contact-page-form', variant: 'v5-primary' },
-          { label: 'Explore Services', href: '/services', variant: 'v5-outline' },
+          { label: 'Explore Capabilities', href: '/capabilities', variant: 'v5-outline' },
         ],
       }),
       htmlBlock('Contact channels', contactHtml()),

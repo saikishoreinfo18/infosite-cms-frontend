@@ -12,13 +12,14 @@ import { buildSiteFooterProps, SiteFooter } from '@/components/site/SiteFooter'
 import { buildSiteHeaderProps, SiteHeader } from '@/components/site/SiteHeader'
 import { SitePageMotion } from '@/components/site/SitePageMotion'
 import { SiteThemeStyle } from '@/components/site/SiteThemeStyle'
+import { resolveAiSearchEnabled } from '@/lib/aiSearch'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPayloadClient } from '@/lib/payload'
+import { getSiteSettings } from '@/lib/siteSettings'
 import { publicAssetPath as siteAsset } from '@/lib/publicAssetPath'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const payload = await getPayloadClient()
-  const siteSettings = await payload.findGlobal({ slug: 'siteSettings', depth: 1 }).catch(() => null)
+  const siteSettings = await getSiteSettings()
   const name = (siteSettings?.siteName as string) || 'Info Services'
   const desc = (siteSettings as { defaultSEO?: { description?: string } })?.defaultSEO?.description
   const favicon = siteSettings?.favicon
@@ -41,11 +42,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const payload = await getPayloadClient()
   const [siteSettings, navigation, footer] = await Promise.all([
-    payload.findGlobal({ slug: 'siteSettings', depth: 2 }).catch(() => null),
+    getSiteSettings(),
     payload.findGlobal({ slug: 'navigation' }).catch(() => null),
     payload.findGlobal({ slug: 'footer' }).catch(() => null),
   ])
 
+  const aiSearchEnabled = resolveAiSearchEnabled(siteSettings)
   const theme = siteSettings?.theme as Parameters<typeof SiteThemeStyle>[0]['theme']
   const customCss = siteSettings?.customCss as string | undefined
 
@@ -74,7 +76,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <link href={siteAsset('/legacy/css/service-approach-v2.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/databricks.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/responsive-overrides.css')} rel="stylesheet" />
-        <link href={siteAsset('/legacy/css/chat.css')} rel="stylesheet" />
+        {aiSearchEnabled ? <link href={siteAsset('/legacy/css/chat.css')} rel="stylesheet" /> : null}
         <SiteThemeStyle theme={theme} customCss={customCss} />
         <style>{`
           body {
@@ -316,9 +318,13 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           <SiteFooter {...buildSiteFooterProps({ footer, siteSettings })} />
           <BootstrapScripts />
           <SitePageMotion />
-          <AiSearchStripBridge />
-          <ChatModal />
-          <ChatLauncher />
+          {aiSearchEnabled ? (
+            <>
+              <AiSearchStripBridge />
+              <ChatModal />
+              <ChatLauncher />
+            </>
+          ) : null}
         </ChatProvider>
       </body>
     </html>

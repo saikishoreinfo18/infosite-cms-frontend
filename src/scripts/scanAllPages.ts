@@ -19,9 +19,8 @@ function makeUrl(path: string): string {
 }
 
 async function buildRouteList(payload: Awaited<ReturnType<typeof getPayloadClient>>): Promise<ScanRow[]> {
-  const [pages, services, caseStudies, whitepapers, blogPosts] = await Promise.all([
+  const [pages, caseStudies, whitepapers, blogPosts] = await Promise.all([
     payload.find({ collection: 'pages', limit: 1000, depth: 0 }),
-    payload.find({ collection: 'services', limit: 1000, depth: 0 }),
     payload.find({ collection: 'caseStudies', limit: 1000, depth: 0 }),
     payload.find({ collection: 'whitepapers', limit: 1000, depth: 0 }),
     payload.find({ collection: 'blogPosts', limit: 1000, depth: 0 }),
@@ -29,7 +28,7 @@ async function buildRouteList(payload: Awaited<ReturnType<typeof getPayloadClien
 
   const list: ScanRow[] = [
     { url: makeUrl('/'), kind: 'static' },
-    { url: makeUrl('/services'), kind: 'static' },
+    { url: makeUrl('/capabilities'), kind: 'static' },
     { url: makeUrl('/blogs'), kind: 'static' },
     { url: makeUrl('/case-studies'), kind: 'static' },
     { url: makeUrl('/whitepapers'), kind: 'static' },
@@ -38,10 +37,6 @@ async function buildRouteList(payload: Awaited<ReturnType<typeof getPayloadClien
   for (const p of pages.docs as Array<{ slug?: string | null }>) {
     if (!p.slug) continue
     list.push({ url: makeUrl(`/${p.slug}`), kind: 'page' })
-  }
-  for (const s of services.docs as Array<{ slug?: string | null }>) {
-    if (!s.slug) continue
-    list.push({ url: makeUrl(`/services/${s.slug}`), kind: 'service' })
   }
   for (const c of caseStudies.docs as Array<{ slug?: string | null }>) {
     if (!c.slug) continue
