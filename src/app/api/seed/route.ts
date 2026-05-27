@@ -6,7 +6,6 @@ import {
   homePageSeed,
   marketingPagesSeed,
   navigationSeed,
-  servicesSeed,
   whitepaperSeed,
 } from '@/seed/legacy-content'
 
@@ -50,7 +49,6 @@ export async function GET(request: Request) {
   await upsertBySlug(payload, 'blogPosts', blogPostSeed)
   await upsertBySlug(payload, 'caseStudies', caseStudySeed)
   await upsertBySlug(payload, 'whitepapers', whitepaperSeed)
-  await upsertBySlug(payload, 'services', servicesSeed)
   await upsertBySlug(payload, 'pages', marketingPagesSeed)
 
   return Response.json({ ok: true })

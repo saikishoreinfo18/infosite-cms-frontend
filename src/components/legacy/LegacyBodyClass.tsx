@@ -7,6 +7,7 @@ import { useEffect } from 'react'
 const PATH_CLASS: Record<string, string> = {
   '/': 'page-index-v5',
   '/services': 'page-services-v5',
+  '/capabilities': 'page-services-v5',
   '/blogs': 'insights-page',
   '/case-studies': 'insights-page',
   '/whitepapers': 'insights-page',
@@ -21,6 +22,7 @@ function bodyClassForPath(pathname: string): string {
   if (PATH_CLASS[pathname]) return PATH_CLASS[pathname]
   if (pathname.startsWith('/services/')) return 'page-servicedel-v5'
   if (pathname.startsWith('/capability/')) return 'page-servicedel-v5'
+  if (pathname.startsWith('/capabilities')) return 'page-services-v5'
   if (pathname.startsWith('/technology/')) return 'page-servicedel-v5'
   if (pathname.startsWith('/aws/services/')) return 'page-servicedel-v5'
   if (pathname.startsWith('/aws/sdp/')) return 'page-servicedel-v5'

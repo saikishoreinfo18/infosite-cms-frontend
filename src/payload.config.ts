@@ -14,7 +14,6 @@ import { BlogTags } from './collections/BlogTags'
 import { CaseStudies } from './collections/CaseStudies'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
-import { Services } from './collections/Services'
 import { Whitepapers } from './collections/Whitepapers'
 import { Users } from './collections/Users'
 import { FooterGlobal } from './globals/Footer'
@@ -95,7 +94,7 @@ export default buildConfig({
         { label: 'Tablet', name: 'tablet', width: 768, height: 1024 },
         { label: 'Desktop', name: 'desktop', width: 1280, height: 900 },
       ],
-      collections: ['pages', 'blogPosts', 'blogTags', 'blogAuthors', 'caseStudies', 'whitepapers', 'services'],
+      collections: ['pages', 'blogPosts', 'blogTags', 'blogAuthors', 'caseStudies', 'whitepapers'],
       globals: ['homePage', 'siteSettings', 'navigation', 'footer'],
       url: ({ collectionConfig, data, globalConfig }) =>
         resolveLivePreviewURL({ collectionConfig, data, globalConfig }),
@@ -106,7 +105,7 @@ export default buildConfig({
     features: ({ defaultFeatures }) => [...defaultFeatures, BlocksFeature({ blocks: ['lexicalHtmlEmbed'] })],
   }),
   secret: process.env.PAYLOAD_SECRET || 'replace-me',
-  collections: [Users, Media, Pages, Services, BlogPosts, BlogTags, BlogAuthors, CaseStudies, Whitepapers],
+  collections: [Users, Media, Pages, BlogPosts, BlogTags, BlogAuthors, CaseStudies, Whitepapers],
   /** Home Page first in admin sidebar — primary marketing canvas */
   globals: [HomePageGlobal, SiteSettingsGlobal, NavigationGlobal, FooterGlobal],
   db: useSQLite

@@ -7,7 +7,7 @@ export async function Header() {
   const navigation = await payload.findGlobal({ slug: 'navigation' }).catch(() => null)
 
   const items = navigation?.items || [
-    { label: 'Services', href: '/services' },
+    { label: 'Capabilities', href: '/capabilities' },
     { label: 'Case Studies', href: '/case-studies' },
     { label: 'Blogs', href: '/blogs' },
     { label: 'Whitepapers', href: '/whitepapers' },
