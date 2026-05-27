@@ -5,11 +5,19 @@ import { BodyPageClass } from '@/components/site/BodyPageClass'
 import {
   CAPABILITY_LIST_ORDER,
   capabilityCardExcerpt,
+  isCapabilityPageSlug,
   isBackupCapabilitySlug,
 } from '@/lib/capabilityCatalog'
 import { getPayloadClient } from '@/lib/payload'
 
 type AnyDoc = Record<string, unknown>
+type CapabilityItem = {
+  slug: `capability/${(typeof CAPABILITY_LIST_ORDER)[number]}`
+  title: string
+  excerpt: string
+  href: string
+  image: string
+}
 const BASE_PATH = (process.env.NEXT_BASE_PATH || '').trim()
 
 function siteAsset(path: string): string {
@@ -71,9 +79,12 @@ export default async function CapabilitiesArchivePage() {
         image: capabilityVisualBySlug(slug),
       }
     })
-    .filter((doc) => doc.slug.startsWith('capability/') && doc.title && !isBackupCapabilitySlug(doc.slug))
+    .filter(
+      (doc): doc is CapabilityItem =>
+        isCapabilityPageSlug(doc.slug) && Boolean(doc.title) && !isBackupCapabilitySlug(doc.slug),
+    )
 
-  const rankByRouteSlug = new Map(
+  const rankByRouteSlug = new Map<CapabilityItem['slug'], number>(
     CAPABILITY_LIST_ORDER.map((routeSlug, idx) => [`capability/${routeSlug}`, idx] as const),
   )
   const sorted = [...items].sort((a, b) => {
