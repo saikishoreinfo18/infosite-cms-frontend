@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolveMegaMenu, type MegaMenuData, type ResolvedMegaMenu } from '@/lib/megaMenuDefaults'
 import { LogoWithFallback } from '@/components/site/LogoWithFallback'
 
 type NavItem = { label?: string | null; href?: string | null }
@@ -19,6 +20,7 @@ type Props = {
   navAppearance?: NavAppearance | null
   items: NavItem[]
   cta: { label?: string | null; href?: string | null }
+  megaMenu: ResolvedMegaMenu
 }
 
 const BASE_PATH = (process.env.NEXT_BASE_PATH || '').trim()
@@ -52,78 +54,9 @@ function navHrefFromItems(items: NavItem[], labels: string[], fallback: string) 
   return toLinkHref(href || fallback)
 }
 
-/** Capability groups surfaced in the "What we do" mega menu (left panel). */
-const CAPABILITY_COLUMNS: Array<{
-  groups: Array<{ title: string; links: Array<{ label: string; href: string }> }>
-}> = [
-  {
-    groups: [
-      {
-        title: 'AI, Data & Intelligence',
-        links: [
-          { label: 'AI & ML Engineering', href: '/capability/ai-and-ml-services' },
-          { label: 'Data & Analytics Engineering', href: '/capability/data-engineering-analytics' },
-          { label: 'Intelligent Operations', href: '/capability/xops' },
-        ],
-      },
-      {
-        title: 'Enterprise Business Systems',
-        links: [
-          { label: 'SAP', href: '/technology/sap' },
-          { label: 'ServiceNow', href: '/technology/servicenow' },
-          { label: 'Salesforce', href: '/capability/salesforce' },
-        ],
-      },
-      {
-        title: 'Strategy & Transformation',
-        links: [{ label: 'IT Strategy & Advisory', href: '/capabilities' }],
-      },
-    ],
-  },
-  {
-    groups: [
-      {
-        title: 'Cloud & Engineering Platforms',
-        links: [
-          { label: 'Cloud Native Engineering', href: '/capability/cloud-native' },
-          { label: 'Application Modernization', href: '/capability/cloud-migration-services' },
-          { label: 'Digital Manufacturing', href: '/capabilities' },
-        ],
-      },
-      {
-        title: 'Run, Secure & Scale',
-        links: [
-          { label: 'Managed Services', href: '/capability/managed-service-providers' },
-          { label: 'Cyber Security', href: '/capability/cybersecurity' },
-          { label: 'Global Capability Centers', href: '/capability/gcc' },
-        ],
-      },
-    ],
-  },
-]
+function WhatWeDoMegaPanel({ megaMenu }: { megaMenu: ResolvedMegaMenu }) {
+  const { capabilityColumns, accelerators, partners, capabilitiesTitle, acceleratorsTitle, partnersTitle } = megaMenu
 
-/** 3×2 grid of branded IP / accelerator cards (right panel). */
-const ACCELERATOR_CARDS: Array<{ label: string; href: string; image?: string }> = [
-  { label: 'Clair AI', href: '/ip-clair-ai', image: '/figma-images/menu-logos/clair.png' },
-  { label: 'AdContext IQ', href: '/ip-accelerators', image: '/figma-images/menu-logos/adcontext.png' },
-  { label: 'INFOX', href: '/ip-accelerators', image: '/figma-images/menu-logos/INFOX.png' },
-  { label: 'HIRA', href: '/ip-accelerators', image: '/figma-images/menu-logos/HIRA.png' },
-  { label: 'INAAS', href: '/ip-accelerators', image: '/figma-images/menu-logos/INAAS.png' },
-  { label: 'Alert IQ', href: '/ip-accelerators', image: '/figma-images/menu-logos/AlertIQ.png' },
-]
-
-/** Partner row shown beneath the mega menu top section. */
-const PARTNER_CARDS: Array<{ title: string; href: string; image: string; isSvg?: boolean }> = [
-  { title: 'AWS Partner', href: '/technology/aws', image: '/figma-images/menu-logos/aws.png' },
-  { title: 'Azure Partner', href: '/technology/azure', image: '/figma-images/menu-logos/azure.png' },
-  { title: 'Google Cloud Partner', href: '/technology/gcp', image: '/figma-images/menu-logos/gcp.png' },
-  { title: 'Databricks Partner', href: '/technology/databricks', image: '/figma-images/menu-logos/databricks.png' },
-  { title: 'SAP', href: '/technology/sap', image: '/figma-images/menu-logos/SAP.png' },
-  { title: 'ServiceNow', href: '/technology/servicenow', image: '/figma-images/menu-logos/ServiceNow.png' },
-  { title: 'Salesforce', href: '/capability/salesforce', image: '/figma-images/menu-logos/Salesforce.png' },
-]
-
-function WhatWeDoMegaPanel() {
   return (
     <div
       className="dropdown-menu mega-menu-white w-100 mt-0 border-0"
@@ -132,14 +65,14 @@ function WhatWeDoMegaPanel() {
       <div className="container mega-menu-white__inner py-4 px-3 px-lg-4">
         <div className="row g-4 g-xl-5 mega-menu-white__top">
           <div className="col-lg-7 mega-menu-white__capabilities">
-            <h2 className="mega-menu-white__panel-title">Capabilities</h2>
+            <h2 className="mega-menu-white__panel-title">{capabilitiesTitle}</h2>
             <hr className="mega-menu-white__rule" />
             <div className="row g-4">
-              {CAPABILITY_COLUMNS.map((col, colIdx) => (
+              {capabilityColumns.map((col, colIdx) => (
                 <div className="col-md-6" key={`capcol-${colIdx}`}>
                   {col.groups.map((group, gIdx) => {
                     const isLast =
-                      colIdx === CAPABILITY_COLUMNS.length - 1 && gIdx === col.groups.length - 1
+                      colIdx === capabilityColumns.length - 1 && gIdx === col.groups.length - 1
                     const isLastInCol = gIdx === col.groups.length - 1
                     return (
                       <div
@@ -163,10 +96,10 @@ function WhatWeDoMegaPanel() {
           </div>
 
           <div className="col-lg-5 mega-menu-white__accelerators">
-            <h2 className="mega-menu-white__panel-title">AI Accelerators</h2>
+            <h2 className="mega-menu-white__panel-title">{acceleratorsTitle}</h2>
             <hr className="mega-menu-white__rule" />
             <div className="row row-cols-2 row-cols-sm-3 g-3 mega-menu-white__accel-grid">
-              {ACCELERATOR_CARDS.map((card) => (
+              {accelerators.map((card) => (
                 <div className="col" key={`accel-${card.label}`}>
                   <Link href={toLinkHref(card.href)} className="mega-menu-white__card">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -187,10 +120,10 @@ function WhatWeDoMegaPanel() {
 
         <hr className="mega-menu-white__rule mega-menu-white__rule--section my-4 my-lg-5" />
         <div className="mega-menu-white__partners">
-          <h2 className="mega-menu-white__panel-title">Partnered With</h2>
+          <h2 className="mega-menu-white__panel-title">{partnersTitle}</h2>
           <hr className="mega-menu-white__rule" />
           <div className="mega-menu-white__partner-row d-flex flex-wrap align-items-stretch gap-2 gap-sm-3">
-            {PARTNER_CARDS.map((p) => (
+            {partners.map((p) => (
               <Link
                 key={p.title}
                 href={toLinkHref(p.href)}
@@ -250,6 +183,7 @@ function MobileMenuPanel({
   industriesHref,
   careersHref,
   insightsHref,
+  megaMenu,
 }: {
   logoSrc: string
   logoAlt: string
@@ -261,7 +195,10 @@ function MobileMenuPanel({
   industriesHref: string
   careersHref: string
   insightsHref: string
+  megaMenu: ResolvedMegaMenu
 }) {
+  const { capabilityColumns, accelerators, partners, acceleratorsTitle, partnersTitle } = megaMenu
+
   return (
     <div
       className="offcanvas offcanvas-end site-mobile-menu-panel"
@@ -284,7 +221,7 @@ function MobileMenuPanel({
           <details className="site-mobile-menu__group">
             <summary>What we do</summary>
             <div className="site-mobile-menu__group-body">
-              {CAPABILITY_COLUMNS.map((column, colIdx) =>
+              {capabilityColumns.map((column, colIdx) =>
                 column.groups.map((group, groupIdx) => (
                   <div key={`mobile-cap-${colIdx}-${groupIdx}`} className="site-mobile-menu__subgroup">
                     <p className="site-mobile-menu__subhead">{group.title}</p>
@@ -300,9 +237,9 @@ function MobileMenuPanel({
               )}
 
               <div className="site-mobile-menu__subgroup">
-                <p className="site-mobile-menu__subhead">AI Accelerators</p>
+                <p className="site-mobile-menu__subhead">{acceleratorsTitle}</p>
                 <div className="site-mobile-menu__chip-list">
-                  {ACCELERATOR_CARDS.map((card) => (
+                  {accelerators.map((card) => (
                     <Link key={`mobile-acc-${card.label}`} href={toLinkHref(card.href)} className="site-mobile-menu__chip" data-bs-dismiss="offcanvas">
                       {card.label}
                     </Link>
@@ -311,9 +248,9 @@ function MobileMenuPanel({
               </div>
 
               <div className="site-mobile-menu__subgroup">
-                <p className="site-mobile-menu__subhead">Partnered With</p>
+                <p className="site-mobile-menu__subhead">{partnersTitle}</p>
                 <div className="site-mobile-menu__chip-list">
-                  {PARTNER_CARDS.map((partner) => (
+                  {partners.map((partner) => (
                     <Link key={`mobile-partner-${partner.title}`} href={toLinkHref(partner.href)} className="site-mobile-menu__chip" data-bs-dismiss="offcanvas">
                       {partner.title}
                     </Link>
@@ -364,6 +301,7 @@ export function SiteHeader({
   navAppearance,
   items,
   cta,
+  megaMenu,
 }: Props) {
   const fallbackLogoUrl = '/legacy/images/logos/info-services-logo.png'
   const navBg = navAppearance?.navbarBackground || theme?.navbarBackground || '#05070d'
@@ -425,7 +363,7 @@ export function SiteHeader({
                 >
                   What we do
                 </a>
-                <WhatWeDoMegaPanel />
+                <WhatWeDoMegaPanel megaMenu={megaMenu} />
               </li>
 
               <li className="nav-item">
@@ -481,6 +419,7 @@ export function SiteHeader({
         industriesHref={industriesHref}
         careersHref={careersHref}
         insightsHref={insightsHref}
+        megaMenu={megaMenu}
       />
     </nav>
   )
@@ -501,6 +440,7 @@ export function buildSiteHeaderProps({ siteSettings, navigation }: FetchHeaderPr
 
   const items = (Array.isArray(nav?.items) ? nav?.items : []) as NavItem[]
   const headerCTA = (nav?.headerCTA as { label?: string; href?: string }) || {}
+  const megaMenu = resolveMegaMenu((nav?.megaMenu as MegaMenuData | null | undefined) || null)
 
   return {
     siteName: (ss?.siteName as string) || 'Info Services',
@@ -510,5 +450,6 @@ export function buildSiteHeaderProps({ siteSettings, navigation }: FetchHeaderPr
     navAppearance,
     items,
     cta: { label: headerCTA.label, href: headerCTA.href },
+    megaMenu,
   }
 }

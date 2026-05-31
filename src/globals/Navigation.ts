@@ -1,5 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
+import { megaMenuFields } from './megaMenuFields'
+
 export const NavigationGlobal: GlobalConfig = {
   slug: 'navigation',
   label: 'Navigation',
@@ -41,5 +43,6 @@ export const NavigationGlobal: GlobalConfig = {
         { name: 'href', type: 'text' },
       ],
     },
+    ...megaMenuFields,
   ],
 }

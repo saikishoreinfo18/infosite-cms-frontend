@@ -154,6 +154,13 @@
     font-size: 1rem;
 }
 
+/* brand-override.css forces .bi-gear-wide-connected to magenta globally */
+.sd-approach-v2-rail-icon .bi,
+.sd-tl-dot .bi {
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+}
+
 .sd-approach-v2-rail-btn.active .sd-approach-v2-rail-icon {
     border-color: rgba(148, 97, 255, 0.78);
     color: #9f6bff;

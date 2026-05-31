@@ -43,7 +43,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const payload = await getPayloadClient()
   const [siteSettings, navigation, footer] = await Promise.all([
     getSiteSettings(),
-    payload.findGlobal({ slug: 'navigation' }).catch(() => null),
+    payload.findGlobal({ slug: 'navigation', depth: 2 }).catch(() => null),
     payload.findGlobal({ slug: 'footer' }).catch(() => null),
   ])
 
