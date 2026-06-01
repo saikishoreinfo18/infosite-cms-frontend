@@ -1,4 +1,12 @@
 import { servicesSeed } from './legacy-content'
+import {
+  loadLegacyApproachStepsForRoute,
+  type CapabilityApproachStep,
+} from '@/lib/legacyCapabilityApproachSteps'
+import {
+  loadLegacyCaseStudiesForRoute,
+  type LegacyCapabilityCaseStudy,
+} from '@/lib/legacyCapabilityCaseStudies'
 
 type HtmlBlock = {
   blockType: 'htmlEmbed'
@@ -247,6 +255,74 @@ function htmlBlock(label: string, html: string): HtmlBlock {
     html,
     fullBleed: true,
   }
+}
+
+function buildCaseStudyCardsHtml(cases: LegacyCapabilityCaseStudy[]): string {
+  return cases
+    .map(
+      (item) => `<div class="col-md-4 d-flex">
+       <article class="sd-case-card w-100">
+         <div class="sd-case-image">
+           <img src="${h(item.image)}" alt="${h(item.alt)}" width="640" height="360" loading="lazy">
+           <div class="sd-case-image-overlay"></div>
+         </div>
+         <div class="sd-case-body">
+           <span class="sd-case-tag">${h(item.tag)}</span>
+           <h3 class="sd-case-title">${h(item.title)}</h3>
+           <a href="${h(item.href)}" class="sd-case-cta">
+             Read Full Story <i class="bi bi-arrow-right" aria-hidden="true"></i>
+           </a>
+         </div>
+       </article>
+     </div>`,
+    )
+    .join('\n')
+}
+
+function stripCasesToLegacyCases(): LegacyCapabilityCaseStudy[] {
+  return stripCases.map(([cat, , title, img, alt]) => ({
+    title,
+    description: '',
+    href: '/case-studies',
+    image: img,
+    alt,
+    tag: cat,
+  }))
+}
+
+/** Case studies section using sd-case-card layout (replaces sd-metrics-bar on capability pages). */
+export function buildCapabilityCaseStudiesSectionHtml(capabilityRouteSlug: string): string {
+  const legacyCases = loadLegacyCaseStudiesForRoute(capabilityRouteSlug)
+  const cases = legacyCases.length ? legacyCases : stripCasesToLegacyCases()
+  if (!cases.length) return ''
+
+  const caseCards = buildCaseStudyCardsHtml(cases)
+  return `<section class="sd-cases-section">
+  <div class="container">
+    <div class="row align-items-end sd-section-header mb-0">
+      <div class="col-lg-7">
+        <span class="sd-eyebrow">Client Impact</span>
+        <h2 class="sd-section-title mb-0">
+          Proven Results Across <span class="sd-blue-text">Global Enterprises</span>
+        </h2>
+      </div>
+      <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+        <a href="/case-studies" class="v5-btn-outline text-decoration-none">
+          View All Case Studies <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+    <div class="row g-4 mt-4 align-items-stretch">
+      ${caseCards}
+    </div>
+  </div>
+</section>`
+}
+
+export function buildCapabilityCaseStudiesHtmlBlock(capabilityRouteSlug: string): HtmlBlock | null {
+  const html = buildCapabilityCaseStudiesSectionHtml(capabilityRouteSlug)
+  if (!html) return null
+  return htmlBlock('Case studies', html)
 }
 
 function serviceSlugId(slug: string): string {
@@ -591,9 +667,17 @@ function buildImplStreamsHtml(params: { implHeading: string; implLead: string })
 }
 
 /** Capability/service detail body sections (hero is a CMS block on `pages` capability routes). */
-export function buildServiceDetailHtmlBlocks(slug: string): HtmlBlock[] | null {
+export function buildServiceDetailHtmlBlocks(
+  slug: string,
+  options?: { capabilityRouteSlug?: string },
+): HtmlBlock[] | null {
   const config = detailConfigBySlug[slug]
   if (!config) return null
+
+  const routeSlug = (options?.capabilityRouteSlug || '').trim()
+  const caseStudiesBlock = routeSlug
+    ? buildCapabilityCaseStudiesHtmlBlock(routeSlug)
+    : htmlBlock('Case studies', buildCapabilityCaseStudiesSectionHtml(''))
 
   /* ── Capability process steps (replaces tab nav + panel) ─── */
   const firstShort = config.implHeading
@@ -671,27 +755,6 @@ export function buildServiceDetailHtmlBlocks(slug: string): HtmlBlock[] | null {
     })
     .join('\n')
 
-  /* ── Case study cards ───────────────────────────────────── */
-  const caseCards = stripCases
-    .map(
-      ([cat, , title, img, alt]) => `<div class=”col-md-4 d-flex”>
-       <article class=”sd-case-card w-100”>
-         <div class=”sd-case-image”>
-           <img src=”${h(img)}” alt=”${h(alt)}” width=”640” height=”360” loading=”lazy”>
-           <div class=”sd-case-image-overlay”></div>
-         </div>
-         <div class=”sd-case-body”>
-           <span class=”sd-case-tag”>${h(cat)}</span>
-           <h3 class=”sd-case-title”>${h(title)}</h3>
-           <a href=”/case-studies” class=”sd-case-cta”>
-             Read Full Story <i class=”bi bi-arrow-right” aria-hidden=”true”></i>
-           </a>
-         </div>
-       </article>
-     </div>`,
-    )
-    .join('\n')
-
   /* ── Insight cards ──────────────────────────────────────── */
   const insightCards = insightPosts
     .map(
@@ -713,36 +776,7 @@ export function buildServiceDetailHtmlBlocks(slug: string): HtmlBlock[] | null {
     .join('\n')
 
   return [
-    /* 1 — IMPACT METRICS BAR */
-    htmlBlock(
-      'Impact metrics',
-      `<section class=”sd-metrics-bar”>
-  <div class=”container”>
-    <div class=”sd-metrics-grid”>
-      <div class=”sd-metric”>
-        <span class=”sd-metric-val”>$2.4M+</span>
-        <span class=”sd-metric-key”>Annual OPEX Saved</span>
-        <p class=”sd-metric-desc”>Cost reduction across cloud migrations</p>
-      </div>
-      <div class=”sd-metric”>
-        <span class=”sd-metric-val”>85%</span>
-        <span class=”sd-metric-key”>Manual Effort Eliminated</span>
-        <p class=”sd-metric-desc”>Automated end-to-end workflows</p>
-      </div>
-      <div class=”sd-metric”>
-        <span class=”sd-metric-val”>3.5x</span>
-        <span class=”sd-metric-key”>Faster Delivery</span>
-        <p class=”sd-metric-desc”>Accelerated release cycles</p>
-      </div>
-      <div class=”sd-metric”>
-        <span class=”sd-metric-val”>90%</span>
-        <span class=”sd-metric-key”>Risk Mitigation</span>
-        <p class=”sd-metric-desc”>Incident cost avoidance</p>
-      </div>
-    </div>
-  </div>
-</section>`,
-    ),
+    ...(caseStudiesBlock ? [caseStudiesBlock] : []),
 
     /* 2 — CAPABILITY TIMELINE */
     htmlBlock(
@@ -761,32 +795,7 @@ export function buildServiceDetailHtmlBlocks(slug: string): HtmlBlock[] | null {
 </section>`,
     ),
 
-    /* 3 — CASE STUDIES */
-    htmlBlock(
-      'Case studies',
-      `<section class=”sd-cases-section”>
-  <div class=”container”>
-    <div class=”row align-items-end sd-section-header mb-0”>
-      <div class=”col-lg-7”>
-        <span class=”sd-eyebrow”>Client Impact</span>
-        <h2 class=”sd-section-title mb-0”>
-          Proven Results Across <span class=”sd-blue-text”>Global Enterprises</span>
-        </h2>
-      </div>
-      <div class=”col-lg-5 text-lg-end mt-3 mt-lg-0”>
-        <a href=”/case-studies” class=”v5-btn-outline text-decoration-none”>
-          View All Case Studies <i class=”bi bi-arrow-right ms-2”></i>
-        </a>
-      </div>
-    </div>
-    <div class=”row g-4 mt-4 align-items-stretch”>
-      ${caseCards}
-    </div>
-  </div>
-</section>`,
-    ),
-
-    /* 4 — INDUSTRY SOLUTIONS */
+    /* 3 — INDUSTRY SOLUTIONS */
     htmlBlock(
       'Industry solutions',
       `<section class=”sd-industries-section”>
@@ -1391,7 +1400,7 @@ export function buildOutcomeSnapshotHtml(stepIndex: number, serviceTitle: string
           </div>`
 }
 
-type ApproachV2Step = { icon: string; short: string; title: string; lead: string }
+type ApproachV2Step = CapabilityApproachStep
 
 function getAiMlApproachV2Steps(config: DetailConfig): ApproachV2Step[] {
   return [
@@ -1459,16 +1468,26 @@ function getAiMlApproachV2Steps(config: DetailConfig): ApproachV2Step[] {
   ]
 }
 
-function getDefaultApproachV2Steps(config: DetailConfig): ApproachV2Step[] {
-  return [
-    { icon: 'bi-cpu-fill', short: config.name, title: config.name, lead: config.implLead },
-    ...sharedImplStreams.map(([icon, short, title, lead]) => ({
-      icon,
-      short: short.replace(/^\d+\.\s*/, ''),
-      title,
-      lead,
-    })),
-  ]
+function getFallbackApproachV2Steps(config: DetailConfig): ApproachV2Step[] {
+  return [{ icon: 'bi-cpu-fill', short: config.name, title: config.name, lead: config.implLead }]
+}
+
+function resolveApproachV2Steps(
+  serviceSlug: string,
+  config: DetailConfig,
+  options?: { capabilityRouteSlug?: string; useAiMlSteps?: boolean },
+): ApproachV2Step[] {
+  const routeSlug = (options?.capabilityRouteSlug || '').trim()
+  if (routeSlug) {
+    const legacySteps = loadLegacyApproachStepsForRoute(routeSlug)
+    if (legacySteps?.length) return legacySteps
+  }
+
+  if (options?.useAiMlSteps ?? serviceSlug === 'ai-machine-learning') {
+    return getAiMlApproachV2Steps(config)
+  }
+
+  return getFallbackApproachV2Steps(config)
 }
 
 function buildDefaultCaseStudyQuickLinks(): Array<[string, string]> {
@@ -1480,13 +1499,12 @@ function buildDefaultCaseStudyQuickLinks(): Array<[string, string]> {
  */
 export function buildCapabilityApproachV2SectionHtml(
   serviceSlug: string,
-  options?: { useAiMlSteps?: boolean },
+  options?: { useAiMlSteps?: boolean; capabilityRouteSlug?: string },
 ): string {
   const config = detailConfigBySlug[serviceSlug]
   if (!config) return ''
 
-  const useAiMlSteps = options?.useAiMlSteps ?? serviceSlug === 'ai-machine-learning'
-  const allSteps = useAiMlSteps ? getAiMlApproachV2Steps(config) : getDefaultApproachV2Steps(config)
+  const allSteps = resolveApproachV2Steps(serviceSlug, config, options)
   const sectionH2 = config.enterpriseH2
 
   const railDesc = (lead: string) => {
@@ -1502,7 +1520,7 @@ export function buildCapabilityApproachV2SectionHtml(
               <span class="sd-approach-v2-rail-num">${num}</span>
               <span class="sd-approach-v2-rail-icon"><i class="bi ${h(s.icon)}" aria-hidden="true"></i></span>
               <span class="sd-approach-v2-rail-text">
-                <span class="sd-approach-v2-rail-title">${h(s.title)}</span>
+                <span class="sd-approach-v2-rail-title">${h(s.short || s.title)}</span>
                 <span class="sd-approach-v2-rail-desc">${railDesc(s.lead)}</span>
               </span>
               <span class="sd-approach-v2-rail-arrow"><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
@@ -1510,6 +1528,7 @@ export function buildCapabilityApproachV2SectionHtml(
     })
     .join('\n            ')
 
+  const useAiMlSteps = options?.useAiMlSteps ?? serviceSlug === 'ai-machine-learning'
   const caseStudyLinks: Array<[string, string]> = useAiMlSteps
     ? [
         [

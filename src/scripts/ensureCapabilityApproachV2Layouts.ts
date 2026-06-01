@@ -48,8 +48,6 @@ const CAPABILITY_TO_SERVICE: Record<string, string> = {
   xops: 'cloud-native-engineering',
 }
 
-const AI_ML_ROUTE_SLUGS = new Set(['ai-and-ml-services', 'ai-and-ml-services-v2', 'generative-ai', 'cognitive-ai'])
-
 function stripPayloadIds(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(stripPayloadIds)
   if (value && typeof value === 'object') {
@@ -98,12 +96,6 @@ function serviceSlugForPage(pageSlug: string): string | null {
   return CAPABILITY_TO_SERVICE[routeSlug] ?? null
 }
 
-function useAiMlStepsForPage(pageSlug: string, serviceSlug: string): boolean {
-  if (serviceSlug !== 'ai-machine-learning') return false
-  const routeSlug = pageSlug.slice('capability/'.length)
-  return AI_ML_ROUTE_SLUGS.has(routeSlug)
-}
-
 function approachEmbedBlock(approachHtml: string) {
   return {
     blockType: 'htmlEmbed' as const,
@@ -126,19 +118,35 @@ function insertApproachEmbed(layout: unknown[], embed: ReturnType<typeof approac
         backgroundVideo: null,
         backgroundVideoFile: null,
       }
-      layout.splice(heroIdx + 1, 0, embed)
+      const existingApproachIdx = layout.findIndex((raw) => {
+        const b = raw as { blockType?: string; html?: string; label?: string; blockName?: string }
+        if (b.blockType !== 'htmlEmbed') return false
+        const html = String(b.html || '')
+        const label = String(b.label || b.blockName || '')
+        return html.includes('sd-approach-v2') || label === 'Our Approach'
+      })
+      if (existingApproachIdx >= 0) {
+        layout[existingApproachIdx] = embed
+      } else {
+        layout.splice(heroIdx + 1, 0, embed)
+      }
       return
     }
   }
 
-  const metricsIdx = layout.findIndex((raw) => {
+  const anchorIdx = layout.findIndex((raw) => {
     const b = raw as { blockType?: string; html?: string; label?: string; blockName?: string }
     if (b.blockType !== 'htmlEmbed') return false
     const html = String(b.html || '')
     const label = String(b.label || b.blockName || '')
-    return html.includes('sd-metrics-bar') || label === 'Impact metrics'
+    return (
+      html.includes('sd-metrics-bar') ||
+      html.includes('sd-cases-section') ||
+      label === 'Impact metrics' ||
+      label === 'Case studies'
+    )
   })
-  if (metricsIdx >= 0) layout.splice(metricsIdx + 1, 0, embed)
+  if (anchorIdx >= 0) layout.splice(anchorIdx + 1, 0, embed)
   else layout.unshift(embed)
 }
 
@@ -236,8 +244,10 @@ async function main() {
       continue
     }
 
+    const routeSlug = pageSlug.slice('capability/'.length)
+
     const approachHtml = buildCapabilityApproachV2SectionHtml(serviceSlug, {
-      useAiMlSteps: useAiMlStepsForPage(pageSlug, serviceSlug),
+      capabilityRouteSlug: routeSlug,
     })
     if (!approachHtml) {
       console.warn('No approach HTML for', pageSlug, serviceSlug, '— skipped')
