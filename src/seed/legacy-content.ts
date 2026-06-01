@@ -24,6 +24,73 @@ export const navigationSeed = {
     { label: 'Careers', href: '/careers' },
   ],
   headerCTA: { label: 'Contact Us', href: '/contact' },
+  megaMenu: {
+    capabilitiesTitle: 'Capabilities',
+    acceleratorsTitle: 'AI Accelerators',
+    partnersTitle: 'Partnered With',
+    capabilityColumns: [
+      {
+        groups: [
+          {
+            title: 'AI, Data & Intelligence',
+            links: [
+              { label: 'AI & ML Engineering', href: '/capability/ai-and-ml-services' },
+              { label: 'Data & Analytics Engineering', href: '/capability/data-engineering-analytics' },
+              { label: 'Intelligent Operations', href: '/capability/xops' },
+            ],
+          },
+          {
+            title: 'Enterprise Business Systems',
+            links: [
+              { label: 'SAP', href: '/technology/sap' },
+              { label: 'ServiceNow', href: '/technology/servicenow' },
+              { label: 'Salesforce', href: '/capability/salesforce' },
+            ],
+          },
+          {
+            title: 'Strategy & Transformation',
+            links: [{ label: 'IT Strategy & Advisory', href: '/capabilities' }],
+          },
+        ],
+      },
+      {
+        groups: [
+          {
+            title: 'Cloud & Engineering Platforms',
+            links: [
+              { label: 'Cloud Native Engineering', href: '/capability/cloud-native' },
+              { label: 'Application Modernization', href: '/capability/cloud-migration-services' },
+              { label: 'Digital Manufacturing', href: '/capabilities' },
+            ],
+          },
+          {
+            title: 'Run, Secure & Scale',
+            links: [
+              { label: 'Managed Services', href: '/capability/managed-service-providers' },
+              { label: 'Cyber Security', href: '/capability/cybersecurity' },
+              { label: 'Global Capability Centers', href: '/capability/gcc' },
+            ],
+          },
+        ],
+      },
+    ],
+    accelerators: [
+      { label: 'Clair AI', href: '/ip-clair-ai', imagePath: '/figma-images/menu-logos/clair.png' },
+      { label: 'AdContext IQ', href: '/ip-accelerators', imagePath: '/figma-images/menu-logos/adcontext.png' },
+      { label: 'INFOX', href: '/ip-accelerators', imagePath: '/figma-images/menu-logos/INFOX.png' },
+      { label: 'HIRA', href: '/ip-accelerators', imagePath: '/figma-images/menu-logos/HIRA.png' },
+      { label: 'Alert IQ', href: '/ip-accelerators', imagePath: '/figma-images/menu-logos/AlertIQ.png' },
+    ],
+    partners: [
+      { title: 'AWS Partner', href: '/technology/aws', imagePath: '/figma-images/menu-logos/aws.png' },
+      { title: 'Azure Partner', href: '/technology/azure', imagePath: '/figma-images/menu-logos/azure.png' },
+      { title: 'Google Cloud Partner', href: '/technology/gcp', imagePath: '/figma-images/menu-logos/gcp.png' },
+      { title: 'Databricks Partner', href: '/technology/databricks', imagePath: '/figma-images/menu-logos/databricks.png' },
+      { title: 'SAP', href: '/technology/sap', imagePath: '/figma-images/menu-logos/SAP.png' },
+      { title: 'ServiceNow', href: '/technology/servicenow', imagePath: '/figma-images/menu-logos/ServiceNow.png' },
+      { title: 'Salesforce', href: '/capability/salesforce', imagePath: '/figma-images/menu-logos/Salesforce.png' },
+    ],
+  },
 }
 
 export const footerSeed = {

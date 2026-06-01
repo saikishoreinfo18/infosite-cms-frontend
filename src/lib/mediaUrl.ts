@@ -1,4 +1,5 @@
 import { getPublicServerURL } from '@/lib/publicServerUrl'
+import { resolveLegacyAssetPublicUrl } from '@/lib/legacyAssetUrl'
 
 type MediaLike = { url?: string | null } | string | number | null | undefined
 
@@ -41,6 +42,11 @@ export function resolveCaseStudyCoverUrl(
   const hero = item.heroImage
   if (hero && typeof hero === 'object' && hero.url) {
     return absoluteFromSiteRoot(hero.url, baseOverride)
+  }
+
+  const legacyResolved = resolveLegacyAssetPublicUrl(legacy)
+  if (legacyResolved) {
+    return absoluteFromSiteRoot(legacyResolved, baseOverride)
   }
 
   if (legacy) {

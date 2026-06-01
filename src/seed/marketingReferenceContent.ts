@@ -237,7 +237,7 @@ function buildLeadershipAndEcosystemHtml(): string {
         <div class="text-center mb-5">
             <span class="sd-eyebrow justify-content-center mb-3">Our Leadership</span>
             <h2 class="display-4 fw-bold text-white">Our <span class="v5-gradient-text">Leadership</span></h2>
-            <p class="v5-lead mx-auto">Visionaries and experts driving hypersonic transformation through intelligence and impact.</p>
+            <p class="v5-lead mx-auto">A group of visionaries, innovators, and seasoned experts who drive our mission to empower businesses to thrive in a digital-first world.</p>
         </div>
         <div class="row g-4">
 ${cards}

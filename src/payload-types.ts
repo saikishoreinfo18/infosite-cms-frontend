@@ -1654,6 +1654,78 @@ export interface Navigation {
     label?: string | null;
     href?: string | null;
   };
+  /**
+   * Controls the desktop mega menu and mobile “What we do” panel: capabilities, AI accelerators, and partner logos.
+   */
+  megaMenu?: {
+    capabilitiesTitle?: string | null;
+    acceleratorsTitle?: string | null;
+    partnersTitle?: string | null;
+    /**
+     * Two columns in the mega menu left panel. Each column contains grouped links.
+     */
+    capabilityColumns?:
+      | {
+          groups?:
+            | {
+                title: string;
+                links?:
+                  | {
+                      label: string;
+                      /**
+                       * Internal path (e.g. /ip-clair-ai) or full URL.
+                       */
+                      href: string;
+                      id?: string | null;
+                    }[]
+                  | null;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Logo cards shown in the mega menu right panel and mobile chip list.
+     */
+    accelerators?:
+      | {
+          label: string;
+          href: string;
+          /**
+           * Public path under /public (e.g. /figma-images/menu-logos/clair.png). Used when no upload is set.
+           */
+          imagePath?: string | null;
+          /**
+           * Optional uploaded logo. Overrides image path when set.
+           */
+          image?: (number | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Partner logo row beneath the mega menu.
+     */
+    partners?:
+      | {
+          title: string;
+          href: string;
+          /**
+           * Public path under /public (e.g. /figma-images/menu-logos/clair.png). Used when no upload is set.
+           */
+          imagePath?: string | null;
+          /**
+           * Optional uploaded logo. Overrides image path when set.
+           */
+          image?: (number | null) | Media;
+          /**
+           * Apply SVG sizing class (optional).
+           */
+          isSvg?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1994,6 +2066,50 @@ export interface NavigationSelect<T extends boolean = true> {
     | {
         label?: T;
         href?: T;
+      };
+  megaMenu?:
+    | T
+    | {
+        capabilitiesTitle?: T;
+        acceleratorsTitle?: T;
+        partnersTitle?: T;
+        capabilityColumns?:
+          | T
+          | {
+              groups?:
+                | T
+                | {
+                    title?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+            };
+        accelerators?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              imagePath?: T;
+              image?: T;
+              id?: T;
+            };
+        partners?:
+          | T
+          | {
+              title?: T;
+              href?: T;
+              imagePath?: T;
+              image?: T;
+              isSvg?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;

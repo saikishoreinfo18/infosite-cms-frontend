@@ -67,7 +67,7 @@ function upgradeCapabilityLayout(page: PageDoc): Array<Record<string, unknown>> 
   const serviceSlug = CAPABILITY_TO_SERVICE[routeSlug]
   if (!serviceSlug) return null
 
-  const detailBlocks = buildServiceDetailHtmlBlocks(serviceSlug)
+  const detailBlocks = buildServiceDetailHtmlBlocks(serviceSlug, { capabilityRouteSlug: routeSlug })
   if (!detailBlocks?.length) return null
 
   const existingHero =
