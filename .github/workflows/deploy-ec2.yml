@@ -31,6 +31,7 @@ jobs:
             cd /var/www/infoservices
 
             log "Step 1: Pull latest code from main"
+            git checkout -- next-env.d.ts || true
             git pull --ff-only origin main
 
             log "Step 2: Install dependencies"
