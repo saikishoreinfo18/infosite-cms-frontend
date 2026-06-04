@@ -18,7 +18,23 @@ function patchHtml(html: string): string {
       '$1href="/technology"',
     )
   }
+  next = next.replace(/href="#" class="v5-btn-outline text-decoration-none mt-3 mt-md-0">Apply Now/g, 'href="/contact" class="v5-btn-outline text-decoration-none mt-3 mt-md-0">Apply Now')
   return next
+}
+
+async function patchFooterGlobal(payload: Awaited<ReturnType<typeof getPayloadClient>>) {
+  const footer = await payload.findGlobal({ slug: 'footer', depth: 0 })
+  const f = footer as Record<string, unknown>
+  const socialLinks = [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/infoservicesllc/', icon: 'bi bi-linkedin' },
+    { label: 'Instagram', href: 'https://www.instagram.com/infoservices__official/', icon: 'bi bi-instagram' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@info_services', icon: 'bi bi-youtube' },
+  ]
+  await payload.updateGlobal({
+    slug: 'footer',
+    data: { ...f, socialLinks } as never,
+  })
+  console.log('[footer] social links updated')
 }
 
 async function patchPages(payload: Awaited<ReturnType<typeof getPayloadClient>>) {
@@ -92,6 +108,7 @@ async function run() {
   const payload = await getPayloadClient()
   const pages = await patchPages(payload)
   await patchHome(payload)
+  await patchFooterGlobal(payload)
   console.log(`Done. Updated ${pages} page(s).`)
 }
 
