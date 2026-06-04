@@ -126,7 +126,7 @@ function caseStudiesSectionHtml(title: string, items: AnyDoc[]): string {
       const tag = esc(text(item.industry) || 'Case Study')
       const image =
         resolveCaseStudyCoverUrl(item) ||
-        '/legacy/images/services-industries/services/Business-Intelligence.jpg'
+        '/legacy/images/placeholders/mega-card-placeholder.svg'
       return `<div class="col-md-4 d-flex">
   <article class="sd-case-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
     <div class="sd-case-image">

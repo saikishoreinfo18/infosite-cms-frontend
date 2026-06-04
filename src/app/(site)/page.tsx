@@ -2,6 +2,7 @@ import Script from 'next/script'
 
 import { LiveCMSBlocks } from '@/components/LiveCMSBlocks'
 import { resolveAiSearchEnabled } from '@/lib/aiSearch'
+import { withDynamicHomeSections } from '@/lib/dynamicHomeSections'
 import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
 import { getSiteSettings } from '@/lib/siteSettings'
@@ -13,7 +14,10 @@ export default async function HomePage() {
     getSiteSettings(),
   ])
   const aiSearchEnabled = resolveAiSearchEnabled(siteSettings)
-  if (!home) {
+  const homeWithBlog = home
+    ? await withDynamicHomeSections(home as unknown as Record<string, unknown>, payload as never)
+    : null
+  if (!homeWithBlog) {
     return (
       <div className="container py-5 text-white">
         <h1 className="h3">Home Page is not configured</h1>
@@ -28,7 +32,7 @@ export default async function HomePage() {
   return (
     <>
       <LiveCMSBlocks
-        initialData={home}
+        initialData={homeWithBlog}
         serverURL={getPublicServerURL()}
         aiSearchEnabled={aiSearchEnabled}
       />

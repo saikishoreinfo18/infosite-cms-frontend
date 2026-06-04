@@ -1,6 +1,20 @@
 // Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
+// Same-page contact scroll (footer #contact on every page)
+document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var link = target.closest('a[href="/#contact"], a[href="#contact"]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (href !== '/#contact' && href !== '#contact') return;
+    var contact = document.getElementById('contact');
+    if (!contact) return;
+    e.preventDefault();
+    contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}, false);
+
 // Master Slider handles hero section
 document.addEventListener('DOMContentLoaded', function() {
     // Master Slider is now handling the hero section

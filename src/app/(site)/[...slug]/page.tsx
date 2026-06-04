@@ -115,7 +115,7 @@ function normalizeInnerHero(page: Record<string, unknown>, pathSlug: string): Re
 
   const hero = { ...layout[heroIndex] }
   const ctas = Array.isArray(hero.ctas) && hero.ctas.length > 0 ? hero.ctas : [
-    { label: 'Start a Conversation', href: '/#contact', variant: 'v5-primary' },
+    { label: 'Start a Conversation', href: '#contact', variant: 'v5-primary' },
     { label: 'Explore Insights', href: '/blogs', variant: 'v5-outline' },
   ]
 

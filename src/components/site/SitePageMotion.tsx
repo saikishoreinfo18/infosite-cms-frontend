@@ -71,6 +71,8 @@ function isShell(el: HTMLElement) {
 }
 
 function isUnsafeRevealTarget(el: HTMLElement) {
+  if (el.closest('.sd-approach-v2-stephead:not(.active)')) return true
+
   if (
     el.classList.contains('html-embed-fullbleed') ||
     el.classList.contains('html-embed-root') ||

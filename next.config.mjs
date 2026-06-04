@@ -43,7 +43,14 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return loadGhostRedirects()
+    return [
+      {
+        source: '/case-study/:slug',
+        destination: '/case-studies/:slug',
+        permanent: true,
+      },
+      ...loadGhostRedirects(),
+    ]
   },
 }
 
