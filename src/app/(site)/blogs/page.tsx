@@ -12,7 +12,18 @@ import type { BlogAuthor, BlogPost, BlogTag, Media } from '@/payload-types'
 
 const POSTS_PER_PAGE = 12
 
-type Search = { tag?: string; page?: string; q?: string }
+type Search = { tag?: string; category?: string; page?: string; q?: string }
+
+const BLOG_CATEGORY_FILTERS = [
+  'Salesforce',
+  'Databricks',
+  'Google Cloud',
+  'Azure',
+  'AWS',
+  'Artificial Intelligence',
+  'ServiceNow',
+  'SAP',
+] as const
 
 function isObject<T>(value: T | number | null | undefined): value is T {
   return value != null && typeof value === 'object'
@@ -50,9 +61,30 @@ function formatDate(d?: string | null) {
 async function loadPosts(search: Search) {
   const payload = await getPayloadClient()
   const page = Math.max(1, Number(search.page) || 1)
-  const where: Where = { status: { equals: 'published' } }
-  if (search.tag) where['tags.slug'] = { equals: search.tag }
-  if (search.q) where['title'] = { like: search.q }
+  const clauses: Where[] = [{ status: { equals: 'published' } }]
+  if (search.tag) clauses.push({ 'tags.slug': { equals: search.tag } })
+  if (search.category) {
+    const aliases: Record<string, string[]> = {
+      'Google Cloud': ['Google Cloud', 'GCP'],
+      'Artificial Intelligence': ['Artificial Intelligence', 'Generative AI'],
+      'Data Engineering': ['Data Engineering', 'Data Engineering & Analytics'],
+    }
+    const values = aliases[search.category] || [search.category]
+    clauses.push(
+      values.length === 1 ? { category: { equals: values[0] } } : { category: { in: values } },
+    )
+  }
+  const q = (search.q || '').trim()
+  if (q) {
+    clauses.push({
+      or: [
+        { title: { contains: q } },
+        { excerpt: { contains: q } },
+        { category: { contains: q } },
+      ],
+    })
+  }
+  const where: Where = clauses.length === 1 ? clauses[0]! : { and: clauses }
 
   return payload.find({
     collection: 'blogPosts',
@@ -85,15 +117,20 @@ export default async function BlogArchivePage({
   const [posts, tags] = await Promise.all([loadPosts(params), loadTopTags()])
 
   const activeTagSlug = params.tag
+  const activeCategory = params.category
   const activeTag = activeTagSlug ? tags.find((t) => t.slug === activeTagSlug) : null
-  const isFirstPage = (posts.page || 1) === 1 && !params.q
+  const isFirstPage = (posts.page || 1) === 1 && !params.q && !activeCategory
 
-  const heroTitle = activeTag
-    ? `${activeTag.name} <span class="text-primary">Insights</span>`
-    : 'Intelligence <span class="text-primary">Defined</span> by Impact.'
+  const heroTitle = activeCategory
+    ? `${activeCategory} <span class="text-primary">Insights</span>`
+    : activeTag
+      ? `${activeTag.name} <span class="text-primary">Insights</span>`
+      : 'Intelligence <span class="text-primary">Defined</span> by Impact.'
   const heroSubtitle =
     activeTag?.description ||
-    'Stay ahead with the latest industry insights, strategic technology trends, and real-world success stories from the front lines of digital transformation.'
+    (activeCategory
+      ? `Explore published insights focused on ${activeCategory}.`
+      : 'Stay ahead with the latest industry insights, strategic technology trends, and real-world success stories from the front lines of digital transformation.')
 
   const postsDocs = posts.docs as BlogPost[]
   const featured = isFirstPage ? postsDocs[0] : null
@@ -101,10 +138,13 @@ export default async function BlogArchivePage({
 
   const totalPages = posts.totalPages || 1
   const currentPage = posts.page || 1
-  const basePath = activeTagSlug ? `/blogs?tag=${encodeURIComponent(activeTagSlug)}` : '/blogs'
+  const basePath = activeCategory
+    ? `/blogs?category=${encodeURIComponent(activeCategory)}`
+    : activeTagSlug
+      ? `/blogs?tag=${encodeURIComponent(activeTagSlug)}`
+      : '/blogs'
   const pageQuery = (n: number) => `${basePath}${basePath.includes('?') ? '&' : '?'}page=${n}`
 
-  // Pick a few prominent tag chips for the toolbar (cap to 4 so the row stays clean).
   const toolbarTags = tags.slice(0, 4)
 
   return (
@@ -137,20 +177,20 @@ export default async function BlogArchivePage({
                     <Link
                       href="/blogs"
                       className={`v5-btn-outline v5-btn-sm text-decoration-none${
-                        !activeTagSlug ? ' active' : ''
+                        !activeTagSlug && !activeCategory ? ' active' : ''
                       }`}
                     >
                       All
                     </Link>
-                    {toolbarTags.map((t) => (
+                    {BLOG_CATEGORY_FILTERS.map((name) => (
                       <Link
-                        key={t.id}
-                        href={`/blogs?tag=${encodeURIComponent(t.slug)}`}
+                        key={name}
+                        href={`/blogs?category=${encodeURIComponent(name)}`}
                         className={`v5-btn-outline v5-btn-sm text-decoration-none${
-                          activeTagSlug === t.slug ? ' active' : ''
+                          activeCategory === name ? ' active' : ''
                         }`}
                       >
-                        {t.name}
+                        {name}
                       </Link>
                     ))}
                   </div>
@@ -163,6 +203,9 @@ export default async function BlogArchivePage({
                 >
                   {activeTagSlug ? (
                     <input type="hidden" name="tag" value={activeTagSlug} />
+                  ) : null}
+                  {activeCategory ? (
+                    <input type="hidden" name="category" value={activeCategory} />
                   ) : null}
                   <input
                     type="search"

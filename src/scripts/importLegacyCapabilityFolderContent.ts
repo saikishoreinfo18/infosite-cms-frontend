@@ -17,7 +17,7 @@ type ServiceData = {
   tabs?: string[]
   contents?: Array<{ id?: string; key?: string; title?: string; description?: string }>
 }
-type ServiceItem = { short: string; title: string; description: string }
+type ServiceItem = { short: string; title: string; description: string; link?: string }
 type RouteMapping = {
   slug: string
   folderPath: string
@@ -241,10 +241,12 @@ function toServiceItems(data: ServiceData | null): ServiceItem[] {
       const title = cleanText(entry.title || tab || entry.key || entry.id || '')
       const description = cleanText(entry.description || '')
       const short = cleanText(tab || title).replace(/^\d+\.\s*/, '')
+      const link = cleanText(typeof entry.link === 'string' ? entry.link : '')
       return {
         short: short || `Service ${idx + 1}`,
         title: title || short || `Service ${idx + 1}`,
         description,
+        link: link || undefined,
       }
     })
     .filter((item) => item.title.length > 0)
@@ -482,6 +484,10 @@ function buildServiceDetailLikeBlocks(params: {
     .map((item, idx) => {
       const num = String(idx + 1).padStart(2, '0')
       const caseStudyHref = `/case-studies?service=${encodeURIComponent(asText(item.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''))}`
+      const serviceHref = item.link ? escapeHtml(item.link) : ''
+      const serviceLinkHtml = serviceHref
+        ? `<a href="${serviceHref}" class="sd-quick-link">View Service Details</a>`
+        : ''
       const statA = `${(idx + 2) * 10}%`
       const statB = `${(idx + 1) * 2}x`
       const statC = `${(idx + 2) * 4}+`
@@ -496,8 +502,8 @@ function buildServiceDetailLikeBlocks(params: {
             <div class="sd-quick-links">
               <span class="sd-quick-links-label">Quick Links</span>
               <div class="d-flex flex-wrap gap-2 mt-2">
-                <a href="#capabilities" class="sd-quick-link">Capabilities</a>
-                <a href="#outcomes" class="sd-quick-link">Outcomes</a>
+                ${serviceLinkHtml}
+                <a href="#outcomes" class="sd-quick-link">Client Impact</a>
                 <a href="${caseStudyHref}" class="sd-quick-link">Case Studies</a>
               </div>
             </div>

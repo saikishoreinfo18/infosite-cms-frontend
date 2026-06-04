@@ -145,9 +145,9 @@ export const footerSeed = {
     },
   ],
   socialLinks: [
-    { label: 'LinkedIn', href: '#', icon: 'bi bi-linkedin' },
-    { label: 'X', href: '#', icon: 'bi bi-twitter-x' },
-    { label: 'Facebook', href: '#', icon: 'bi bi-facebook' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/infoservicesllc/', icon: 'bi bi-linkedin' },
+    { label: 'Instagram', href: 'https://www.instagram.com/infoservices__official/', icon: 'bi bi-instagram' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@info_services', icon: 'bi bi-youtube' },
   ],
   legalLinks: [
     { label: 'Privacy Policy', href: '#' },

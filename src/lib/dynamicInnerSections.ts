@@ -194,10 +194,10 @@ function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): 
 
   const cards = ordered
     .map(
-      (entry, idx) => `<a href="/industries#industry-${entry.id}" data-industry-id="${entry.id}" class="sd-industry-card" data-gsap="scaleIn" data-gsap-delay="${Math.min(idx * 0.04, 0.24)}" data-gsap-hover="lift">
+      (entry, idx) => `<button type="button" data-industry-id="${entry.id}" class="sd-industry-card" data-gsap="scaleIn" data-gsap-delay="${Math.min(idx * 0.04, 0.24)}" data-gsap-hover="lift">
         <div class="sd-industry-icon-box"><i class="bi ${entry.icon}" aria-hidden="true"></i></div>
         <span class="sd-industry-name">${entry.label}</span>
-      </a>`,
+      </button>`,
     )
     .join('\n')
 

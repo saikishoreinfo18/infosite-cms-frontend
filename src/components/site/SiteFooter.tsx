@@ -52,6 +52,21 @@ type ResolvedAppearance = {
 const DEFAULT_HUBS = ['Detroit (HQ)', 'Austin', 'San Jose', 'Hyderabad', 'Chennai', 'Atlanta']
 const DEFAULT_LOCATIONS = 'Detroit (HQ) • Austin • Atlanta • Costa Rica • Hyderabad • Chennai'
 
+/** Hubs with dedicated location pages — keys are normalized hub labels from CMS. */
+const HUB_PAGE_LINKS: Record<string, string> = {
+  'detroit (hq)': '/us/detroit',
+  detroit: '/us/detroit',
+  chennai: '/in/chennai',
+}
+
+function hubHref(city: string): string | undefined {
+  const key = city.trim().toLowerCase()
+  if (HUB_PAGE_LINKS[key]) return HUB_PAGE_LINKS[key]
+  if (key.startsWith('detroit')) return '/us/detroit'
+  if (key.startsWith('chennai')) return '/in/chennai'
+  return undefined
+}
+
 function solidColor(value: string | null | undefined, fallback: string) {
   return value == null || value === '' ? fallback : value
 }
@@ -86,18 +101,34 @@ function SocialLinks({
           (s.label ? SOCIAL_ICON_MAP[s.label.toLowerCase()] : undefined) ||
           'bi bi-link-45deg'
         const imgSrc = getSocialIconSrc(s.label)
+        const href = (s.href || '').trim()
+        const isPlaceholder = !href || href === '#'
+        const inner = imgSrc ? (
+          <img src={imgSrc} alt={s.label || 'Social'} className="footer-social-icon-img" />
+        ) : (
+          <i className={iconClass} />
+        )
+        if (isPlaceholder) {
+          return (
+            <span
+              key={`${s.href}-${i}`}
+              className="social-icon-box footer-social-link d-flex align-items-center justify-content-center text-white opacity-50"
+              aria-hidden
+            >
+              {inner}
+            </span>
+          )
+        }
         return (
           <Link
             key={`${s.href}-${i}`}
-            href={s.href || '#'}
+            href={href}
             className="social-icon-box footer-social-link d-flex align-items-center justify-content-center text-white"
             aria-label={s.label || 'Social link'}
+            target={href.startsWith('http') ? '_blank' : undefined}
+            rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
           >
-            {imgSrc ? (
-              <img src={imgSrc} alt={s.label || 'Social'} className="footer-social-icon-img" />
-            ) : (
-              <i className={iconClass} />
-            )}
+            {inner}
           </Link>
         )
       })}
@@ -138,7 +169,7 @@ export function SiteFooter({
   const brandText =
     brand?.description ||
     'A Women-Owned Minority Business Enterprise enabling clients\' transition to a Digital Enterprise by leveraging Cloud, Analytics, Digital, Infrastructure & Security paradigms'
-  const footerLogoSrc = '/figma-images/footer-logo.gif'
+  const footerLogoSrc = logoUrl || '/figma-images/footer-logo.gif'
 
   return (
     <>
@@ -176,12 +207,25 @@ export function SiteFooter({
                 Global Hubs
               </p>
               <div className="row g-2 g-md-3">
-                {hubs.map((city) => (
-                  <div key={city} className="col-6 d-flex align-items-center gap-2">
-                    <i className="bi bi-geo-alt-fill flex-shrink-0" style={{ color: '#3B96FF', fontSize: '0.8rem' }} />
-                    <span className="text-white-50 small get-touch-hub">{city}</span>
-                  </div>
-                ))}
+                {hubs.map((city) => {
+                  const href = hubHref(city)
+                  return (
+                    <div key={city} className="col-6 d-flex align-items-center gap-2">
+                      <i className="bi bi-geo-alt-fill flex-shrink-0" style={{ color: '#3B96FF', fontSize: '0.8rem' }} />
+                      {href ? (
+                        <Link
+                          href={href}
+                          className="small get-touch-hub text-decoration-none"
+                          style={{ color: '#8ccfff', fontWeight: 600 }}
+                        >
+                          {city}
+                        </Link>
+                      ) : (
+                        <span className="text-white-50 small get-touch-hub">{city}</span>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             </div>
 
@@ -344,7 +388,7 @@ export function SiteFooter({
                   const isLast = idx === columns.length - 1
                   return (
                     <div
-                      className={isLast ? 'col-lg-3 col-md-4' : 'col-lg-2 col-md-4 col-6'}
+                      className={`footer-nav-col ${isLast ? 'col-lg-3 col-md-4' : 'col-lg-2 col-md-4 col-6'}`}
                       key={`${col.title}-${idx}`}
                     >
                       <h5 className="text-white fw-bold mb-4 footer-col-title">
