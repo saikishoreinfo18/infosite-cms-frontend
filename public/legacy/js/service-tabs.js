@@ -366,14 +366,17 @@
    *  The shell is sticky while this section scrolls, and each scroll segment maps to one rail item. */
   function wireApproachV2(root) {
     if (!root || !root.classList || !root.classList.contains('sd-approach-v2')) return
+    if (root.getAttribute('data-v2-wired') === '1') return
 
     var railBtns = root.querySelectorAll('.sd-approach-v2-rail-btn[data-v2-step]')
     var stepHeads = root.querySelectorAll('.sd-approach-v2-stephead[data-v2-stephead]')
 
     if (railBtns.length && stepHeads.length) {
+      root.setAttribute('data-v2-wired', '1')
       root.style.setProperty('--sd-v2-step-count', String(stepHeads.length))
       var lastActive = null
       var rafPending = false
+      var programmaticUntil = 0
 
       function setActive(index) {
         var idx = String(index)
@@ -413,21 +416,24 @@
         var range = scrollRange()
         var progress = (window.pageYOffset - range.start) / (range.end - range.start)
         progress = Math.max(0, Math.min(1, progress))
-        return String(Math.round(progress * (stepHeads.length - 1)))
+        if (stepHeads.length <= 1) return '0'
+        return String(Math.floor(progress * (stepHeads.length - 1) + 0.0001))
       }
 
       function scrollToIndex(index) {
         var range = scrollRange()
         var idx = Math.max(0, Math.min(stepHeads.length - 1, Number(index) || 0))
         var progress = stepHeads.length <= 1 ? 0 : idx / (stepHeads.length - 1)
+        programmaticUntil = Date.now() + 900
+        setActive(String(idx))
         window.scrollTo({
           top: range.start + progress * (range.end - range.start),
           behavior: 'smooth',
         })
-        setActive(String(idx))
       }
 
       function updateFromPageScroll() {
+        if (Date.now() < programmaticUntil) return
         var rect = root.getBoundingClientRect()
         var inSection = rect.top <= window.innerHeight * 0.35 && rect.bottom >= window.innerHeight * 0.55
         if (!inSection) return
@@ -552,10 +558,14 @@
     update()
   }
 
-  onReady(function () {
+  function initServiceTabs() {
     normalizeTimelineMarkup()
     wireIndustryTabs()
-    document.querySelectorAll('.section-enterprise-services, #db-enterprise-services').forEach(wireImplTabs)
+    document.querySelectorAll('.section-enterprise-services, #db-enterprise-services').forEach(function (el) {
+      if (el.getAttribute('data-impl-wired') === '1') return
+      el.setAttribute('data-impl-wired', '1')
+      wireImplTabs(el)
+    })
     wireServiceDetailIndustryTabs()
     normalizeDatabricksCtaSection()
     upgradeDatabricksPage()
@@ -563,5 +573,13 @@
     normalizeServiceStreamIcons()
     wireTimelineScrollFill()
     document.querySelectorAll('.sd-approach-v2').forEach(wireApproachV2)
+  }
+
+  onReady(function () {
+    initServiceTabs()
+  })
+
+  document.addEventListener('site-content-ready', function () {
+    initServiceTabs()
   })
 })()

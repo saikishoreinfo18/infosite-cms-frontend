@@ -108,7 +108,7 @@ export default async function CapabilitiesArchivePage() {
           highlight="Capabilities"
           subtitle="Explore our engineering capabilities across AI, cloud, data, platform modernization, and managed delivery."
           ctas={[
-            { label: 'Start a Conversation', href: '/#contact', variant: 'v5-primary' },
+            { label: 'Start a Conversation', href: '#contact', variant: 'v5-primary' },
             { label: 'Explore Case Studies', href: '/case-studies', variant: 'v5-outline' },
           ]}
         />
