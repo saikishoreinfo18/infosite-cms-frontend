@@ -44,16 +44,25 @@ function homeInsightsSectionHtml(posts: AnyDoc[]): string {
       const title = esc(text(post.title) || 'Insight')
       const excerpt = esc(text(post.excerpt) || '')
       const category = esc(text(post.category) || 'Blog')
-      return `            <div class="col-lg-3">
-                <div class="rounded-5 h-100 p-4 p-md-5 d-flex flex-column content-rounded-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+      return `                <div class="col-12">
+                <div class="rounded-5 h-100 p-4 p-md-4 d-flex flex-column content-rounded-card home-insights-side-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
                     <span class="badge rounded-pill v5-badge-outline mb-4 align-self-start">${category}</span>
-                    <h4 class="fw-bold text-white mb-4 lh-base">${title}</h4>
-                    <p class="text-white-50 small mb-5">${excerpt}</p>
+                    <h4 class="fw-bold text-white mb-3 lh-base">${title}</h4>
+                    <p class="text-white-50 small mb-4 flex-grow-1">${excerpt}</p>
                     <a href="${href}" class="mt-auto fw-bold small text-decoration-none" style="color: #3B96FF;">Keep Reading &rarr;</a>
                 </div>
             </div>`
     })
     .join('\n')
+
+  const sideColumn =
+    side.length > 0
+      ? `            <div class="col-lg-6">
+                <div class="row g-4 h-100">
+${sideCards}
+                </div>
+            </div>`
+      : ''
 
   return `<!-- INSIGHTS & RESOURCES / WHITEPAPERS — Figma (blog cards hydrated at runtime via data-home-insights-section) -->
 <div class="py-5" data-home-insights-section>
@@ -84,7 +93,7 @@ function homeInsightsSectionHtml(posts: AnyDoc[]): string {
                     </div>
                 </div>
             </div>
-${sideCards}
+${sideColumn}
         </div>
     </div>
 </div>`
@@ -136,8 +145,33 @@ function replaceInsightsSection(html: string, sectionHtml: string): string {
   return html.slice(0, startIdx) + sectionHtml + '\n\n' + html.slice(endIdx)
 }
 
+const PARTNER_TECH_LINKS: Array<{ pattern: string; href: string }> = [
+  { pattern: 'partner-logos/aws.png', href: '/technology/aws' },
+  { pattern: 'partner-logos/azure.png', href: '/technology/azure' },
+  { pattern: 'partner-logos/gcp.png', href: '/technology/gcp' },
+  { pattern: 'partner-logos/databricks.png', href: '/technology/databricks' },
+  { pattern: 'partner-logos/SAP.png', href: '/technology/sap' },
+  { pattern: 'partner-logos/ServiceNow_logo.png', href: '/technology/servicenow' },
+  { pattern: 'partner-logos/Salesforce.png', href: '/technology/salesforce' },
+]
+
+function wrapPartnerLogos(html: string): string {
+  let next = html
+  for (const { pattern, href } of PARTNER_TECH_LINKS) {
+    const re = new RegExp(
+      `(<div class="partner-box partner-logo-card"[^>]*>\\s*<img src="/figma-images/${pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>)`,
+      'gi',
+    )
+    next = next.replace(re, `<a href="${href}" class="partner-logo-link d-block text-decoration-none">$1</a>`)
+  }
+  return next
+}
+
 function patchHtmlBlock(html: string, posts: AnyDoc[]): string {
   let next = html
+  if (html.includes('partner_block')) {
+    next = wrapPartnerLogos(next)
+  }
   if (posts.length) {
     next = patchImpactBlogCard(next, posts[0])
     if (next.includes('data-home-insights-section') || next.includes('Latest Insights')) {

@@ -18,7 +18,7 @@ const CAPABILITY_TO_SERVICE: Record<string, string> = {
   cybersecurity: 'cyber-security',
   'data-engineering-analytics': 'data-engineering',
   'embedded-system': 'mobility-services',
-  gcc: 'cloud-native-engineering',
+  gcc: 'gcc',
   'generative-ai': 'ai-machine-learning',
   'managed-service-providers': 'cloud-native-engineering',
   'mobility-services': 'mobility-services',

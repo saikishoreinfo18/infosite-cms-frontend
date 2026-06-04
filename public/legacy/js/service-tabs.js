@@ -101,7 +101,7 @@
   }
 
   function wireServiceDetailIndustryTabs() {
-    const sections = document.querySelectorAll('.sd-industries-section')
+    const sections = document.querySelectorAll('.sd-industries-section:not([data-industry-wired])')
     if (!sections.length) return
 
     const industryCopy = {
@@ -237,6 +237,7 @@
     }
 
     sections.forEach((section) => {
+      section.setAttribute('data-industry-wired', '1')
       const cards = Array.from(section.querySelectorAll('.sd-industry-card'))
       const bulletRoot = section.querySelector('.sd-industry-bullets')
       if (!cards.length || !bulletRoot) return

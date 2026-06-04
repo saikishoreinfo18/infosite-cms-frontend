@@ -19,6 +19,7 @@ type HtmlBlock = {
 type DetailConfig = {
   name: string
   enterpriseH2: string
+  enterpriseLead?: string
   implHeading: string
   implLead: string
   tailoredH2: string
@@ -99,6 +100,17 @@ const detailConfigBySlug: Record<string, DetailConfig> = {
       'Safeguard your digital assets with architectures that prevent costly data breaches and improve compliance posture.',
     tailoredH2: 'Tailored security programs for your industry requirements',
     insightsHeading: 'Security insights: Latest blogs and expert perspectives',
+  },
+  gcc: {
+    name: 'Global Capability Center',
+    enterpriseH2: 'Enterprise-Grade GCC Programs with Certified Expertise',
+    enterpriseLead:
+      'Engineering-driven, cloud-native, AI-enabled global capability centers aligned to your enterprise technology roadmap and delivery goals.',
+    implHeading: 'How do we stand up and scale a GCC?',
+    implLead:
+      'From strategy and cloud-first foundation to engineering talent, data/AI enablement, and ongoing operations—we deliver capability-focused GCC outcomes.',
+    tailoredH2: 'Tailored GCC and platform solutions for your industry requirements',
+    insightsHeading: 'GCC & platform insights: Latest blogs and expert perspectives',
   },
 }
 
@@ -1506,6 +1518,7 @@ export function buildCapabilityApproachV2SectionHtml(
 
   const allSteps = resolveApproachV2Steps(serviceSlug, config, options)
   const sectionH2 = config.enterpriseH2
+  const sectionLead = (config.enterpriseLead || config.implLead || '').trim()
 
   const railDesc = (lead: string) => {
     const t = lead.trim()
@@ -1576,7 +1589,8 @@ export function buildCapabilityApproachV2SectionHtml(
   <div class="container">
     <div class="sd-cap-header mb-4 mb-lg-5">
       <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Our Approach</span>
-      <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">${h(sectionH2)}</h2>
+      <h2 class="sd-section-title mb-2" data-gsap="textReveal" data-gsap-delay="0.1">${h(sectionH2)}</h2>
+      ${sectionLead ? `<p class="sd-section-lead text-white-50 mb-0" data-gsap="fadeIn" data-gsap-delay="0.14">${h(sectionLead)}</p>` : ''}
     </div>
     <div class="sd-approach-v2-shell">
       <div class="row g-0 flex-lg-nowrap align-items-lg-stretch">

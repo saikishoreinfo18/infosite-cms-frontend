@@ -16,6 +16,15 @@ function isMedia(value: number | Media | null | undefined): value is Media {
   return value != null && typeof value === 'object'
 }
 
+function heroMediaUrl(item: Whitepaper): string | undefined {
+  const hero = heroMedia(item)
+  if (hero) return resolveMediaURL(hero)
+  const legacy = (item.legacyImageUrl || '').trim()
+  if (legacy.startsWith('http://') || legacy.startsWith('https://')) return legacy
+  if (legacy.startsWith('/')) return legacy
+  return undefined
+}
+
 function heroMedia(item: Whitepaper): Media | null {
   return isMedia(item.heroImage) ? item.heroImage : null
 }
@@ -23,9 +32,19 @@ function heroMedia(item: Whitepaper): Media | null {
 async function loadPapers(search: Search) {
   const payload = await getPayloadClient()
   const page = Math.max(1, Number(search.page) || 1)
-  const where: Where = {}
-  if (search.topic) where.topic = { equals: search.topic }
-  if (search.q) where.title = { like: search.q }
+  const clauses: Where[] = []
+  if (search.topic) clauses.push({ topic: { equals: search.topic } })
+  const q = (search.q || '').trim()
+  if (q) {
+    clauses.push({
+      or: [
+        { title: { contains: q } },
+        { excerpt: { contains: q } },
+        { topic: { contains: q } },
+      ],
+    })
+  }
+  const where: Where = clauses.length === 1 ? clauses[0]! : clauses.length > 1 ? { and: clauses } : {}
 
   return payload.find({
     collection: 'whitepapers',
@@ -52,7 +71,21 @@ async function loadTopTopics() {
         .filter(Boolean),
     ),
   )
-  return names.slice(0, 4)
+  const curated = [
+    'AWS',
+    'Azure',
+    'Google Cloud',
+    'Databricks',
+    'Salesforce',
+    'Artificial Intelligence',
+    'Data Engineering',
+    'Cloud',
+  ]
+  const merged = [...curated]
+  for (const name of names) {
+    if (!merged.some((t) => t.toLowerCase() === name.toLowerCase())) merged.push(name)
+  }
+  return merged.slice(0, 10)
 }
 
 export default async function WhitepaperArchivePage({
@@ -148,10 +181,10 @@ async function WhitepapersArchive({ searchParams }: { searchParams: Promise<Sear
                         className="rounded-4 overflow-hidden mb-4 mb-lg-0 shadow-lg d-block"
                       >
                         <div className="ratio ratio-16x9" style={{ background: '#0b1220' }}>
-                          {resolveMediaURL(heroMedia(featured) || undefined) ? (
+                          {heroMediaUrl(featured) ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
-                              src={resolveMediaURL(heroMedia(featured) || undefined) || ''}
+                              src={heroMediaUrl(featured) || ''}
                               alt={featured.title}
                               style={{ objectFit: 'cover', width: '100%', height: '100%' }}
                             />
@@ -202,10 +235,10 @@ async function WhitepapersArchive({ searchParams }: { searchParams: Promise<Sear
                 >
                   <div className="d-block overflow-hidden" style={{ borderRadius: '20px 20px 0 0' }}>
                     <div className="ratio ratio-16x9" style={{ background: '#0b1220' }}>
-                      {resolveMediaURL(heroMedia(item) || undefined) ? (
+                      {heroMediaUrl(item) ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={resolveMediaURL(heroMedia(item) || undefined) || ''}
+                          src={heroMediaUrl(item) || ''}
                           alt={item.title || 'Whitepaper'}
                           loading="lazy"
                           style={{ objectFit: 'cover', width: '100%', height: '100%' }}
