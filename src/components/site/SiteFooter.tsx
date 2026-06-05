@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 type FooterLink = { label?: string | null; href?: string | null }
 type Column = { title?: string | null; links?: FooterLink[] | null }
@@ -88,9 +89,9 @@ function SocialLinks({
   if (!links.length) return null
   const getSocialIconSrc = (label?: string | null) => {
     const key = (label || '').trim().toLowerCase()
-    if (key === 'linkedin') return '/figma-images/social-media-icons/linkedin.png'
-    if (key === 'x' || key === 'twitter') return '/figma-images/social-media-icons/twitter.png'
-    if (key === 'facebook') return '/figma-images/social-media-icons/facebook.png'
+    if (key === 'linkedin') return resolvePublicAssetUrl('/figma-images/social-media-icons/linkedin.png')
+    if (key === 'x' || key === 'twitter') return resolvePublicAssetUrl('/figma-images/social-media-icons/twitter.png')
+    if (key === 'facebook') return resolvePublicAssetUrl('/figma-images/social-media-icons/facebook.png')
     return ''
   }
   return (
@@ -169,7 +170,7 @@ export function SiteFooter({
   const brandText =
     brand?.description ||
     'A Women-Owned Minority Business Enterprise enabling clients\' transition to a Digital Enterprise by leveraging Cloud, Analytics, Digital, Infrastructure & Security paradigms'
-  const footerLogoSrc = logoUrl || '/figma-images/footer-logo.gif'
+  const footerLogoSrc = logoUrl || resolvePublicAssetUrl('/figma-images/footer-logo.gif')
 
   return (
     <>

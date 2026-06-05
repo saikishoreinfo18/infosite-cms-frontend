@@ -4,6 +4,8 @@ import { HtmlEmbedClient } from '@/components/HtmlEmbedClient'
 import { LexicalContent } from '@/components/LexicalContent'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
+import { resolveAssetUrl } from '@/lib/mediaUrl'
+import { publicMediaUrl } from '@/lib/publicAssetPath'
 
 type Block = Record<string, any> & { blockType?: string; id?: string | null }
 
@@ -80,8 +82,17 @@ export function RenderBlocks({
               <section
                 key={keyOf(block, index)}
                 className="figma-search-strip py-5 position-relative z-3"
-                style={{ backgroundColor: 'transparent' }}
+                style={{ backgroundColor: '#ffffff' }}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={publicMediaUrl('/legacy/images/bg-gradient.svg')}
+                  alt=""
+                  aria-hidden
+                  className="figma-search-strip-bg"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="container py-4 py-md-5 text-center position-relative figma-search-inner">
                   <h2 className="fw-normal mb-4 px-2 figma-search-heading text-dark" data-gsap="textReveal" data-gsap-delay="0.08">
                     {(block.heading || '').split('\n').map((line: string, li: number) => (
@@ -152,8 +163,12 @@ export function RenderBlocks({
             const videoUploadUrl = (block.backgroundVideoFile && typeof block.backgroundVideoFile === 'object' && (block.backgroundVideoFile as any).url) || null
             const imageUploadUrl = (block.backgroundImage && typeof block.backgroundImage === 'object' && (block.backgroundImage as any).url) || null
             const imageUploadAlt = (block.backgroundImage && typeof block.backgroundImage === 'object' && (block.backgroundImage as any).alt) || null
-            const videoSrc = videoUploadUrl || (typeof block.backgroundVideo === 'string' ? block.backgroundVideo : null)
-            const imageSrc = imageUploadUrl || (typeof block.backgroundImageUrl === 'string' ? block.backgroundImageUrl : null)
+            const videoSrc = resolveAssetUrl(
+              videoUploadUrl || (typeof block.backgroundVideo === 'string' ? block.backgroundVideo : null),
+            )
+            const imageSrc = resolveAssetUrl(
+              imageUploadUrl || (typeof block.backgroundImageUrl === 'string' ? block.backgroundImageUrl : null),
+            )
             return (
               <InnerPageHero
                 key={keyOf(block, index)}

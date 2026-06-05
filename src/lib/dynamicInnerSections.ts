@@ -1,4 +1,5 @@
 import { resolveCaseStudyCoverUrl, resolveMediaURL } from '@/lib/mediaUrl'
+import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 type AnyDoc = Record<string, any>
 
@@ -126,7 +127,7 @@ function caseStudiesSectionHtml(title: string, items: AnyDoc[]): string {
       const tag = esc(text(item.industry) || 'Case Study')
       const image =
         resolveCaseStudyCoverUrl(item) ||
-        '/legacy/images/placeholders/mega-card-placeholder.svg'
+        resolvePublicAssetUrl('/legacy/images/placeholders/mega-card-placeholder.svg')
       return `<div class="col-md-4 d-flex">
   <article class="sd-case-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
     <div class="sd-case-image">
@@ -246,7 +247,7 @@ function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): 
           </div>
         </div>
         <aside class="sd-industry-panel-visual" data-gsap="scaleIn" data-gsap-delay="0.16">
-          <img src="/legacy/images/page-bg.svg" alt="" loading="lazy" />
+          <img src="${resolvePublicAssetUrl('/legacy/images/page-bg.svg')}" alt="" loading="lazy" />
         </aside>
       </div>
     </div>

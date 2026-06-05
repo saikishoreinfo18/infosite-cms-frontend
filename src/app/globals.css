@@ -15,14 +15,9 @@ body {
   padding: 0;
 }
 
-/* Global dark background with fixed gradient orbs — all pages */
+/* Global dark background — photo via <img class="site-page-bg"> in site layout */
 body {
   background-color: #05070d !important;
-  background-image: url('/legacy/images/page-bg.svg') !important;
-  background-attachment: fixed !important;
-  background-size: cover !important;
-  background-position: center top !important;
-  background-repeat: no-repeat !important;
 }
 
 .shell-container {
