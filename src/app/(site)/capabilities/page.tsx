@@ -74,8 +74,8 @@ export default async function CapabilitiesArchivePage() {
     })
     .filter((doc) => doc.slug.startsWith('capability/') && doc.title && !isBackupCapabilitySlug(doc.slug))
 
-  const rankByRouteSlug = new Map(
-    CAPABILITY_LIST_ORDER.map((routeSlug, idx) => [`capability/${routeSlug}`, idx] as const),
+  const rankByRouteSlug = new Map<string, number>(
+    CAPABILITY_LIST_ORDER.map((routeSlug, idx) => [`capability/${routeSlug}`, idx]),
   )
   const sorted = [...items].sort((a, b) => {
     const ra = rankByRouteSlug.get(a.slug)
