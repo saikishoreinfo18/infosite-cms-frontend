@@ -29,9 +29,9 @@ export const Media: CollectionConfig = {
     {
       name: 'legacyImageUrl',
       type: 'text',
+      label: 'Public Media URL (S3)',
       index: true,
       admin: {
-        label: 'Public Media URL (S3)',
         position: 'sidebar',
         readOnly: true,
         description: 'Resolved public S3/CloudFront URL for this file (from upload `url`).',
