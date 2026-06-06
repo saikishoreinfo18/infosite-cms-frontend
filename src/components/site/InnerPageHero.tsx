@@ -1,5 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 
+import { resolvePublicAssetUrl, rewriteCmsAssetPathsInHtml } from '@/lib/s3PublicUrl'
+
 export type InnerHeroBreadcrumb = { label: string; href?: string | null }
 
 export type InnerHeroCTA = {
@@ -44,7 +46,7 @@ const CTA_CLASS_MAP: Record<string, string> = {
 
 /** Match `includes/hero-inner.php` default when path is empty. */
 export function defaultInnerHeroVideoSrc(): string {
-  return '/legacy/images/media/Banner1.mp4'
+  return resolvePublicAssetUrl('/legacy/images/media/Banner1.mp4')
 }
 
 /** Default static image used when an editor switches the background to "Image" without uploading one. */
@@ -54,10 +56,13 @@ export function defaultInnerHeroImageSrc(): string {
 
 function normalizeMediaPath(src: string): string {
   const s = src.trim()
-  if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('/')) return s
-  if (s.startsWith('legacy/')) return `/${s}`
-  if (s.startsWith('images/')) return `/legacy/${s}`
-  return `/${s.replace(/^\/+/, '')}`
+  let path = s
+  if (!s.startsWith('http://') && !s.startsWith('https://') && !s.startsWith('/')) {
+    if (s.startsWith('legacy/')) path = `/${s}`
+    else if (s.startsWith('images/')) path = `/legacy/${s}`
+    else path = `/${s.replace(/^\/+/, '')}`
+  }
+  return resolvePublicAssetUrl(path)
 }
 
 export function normalizeInnerHeroVideoSrc(src: string | null | undefined): string {
@@ -153,7 +158,10 @@ export function InnerPageHero({
             </h1>
 
             {metaHtml?.trim() ? (
-              <div className="inner-hero-meta-wrap" dangerouslySetInnerHTML={{ __html: metaHtml }} />
+              <div
+                className="inner-hero-meta-wrap"
+                dangerouslySetInnerHTML={{ __html: rewriteCmsAssetPathsInHtml(metaHtml) }}
+              />
             ) : null}
 
             {safeSubtitle ? (

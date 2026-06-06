@@ -4,6 +4,7 @@ import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import { useMemo } from 'react'
 
 import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
+import { rewriteCmsAssetPathsInHtml } from '@/lib/s3PublicUrl'
 
 import type { HTMLConvertersFunction } from '@payloadcms/richtext-lexical/html'
 
@@ -41,7 +42,7 @@ export function LexicalContent({ data }: { data: unknown }) {
         converters: lexicalToHtmlConverters,
         disableContainer: true,
       })
-      return normalizeAssetHost(converted)
+      return rewriteCmsAssetPathsInHtml(normalizeAssetHost(converted))
     } catch {
       return ''
     }

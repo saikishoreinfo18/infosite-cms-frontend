@@ -5,7 +5,7 @@ This folder contains the Payload CMS + Next.js application that replaces the leg
 ## What is included
 
 - Payload config with **SQLite by default** (or PostgreSQL when `PAYLOAD_DATABASE=postgres` and `DATABASE_URL` are set)
-- Optional S3 storage for the `media` collection when `S3_BUCKET` / `S3_REGION` are configured
+- S3 + CloudFront storage for `media`, static legacy assets, and migration scripts — see [docs/S3_MEDIA_SETUP.md](docs/S3_MEDIA_SETUP.md)
 - Collections: `users`, `media`, `pages`, `services`, `blogPosts`, `caseStudies`, `whitepapers`, plus blog metadata collections
 - Globals: `siteSettings`, `navigation`, `footer`, `homePage`
 - Next.js routes: `/`, `/[...slug]`, `/services`, `/services/[slug]`, `/blogs`, `/blogs/[slug]`, `/case-studies`, `/case-studies/[slug]`, `/whitepapers`, `/whitepapers/[slug]`, Payload admin under `/admin`

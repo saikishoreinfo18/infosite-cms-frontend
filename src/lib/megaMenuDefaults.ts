@@ -1,4 +1,5 @@
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 export type MegaMenuLink = { label: string; href: string }
 export type MegaMenuGroup = { title: string; links: MegaMenuLink[] }
@@ -113,8 +114,8 @@ function resolveMenuImage(
   const uploaded = resolveMediaURL(image as { url?: string | null } | string | number | null | undefined)
   if (uploaded) return uploaded
   const path = (imagePath || '').trim()
-  if (path) return path
-  return fallback
+  if (path) return resolvePublicAssetUrl(path)
+  return resolvePublicAssetUrl(fallback)
 }
 
 function normalizeCapabilityColumns(columns: MegaMenuCapabilityColumn[] | null | undefined): MegaMenuCapabilityColumn[] {

@@ -16,7 +16,8 @@ import { resolveAiSearchEnabled } from '@/lib/aiSearch'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPayloadClient } from '@/lib/payload'
 import { getSiteSettings } from '@/lib/siteSettings'
-import { publicAssetPath as siteAsset } from '@/lib/publicAssetPath'
+import { publicAssetPath as siteAsset, publicMediaUrl } from '@/lib/publicAssetPath'
+import { SitePageBackground } from '@/components/site/SitePageBackground'
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteSettings = await getSiteSettings()
@@ -27,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     typeof favicon === 'object' && favicon !== null && 'url' in favicon && favicon.url
       ? resolveMediaURL(favicon)
       : undefined
-  const defaultFavicon = siteAsset('/legacy/images/logos/favicon.ico')
+  const defaultFavicon = publicMediaUrl('/legacy/images/logos/favicon.ico')
   return {
     title: { default: name, template: `%s | ${name}` },
     description: desc || 'Intelligence. Impact.',
@@ -81,11 +82,17 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <style>{`
           body {
             background-color: #05070d !important;
-            background-image: url(${siteAsset('/legacy/images/page-bg.svg')}) !important;
-            background-attachment: fixed !important;
-            background-size: cover !important;
-            background-position: center top !important;
-            background-repeat: no-repeat !important;
+          }
+
+          .site-page-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            z-index: 0;
+            pointer-events: none;
           }
 
           body:not(.page-index-v5) {
@@ -312,6 +319,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         `}</style>
       </head>
       <body>
+        <SitePageBackground />
         <ChatProvider>
           <SiteHeader {...buildSiteHeaderProps({ siteSettings, navigation })} />
           <main>{children}</main>

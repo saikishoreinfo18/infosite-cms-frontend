@@ -1,4 +1,5 @@
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 type AnyDoc = Record<string, unknown>
 
@@ -35,7 +36,9 @@ function homeInsightsSectionHtml(posts: AnyDoc[]): string {
   const featuredTitle = esc(text(featured?.title) || 'Latest insight')
   const featuredExcerpt = esc(text(featured?.excerpt) || 'Explore expert perspectives on AI, cloud, and digital transformation.')
   const featuredHref = featured ? `/blogs/${esc(text(featured.slug))}` : '/blogs'
-  const featuredImage = featured ? postImage(featured) : '/legacy/images/figma-home/insights-featured.jpg'
+  const featuredImage = featured
+    ? postImage(featured)
+    : resolvePublicAssetUrl('/legacy/images/figma-home/insights-featured.jpg')
   const featuredCategory = esc(text(featured?.category) || 'Blog')
 
   const sideCards = side
@@ -104,7 +107,7 @@ function patchImpactBlogCard(html: string, post: AnyDoc | undefined): string {
   const href = `/blogs/${text(post.slug)}`
   const title = esc(text(post.title) || 'Latest insight')
   const excerpt = esc(text(post.excerpt) || '')
-  const image = postImage(post) || '/legacy/images/figma-home/impact-card-top.jpg'
+  const image = postImage(post) || resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-top.jpg')
 
   let next = html
   next = next.replace(/href="\/blogs\/data-platform-modernization-risks"/g, `href="${href}"`)

@@ -23,34 +23,40 @@ import { SiteSettingsGlobal } from './globals/SiteSettings'
 import { lexicalHtmlEmbedBlock } from './blocks/lexicalHtmlEmbedBlock'
 import { publicAssetPath } from './lib/publicAssetPath'
 import { resolveLivePreviewURL } from './lib/resolveLivePreviewURL'
+import { buildMediaPublicUrl, isS3StorageEnabled } from './lib/s3PublicUrl'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 const useSQLite = (process.env.PAYLOAD_DATABASE || 'sqlite') === 'sqlite'
 const sqliteUrl = process.env.DATABASE_URL || `file:${path.resolve(dirname, '../payload.db')}`
 
-const plugins =
-  process.env.S3_BUCKET && process.env.S3_REGION
-    ? [
-        s3Storage({
-          collections: {
-            media: {
-              prefix: 'media',
+const plugins = isS3StorageEnabled()
+  ? [
+      s3Storage({
+        enabled: true,
+        collections: {
+          media: {
+            prefix: 'media',
+            disablePayloadAccessControl: true,
+            generateFileURL: ({ filename, prefix }) => {
+              const url = buildMediaPublicUrl(filename, prefix || 'media')
+              return url || filename
             },
           },
-          bucket: process.env.S3_BUCKET,
-          config: {
-            region: process.env.S3_REGION,
-            endpoint: process.env.S3_ENDPOINT || undefined,
-            forcePathStyle: Boolean(process.env.S3_ENDPOINT),
-            credentials: {
-              accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
-              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
-            },
+        },
+        bucket: process.env.S3_BUCKET!,
+        config: {
+          region: process.env.S3_REGION,
+          endpoint: process.env.S3_ENDPOINT || undefined,
+          forcePathStyle: Boolean(process.env.S3_ENDPOINT),
+          credentials: {
+            accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+            secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
           },
-        }),
-      ]
-    : []
+        },
+      }),
+    ]
+  : []
 
 const serverURL =
   process.env.PAYLOAD_PUBLIC_SERVER_URL ||
@@ -114,6 +120,7 @@ export default buildConfig({
           url: sqliteUrl,
         },
         wal: true,
+        push: false,
       })
     : postgresAdapter({
         pool: {
