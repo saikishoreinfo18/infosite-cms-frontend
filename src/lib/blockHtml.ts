@@ -1,3 +1,5 @@
+import { rewriteCmsAssetPathsInHtml } from '@/lib/s3PublicUrl'
+
 /** Payload `code` fields (legacy) may store a string or an object — normalize for HTML embed blocks. */
 function normalizeLegacyHtml(html: string): string {
   return html
@@ -10,12 +12,13 @@ function normalizeLegacyHtml(html: string): string {
 }
 
 export function getHtmlEmbedMarkup(raw: unknown): string {
-  if (typeof raw === 'string') return normalizeLegacyHtml(raw)
+  const finalize = (html: string) => rewriteCmsAssetPathsInHtml(normalizeLegacyHtml(html))
+  if (typeof raw === 'string') return finalize(raw)
   if (raw && typeof raw === 'object') {
     const o = raw as Record<string, unknown>
-    if (typeof o.html === 'string') return normalizeLegacyHtml(o.html)
+    if (typeof o.html === 'string') return finalize(o.html)
     const first = Object.values(o).find((v) => typeof v === 'string')
-    if (typeof first === 'string') return normalizeLegacyHtml(first)
+    if (typeof first === 'string') return finalize(first)
   }
   return ''
 }

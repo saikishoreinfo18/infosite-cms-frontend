@@ -31,9 +31,13 @@ export const Media: CollectionConfig = {
       type: 'text',
       index: true,
       admin: {
+        label: 'Public Media URL (S3)',
         position: 'sidebar',
         readOnly: true,
-        description: 'Source URL this asset was imported from (e.g. Ghost CDN). Used to dedupe re-imports.',
+        description: 'Resolved public S3/CloudFront URL for this file (from upload `url`).',
+        components: {
+          Field: '@/components/admin/MediaPublicUrlField#MediaPublicUrlField',
+        },
       },
     },
   ],

@@ -1,0 +1,107 @@
+/** Shared S3 / CloudFront public URL helpers for Payload config and migration scripts. */
+
+export function isS3StorageEnabled(): boolean {
+  return Boolean(process.env.S3_BUCKET?.trim() && process.env.S3_REGION?.trim())
+}
+
+export function getS3PublicBaseUrl(): string | undefined {
+  const configured = (
+    process.env.S3_PUBLIC_BASE_URL || process.env.NEXT_PUBLIC_MEDIA_CDN_BASE
+  )?.trim()
+  if (configured) return configured.replace(/\/$/, '')
+
+  const bucket = process.env.S3_BUCKET?.trim()
+  const region = process.env.S3_REGION?.trim()
+  if (bucket && region) {
+    return `https://${bucket}.s3.${region}.amazonaws.com`
+  }
+  return undefined
+}
+
+export function buildS3ObjectPublicUrl(key: string): string | undefined {
+  const base = getS3PublicBaseUrl()
+  if (!base) return undefined
+  const normalized = key.replace(/^\/+/, '').replace(/\\/g, '/')
+  return `${base}/${normalized}`
+}
+
+export function buildMediaPublicUrl(filename: string, prefix = 'media'): string | undefined {
+  if (!filename?.trim()) return undefined
+  const key = prefix ? `${prefix}/${filename}` : filename
+  return buildS3ObjectPublicUrl(key)
+}
+
+export function buildLegacyStaticPublicUrl(relativePath: string): string | undefined {
+  const clean = relativePath.replace(/^\/+/, '').replace(/^legacy\//, '')
+  if (!clean) return undefined
+  return buildS3ObjectPublicUrl(`legacy/${clean}`)
+}
+
+export function rewriteLegacyPathToCdn(pathOrUrl: string): string {
+  return resolvePublicAssetUrl(pathOrUrl)
+}
+
+/** Map a site-root asset path to its public S3/CloudFront URL when storage is configured. */
+export function resolvePublicAssetUrl(pathOrUrl: string): string {
+  const value = pathOrUrl.trim()
+  if (!value) return value
+  if (/^https?:\/\//i.test(value)) return value
+
+  const base = getS3PublicBaseUrl()
+  if (!base) return value
+
+  if (value.startsWith('/legacy/')) {
+    return buildLegacyStaticPublicUrl(value.slice('/legacy/'.length)) || value
+  }
+  if (value.startsWith('legacy/')) {
+    return buildLegacyStaticPublicUrl(value.slice('legacy/'.length)) || value
+  }
+  if (value.startsWith('/figma-images/')) {
+    return buildS3ObjectPublicUrl(`static/figma-images/${value.slice('/figma-images/'.length)}`) || value
+  }
+  if (value.startsWith('figma-images/')) {
+    return buildS3ObjectPublicUrl(`static/figma-images/${value.slice('figma-images/'.length)}`) || value
+  }
+  const legacyFilesMatch = value.match(/^\/api\/legacy-files\/(.+)$/)
+  if (legacyFilesMatch) {
+    return buildLegacyStaticPublicUrl(decodeURIComponent(legacyFilesMatch[1])) || value
+  }
+  const mediaMatch = value.match(/^\/api\/media\/file\/(.+)$/)
+  if (mediaMatch) {
+    return buildMediaPublicUrl(decodeURIComponent(mediaMatch[1])) || value
+  }
+  return value
+}
+
+function normalizeSmartQuotes(html: string): string {
+  return html
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/â€œ|â€\u009d/g, '"')
+    .replace(/â€˜|â€™/g, "'")
+}
+
+/** Rewrite local asset paths inside CMS HTML / rich text to CDN URLs. */
+export function rewriteCmsAssetPathsInHtml(html: string): string {
+  const base = getS3PublicBaseUrl()
+  if (!base || !html) return html
+
+  let next = normalizeSmartQuotes(html)
+  next = next.replace(/(["'(])\/legacy\//g, (_, quote) => `${quote}${base}/legacy/`)
+  next = next.replace(/(["'(])\/figma-images\//g, (_, quote) => `${quote}${base}/static/figma-images/`)
+  next = next.replace(/(["'(])\/api\/legacy-files\/([^"'()>\s]+)/g, (_, quote, encoded) => {
+    const rel = decodeURIComponent(String(encoded))
+    return `${quote}${base}/legacy/${rel}`
+  })
+  next = next.replace(/(["'(])\/api\/media\/file\/([^"'()>\s]+)/g, (_, quote, encoded) => {
+    const filename = decodeURIComponent(String(encoded))
+    return `${quote}${base}/media/${filename}`
+  })
+  next = next.replace(/url\(\s*\/legacy\//gi, `url(${base}/legacy/`)
+  next = next.replace(/url\(\s*\/figma-images\//gi, `url(${base}/static/figma-images/`)
+  next = next.replace(
+    /https?:\/\/localhost(?::\d+)?\/(legacy|figma-images|api\/media\/file|api\/legacy-files)\//gi,
+    `${base}/$1/`,
+  )
+  return next
+}

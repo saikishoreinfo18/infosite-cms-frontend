@@ -40,9 +40,17 @@
     "pages:ensure-approach-v2": "tsx src/scripts/ensureCapabilityApproachV2Layouts.ts",
     "pages:ensure-capability-cases": "tsx src/scripts/ensureCapabilityCaseStudiesReplaceMetrics.ts",
     "cms:patch-links": "tsx src/scripts/patchStaleCmsLinks.ts",
-    "cms:sync-case-images": "tsx src/scripts/syncCaseStudyCoverAssets.ts"
+    "cms:sync-case-images": "tsx src/scripts/syncCaseStudyCoverAssets.ts",
+    "cms:migrate-media-s3": "tsx src/scripts/migrateMediaToS3.ts",
+    "cms:migrate-legacy-static": "tsx src/scripts/migrateLegacyStaticToS3.ts",
+    "cms:migrate-legacy-urls": "tsx src/scripts/migrateLegacyImageUrlsToS3.ts",
+    "cms:migrate-s3-all": "pnpm cms:migrate-media-s3 && pnpm cms:migrate-legacy-static && pnpm cms:migrate-legacy-urls",
+    "cms:rewrite-db-urls": "python scripts/rewrite-db-asset-urls.py",
+    "cms:restore-blog-content": "python scripts/restore-blog-content.py payload-prod-sync-2026-05-02.db",
+    "cms:patch-css-images-to-html": "python scripts/patch-home-css-images.py"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1030.0",
     "@payloadcms/db-postgres": "3.82.1",
     "@payloadcms/db-sqlite": "3.82.1",
     "@payloadcms/live-preview-react": "3.82.1",

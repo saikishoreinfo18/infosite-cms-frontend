@@ -1,3 +1,5 @@
+import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
+
 const LEGACY_ROOT = process.env.LEGACY_SITE_ROOT || 'd:/xampp/htdocs/infoservices-nextjs-master'
 
 export function ensureLegacyPath(...parts: string[]) {
@@ -38,6 +40,12 @@ export function resolveLegacyAssetPublicUrl(
   const value = sourceRaw.trim()
 
   if (/^https?:\/\//i.test(value)) return value
+
+  if (value.startsWith('/legacy/') || value.startsWith('legacy/') || value.startsWith('/figma-images/')) {
+    const cdn = resolvePublicAssetUrl(value.startsWith('/') ? value : `/${value}`)
+    if (cdn !== value && /^https?:\/\//i.test(cdn)) return cdn
+  }
+
   if (value.startsWith('/legacy/') || value.startsWith('/api/legacy-files/')) return value
 
   let relPath: string | undefined

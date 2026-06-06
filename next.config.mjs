@@ -28,11 +28,23 @@ function loadGhostRedirects() {
   }
 }
 
+function getPublicMediaCdnBase() {
+  const configured = process.env.S3_PUBLIC_BASE_URL?.trim()
+  if (configured) return configured.replace(/\/$/, '')
+  const bucket = process.env.S3_BUCKET?.trim()
+  const region = process.env.S3_REGION?.trim()
+  if (bucket && region) return `https://${bucket}.s3.${region}.amazonaws.com`
+  return ''
+}
+
+const publicMediaCdnBase = getPublicMediaCdnBase()
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   env: {
     NEXT_PUBLIC_SERVER_URL:
       process.env.PAYLOAD_PUBLIC_SERVER_URL || process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000',
+    NEXT_PUBLIC_MEDIA_CDN_BASE: publicMediaCdnBase,
   },
   reactStrictMode: true,
   images: {
@@ -40,6 +52,9 @@ const nextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'placehold.co' },
       { protocol: 'https', hostname: 'blogs.infoservices.com' },
+      ...(publicMediaCdnBase
+        ? [{ protocol: 'https', hostname: new URL(publicMediaCdnBase).hostname }]
+        : []),
     ],
   },
   async redirects() {

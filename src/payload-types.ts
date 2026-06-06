@@ -194,9 +194,10 @@ export interface Media {
   alt: string;
   caption?: string | null;
   /**
-   * Source URL this asset was imported from (e.g. Ghost CDN). Used to dedupe re-imports.
+   * Resolved public S3/CloudFront URL for this file (from upload `url`).
    */
   legacyImageUrl?: string | null;
+  prefix?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -855,6 +856,7 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
   legacyImageUrl?: T;
+  prefix?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 import { resolveMegaMenu, type MegaMenuData, type ResolvedMegaMenu } from '@/lib/megaMenuDefaults'
 import { LogoWithFallback } from '@/components/site/LogoWithFallback'
 
@@ -104,7 +105,10 @@ function WhatWeDoMegaPanel({ megaMenu }: { megaMenu: ResolvedMegaMenu }) {
                   <Link href={toLinkHref(card.href)} className="mega-menu-white__card">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={card.image || '/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg'}
+                      src={
+                        card.image ||
+                        resolvePublicAssetUrl('/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg')
+                      }
                       width={200}
                       height={120}
                       className="mega-menu-white__card-img"
@@ -208,7 +212,12 @@ function MobileMenuPanel({
     >
       <div className="offcanvas-header">
         <Link href={toLinkHref('/')} className="site-mobile-menu__brand" aria-label={siteName}>
-          <LogoWithFallback src={logoSrc} fallbackSrc="/legacy/images/logos/info-services-logo.png" alt={logoAlt || siteName} className="img-fluid" />
+          <LogoWithFallback
+            src={logoSrc}
+            fallbackSrc={resolvePublicAssetUrl('/legacy/images/logos/info-services-logo.png')}
+            alt={logoAlt || siteName}
+            className="img-fluid"
+          />
         </Link>
         <button type="button" className="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close" />
       </div>
@@ -303,7 +312,7 @@ export function SiteHeader({
   cta,
   megaMenu,
 }: Props) {
-  const fallbackLogoUrl = '/legacy/images/logos/info-services-logo.png'
+  const fallbackLogoUrl = resolvePublicAssetUrl('/legacy/images/logos/info-services-logo.png')
   const navBg = navAppearance?.navbarBackground || theme?.navbarBackground || '#05070d'
   const linkColor = navAppearance?.navbarLink || theme?.navbarLink || '#ffffff'
   const ctaLabel = cta.label || 'Contact Us'

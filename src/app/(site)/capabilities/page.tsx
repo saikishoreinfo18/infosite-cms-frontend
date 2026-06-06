@@ -9,6 +9,7 @@ import {
   isBackupCapabilitySlug,
 } from '@/lib/capabilityCatalog'
 import { getPayloadClient } from '@/lib/payload'
+import { publicMediaUrl } from '@/lib/publicAssetPath'
 
 type AnyDoc = Record<string, unknown>
 type CapabilityItem = {
@@ -34,24 +35,24 @@ function text(value: unknown): string {
 function capabilityVisualBySlug(slug: string): string {
   const s = slug.toLowerCase()
   if (s.includes('ai') || s.includes('machine') || s.includes('gen')) {
-    return siteAsset('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
+    return publicMediaUrl('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
   }
   if (s.includes('cloud') || s.includes('xops')) {
-    return siteAsset('/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg')
+    return publicMediaUrl('/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg')
   }
   if (s.includes('business-intelligence') || s.includes('salesforce') || s.includes('quality')) {
-    return siteAsset('/legacy/images/services-industries/services/Business-Intelligence.jpg')
+    return publicMediaUrl('/legacy/images/services-industries/services/Business-Intelligence.jpg')
   }
   if (s.includes('data')) {
-    return siteAsset('/legacy/images/services-industries/services/Data-Engineering.jpg')
+    return publicMediaUrl('/legacy/images/services-industries/services/Data-Engineering.jpg')
   }
   if (s.includes('cyber') || s.includes('security')) {
-    return siteAsset('/legacy/images/services-industries/services/Cyber-Security.jpg')
+    return publicMediaUrl('/legacy/images/services-industries/services/Cyber-Security.jpg')
   }
   if (s.includes('mobility') || s.includes('embedded')) {
-    return siteAsset('/legacy/images/services-industries/services/Mobility-Services.jpg')
+    return publicMediaUrl('/legacy/images/services-industries/services/Mobility-Services.jpg')
   }
-  return siteAsset('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
+  return publicMediaUrl('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
 }
 
 export default async function CapabilitiesArchivePage() {
