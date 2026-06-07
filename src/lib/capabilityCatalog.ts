@@ -61,6 +61,10 @@ export function isBackupCapabilitySlug(pageSlug: string): boolean {
   return /-v(2|3)$/.test(route)
 }
 
+export function isCapabilityPageSlug(pageSlug: string): boolean {
+  return pageSlug.startsWith('capability/') && !isBackupCapabilitySlug(pageSlug)
+}
+
 export function capabilityRouteSlug(pageSlug: string): string {
   return pageSlug.startsWith('capability/') ? pageSlug.slice('capability/'.length) : pageSlug
 }

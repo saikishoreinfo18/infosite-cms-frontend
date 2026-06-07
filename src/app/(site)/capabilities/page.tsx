@@ -5,12 +5,20 @@ import { BodyPageClass } from '@/components/site/BodyPageClass'
 import {
   CAPABILITY_LIST_ORDER,
   capabilityCardExcerpt,
-  isBackupCapabilitySlug,
+  isCapabilityPageSlug,
 } from '@/lib/capabilityCatalog'
 import { getPayloadClient } from '@/lib/payload'
 import { publicMediaUrl } from '@/lib/publicAssetPath'
 
 type AnyDoc = Record<string, unknown>
+
+type CapabilityItem = {
+  slug: string
+  title: string
+  excerpt: string
+  href: string
+  image: string
+}
 const BASE_PATH = (process.env.NEXT_BASE_PATH || '').trim()
 
 function siteAsset(path: string): string {
@@ -61,7 +69,7 @@ export default async function CapabilitiesArchivePage() {
     })
     .catch(() => ({ docs: [] as AnyDoc[] }))
 
-  const items = (pagesRes.docs as AnyDoc[])
+  const items: CapabilityItem[] = (pagesRes.docs as AnyDoc[])
     .map((doc) => {
       const slug = text(doc.slug)
       return {
@@ -72,8 +80,9 @@ export default async function CapabilitiesArchivePage() {
         image: capabilityVisualBySlug(slug),
       }
     })
-    .filter((doc) => doc.slug.startsWith('capability/') && doc.title && !isBackupCapabilitySlug(doc.slug))
+    .filter((doc) => isCapabilityPageSlug(doc.slug) && doc.title)
 
+  // Map<string, number> — not CapabilityItem['slug'] — so .get(a.slug) type-checks at build time.
   const rankByRouteSlug = new Map<string, number>(
     CAPABILITY_LIST_ORDER.map((routeSlug, idx) => [`capability/${routeSlug}`, idx]),
   )
