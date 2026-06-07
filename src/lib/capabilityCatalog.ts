@@ -42,6 +42,17 @@ export const CAPABILITY_LIST_ORDER = [
   'cognitive-ai',
 ] as const
 
+export type CapabilityRouteSlug = (typeof CAPABILITY_LIST_ORDER)[number]
+export type CapabilityPageSlug = `capability/${CapabilityRouteSlug}`
+
+const CAPABILITY_PAGE_SLUG_SET = new Set<CapabilityPageSlug>(
+  CAPABILITY_LIST_ORDER.map((routeSlug) => `capability/${routeSlug}` as CapabilityPageSlug),
+)
+
+export function isCapabilityPageSlug(pageSlug: string): pageSlug is CapabilityPageSlug {
+  return CAPABILITY_PAGE_SLUG_SET.has(pageSlug as CapabilityPageSlug)
+}
+
 const serviceExcerptBySlug = new Map(
   servicesSeed.map((s) => [s.slug, String(s.excerpt || '').trim()] as const),
 )

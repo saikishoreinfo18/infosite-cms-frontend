@@ -1,0 +1,98 @@
+name: Sync EC2 DB
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_seed:
+        description: Run legacy seed after copying db/payload.db
+        required: true
+        default: false
+        type: boolean
+
+jobs:
+  sync-db:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Sync SQLite DB to EC2 over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: ${{ secrets.EC2_PORT }}
+          command_timeout: 20m
+          script: |
+            set -e
+
+            log() {
+              echo
+              echo "=================================================="
+              echo "$1"
+              echo "=================================================="
+            }
+
+            export PATH="$HOME/.local/share/pnpm:$PATH:/usr/bin"
+            cd /var/www/infoservices
+
+            log "Step 1: Pull latest code from main"
+            git checkout -- next-env.d.ts || true
+            git pull --ff-only origin main
+
+            log "Step 2: Verify committed DB exists"
+            if [ ! -f db/payload.db ]; then
+              echo "db/payload.db not found"
+              exit 1
+            fi
+            ls -lh db/payload.db
+
+            log "Step 3: Prepare DB backup directory"
+            mkdir -p backups/db
+
+            log "Step 4: Stop PM2 app if running"
+            if pm2 describe infoservices >/dev/null 2>&1; then
+              pm2 stop infoservices || true
+            else
+              echo "PM2 app infoservices not currently running"
+            fi
+
+            log "Step 5: Backup live payload.db if present"
+            if [ -f payload.db ]; then
+              BACKUP_PATH="backups/db/payload-$(date +%F-%H%M%S).db"
+              cp payload.db "$BACKUP_PATH"
+              echo "Backed up live DB to $BACKUP_PATH"
+            else
+              echo "No existing payload.db found to back up"
+            fi
+
+            log "Step 6: Replace live DB from committed db/payload.db"
+            rm -f payload.db payload.db-wal payload.db-shm
+            cp db/payload.db payload.db
+            ls -lh db/payload.db payload.db
+
+            log "Step 7: Optional seed"
+            if [ "${{ inputs.run_seed }}" = "true" ]; then
+              pnpm seed:legacy
+            else
+              echo "Skipping pnpm seed:legacy"
+            fi
+
+            log "Step 8: Clean SQLite WAL/SHM files"
+            rm -f payload.db-wal payload.db-shm
+
+            log "Step 9: Build application"
+            pnpm install --frozen-lockfile
+            NODE_OPTIONS=--max-old-space-size=3072 pnpm build
+
+            log "Step 10: Restart PM2 app"
+            if pm2 describe infoservices >/dev/null 2>&1; then
+              pm2 restart infoservices --update-env
+            else
+              pm2 start "pnpm start" --name infoservices
+            fi
+
+            log "Step 11: Persist PM2 process list"
+            pm2 save
+
+            log "Step 12: Verify PM2 status"
+            pm2 status

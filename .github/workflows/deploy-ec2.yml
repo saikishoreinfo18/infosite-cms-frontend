@@ -1,0 +1,59 @@
+name: Deploy to EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to EC2 over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: ${{ secrets.EC2_PORT }}
+          command_timeout: 20m
+          script: |
+            set -e
+
+            log() {
+              echo
+              echo "=================================================="
+              echo "$1"
+              echo "=================================================="
+            }
+
+            export PATH="$HOME/.local/share/pnpm:$PATH:/usr/bin"
+            cd /var/www/infoservices
+
+            log "Step 1: Pull latest code from main"
+            git checkout -- next-env.d.ts || true
+            git pull --ff-only origin main
+
+            log "Step 2: Install dependencies"
+            pnpm install --frozen-lockfile
+
+            log "Step 3: Skip DB sync"
+            echo "DB sync/restore/seed is intentionally disabled in this workflow."
+            echo "The live EC2 SQLite database will be left untouched during deploys."
+
+            log "Step 4: Build application"
+            NODE_OPTIONS=--max-old-space-size=3072 pnpm build
+
+            log "Step 5: Restart PM2 app"
+            if pm2 describe infoservices >/dev/null 2>&1; then
+              pm2 restart infoservices --update-env
+            else
+              pm2 start "pnpm start" --name infoservices
+            fi
+
+            log "Step 6: Persist PM2 process list"
+            pm2 save
+
+            log "Step 7: Verify PM2 status"
+            pm2 status
