@@ -12,8 +12,9 @@ import { getPayloadClient } from '@/lib/payload'
 import { publicMediaUrl } from '@/lib/publicAssetPath'
 
 type AnyDoc = Record<string, unknown>
+
 type CapabilityItem = {
-  slug: `capability/${(typeof CAPABILITY_LIST_ORDER)[number]}`
+  slug: string
   title: string
   excerpt: string
   href: string
@@ -69,7 +70,7 @@ export default async function CapabilitiesArchivePage() {
     })
     .catch(() => ({ docs: [] as AnyDoc[] }))
 
-  const items = (pagesRes.docs as AnyDoc[])
+  const items: CapabilityItem[] = (pagesRes.docs as AnyDoc[])
     .map((doc) => {
       const slug = text(doc.slug)
       return {
