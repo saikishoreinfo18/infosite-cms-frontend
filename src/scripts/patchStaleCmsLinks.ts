@@ -24,7 +24,7 @@ function patchHtml(html: string): string {
 
 async function patchFooterGlobal(payload: Awaited<ReturnType<typeof getPayloadClient>>) {
   const footer = await payload.findGlobal({ slug: 'footer', depth: 0 })
-  const f = footer as Record<string, unknown>
+  const f = footer as unknown as Record<string, unknown>
   const socialLinks = [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/infoservicesllc/', icon: 'bi bi-linkedin' },
     { label: 'Instagram', href: 'https://www.instagram.com/infoservices__official/', icon: 'bi bi-instagram' },

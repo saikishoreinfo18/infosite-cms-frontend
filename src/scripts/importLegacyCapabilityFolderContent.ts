@@ -15,7 +15,7 @@ type PageDoc = {
 type ServiceData = {
   heading?: string
   tabs?: string[]
-  contents?: Array<{ id?: string; key?: string; title?: string; description?: string }>
+  contents?: Array<{ id?: string; key?: string; title?: string; description?: string; link?: string }>
 }
 type ServiceItem = { short: string; title: string; description: string; link?: string }
 type RouteMapping = {
