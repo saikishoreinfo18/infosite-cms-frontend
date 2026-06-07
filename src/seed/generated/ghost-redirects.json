@@ -1,15 +1,5 @@
 [
   {
-    "source": "/generative-ai/model-context-protocol-at-the-core-of-next-gen-ai-transformation",
-    "destination": "/blogs/model-context-protocol-at-the-core-of-next-gen-ai-transformation",
-    "legacyCanonicalPath": "/generative-ai/model-context-protocol-at-the-core-of-next-gen-ai-transformation/"
-  },
-  {
-    "source": "/generative-ai/model-context-protocol-at-the-core-of-next-gen-ai-transformation/",
-    "destination": "/blogs/model-context-protocol-at-the-core-of-next-gen-ai-transformation",
-    "legacyCanonicalPath": "/generative-ai/model-context-protocol-at-the-core-of-next-gen-ai-transformation/"
-  },
-  {
     "source": "/artificial-intelligence/ai-driven-customer-service-from-chatbots-to-human-like-experiences",
     "destination": "/blogs/ai-driven-customer-service-from-chatbots-to-human-like-experiences",
     "legacyCanonicalPath": "/artificial-intelligence/ai-driven-customer-service-from-chatbots-to-human-like-experiences/"
@@ -20,34 +10,320 @@
     "legacyCanonicalPath": "/artificial-intelligence/ai-driven-customer-service-from-chatbots-to-human-like-experiences/"
   },
   {
-    "source": "/embedded-system/how-dma-frees-up-your-cpu-and-why-it-matters",
-    "destination": "/blogs/how-dma-frees-up-your-cpu-and-why-it-matters",
-    "legacyCanonicalPath": "/embedded-system/how-dma-frees-up-your-cpu-and-why-it-matters/"
+    "source": "/artificial-intelligence/ai-in-mobile-apps-paving-the-path-for-the-future",
+    "destination": "/blogs/ai-in-mobile-apps-paving-the-path-for-the-future",
+    "legacyCanonicalPath": "/artificial-intelligence/ai-in-mobile-apps-paving-the-path-for-the-future/"
   },
   {
-    "source": "/embedded-system/how-dma-frees-up-your-cpu-and-why-it-matters/",
-    "destination": "/blogs/how-dma-frees-up-your-cpu-and-why-it-matters",
-    "legacyCanonicalPath": "/embedded-system/how-dma-frees-up-your-cpu-and-why-it-matters/"
+    "source": "/artificial-intelligence/ai-in-mobile-apps-paving-the-path-for-the-future/",
+    "destination": "/blogs/ai-in-mobile-apps-paving-the-path-for-the-future",
+    "legacyCanonicalPath": "/artificial-intelligence/ai-in-mobile-apps-paving-the-path-for-the-future/"
   },
   {
-    "source": "/quality-engineering/streamlined-data-management-validating-graphql-with-appsync-data",
-    "destination": "/blogs/streamlined-data-management-validating-graphql-with-appsync-data",
-    "legacyCanonicalPath": "/quality-engineering/streamlined-data-management-validating-graphql-with-appsync-data/"
+    "source": "/artificial-intelligence/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading",
+    "destination": "/blogs/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading",
+    "legacyCanonicalPath": "/artificial-intelligence/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading/"
   },
   {
-    "source": "/quality-engineering/streamlined-data-management-validating-graphql-with-appsync-data/",
-    "destination": "/blogs/streamlined-data-management-validating-graphql-with-appsync-data",
-    "legacyCanonicalPath": "/quality-engineering/streamlined-data-management-validating-graphql-with-appsync-data/"
+    "source": "/artificial-intelligence/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading/",
+    "destination": "/blogs/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading",
+    "legacyCanonicalPath": "/artificial-intelligence/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading/"
   },
   {
-    "source": "/quality-engineering/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake",
-    "destination": "/blogs/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake",
-    "legacyCanonicalPath": "/quality-engineering/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake/"
+    "source": "/artificial-intelligence/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner",
+    "destination": "/blogs/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner",
+    "legacyCanonicalPath": "/artificial-intelligence/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner/"
   },
   {
-    "source": "/quality-engineering/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake/",
-    "destination": "/blogs/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake",
-    "legacyCanonicalPath": "/quality-engineering/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake/"
+    "source": "/artificial-intelligence/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner/",
+    "destination": "/blogs/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner",
+    "legacyCanonicalPath": "/artificial-intelligence/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner/"
+  },
+  {
+    "source": "/aws/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks",
+    "destination": "/blogs/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks",
+    "legacyCanonicalPath": "/aws/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks/"
+  },
+  {
+    "source": "/aws/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks/",
+    "destination": "/blogs/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks",
+    "legacyCanonicalPath": "/aws/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks/"
+  },
+  {
+    "source": "/blogs/google-cloud/bigquery-how-it-works-when-it-actually-makes-sense",
+    "destination": "/blogs/bigquery-how-it-works-when-it-actually-makes-sense",
+    "legacyCanonicalPath": "/blogs/google-cloud/bigquery-how-it-works-when-it-actually-makes-sense"
+  },
+  {
+    "source": "/blogs/google-cloud/bigquery-how-it-works-when-it-actually-makes-sense/",
+    "destination": "/blogs/bigquery-how-it-works-when-it-actually-makes-sense",
+    "legacyCanonicalPath": "/blogs/google-cloud/bigquery-how-it-works-when-it-actually-makes-sense"
+  },
+  {
+    "source": "/blogs/google-cloud/google-bigquery-data-warehouse-guide-2026",
+    "destination": "/blogs/google-bigquery-data-warehouse-guide-2026",
+    "legacyCanonicalPath": "/blogs/google-cloud/google-bigquery-data-warehouse-guide-2026"
+  },
+  {
+    "source": "/blogs/google-cloud/google-bigquery-data-warehouse-guide-2026/",
+    "destination": "/blogs/google-bigquery-data-warehouse-guide-2026",
+    "legacyCanonicalPath": "/blogs/google-cloud/google-bigquery-data-warehouse-guide-2026"
+  },
+  {
+    "source": "/blogs/google-cloud/slow-queries-and-data-growth",
+    "destination": "/blogs/slow-queries-and-data-growth",
+    "legacyCanonicalPath": "/blogs/google-cloud/slow-queries-and-data-growth"
+  },
+  {
+    "source": "/blogs/google-cloud/slow-queries-and-data-growth/",
+    "destination": "/blogs/slow-queries-and-data-growth",
+    "legacyCanonicalPath": "/blogs/google-cloud/slow-queries-and-data-growth"
+  },
+  {
+    "source": "/blogs/salesforce/salesforce-is-redefining-intelligent-logistics",
+    "destination": "/blogs/salesforce-is-redefining-intelligent-logistics",
+    "legacyCanonicalPath": "/blogs/salesforce/salesforce-is-redefining-intelligent-logistics"
+  },
+  {
+    "source": "/blogs/salesforce/salesforce-is-redefining-intelligent-logistics/",
+    "destination": "/blogs/salesforce-is-redefining-intelligent-logistics",
+    "legacyCanonicalPath": "/blogs/salesforce/salesforce-is-redefining-intelligent-logistics"
+  },
+  {
+    "source": "/business-intelligence/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo",
+    "destination": "/blogs/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo",
+    "legacyCanonicalPath": "/business-intelligence/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo/"
+  },
+  {
+    "source": "/business-intelligence/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo/",
+    "destination": "/blogs/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo",
+    "legacyCanonicalPath": "/business-intelligence/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo/"
+  },
+  {
+    "source": "/case-studies/Automotive-Infotainment",
+    "destination": "/case-studies/Salesforce-Managed-Services-for-Automotive-Infotainment"
+  },
+  {
+    "source": "/case-studies/Automotive-Infotainment/",
+    "destination": "/case-studies/Salesforce-Managed-Services-for-Automotive-Infotainment"
+  },
+  {
+    "source": "/case-studies/Empowering-Retail-Excellence",
+    "destination": "/case-studies/Salesforce-Managed-Commerce-Cloud-Solutions"
+  },
+  {
+    "source": "/case-studies/Empowering-Retail-Excellence/",
+    "destination": "/case-studies/Salesforce-Managed-Commerce-Cloud-Solutions"
+  },
+  {
+    "source": "/case-studies/fleetup",
+    "destination": "/case-studies/Optimizing-Performance-for-Global-Leader-in-Visibility-an-Safety-Technologies"
+  },
+  {
+    "source": "/case-studies/fleetup/",
+    "destination": "/case-studies/Optimizing-Performance-for-Global-Leader-in-Visibility-an-Safety-Technologies"
+  },
+  {
+    "source": "/case-studies/gm",
+    "destination": "/case-studies/Software-defined-Vehicle-Infrastructure-for-an-Auto-Manufacturer"
+  },
+  {
+    "source": "/case-studies/gm/",
+    "destination": "/case-studies/Software-defined-Vehicle-Infrastructure-for-an-Auto-Manufacturer"
+  },
+  {
+    "source": "/case-studies/hbo",
+    "destination": "/case-studies/Looker-Powered-Analytics-Solution"
+  },
+  {
+    "source": "/case-studies/hbo/",
+    "destination": "/case-studies/Looker-Powered-Analytics-Solution"
+  },
+  {
+    "source": "/case-studies/kcf",
+    "destination": "/case-studies/The-KCF-Machine-Health-Platform"
+  },
+  {
+    "source": "/case-studies/kcf-case",
+    "destination": "/case-studies/The-KCF-Machine-Health-Platform"
+  },
+  {
+    "source": "/case-studies/kcf-case/",
+    "destination": "/case-studies/The-KCF-Machine-Health-Platform"
+  },
+  {
+    "source": "/case-studies/kcf/",
+    "destination": "/case-studies/The-KCF-Machine-Health-Platform"
+  },
+  {
+    "source": "/case-studies/salesforce",
+    "destination": "/case-studies/Salesforce-Managed-Services-for-Premier-Flooring-Retailer"
+  },
+  {
+    "source": "/case-studies/salesforce-management-system",
+    "destination": "/case-studies/Streamlining-Lead-to-Order-Process-with-Salesforce-Managed-Services"
+  },
+  {
+    "source": "/case-studies/salesforce-management-system/",
+    "destination": "/case-studies/Streamlining-Lead-to-Order-Process-with-Salesforce-Managed-Services"
+  },
+  {
+    "source": "/case-studies/salesforce/",
+    "destination": "/case-studies/Salesforce-Managed-Services-for-Premier-Flooring-Retailer"
+  },
+  {
+    "source": "/case-studies/streaming-data",
+    "destination": "/case-studies/test-automation-framework-for-streaming-data"
+  },
+  {
+    "source": "/case-studies/streaming-data/",
+    "destination": "/case-studies/test-automation-framework-for-streaming-data"
+  },
+  {
+    "source": "/case-studies/Unlocking-Convenience",
+    "destination": "/case-studies/Salesforce-Managed-SFRA-Solution"
+  },
+  {
+    "source": "/case-studies/Unlocking-Convenience/",
+    "destination": "/case-studies/Salesforce-Managed-SFRA-Solution"
+  },
+  {
+    "source": "/case-study/Automotive-Infotainment",
+    "destination": "/case-studies/Salesforce-Managed-Services-for-Automotive-Infotainment"
+  },
+  {
+    "source": "/case-study/Automotive-Infotainment/",
+    "destination": "/case-studies/Salesforce-Managed-Services-for-Automotive-Infotainment"
+  },
+  {
+    "source": "/case-study/Empowering-Retail-Excellence",
+    "destination": "/case-studies/Salesforce-Managed-Commerce-Cloud-Solutions"
+  },
+  {
+    "source": "/case-study/Empowering-Retail-Excellence/",
+    "destination": "/case-studies/Salesforce-Managed-Commerce-Cloud-Solutions"
+  },
+  {
+    "source": "/case-study/fleetup",
+    "destination": "/case-studies/Optimizing-Performance-for-Global-Leader-in-Visibility-an-Safety-Technologies"
+  },
+  {
+    "source": "/case-study/fleetup/",
+    "destination": "/case-studies/Optimizing-Performance-for-Global-Leader-in-Visibility-an-Safety-Technologies"
+  },
+  {
+    "source": "/case-study/gm",
+    "destination": "/case-studies/Software-defined-Vehicle-Infrastructure-for-an-Auto-Manufacturer"
+  },
+  {
+    "source": "/case-study/gm/",
+    "destination": "/case-studies/Software-defined-Vehicle-Infrastructure-for-an-Auto-Manufacturer"
+  },
+  {
+    "source": "/case-study/hbo",
+    "destination": "/case-studies/Looker-Powered-Analytics-Solution"
+  },
+  {
+    "source": "/case-study/hbo/",
+    "destination": "/case-studies/Looker-Powered-Analytics-Solution"
+  },
+  {
+    "source": "/case-study/kcf",
+    "destination": "/case-studies/The-KCF-Machine-Health-Platform"
+  },
+  {
+    "source": "/case-study/kcf-case",
+    "destination": "/case-studies/The-KCF-Machine-Health-Platform"
+  },
+  {
+    "source": "/case-study/kcf-case/",
+    "destination": "/case-studies/The-KCF-Machine-Health-Platform"
+  },
+  {
+    "source": "/case-study/kcf/",
+    "destination": "/case-studies/The-KCF-Machine-Health-Platform"
+  },
+  {
+    "source": "/case-study/salesforce",
+    "destination": "/case-studies/Salesforce-Managed-Services-for-Premier-Flooring-Retailer"
+  },
+  {
+    "source": "/case-study/salesforce-management-system",
+    "destination": "/case-studies/Streamlining-Lead-to-Order-Process-with-Salesforce-Managed-Services"
+  },
+  {
+    "source": "/case-study/salesforce-management-system/",
+    "destination": "/case-studies/Streamlining-Lead-to-Order-Process-with-Salesforce-Managed-Services"
+  },
+  {
+    "source": "/case-study/salesforce/",
+    "destination": "/case-studies/Salesforce-Managed-Services-for-Premier-Flooring-Retailer"
+  },
+  {
+    "source": "/case-study/streaming-data",
+    "destination": "/case-studies/test-automation-framework-for-streaming-data"
+  },
+  {
+    "source": "/case-study/streaming-data/",
+    "destination": "/case-studies/test-automation-framework-for-streaming-data"
+  },
+  {
+    "source": "/case-study/Unlocking-Convenience",
+    "destination": "/case-studies/Salesforce-Managed-SFRA-Solution"
+  },
+  {
+    "source": "/case-study/Unlocking-Convenience/",
+    "destination": "/case-studies/Salesforce-Managed-SFRA-Solution"
+  },
+  {
+    "source": "/cloud-native/advancing-generative-ai-with-aws-bedrock",
+    "destination": "/blogs/advancing-generative-ai-with-aws-bedrock",
+    "legacyCanonicalPath": "/cloud-native/advancing-generative-ai-with-aws-bedrock/"
+  },
+  {
+    "source": "/cloud-native/advancing-generative-ai-with-aws-bedrock/",
+    "destination": "/blogs/advancing-generative-ai-with-aws-bedrock",
+    "legacyCanonicalPath": "/cloud-native/advancing-generative-ai-with-aws-bedrock/"
+  },
+  {
+    "source": "/cloud-native/amazon-kendra-machine-reading-comprehension",
+    "destination": "/blogs/amazon-kendra-machine-reading-comprehension",
+    "legacyCanonicalPath": "/cloud-native/amazon-kendra-machine-reading-comprehension/"
+  },
+  {
+    "source": "/cloud-native/amazon-kendra-machine-reading-comprehension/",
+    "destination": "/blogs/amazon-kendra-machine-reading-comprehension",
+    "legacyCanonicalPath": "/cloud-native/amazon-kendra-machine-reading-comprehension/"
+  },
+  {
+    "source": "/cloud-native/aws-streaming-showdown-understanding-the-streaming-options",
+    "destination": "/blogs/aws-streaming-showdown-understanding-the-streaming-options",
+    "legacyCanonicalPath": "/cloud-native/aws-streaming-showdown-understanding-the-streaming-options/"
+  },
+  {
+    "source": "/cloud-native/aws-streaming-showdown-understanding-the-streaming-options/",
+    "destination": "/blogs/aws-streaming-showdown-understanding-the-streaming-options",
+    "legacyCanonicalPath": "/cloud-native/aws-streaming-showdown-understanding-the-streaming-options/"
+  },
+  {
+    "source": "/cloud-native/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune",
+    "destination": "/blogs/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune",
+    "legacyCanonicalPath": "/cloud-native/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune/"
+  },
+  {
+    "source": "/cloud-native/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune/",
+    "destination": "/blogs/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune",
+    "legacyCanonicalPath": "/cloud-native/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune/"
+  },
+  {
+    "source": "/cloud-native/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform",
+    "destination": "/blogs/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform",
+    "legacyCanonicalPath": "/cloud-native/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform/"
+  },
+  {
+    "source": "/cloud-native/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform/",
+    "destination": "/blogs/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform",
+    "legacyCanonicalPath": "/cloud-native/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform/"
   },
   {
     "source": "/cloud-native/building-a-mlops-environment-with-aws-ml-services-part-2",
@@ -70,204 +346,24 @@
     "legacyCanonicalPath": "/cloud-native/building-a-scalable-data-science-environment-with-aws-ml-services-part-1/"
   },
   {
-    "source": "/embedded-system/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems",
-    "destination": "/blogs/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems",
-    "legacyCanonicalPath": "/embedded-system/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems/"
+    "source": "/cloud-native/cloud-agnostic-compliance-as-code",
+    "destination": "/blogs/cloud-agnostic-compliance-as-code",
+    "legacyCanonicalPath": "/cloud-native/cloud-agnostic-compliance-as-code/"
   },
   {
-    "source": "/embedded-system/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems/",
-    "destination": "/blogs/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems",
-    "legacyCanonicalPath": "/embedded-system/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems/"
+    "source": "/cloud-native/cloud-agnostic-compliance-as-code/",
+    "destination": "/blogs/cloud-agnostic-compliance-as-code",
+    "legacyCanonicalPath": "/cloud-native/cloud-agnostic-compliance-as-code/"
   },
   {
-    "source": "/aws/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks",
-    "destination": "/blogs/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks",
-    "legacyCanonicalPath": "/aws/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks/"
+    "source": "/cloud-native/developing-serverless-applications-with-aws-amplify",
+    "destination": "/blogs/developing-serverless-applications-with-aws-amplify",
+    "legacyCanonicalPath": "/cloud-native/developing-serverless-applications-with-aws-amplify/"
   },
   {
-    "source": "/aws/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks/",
-    "destination": "/blogs/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks",
-    "legacyCanonicalPath": "/aws/building-a-scalable-kubernetes-monitoring-solution-for-amazon-eks/"
-  },
-  {
-    "source": "/salesforce/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration",
-    "destination": "/blogs/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration",
-    "legacyCanonicalPath": "/salesforce/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration/"
-  },
-  {
-    "source": "/salesforce/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration/",
-    "destination": "/blogs/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration",
-    "legacyCanonicalPath": "/salesforce/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration/"
-  },
-  {
-    "source": "/embedded-system/empowering-the-future-of-embedded-firmware-with-ota-systems",
-    "destination": "/blogs/empowering-the-future-of-embedded-firmware-with-ota-systems",
-    "legacyCanonicalPath": "/embedded-system/empowering-the-future-of-embedded-firmware-with-ota-systems/"
-  },
-  {
-    "source": "/embedded-system/empowering-the-future-of-embedded-firmware-with-ota-systems/",
-    "destination": "/blogs/empowering-the-future-of-embedded-firmware-with-ota-systems",
-    "legacyCanonicalPath": "/embedded-system/empowering-the-future-of-embedded-firmware-with-ota-systems/"
-  },
-  {
-    "source": "/snowflake/unlocking-the-full-potential-of-snowflake-metadata-in-datahub",
-    "destination": "/blogs/unlocking-the-full-potential-of-snowflake-metadata-in-datahub",
-    "legacyCanonicalPath": "/snowflake/unlocking-the-full-potential-of-snowflake-metadata-in-datahub/"
-  },
-  {
-    "source": "/snowflake/unlocking-the-full-potential-of-snowflake-metadata-in-datahub/",
-    "destination": "/blogs/unlocking-the-full-potential-of-snowflake-metadata-in-datahub",
-    "legacyCanonicalPath": "/snowflake/unlocking-the-full-potential-of-snowflake-metadata-in-datahub/"
-  },
-  {
-    "source": "/data-engineering-analytics/datahub-hive-kerberos-authentication",
-    "destination": "/blogs/datahub-hive-kerberos-authentication",
-    "legacyCanonicalPath": "/data-engineering-analytics/datahub-hive-kerberos-authentication/"
-  },
-  {
-    "source": "/data-engineering-analytics/datahub-hive-kerberos-authentication/",
-    "destination": "/blogs/datahub-hive-kerberos-authentication",
-    "legacyCanonicalPath": "/data-engineering-analytics/datahub-hive-kerberos-authentication/"
-  },
-  {
-    "source": "/cloud-native/iceberg-made-simple-with-amazon-s3-tables",
-    "destination": "/blogs/iceberg-made-simple-with-amazon-s3-tables",
-    "legacyCanonicalPath": "/cloud-native/iceberg-made-simple-with-amazon-s3-tables/"
-  },
-  {
-    "source": "/cloud-native/iceberg-made-simple-with-amazon-s3-tables/",
-    "destination": "/blogs/iceberg-made-simple-with-amazon-s3-tables",
-    "legacyCanonicalPath": "/cloud-native/iceberg-made-simple-with-amazon-s3-tables/"
-  },
-  {
-    "source": "/data-engineering-analytics/handling-imbalanced-datasets-in-anomaly-detection-best-practices",
-    "destination": "/blogs/handling-imbalanced-datasets-in-anomaly-detection-best-practices",
-    "legacyCanonicalPath": "/data-engineering-analytics/handling-imbalanced-datasets-in-anomaly-detection-best-practices/"
-  },
-  {
-    "source": "/data-engineering-analytics/handling-imbalanced-datasets-in-anomaly-detection-best-practices/",
-    "destination": "/blogs/handling-imbalanced-datasets-in-anomaly-detection-best-practices",
-    "legacyCanonicalPath": "/data-engineering-analytics/handling-imbalanced-datasets-in-anomaly-detection-best-practices/"
-  },
-  {
-    "source": "/artificial-intelligence/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading",
-    "destination": "/blogs/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading",
-    "legacyCanonicalPath": "/artificial-intelligence/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading/"
-  },
-  {
-    "source": "/artificial-intelligence/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading/",
-    "destination": "/blogs/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading",
-    "legacyCanonicalPath": "/artificial-intelligence/building-an-ocr-based-chatbot-with-vertex-ai-langchain-chromadb-gradio-gcs-and-mutithreading/"
-  },
-  {
-    "source": "/cloud-native/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform",
-    "destination": "/blogs/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform",
-    "legacyCanonicalPath": "/cloud-native/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform/"
-  },
-  {
-    "source": "/cloud-native/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform/",
-    "destination": "/blogs/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform",
-    "legacyCanonicalPath": "/cloud-native/building-a-ci-cd-pipeline-for-iguroo-mentoring-platform/"
-  },
-  {
-    "source": "/artificial-intelligence/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner",
-    "destination": "/blogs/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner",
-    "legacyCanonicalPath": "/artificial-intelligence/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner/"
-  },
-  {
-    "source": "/artificial-intelligence/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner/",
-    "destination": "/blogs/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner",
-    "legacyCanonicalPath": "/artificial-intelligence/evaluate-anthropic-claud-3-models-with-aws-bedrock-fmeval-custom-model-runner/"
-  },
-  {
-    "source": "/generative-ai/build-a-chatbot-using-nemo-guardrails",
-    "destination": "/blogs/build-a-chatbot-using-nemo-guardrails",
-    "legacyCanonicalPath": "/generative-ai/build-a-chatbot-using-nemo-guardrails/"
-  },
-  {
-    "source": "/generative-ai/build-a-chatbot-using-nemo-guardrails/",
-    "destination": "/blogs/build-a-chatbot-using-nemo-guardrails",
-    "legacyCanonicalPath": "/generative-ai/build-a-chatbot-using-nemo-guardrails/"
-  },
-  {
-    "source": "/cloud-native/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune",
-    "destination": "/blogs/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune",
-    "legacyCanonicalPath": "/cloud-native/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune/"
-  },
-  {
-    "source": "/cloud-native/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune/",
-    "destination": "/blogs/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune",
-    "legacyCanonicalPath": "/cloud-native/bridging-the-gap-graphql-schemas-for-graph-data-modeling-in-aws-neptune/"
-  },
-  {
-    "source": "/artificial-intelligence/ai-in-mobile-apps-paving-the-path-for-the-future",
-    "destination": "/blogs/ai-in-mobile-apps-paving-the-path-for-the-future",
-    "legacyCanonicalPath": "/artificial-intelligence/ai-in-mobile-apps-paving-the-path-for-the-future/"
-  },
-  {
-    "source": "/artificial-intelligence/ai-in-mobile-apps-paving-the-path-for-the-future/",
-    "destination": "/blogs/ai-in-mobile-apps-paving-the-path-for-the-future",
-    "legacyCanonicalPath": "/artificial-intelligence/ai-in-mobile-apps-paving-the-path-for-the-future/"
-  },
-  {
-    "source": "/business-intelligence/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo",
-    "destination": "/blogs/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo",
-    "legacyCanonicalPath": "/business-intelligence/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo/"
-  },
-  {
-    "source": "/business-intelligence/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo/",
-    "destination": "/blogs/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo",
-    "legacyCanonicalPath": "/business-intelligence/augmented-reality-can-unleash-the-power-of-business-intelligence-a-transformative-duo/"
-  },
-  {
-    "source": "/cloud-native/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports",
-    "destination": "/blogs/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports",
-    "legacyCanonicalPath": "/cloud-native/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports/"
-  },
-  {
-    "source": "/cloud-native/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports/",
-    "destination": "/blogs/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports",
-    "legacyCanonicalPath": "/cloud-native/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports/"
-  },
-  {
-    "source": "/cloud-native/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain",
-    "destination": "/blogs/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain",
-    "legacyCanonicalPath": "/cloud-native/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain/"
-  },
-  {
-    "source": "/cloud-native/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain/",
-    "destination": "/blogs/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain",
-    "legacyCanonicalPath": "/cloud-native/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain/"
-  },
-  {
-    "source": "/cloud-native/localstack-s3-your-key-to-seamless-apache-spark-development",
-    "destination": "/blogs/localstack-s3-your-key-to-seamless-apache-spark-development",
-    "legacyCanonicalPath": "/cloud-native/localstack-s3-your-key-to-seamless-apache-spark-development/"
-  },
-  {
-    "source": "/cloud-native/localstack-s3-your-key-to-seamless-apache-spark-development/",
-    "destination": "/blogs/localstack-s3-your-key-to-seamless-apache-spark-development",
-    "legacyCanonicalPath": "/cloud-native/localstack-s3-your-key-to-seamless-apache-spark-development/"
-  },
-  {
-    "source": "/cloud-native/advancing-generative-ai-with-aws-bedrock",
-    "destination": "/blogs/advancing-generative-ai-with-aws-bedrock",
-    "legacyCanonicalPath": "/cloud-native/advancing-generative-ai-with-aws-bedrock/"
-  },
-  {
-    "source": "/cloud-native/advancing-generative-ai-with-aws-bedrock/",
-    "destination": "/blogs/advancing-generative-ai-with-aws-bedrock",
-    "legacyCanonicalPath": "/cloud-native/advancing-generative-ai-with-aws-bedrock/"
-  },
-  {
-    "source": "/cloud-native/aws-streaming-showdown-understanding-the-streaming-options",
-    "destination": "/blogs/aws-streaming-showdown-understanding-the-streaming-options",
-    "legacyCanonicalPath": "/cloud-native/aws-streaming-showdown-understanding-the-streaming-options/"
-  },
-  {
-    "source": "/cloud-native/aws-streaming-showdown-understanding-the-streaming-options/",
-    "destination": "/blogs/aws-streaming-showdown-understanding-the-streaming-options",
-    "legacyCanonicalPath": "/cloud-native/aws-streaming-showdown-understanding-the-streaming-options/"
+    "source": "/cloud-native/developing-serverless-applications-with-aws-amplify/",
+    "destination": "/blogs/developing-serverless-applications-with-aws-amplify",
+    "legacyCanonicalPath": "/cloud-native/developing-serverless-applications-with-aws-amplify/"
   },
   {
     "source": "/cloud-native/from-zero-to-hero-building-an-awsome-generative-ai-app-in-under-50-hours",
@@ -280,6 +376,76 @@
     "legacyCanonicalPath": "/cloud-native/from-zero-to-hero-building-an-awsome-generative-ai-app-in-under-50-hours/"
   },
   {
+    "source": "/cloud-native/iceberg-made-simple-with-amazon-s3-tables",
+    "destination": "/blogs/iceberg-made-simple-with-amazon-s3-tables",
+    "legacyCanonicalPath": "/cloud-native/iceberg-made-simple-with-amazon-s3-tables/"
+  },
+  {
+    "source": "/cloud-native/iceberg-made-simple-with-amazon-s3-tables/",
+    "destination": "/blogs/iceberg-made-simple-with-amazon-s3-tables",
+    "legacyCanonicalPath": "/cloud-native/iceberg-made-simple-with-amazon-s3-tables/"
+  },
+  {
+    "source": "/cloud-native/incident-detection-and-response-with-alert-as-code",
+    "destination": "/blogs/incident-detection-and-response-with-alert-as-code",
+    "legacyCanonicalPath": "/cloud-native/incident-detection-and-response-with-alert-as-code/"
+  },
+  {
+    "source": "/cloud-native/incident-detection-and-response-with-alert-as-code/",
+    "destination": "/blogs/incident-detection-and-response-with-alert-as-code",
+    "legacyCanonicalPath": "/cloud-native/incident-detection-and-response-with-alert-as-code/"
+  },
+  {
+    "source": "/cloud-native/journey-to-azure-certifications",
+    "destination": "/blogs/journey-to-azure-certifications",
+    "legacyCanonicalPath": "/cloud-native/journey-to-azure-certifications/"
+  },
+  {
+    "source": "/cloud-native/journey-to-azure-certifications/",
+    "destination": "/blogs/journey-to-azure-certifications",
+    "legacyCanonicalPath": "/cloud-native/journey-to-azure-certifications/"
+  },
+  {
+    "source": "/cloud-native/localstack-s3-your-key-to-seamless-apache-spark-development",
+    "destination": "/blogs/localstack-s3-your-key-to-seamless-apache-spark-development",
+    "legacyCanonicalPath": "/cloud-native/localstack-s3-your-key-to-seamless-apache-spark-development/"
+  },
+  {
+    "source": "/cloud-native/localstack-s3-your-key-to-seamless-apache-spark-development/",
+    "destination": "/blogs/localstack-s3-your-key-to-seamless-apache-spark-development",
+    "legacyCanonicalPath": "/cloud-native/localstack-s3-your-key-to-seamless-apache-spark-development/"
+  },
+  {
+    "source": "/cloud-native/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports",
+    "destination": "/blogs/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports",
+    "legacyCanonicalPath": "/cloud-native/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports/"
+  },
+  {
+    "source": "/cloud-native/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports/",
+    "destination": "/blogs/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports",
+    "legacyCanonicalPath": "/cloud-native/modernizing-asset-condition-monitoring-our-strategic-pivot-to-generative-ai-for-nlg-reports/"
+  },
+  {
+    "source": "/cloud-native/multi-tenant-cross-cluster-search-on-aws",
+    "destination": "/blogs/multi-tenant-cross-cluster-search-on-aws",
+    "legacyCanonicalPath": "/cloud-native/multi-tenant-cross-cluster-search-on-aws/"
+  },
+  {
+    "source": "/cloud-native/multi-tenant-cross-cluster-search-on-aws/",
+    "destination": "/blogs/multi-tenant-cross-cluster-search-on-aws",
+    "legacyCanonicalPath": "/cloud-native/multi-tenant-cross-cluster-search-on-aws/"
+  },
+  {
+    "source": "/cloud-native/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain",
+    "destination": "/blogs/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain",
+    "legacyCanonicalPath": "/cloud-native/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain/"
+  },
+  {
+    "source": "/cloud-native/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain/",
+    "destination": "/blogs/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain",
+    "legacyCanonicalPath": "/cloud-native/natural-language-engine-with-aws-bedrock-anthropic-claude-2-langchain/"
+  },
+  {
     "source": "/data-engineering-analytics/a-timely-solution-for-time-series-data-management-and-analysis-with-aws-timestream",
     "destination": "/blogs/a-timely-solution-for-time-series-data-management-and-analysis-with-aws-timestream",
     "legacyCanonicalPath": "/data-engineering-analytics/a-timely-solution-for-time-series-data-management-and-analysis-with-aws-timestream/"
@@ -288,6 +454,36 @@
     "source": "/data-engineering-analytics/a-timely-solution-for-time-series-data-management-and-analysis-with-aws-timestream/",
     "destination": "/blogs/a-timely-solution-for-time-series-data-management-and-analysis-with-aws-timestream",
     "legacyCanonicalPath": "/data-engineering-analytics/a-timely-solution-for-time-series-data-management-and-analysis-with-aws-timestream/"
+  },
+  {
+    "source": "/data-engineering-analytics/build-custom-models-using-amazon-rekognition",
+    "destination": "/blogs/build-custom-models-using-amazon-rekognition",
+    "legacyCanonicalPath": "/data-engineering-analytics/build-custom-models-using-amazon-rekognition/"
+  },
+  {
+    "source": "/data-engineering-analytics/build-custom-models-using-amazon-rekognition/",
+    "destination": "/blogs/build-custom-models-using-amazon-rekognition",
+    "legacyCanonicalPath": "/data-engineering-analytics/build-custom-models-using-amazon-rekognition/"
+  },
+  {
+    "source": "/data-engineering-analytics/datahub-hive-kerberos-authentication",
+    "destination": "/blogs/datahub-hive-kerberos-authentication",
+    "legacyCanonicalPath": "/data-engineering-analytics/datahub-hive-kerberos-authentication/"
+  },
+  {
+    "source": "/data-engineering-analytics/datahub-hive-kerberos-authentication/",
+    "destination": "/blogs/datahub-hive-kerberos-authentication",
+    "legacyCanonicalPath": "/data-engineering-analytics/datahub-hive-kerberos-authentication/"
+  },
+  {
+    "source": "/data-engineering-analytics/handling-imbalanced-datasets-in-anomaly-detection-best-practices",
+    "destination": "/blogs/handling-imbalanced-datasets-in-anomaly-detection-best-practices",
+    "legacyCanonicalPath": "/data-engineering-analytics/handling-imbalanced-datasets-in-anomaly-detection-best-practices/"
+  },
+  {
+    "source": "/data-engineering-analytics/handling-imbalanced-datasets-in-anomaly-detection-best-practices/",
+    "destination": "/blogs/handling-imbalanced-datasets-in-anomaly-detection-best-practices",
+    "legacyCanonicalPath": "/data-engineering-analytics/handling-imbalanced-datasets-in-anomaly-detection-best-practices/"
   },
   {
     "source": "/data-engineering-analytics/how-emr-serverless-and-delta-lake-are-transforming-data-management-in-the-cloud",
@@ -310,76 +506,6 @@
     "legacyCanonicalPath": "/data-engineering-analytics/predict-industrial-equipment-health-with-aws-sagemaker-algorithms/"
   },
   {
-    "source": "/cloud-native/journey-to-azure-certifications",
-    "destination": "/blogs/journey-to-azure-certifications",
-    "legacyCanonicalPath": "/cloud-native/journey-to-azure-certifications/"
-  },
-  {
-    "source": "/cloud-native/journey-to-azure-certifications/",
-    "destination": "/blogs/journey-to-azure-certifications",
-    "legacyCanonicalPath": "/cloud-native/journey-to-azure-certifications/"
-  },
-  {
-    "source": "/cloud-native/amazon-kendra-machine-reading-comprehension",
-    "destination": "/blogs/amazon-kendra-machine-reading-comprehension",
-    "legacyCanonicalPath": "/cloud-native/amazon-kendra-machine-reading-comprehension/"
-  },
-  {
-    "source": "/cloud-native/amazon-kendra-machine-reading-comprehension/",
-    "destination": "/blogs/amazon-kendra-machine-reading-comprehension",
-    "legacyCanonicalPath": "/cloud-native/amazon-kendra-machine-reading-comprehension/"
-  },
-  {
-    "source": "/cloud-native/multi-tenant-cross-cluster-search-on-aws",
-    "destination": "/blogs/multi-tenant-cross-cluster-search-on-aws",
-    "legacyCanonicalPath": "/cloud-native/multi-tenant-cross-cluster-search-on-aws/"
-  },
-  {
-    "source": "/cloud-native/multi-tenant-cross-cluster-search-on-aws/",
-    "destination": "/blogs/multi-tenant-cross-cluster-search-on-aws",
-    "legacyCanonicalPath": "/cloud-native/multi-tenant-cross-cluster-search-on-aws/"
-  },
-  {
-    "source": "/cloud-native/cloud-agnostic-compliance-as-code",
-    "destination": "/blogs/cloud-agnostic-compliance-as-code",
-    "legacyCanonicalPath": "/cloud-native/cloud-agnostic-compliance-as-code/"
-  },
-  {
-    "source": "/cloud-native/cloud-agnostic-compliance-as-code/",
-    "destination": "/blogs/cloud-agnostic-compliance-as-code",
-    "legacyCanonicalPath": "/cloud-native/cloud-agnostic-compliance-as-code/"
-  },
-  {
-    "source": "/cloud-native/developing-serverless-applications-with-aws-amplify",
-    "destination": "/blogs/developing-serverless-applications-with-aws-amplify",
-    "legacyCanonicalPath": "/cloud-native/developing-serverless-applications-with-aws-amplify/"
-  },
-  {
-    "source": "/cloud-native/developing-serverless-applications-with-aws-amplify/",
-    "destination": "/blogs/developing-serverless-applications-with-aws-amplify",
-    "legacyCanonicalPath": "/cloud-native/developing-serverless-applications-with-aws-amplify/"
-  },
-  {
-    "source": "/cloud-native/incident-detection-and-response-with-alert-as-code",
-    "destination": "/blogs/incident-detection-and-response-with-alert-as-code",
-    "legacyCanonicalPath": "/cloud-native/incident-detection-and-response-with-alert-as-code/"
-  },
-  {
-    "source": "/cloud-native/incident-detection-and-response-with-alert-as-code/",
-    "destination": "/blogs/incident-detection-and-response-with-alert-as-code",
-    "legacyCanonicalPath": "/cloud-native/incident-detection-and-response-with-alert-as-code/"
-  },
-  {
-    "source": "/data-engineering-analytics/build-custom-models-using-amazon-rekognition",
-    "destination": "/blogs/build-custom-models-using-amazon-rekognition",
-    "legacyCanonicalPath": "/data-engineering-analytics/build-custom-models-using-amazon-rekognition/"
-  },
-  {
-    "source": "/data-engineering-analytics/build-custom-models-using-amazon-rekognition/",
-    "destination": "/blogs/build-custom-models-using-amazon-rekognition",
-    "legacyCanonicalPath": "/data-engineering-analytics/build-custom-models-using-amazon-rekognition/"
-  },
-  {
     "source": "/data-engineering-analytics/reference-architecture-serverless-interactive-analytics-with-amazon-athena-and-aws-glue",
     "destination": "/blogs/reference-architecture-serverless-interactive-analytics-with-amazon-athena-and-aws-glue",
     "legacyCanonicalPath": "/data-engineering-analytics/reference-architecture-serverless-interactive-analytics-with-amazon-athena-and-aws-glue/"
@@ -388,5 +514,95 @@
     "source": "/data-engineering-analytics/reference-architecture-serverless-interactive-analytics-with-amazon-athena-and-aws-glue/",
     "destination": "/blogs/reference-architecture-serverless-interactive-analytics-with-amazon-athena-and-aws-glue",
     "legacyCanonicalPath": "/data-engineering-analytics/reference-architecture-serverless-interactive-analytics-with-amazon-athena-and-aws-glue/"
+  },
+  {
+    "source": "/embedded-system/empowering-the-future-of-embedded-firmware-with-ota-systems",
+    "destination": "/blogs/empowering-the-future-of-embedded-firmware-with-ota-systems",
+    "legacyCanonicalPath": "/embedded-system/empowering-the-future-of-embedded-firmware-with-ota-systems/"
+  },
+  {
+    "source": "/embedded-system/empowering-the-future-of-embedded-firmware-with-ota-systems/",
+    "destination": "/blogs/empowering-the-future-of-embedded-firmware-with-ota-systems",
+    "legacyCanonicalPath": "/embedded-system/empowering-the-future-of-embedded-firmware-with-ota-systems/"
+  },
+  {
+    "source": "/embedded-system/how-dma-frees-up-your-cpu-and-why-it-matters",
+    "destination": "/blogs/how-dma-frees-up-your-cpu-and-why-it-matters",
+    "legacyCanonicalPath": "/embedded-system/how-dma-frees-up-your-cpu-and-why-it-matters/"
+  },
+  {
+    "source": "/embedded-system/how-dma-frees-up-your-cpu-and-why-it-matters/",
+    "destination": "/blogs/how-dma-frees-up-your-cpu-and-why-it-matters",
+    "legacyCanonicalPath": "/embedded-system/how-dma-frees-up-your-cpu-and-why-it-matters/"
+  },
+  {
+    "source": "/embedded-system/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems",
+    "destination": "/blogs/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems",
+    "legacyCanonicalPath": "/embedded-system/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems/"
+  },
+  {
+    "source": "/embedded-system/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems/",
+    "destination": "/blogs/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems",
+    "legacyCanonicalPath": "/embedded-system/how-does-freertos-optimize-microcontroller-use-in-complex-embedded-systems/"
+  },
+  {
+    "source": "/generative-ai/build-a-chatbot-using-nemo-guardrails",
+    "destination": "/blogs/build-a-chatbot-using-nemo-guardrails",
+    "legacyCanonicalPath": "/generative-ai/build-a-chatbot-using-nemo-guardrails/"
+  },
+  {
+    "source": "/generative-ai/build-a-chatbot-using-nemo-guardrails/",
+    "destination": "/blogs/build-a-chatbot-using-nemo-guardrails",
+    "legacyCanonicalPath": "/generative-ai/build-a-chatbot-using-nemo-guardrails/"
+  },
+  {
+    "source": "/generative-ai/model-context-protocol-at-the-core-of-next-gen-ai-transformation",
+    "destination": "/blogs/model-context-protocol-at-the-core-of-next-gen-ai-transformation",
+    "legacyCanonicalPath": "/generative-ai/model-context-protocol-at-the-core-of-next-gen-ai-transformation/"
+  },
+  {
+    "source": "/generative-ai/model-context-protocol-at-the-core-of-next-gen-ai-transformation/",
+    "destination": "/blogs/model-context-protocol-at-the-core-of-next-gen-ai-transformation",
+    "legacyCanonicalPath": "/generative-ai/model-context-protocol-at-the-core-of-next-gen-ai-transformation/"
+  },
+  {
+    "source": "/quality-engineering/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake",
+    "destination": "/blogs/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake",
+    "legacyCanonicalPath": "/quality-engineering/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake/"
+  },
+  {
+    "source": "/quality-engineering/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake/",
+    "destination": "/blogs/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake",
+    "legacyCanonicalPath": "/quality-engineering/efficient-data-automation-integrating-click-house-with-appsync-and-delta-lake/"
+  },
+  {
+    "source": "/quality-engineering/streamlined-data-management-validating-graphql-with-appsync-data",
+    "destination": "/blogs/streamlined-data-management-validating-graphql-with-appsync-data",
+    "legacyCanonicalPath": "/quality-engineering/streamlined-data-management-validating-graphql-with-appsync-data/"
+  },
+  {
+    "source": "/quality-engineering/streamlined-data-management-validating-graphql-with-appsync-data/",
+    "destination": "/blogs/streamlined-data-management-validating-graphql-with-appsync-data",
+    "legacyCanonicalPath": "/quality-engineering/streamlined-data-management-validating-graphql-with-appsync-data/"
+  },
+  {
+    "source": "/salesforce/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration",
+    "destination": "/blogs/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration",
+    "legacyCanonicalPath": "/salesforce/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration/"
+  },
+  {
+    "source": "/salesforce/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration/",
+    "destination": "/blogs/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration",
+    "legacyCanonicalPath": "/salesforce/step-by-step-guide-to-creating-a-custom-airflow-operator-for-salesforce-integration/"
+  },
+  {
+    "source": "/snowflake/unlocking-the-full-potential-of-snowflake-metadata-in-datahub",
+    "destination": "/blogs/unlocking-the-full-potential-of-snowflake-metadata-in-datahub",
+    "legacyCanonicalPath": "/snowflake/unlocking-the-full-potential-of-snowflake-metadata-in-datahub/"
+  },
+  {
+    "source": "/snowflake/unlocking-the-full-potential-of-snowflake-metadata-in-datahub/",
+    "destination": "/blogs/unlocking-the-full-potential-of-snowflake-metadata-in-datahub",
+    "legacyCanonicalPath": "/snowflake/unlocking-the-full-potential-of-snowflake-metadata-in-datahub/"
   }
 ]

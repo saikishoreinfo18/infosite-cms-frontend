@@ -36,7 +36,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\deploy-code-and-content.ps1 `
   -RemoteHost "168.144.95.99"
 ```
 
-Optional: `-IncludeMedia`, `-SkipLintBuild`, `-SkipCodeDeploy`, `-SkipDbVerify`, `-RunRemoteEnsure` (after DB push, runs `remote-ensure-cms-content.ps1` on the server; requires `INFOSERVICES_SSH_PASSWORD`; use when live uses **PostgreSQL** so new pages and marketing/footer updates apply to the real DB).
+Optional: `-IncludeMedia`, `-SkipLintBuild`, `-SkipCodeDeploy`, `-SkipDbVerify`, `-RunRemoteEnsure` (after DB push, runs `remote-ensure-cms-content.ps1` on the server — marketing, about-us, Excel audit fixes, case studies, blog parity, redirects).
+
+After code changes, run locally before push:
+
+```bash
+pnpm cms:apply-audit-fixes
+pnpm run db:verify
+```
 
 ## 1c) Verify local DB only
 

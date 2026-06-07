@@ -64,6 +64,11 @@ const nextConfig = {
         destination: '/case-studies/:slug',
         permanent: true,
       },
+      {
+        source: '/blogs/:category((?!tag$)(?!author$)[^/]+)/:slug',
+        destination: '/blogs/:slug',
+        permanent: true,
+      },
       ...loadGhostRedirects(),
     ]
   },

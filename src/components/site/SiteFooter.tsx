@@ -1,5 +1,10 @@
 import Link from 'next/link'
 
+import {
+  FOOTER_HQ_ADDRESS_LINE,
+  GLOBAL_HUB_LABELS,
+  GLOBAL_LOCATIONS_LINE,
+} from '@/lib/contactLocations'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
@@ -50,8 +55,8 @@ type ResolvedAppearance = {
   linkColor: string
 }
 
-const DEFAULT_HUBS = ['Detroit (HQ)', 'Austin', 'San Jose', 'Hyderabad', 'Chennai', 'Atlanta']
-const DEFAULT_LOCATIONS = 'Detroit (HQ) • Austin • Atlanta • Costa Rica • Hyderabad • Chennai'
+const DEFAULT_HUBS = GLOBAL_HUB_LABELS
+const DEFAULT_LOCATIONS = GLOBAL_LOCATIONS_LINE
 
 /** Hubs with dedicated location pages — keys are normalized hub labels from CMS. */
 const HUB_PAGE_LINKS: Record<string, string> = {
@@ -396,9 +401,7 @@ export function SiteFooter({
                         {col.title}
                       </h5>
                       {String(col.title || '').trim().toLowerCase() === 'contact' ? (
-                        <p className="mb-0 footer-contact-address">
-                          Detroit (HQ) 123 Innovation Dr, Detroit, MI
-                        </p>
+                        <p className="mb-0 footer-contact-address">{FOOTER_HQ_ADDRESS_LINE}</p>
                       ) : (
                         <ul className="list-unstyled footer-links mb-0">
                           {(col.links || []).map((l, i) => (

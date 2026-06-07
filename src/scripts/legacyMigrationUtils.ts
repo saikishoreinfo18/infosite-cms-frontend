@@ -2,8 +2,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import config from '@/payload.config'
 import { getPayload } from 'payload'
+
+import { loadDotEnv } from './s3MigrationUtils'
 
 type PayloadClient = Awaited<ReturnType<typeof getPayload>>
 
@@ -253,5 +254,7 @@ export function evalJsArray<T>(arrayLiteral: string): T {
 }
 
 export async function getPayloadClient() {
+  loadDotEnv()
+  const { default: config } = await import('@/payload.config')
   return getPayload({ config })
 }
