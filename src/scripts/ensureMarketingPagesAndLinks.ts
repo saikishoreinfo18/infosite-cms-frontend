@@ -1,3 +1,11 @@
+import {
+  CONTACT_OFFICES,
+  FOOTER_HQ_ADDRESS_LINE,
+  HQ_EMAIL,
+  HQ_PHONE,
+  HQ_ADDRESS,
+} from '@/lib/contactLocations'
+
 import { getPayloadClient } from './legacyMigrationUtils'
 
 type PayloadClient = Awaited<ReturnType<typeof getPayloadClient>>
@@ -216,64 +224,7 @@ function industriesHtml() {
 }
 
 function contactHtml() {
-  const locations = [
-    {
-      city: 'Detroit',
-      region: 'US',
-      href: '/us/detroit',
-      address: '17177 North Laurel Park Drive, Suite 335, Livonia, MI - 48152',
-      phone: '+1 (734) 259-2361',
-      email: 'contactus@infoservices.com',
-    },
-    {
-      city: 'New Jersey',
-      region: 'US',
-      href: '/contact',
-      address: 'Princeton Business Corridor, New Jersey, NJ - 08540',
-      phone: '+1 (734) 259-2361',
-      email: 'contactus@infoservices.com',
-    },
-    {
-      city: 'Austin',
-      region: 'US',
-      href: '/contact',
-      address: 'Domain Northside, Austin, TX - 78758',
-      phone: '+1 (734) 259-2361',
-      email: 'contactus@infoservices.com',
-    },
-    {
-      city: 'Atlanta',
-      region: 'US',
-      href: '/contact',
-      address: 'Midtown Exchange, Atlanta, GA - 30309',
-      phone: '+1 (734) 259-2361',
-      email: 'contactus@infoservices.com',
-    },
-    {
-      city: 'San Jose',
-      region: 'US',
-      href: '/contact',
-      address: 'North First Street, San Jose, CA - 95134',
-      phone: '+1 (734) 259-2361',
-      email: 'contactus@infoservices.com',
-    },
-    {
-      city: 'Hyderabad',
-      region: 'IN',
-      href: '/in/hyderabad',
-      address: 'HITEC City, Hyderabad, Telangana - 500081',
-      phone: '+91 40 4000 0000',
-      email: 'contactus@infoservices.com',
-    },
-    {
-      city: 'Chennai',
-      region: 'IN',
-      href: '/in/chennai',
-      address: 'OMR Tech Corridor, Chennai, Tamil Nadu - 600096',
-      phone: '+91 44 4000 0000',
-      email: 'contactus@infoservices.com',
-    },
-  ]
+  const locations = CONTACT_OFFICES
 
   const locationCards = locations
     .map(
@@ -476,9 +427,32 @@ async function updateNavigation(payload: PayloadClient) {
   })
 }
 
+async function updateSiteSettingsContact(payload: PayloadClient) {
+  const siteSettings = await payload.findGlobal({ slug: 'siteSettings', depth: 0 }).catch(() => null)
+  const current = (siteSettings && typeof siteSettings === 'object' ? siteSettings : {}) as Record<string, unknown>
+
+  await payload.updateGlobal({
+    slug: 'siteSettings',
+    data: {
+      ...current,
+      contact: {
+        email: HQ_EMAIL,
+        phone: HQ_PHONE,
+        address: HQ_ADDRESS,
+      },
+    } as never,
+  })
+}
+
 async function updateFooterLinks(payload: PayloadClient) {
   const footer = await payload.findGlobal({ slug: 'footer', depth: 0 }).catch(() => null)
   const current = (footer && typeof footer === 'object' ? footer : {}) as Record<string, unknown>
+
+  const contactDetails = [
+    { label: 'HQ Address', value: FOOTER_HQ_ADDRESS_LINE, icon: 'bi bi-geo-alt-fill' },
+    { label: 'Phone', value: HQ_PHONE, icon: 'bi bi-telephone-fill' },
+    { label: 'Email', value: HQ_EMAIL, icon: 'bi bi-envelope-fill' },
+  ]
 
   /** Replace columns entirely so legacy "Contact" (or other) columns are not left alongside "Company" (4+ cols broke the footer row). */
   const columns = [
@@ -515,6 +489,12 @@ async function updateFooterLinks(payload: PayloadClient) {
     data: {
       ...current,
       columns,
+      contactSection: {
+        ...(typeof current.contactSection === 'object' && current.contactSection !== null
+          ? (current.contactSection as Record<string, unknown>)
+          : {}),
+        details: contactDetails,
+      },
     } as never,
   })
 }
@@ -597,9 +577,10 @@ async function run() {
   })
 
   await updateNavigation(payload)
+  await updateSiteSettingsContact(payload)
   await updateFooterLinks(payload)
 
-  console.log('Ensured industries, contact, technology, and product landing pages and navigation links.')
+  console.log('Ensured industries, contact, technology, product landing pages, and contact globals.')
   process.exit(0)
 }
 

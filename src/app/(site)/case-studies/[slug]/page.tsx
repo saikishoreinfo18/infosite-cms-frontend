@@ -1,11 +1,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import * as cheerio from 'cheerio'
 
 import { LiveCaseStudy } from '@/components/LiveCaseStudy'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
+import { resolveCaseStudySlug } from '@/lib/contactLocations'
 import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
 
@@ -131,17 +132,22 @@ function parseLegacySections(legacyHtmlPath?: string | null, slug?: string) {
 
 export default async function CaseStudyDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  const canonicalSlug = resolveCaseStudySlug(slug)
+  if (canonicalSlug !== slug) {
+    redirect(`/case-studies/${encodeURIComponent(canonicalSlug)}`)
+  }
+
   const payload = await getPayloadClient()
   const result = await payload.find({
     collection: 'caseStudies',
-    where: { slug: { equals: slug } },
+    where: { slug: { equals: canonicalSlug } },
     limit: 1,
     depth: 2,
   })
   const item = result.docs[0]
   if (!item) notFound()
 
-  const fallback = parseLegacySections(item.legacyHtmlPath, slug)
+  const fallback = parseLegacySections(item.legacyHtmlPath, canonicalSlug)
   const enrichedBase = fallback
     ? {
         ...item,
@@ -172,7 +178,7 @@ export default async function CaseStudyDetailPage({ params }: { params: Promise<
 
   const related = await payload.find({
     collection: 'caseStudies',
-    where: { slug: { not_equals: slug } },
+    where: { slug: { not_equals: canonicalSlug } },
     limit: 6,
     sort: '-publishedAt',
     depth: 1,
