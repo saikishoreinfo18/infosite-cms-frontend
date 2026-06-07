@@ -42,18 +42,27 @@ jobs:
             echo "DB sync/restore/seed is intentionally disabled in this workflow."
             echo "The live EC2 SQLite database will be left untouched during deploys."
 
-            log "Step 4: Build application"
+            log "Step 4: Clear stale Next.js build state"
+            for pid in $(ps -eo pid=,args= | awk '/next[\\/]dist[\\/]bin[\\/]next build --webpack/ && $0 !~ /awk/ { print $1 }'); do
+              kill "$pid" || true
+            done
+            for pid in $(ps -eo pid=,args= | awk '/sh -c next build --webpack/ && $0 !~ /awk/ { print $1 }'); do
+              kill "$pid" || true
+            done
+            rm -f .next/lock || true
+
+            log "Step 5: Build application"
             NODE_OPTIONS=--max-old-space-size=3072 pnpm build
 
-            log "Step 5: Restart PM2 app"
+            log "Step 6: Restart PM2 app"
             if pm2 describe infoservices >/dev/null 2>&1; then
               pm2 restart infoservices --update-env
             else
               pm2 start "pnpm start" --name infoservices
             fi
 
-            log "Step 6: Persist PM2 process list"
+            log "Step 7: Persist PM2 process list"
             pm2 save
 
-            log "Step 7: Verify PM2 status"
+            log "Step 8: Verify PM2 status"
             pm2 status
