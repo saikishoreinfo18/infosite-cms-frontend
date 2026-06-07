@@ -31,6 +31,9 @@ media/
 *.db-shm
 *.db-wal
 !db/payload.db
+db/migration-export/
+*.db.bak
+payload.db.bak-pre-rdbms
 
 # local archives/build artifacts
 *.zip
@@ -38,6 +41,6 @@ media/
 
 # Generated asset audit (regenerate with pnpm audit:public-assets)
 asset-audit-report.md
-/scripts
-/scripts
-/scripts
+
+# Local exports / scratch
+issue-tracker*.json

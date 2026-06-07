@@ -44,7 +44,37 @@ Optional: `-IncludeMedia`, `-SkipLintBuild`, `-SkipCodeDeploy`, `-SkipDbVerify`,
 pnpm run db:verify
 ```
 
-## 2) Content sync (SQLite + optional media)
+## 2) Content sync — PostgreSQL (recommended)
+
+When local `.env` uses `PAYLOAD_DATABASE=postgres`, push/pull the live Postgres database (not `payload.db`):
+
+```powershell
+# Push local Postgres -> server (stops PM2 briefly, backs up prod DB first)
+powershell -ExecutionPolicy Bypass -File .\scripts\sync-postgres-content.ps1 `
+  -Direction push `
+  -RemoteHost "168.144.95.99"
+
+# Pull server Postgres -> local
+powershell -ExecutionPolicy Bypass -File .\scripts\sync-postgres-content.ps1 `
+  -Direction pull `
+  -RemoteHost "168.144.95.99"
+```
+
+Requires `pg_dump` / `psql` locally (PostgreSQL 17 install on Windows) and the same tools on the server. Server `.env` must already have `PAYLOAD_DATABASE=postgres` and `DATABASE_URL`.
+
+### One-shot: code + Postgres DB (production cutover)
+
+```powershell
+$env:INFOSERVICES_SSH_PASSWORD = 'your-password'   # if using PuTTY
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy-prod-postgres.ps1 `
+  -RemoteHost "168.144.95.99"
+```
+
+This runs lint/build, deploys code, verifies local DB counts, pushes Postgres (`sync-postgres-content.ps1`), runs `pnpm payload migrate` on the server, and smoke-tests `/` and `/blogs`.
+
+**Pre-flight on server:** confirm `/var/www/infoservices/.env` has `PAYLOAD_DATABASE=postgres` and a valid `DATABASE_URL` (not `file:./payload.db`).
+
+## 2b) Content sync (SQLite + optional media) — legacy
 
 ### Pull server content -> local
 

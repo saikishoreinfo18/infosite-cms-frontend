@@ -19,8 +19,8 @@ copy .env.example .env
 2. Review these important variables in `.env`:
 
 - `PAYLOAD_SECRET` - required secret for Payload auth/session
-- `PAYLOAD_DATABASE` - set to `sqlite` for local development
-- `DATABASE_URL` - local SQLite file URL when using sqlite
+- `PAYLOAD_DATABASE` - `postgres` (recommended) or `sqlite` (legacy)
+- `DATABASE_URL` - Postgres connection string or `file:./payload.db` for SQLite
 - `SEED_SECRET` - used by `/api/seed`
 
 ## 3) Install and run

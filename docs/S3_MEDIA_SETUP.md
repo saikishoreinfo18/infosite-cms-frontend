@@ -30,6 +30,23 @@ If `S3_PUBLIC_BASE_URL` is unset, public URLs fall back to the S3 virtual-hosted
 | `legacy/` | Files from `public/legacy/**` |
 | `static/figma-images/` | Files from `public/figma-images/**` |
 
+## Database schema (SQLite)
+
+Enabling `@payloadcms/storage-s3` adds a `prefix` column on the `media` table. If production SQLite predates S3, run once before build:
+
+```bash
+pnpm run db:migrate-s3-prefix
+```
+
+`pnpm build` runs this automatically (`prebuild`). On the server you can also apply manually:
+
+```bash
+sqlite3 payload.db "ALTER TABLE media ADD COLUMN prefix text DEFAULT 'media';"
+sqlite3 payload.db "UPDATE media SET prefix = 'media' WHERE prefix IS NULL;"
+```
+
+Or replace `payload.db` with the committed `db/payload.db` from git (already includes `prefix`).
+
 ## Migration commands
 
 From `payload-site/` with `.env` configured:
