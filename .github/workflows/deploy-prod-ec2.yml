@@ -1,0 +1,74 @@
+name: Deploy Production to EC2
+
+on:
+  push:
+    branches:
+      - production
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy production to EC2 over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.PROD_EC2_HOST }}
+          username: ${{ secrets.PROD_EC2_USER }}
+          key: ${{ secrets.PROD_EC2_SSH_KEY }}
+          port: ${{ secrets.PROD_EC2_PORT }}
+          command_timeout: 25m
+          script: |
+            set -e
+
+            log() {
+              echo
+              echo "=================================================="
+              echo "$1"
+              echo "=================================================="
+            }
+
+            export PATH="$HOME/.local/share/pnpm:$PATH:/usr/bin"
+            cd /var/www/infoservices
+
+            log "Step 1: Pull latest code from production"
+            git checkout -- next-env.d.ts || true
+            git fetch origin production
+            git checkout production
+            git pull --ff-only origin production
+
+            log "Step 2: Install dependencies"
+            pnpm install --frozen-lockfile
+
+            log "Step 3: Skip DB sync"
+            echo "Database sync/restore is intentionally disabled in this workflow."
+            echo "Production deploys update code only; PostgreSQL content is managed separately."
+
+            log "Step 4: Clear stale Next.js build state"
+            for pid in $(ps -eo pid=,args= | awk '/next[\\/]dist[\\/]bin[\\/]next build --webpack/ && $0 !~ /awk/ { print $1 }'); do
+              kill "$pid" || true
+            done
+            for pid in $(ps -eo pid=,args= | awk '/sh -c next build --webpack/ && $0 !~ /awk/ { print $1 }'); do
+              kill "$pid" || true
+            done
+            rm -f .next/lock || true
+
+            log "Step 5: Build application"
+            NODE_OPTIONS=--max-old-space-size=3072 pnpm build
+
+            log "Step 6: Restart PM2 app"
+            if pm2 describe infoservices >/dev/null 2>&1; then
+              pm2 restart infoservices --update-env
+            else
+              pm2 start "pnpm start" --name infoservices
+            fi
+
+            log "Step 7: Persist PM2 process list"
+            pm2 save
+
+            log "Step 8: Verify PM2 status"
+            pm2 status
+
+            log "Step 9: Verify local app health"
+            curl -I --max-time 20 http://127.0.0.1:3000

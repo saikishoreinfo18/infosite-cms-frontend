@@ -1,9 +1,10 @@
-name: Deploy to EC2
+name: Deploy UAT to EC2
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -39,8 +40,8 @@ jobs:
             pnpm install --frozen-lockfile
 
             log "Step 3: Skip DB sync"
-            echo "DB sync/restore/seed is intentionally disabled in this workflow."
-            echo "The live EC2 SQLite database will be left untouched during deploys."
+            echo "Database sync/restore is intentionally disabled in this workflow."
+            echo "Deploys update code only; database content is managed separately."
 
             log "Step 4: Clear stale Next.js build state"
             for pid in $(ps -eo pid=,args= | awk '/next[\\/]dist[\\/]bin[\\/]next build --webpack/ && $0 !~ /awk/ { print $1 }'); do
@@ -66,3 +67,6 @@ jobs:
 
             log "Step 8: Verify PM2 status"
             pm2 status
+
+            log "Step 9: Verify local app health"
+            curl -I --max-time 20 http://127.0.0.1:3000

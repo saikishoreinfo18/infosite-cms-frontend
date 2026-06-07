@@ -1,4 +1,4 @@
-name: Sync EC2 DB
+name: Legacy SQLite DB Sync (Deprecated)
 
 on:
   workflow_dispatch:
@@ -14,6 +14,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Warn legacy workflow usage
+        run: |
+          echo "This workflow is legacy and intended only for old SQLite-based environments."
+          echo "Current dev/UAT and production database flows should use PostgreSQL instead."
+
       - name: Sync SQLite DB to EC2 over SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
