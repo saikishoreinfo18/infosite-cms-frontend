@@ -6,6 +6,10 @@ on:
       - production
   workflow_dispatch:
 
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -71,4 +75,15 @@ jobs:
             pm2 status
 
             log "Step 9: Verify local app health"
-            curl -I --max-time 20 http://127.0.0.1:3000
+            for attempt in 1 2 3 4 5 6; do
+              if curl -I --max-time 20 http://127.0.0.1:3000; then
+                exit 0
+              fi
+
+              echo "Health check attempt $attempt failed, waiting 5s before retry..."
+              sleep 5
+            done
+
+            echo "App did not become healthy on http://127.0.0.1:3000 after retries."
+            pm2 logs infoservices --lines 80 --nostream || true
+            exit 1
