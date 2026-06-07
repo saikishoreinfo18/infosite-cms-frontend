@@ -6,7 +6,6 @@ import {
   CAPABILITY_LIST_ORDER,
   capabilityCardExcerpt,
   isCapabilityPageSlug,
-  isBackupCapabilitySlug,
 } from '@/lib/capabilityCatalog'
 import { getPayloadClient } from '@/lib/payload'
 import { publicMediaUrl } from '@/lib/publicAssetPath'
@@ -83,7 +82,7 @@ export default async function CapabilitiesArchivePage() {
     })
     .filter(
       (doc): doc is CapabilityItem =>
-        isCapabilityPageSlug(doc.slug) && Boolean(doc.title) && !isBackupCapabilitySlug(doc.slug),
+        isCapabilityPageSlug(doc.slug) && Boolean(doc.title),
     )
 
   const rankByRouteSlug = new Map<CapabilityItem['slug'], number>(

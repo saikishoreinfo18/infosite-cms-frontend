@@ -9,6 +9,7 @@
   "packageManager": "pnpm@10.27.0",
   "scripts": {
     "dev": "next dev --webpack",
+    "prebuild": "node scripts/migrate-sqlite-s3-prefix.mjs",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "tsc --noEmit",
@@ -29,6 +30,7 @@
     "db:reset-sqlite": "node scripts/reset-sqlite-db.mjs",
     "db:dump": "node scripts/db-dump.mjs",
     "db:verify": "node scripts/db-verify-local.mjs",
+    "db:migrate-s3-prefix": "node scripts/migrate-sqlite-s3-prefix.mjs",
     "extract:home": "node scripts/extract-home-from-index.mjs",
     "audit:public-assets": "node scripts/public-asset-audit.mjs --db ./payload.db --out ./asset-audit-report.md",
     "motion:annotate-content": "tsx src/scripts/applyManualGsapAttributes.ts",

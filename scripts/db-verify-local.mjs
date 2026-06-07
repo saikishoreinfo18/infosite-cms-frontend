@@ -7,6 +7,7 @@ import { statSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
+import { createClient } from '@libsql/client'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -68,6 +69,23 @@ for (const [name, sql] of tables) {
   } catch {
     console.log(`[db:verify] ${name}: (skip — table missing?)`)
   }
+}
+
+try {
+  const env = { ...loadDotEnv(), ...process.env }
+  const dbUrl = String(env.DATABASE_URL || `file:${dbPath}`).trim()
+  const client = createClient({ url: dbUrl.startsWith('file:') ? dbUrl : `file:${dbPath}` })
+  const info = await client.execute('PRAGMA table_info(media)')
+  const hasPrefix = info.rows.some((row) => row.name === 'prefix')
+  client.close()
+  if (hasPrefix) {
+    console.log('[db:verify] media.prefix: present')
+  } else {
+    console.error('[db:verify] media.prefix: MISSING — run pnpm run db:migrate-s3-prefix before deploy/build')
+    process.exit(1)
+  }
+} catch {
+  console.log('[db:verify] media.prefix: (skip — media table missing?)')
 }
 
 const snap = join(root, 'db', 'payload-snapshot.sql')
