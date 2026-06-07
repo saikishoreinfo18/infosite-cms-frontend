@@ -38,6 +38,6 @@ media/
 
 # Generated asset audit (regenerate with pnpm audit:public-assets)
 asset-audit-report.md
-/scripts
-/scripts
-/scripts
+
+# Local exports / scratch
+issue-tracker*.json

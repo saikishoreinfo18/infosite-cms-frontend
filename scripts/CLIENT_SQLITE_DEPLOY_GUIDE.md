@@ -15,8 +15,12 @@ Use this guide when production uses **SQLite** (not Postgres) and you need all c
 cd /var/www/infoservices
 git pull
 pnpm install --frozen-lockfile
+# Adds media.prefix if the DB predates S3 storage (safe no-op when already present)
+pnpm run db:migrate-s3-prefix
 pnpm build
 ```
+
+`pnpm build` also runs this migration automatically via `prebuild`.
 
 ## 3) Replace SQLite DB
 
