@@ -60,13 +60,26 @@ function dumpSqlite(dbPath) {
   console.log('[db:dump] Wrote', outFile)
 }
 
+function resolvePgDump() {
+  if (process.platform === 'win32') {
+    const candidates = [
+      'C:\\Program Files\\PostgreSQL\\17\\bin\\pg_dump.exe',
+      'C:\\Program Files\\PostgreSQL\\16\\bin\\pg_dump.exe',
+    ]
+    for (const p of candidates) {
+      if (existsSync(p)) return p
+    }
+  }
+  return 'pg_dump'
+}
+
 function dumpPostgres(url) {
   if (!url) {
     console.error('[db:dump] DATABASE_URL empty for Postgres')
     process.exit(1)
   }
   mkdirSync(outDir, { recursive: true })
-  execFileSync('pg_dump', ['--no-owner', '--no-acl', '--clean', '--if-exists', '-f', outFile, url], {
+  execFileSync(resolvePgDump(), ['--no-owner', '--no-acl', '--clean', '--if-exists', '-f', outFile, url], {
     stdio: 'inherit',
   })
   const header = `-- kinfo2 Payload snapshot (PostgreSQL)\n-- Generated: ${new Date().toISOString()}\n\n`

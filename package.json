@@ -30,6 +30,7 @@
     "db:reset-sqlite": "node scripts/reset-sqlite-db.mjs",
     "db:dump": "node scripts/db-dump.mjs",
     "db:verify": "node scripts/db-verify-local.mjs",
+    "cms:migrate-db": "tsx src/scripts/migrateSqliteToPostgres.ts",
     "db:migrate-s3-prefix": "node scripts/migrate-sqlite-s3-prefix.mjs",
     "extract:home": "node scripts/extract-home-from-index.mjs",
     "audit:public-assets": "node scripts/public-asset-audit.mjs --db ./payload.db --out ./asset-audit-report.md",
