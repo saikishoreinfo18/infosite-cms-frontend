@@ -1,25 +1,24 @@
-name: Legacy SQLite DB Sync (Deprecated)
+name: Sync DB Snapshot to EC2
 
 on:
   workflow_dispatch:
     inputs:
       run_seed:
-        description: Run legacy seed after copying db/payload.db
+        description: Run legacy seed after copying db/payload.db (SQLite-only fallback)
         required: true
         default: false
         type: boolean
+
+concurrency:
+  group: sync-uat-db
+  cancel-in-progress: true
 
 jobs:
   sync-db:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Warn legacy workflow usage
-        run: |
-          echo "This workflow is legacy and intended only for old SQLite-based environments."
-          echo "Current dev/UAT and production database flows should use PostgreSQL instead."
-
-      - name: Sync SQLite DB to EC2 over SSH
+      - name: Sync DB snapshot to EC2 over SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -44,12 +43,12 @@ jobs:
             git checkout -- next-env.d.ts || true
             git pull --ff-only origin main
 
-            log "Step 2: Verify committed DB exists"
-            if [ ! -f db/payload.db ]; then
-              echo "db/payload.db not found"
-              exit 1
-            fi
-            ls -lh db/payload.db
+            log "Step 2: Load environment and detect database mode"
+            set -a
+            . ./.env
+            set +a
+            DB_MODE="${PAYLOAD_DATABASE:-sqlite}"
+            echo "Detected PAYLOAD_DATABASE=$DB_MODE"
 
             log "Step 3: Prepare DB backup directory"
             mkdir -p backups/db
@@ -61,43 +60,89 @@ jobs:
               echo "PM2 app infoservices not currently running"
             fi
 
-            log "Step 5: Backup live payload.db if present"
-            if [ -f payload.db ]; then
-              BACKUP_PATH="backups/db/payload-$(date +%F-%H%M%S).db"
-              cp payload.db "$BACKUP_PATH"
-              echo "Backed up live DB to $BACKUP_PATH"
+            if [ "$DB_MODE" = "postgres" ]; then
+              log "Step 5: Verify committed PostgreSQL snapshot exists"
+              if [ ! -f db/payload-snapshot.sql ]; then
+                echo "db/payload-snapshot.sql not found"
+                exit 1
+              fi
+              head -n 5 db/payload-snapshot.sql
+
+              log "Step 6: Backup live PostgreSQL database"
+              if [ -z "${DATABASE_URL:-}" ]; then
+                echo "DATABASE_URL is missing for PostgreSQL mode"
+                exit 1
+              fi
+              NORMALIZED_DATABASE_URL=$(node -e "const u = new URL(process.env.DATABASE_URL); u.searchParams.delete('uselibpqcompat'); process.stdout.write(u.toString())")
+              BACKUP_PATH="backups/db/postgres-$(date +%F-%H%M%S).dump"
+              pg_dump -Fc -f "$BACKUP_PATH" "$NORMALIZED_DATABASE_URL"
+              ls -lh "$BACKUP_PATH"
+
+              log "Step 7: Apply committed PostgreSQL snapshot"
+              psql "$NORMALIZED_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/payload-snapshot.sql
+
+              log "Step 8: Run Payload migrations"
+              pnpm payload migrate
             else
-              echo "No existing payload.db found to back up"
+              log "Step 5: Verify committed SQLite DB exists"
+              if [ ! -f db/payload.db ]; then
+                echo "db/payload.db not found"
+                exit 1
+              fi
+              ls -lh db/payload.db
+
+              log "Step 6: Backup live payload.db if present"
+              if [ -f payload.db ]; then
+                BACKUP_PATH="backups/db/payload-$(date +%F-%H%M%S).db"
+                cp payload.db "$BACKUP_PATH"
+                echo "Backed up live DB to $BACKUP_PATH"
+              else
+                echo "No existing payload.db found to back up"
+              fi
+
+              log "Step 7: Replace live DB from committed db/payload.db"
+              rm -f payload.db payload.db-wal payload.db-shm
+              cp db/payload.db payload.db
+              ls -lh db/payload.db payload.db
+
+              log "Step 8: Optional seed"
+              if [ "${{ inputs.run_seed }}" = "true" ]; then
+                pnpm seed:legacy
+              else
+                echo "Skipping pnpm seed:legacy"
+              fi
+
+              log "Step 9: Clean SQLite WAL/SHM files"
+              rm -f payload.db-wal payload.db-shm
             fi
 
-            log "Step 6: Replace live DB from committed db/payload.db"
-            rm -f payload.db payload.db-wal payload.db-shm
-            cp db/payload.db payload.db
-            ls -lh db/payload.db payload.db
-
-            log "Step 7: Optional seed"
-            if [ "${{ inputs.run_seed }}" = "true" ]; then
-              pnpm seed:legacy
-            else
-              echo "Skipping pnpm seed:legacy"
-            fi
-
-            log "Step 8: Clean SQLite WAL/SHM files"
-            rm -f payload.db-wal payload.db-shm
-
-            log "Step 9: Build application"
+            log "Step 10: Build application"
             pnpm install --frozen-lockfile
             NODE_OPTIONS=--max-old-space-size=3072 pnpm build
 
-            log "Step 10: Restart PM2 app"
+            log "Step 11: Restart PM2 app"
             if pm2 describe infoservices >/dev/null 2>&1; then
               pm2 restart infoservices --update-env
             else
               pm2 start "pnpm start" --name infoservices
             fi
 
-            log "Step 11: Persist PM2 process list"
+            log "Step 12: Persist PM2 process list"
             pm2 save
 
-            log "Step 12: Verify PM2 status"
+            log "Step 13: Verify PM2 status"
             pm2 status
+
+            log "Step 14: Verify local app health"
+            for attempt in 1 2 3 4 5 6; do
+              if curl -I --max-time 20 http://127.0.0.1:3000; then
+                exit 0
+              fi
+
+              echo "Health check attempt $attempt failed, waiting 5s before retry..."
+              sleep 5
+            done
+
+            echo "App did not become healthy on http://127.0.0.1:3000 after retries."
+            pm2 logs infoservices --lines 80 --nostream || true
+            exit 1
