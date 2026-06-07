@@ -2,6 +2,11 @@ export const siteSettingsSeed = {
   siteName: 'Info Services',
   logoAlt: 'Info Services',
   aiSearchEnabled: false,
+  contact: {
+    email: 'contactus@infoservices.com',
+    phone: '+1 (734) 259-2361',
+    address: '17177 North Laurel Park Drive, Suite 335, Livonia, MI - 48152',
+  },
   theme: {
     primary: '#0d6efd',
     navbarBackground: '#05070d',
@@ -100,7 +105,15 @@ export const footerSeed = {
     highlight: 'Impact',
     description:
       'Ready to accelerate your digital transformation? Our experts are here to help you navigate the future',
-    details: [],
+    details: [
+      {
+        label: 'HQ Address',
+        value: 'Detroit (HQ) 17177 North Laurel Park Drive, Suite 335, Livonia, MI - 48152',
+        icon: 'bi bi-geo-alt-fill',
+      },
+      { label: 'Phone', value: '+1 (734) 259-2361', icon: 'bi bi-telephone-fill' },
+      { label: 'Email', value: 'contactus@infoservices.com', icon: 'bi bi-envelope-fill' },
+    ],
     form: {
       enabled: true,
       submitLabel: 'Sent Message',

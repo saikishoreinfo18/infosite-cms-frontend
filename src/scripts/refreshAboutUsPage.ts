@@ -24,6 +24,11 @@ async function run() {
       slug: 'about-us',
       pageType: (about.pageType as string) || 'about',
       mainContent: null,
+      dynamicSections: {
+        clientImpactEnabled: false,
+        industryFocusEnabled: false,
+        knowledgeHubEnabled: false,
+      },
       layout: [getWhoWeAreHeroBlock(), ...buildWhoWeAreHtmlBlocks()] as never,
     } as never,
   })
