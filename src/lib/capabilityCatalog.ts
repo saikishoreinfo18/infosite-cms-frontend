@@ -49,16 +49,6 @@ const CAPABILITY_PAGE_SLUG_SET = new Set<CapabilityPageSlug>(
   CAPABILITY_LIST_ORDER.map((routeSlug) => `capability/${routeSlug}` as CapabilityPageSlug),
 )
 
-export function isBackupCapabilitySlug(pageSlug: string): boolean {
-  const route = pageSlug.startsWith('capability/') ? pageSlug.slice('capability/'.length) : pageSlug
-  return /-v(2|3)$/.test(route)
-}
-
-export function isCapabilityPageSlug(pageSlug: string): pageSlug is CapabilityPageSlug {
-  if (!pageSlug.startsWith('capability/') || isBackupCapabilitySlug(pageSlug)) return false
-  return CAPABILITY_PAGE_SLUG_SET.has(pageSlug as CapabilityPageSlug)
-}
-
 const serviceExcerptBySlug = new Map(
   servicesSeed.map((s) => [s.slug, String(s.excerpt || '').trim()] as const),
 )
@@ -73,9 +63,19 @@ export const CAPABILITY_CARD_EXCERPTS: Record<string, string> = Object.fromEntri
     .filter((entry): entry is readonly [string, string] => Boolean(entry)),
 )
 
+export function isCapabilityPageSlug(pageSlug: string): boolean {
+  return pageSlug.startsWith('capability/') && !isBackupCapabilitySlug(pageSlug)
+}
+
+export function isBackupCapabilitySlug(pageSlug: string): boolean {
+  const route = pageSlug.startsWith('capability/') ? pageSlug.slice('capability/'.length) : pageSlug
+  return /-v(2|3)$/.test(route)
+}
+
 export function capabilityRouteSlug(pageSlug: string): string {
   return pageSlug.startsWith('capability/') ? pageSlug.slice('capability/'.length) : pageSlug
 }
+
 
 type LayoutBlock = { blockType?: string; subtitle?: string | null }
 
