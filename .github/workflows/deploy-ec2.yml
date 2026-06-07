@@ -43,8 +43,12 @@ jobs:
             echo "The live EC2 SQLite database will be left untouched during deploys."
 
             log "Step 4: Clear stale Next.js build state"
-            pkill -f "next build --webpack" || true
-            pkill -f "next/dist/bin/next build --webpack" || true
+            for pid in $(ps -eo pid=,args= | awk '/next[\\/]dist[\\/]bin[\\/]next build --webpack/ && $0 !~ /awk/ { print $1 }'); do
+              kill "$pid" || true
+            done
+            for pid in $(ps -eo pid=,args= | awk '/sh -c next build --webpack/ && $0 !~ /awk/ { print $1 }'); do
+              kill "$pid" || true
+            done
             rm -f .next/lock || true
 
             log "Step 5: Build application"
