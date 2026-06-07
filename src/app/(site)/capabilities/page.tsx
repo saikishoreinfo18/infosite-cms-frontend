@@ -6,6 +6,7 @@ import {
   CAPABILITY_LIST_ORDER,
   capabilityCardExcerpt,
   isCapabilityPageSlug,
+  isBackupCapabilitySlug,
 } from '@/lib/capabilityCatalog'
 import { getPayloadClient } from '@/lib/payload'
 import { publicMediaUrl } from '@/lib/publicAssetPath'
@@ -80,11 +81,13 @@ export default async function CapabilitiesArchivePage() {
         image: capabilityVisualBySlug(slug),
       }
     })
-    .filter((doc) => isCapabilityPageSlug(doc.slug) && doc.title)
+    .filter(
+      (doc): doc is CapabilityItem =>
+        isCapabilityPageSlug(doc.slug) && Boolean(doc.title) && !isBackupCapabilitySlug(doc.slug),
+    )
 
-  // Map<string, number> — not CapabilityItem['slug'] — so .get(a.slug) type-checks at build time.
-  const rankByRouteSlug = new Map<string, number>(
-    CAPABILITY_LIST_ORDER.map((routeSlug, idx) => [`capability/${routeSlug}`, idx]),
+  const rankByRouteSlug = new Map<CapabilityItem['slug'], number>(
+    CAPABILITY_LIST_ORDER.map((routeSlug, idx) => [`capability/${routeSlug}`, idx] as const),
   )
   const sorted = [...items].sort((a, b) => {
     const ra = rankByRouteSlug.get(a.slug)
