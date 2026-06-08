@@ -75,14 +75,14 @@ export function GetInTouchForm({ submitLabel }: Props) {
         </div>
         <div className="col-12">
           <label className="form-label text-white fw-semibold small mb-2 get-touch-label" htmlFor="get-touch-email">
-            Email
+            Work Email
           </label>
           <input
             id="get-touch-email"
             name="email"
             type="email"
             className="form-control text-white py-3 rounded-3 get-touch-input"
-            placeholder="Email"
+            placeholder="Work Email"
             style={inputStyle}
             required
           />
