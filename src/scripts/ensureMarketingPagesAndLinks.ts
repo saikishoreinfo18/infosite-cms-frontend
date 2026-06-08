@@ -256,8 +256,8 @@ function contactHtml() {
             <input id="contact-inline-name" name="name" type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Full Name" required />
           </div>
           <div class="col-12">
-            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label" for="contact-inline-email">Email</label>
-            <input id="contact-inline-email" name="email" type="email" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Email" required />
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label" for="contact-inline-email">Work Email</label>
+            <input id="contact-inline-email" name="email" type="email" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Work Email" required />
           </div>
           <div class="col-12">
             <label class="form-label text-white fw-semibold small mb-2 contact-inline-label" for="contact-inline-phone-number">Phone Number</label>
