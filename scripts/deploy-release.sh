@@ -20,6 +20,7 @@ APP_NAME="infoservices"
 CANDIDATE_NAME="${APP_NAME}-candidate"
 MAIN_PORT=3000
 CANDIDATE_PORT=3001
+RUNTIME_SUBDIR="runtime"
 
 log() {
   echo
@@ -82,6 +83,36 @@ aws secretsmanager get-secret-value \
 write_env_exports "$(cat "$SECRET_PATH")" "$ENV_EXPORTS_PATH"
 write_dotenv "$(cat "$SECRET_PATH")" "$ENV_FILE_PATH"
 
+log "Installing dependencies"
+(
+  cd "$RELEASE_DIR"
+  export PATH="$HOME/.local/share/pnpm:$PATH:/usr/bin"
+  pnpm install --frozen-lockfile
+)
+
+log "Building application"
+(
+  cd "$RELEASE_DIR"
+  export PATH="$HOME/.local/share/pnpm:$PATH:/usr/bin"
+  set -a
+  # shellcheck disable=SC1090
+  . "$ENV_EXPORTS_PATH"
+  set +a
+  NODE_OPTIONS=--max-old-space-size=3072 pnpm build
+)
+
+log "Preparing runtime bundle"
+RUNTIME_DIR="$RELEASE_DIR/$RUNTIME_SUBDIR"
+rm -rf "$RUNTIME_DIR"
+mkdir -p "$RUNTIME_DIR/.next"
+cp -R "$RELEASE_DIR/.next/standalone/." "$RUNTIME_DIR/"
+cp -R "$RELEASE_DIR/.next/static" "$RUNTIME_DIR/.next/static"
+if [ -d "$RELEASE_DIR/public" ]; then
+  cp -R "$RELEASE_DIR/public" "$RUNTIME_DIR/public"
+fi
+cp "$ENV_EXPORTS_PATH" "$RUNTIME_DIR/.env.exports"
+cp "$ENV_FILE_PATH" "$RUNTIME_DIR/.env"
+
 log "Starting candidate release on port ${CANDIDATE_PORT}"
 if pm2 describe "$CANDIDATE_NAME" >/dev/null 2>&1; then
   pm2 delete "$CANDIDATE_NAME" >/dev/null 2>&1 || true
@@ -89,11 +120,11 @@ fi
 
 set -a
 # shellcheck disable=SC1090
-. "$ENV_EXPORTS_PATH"
+. "$RUNTIME_DIR/.env.exports"
 set +a
 export HOST=127.0.0.1
 export PORT="$CANDIDATE_PORT"
-pm2 start "$RELEASE_DIR/server.js" --name "$CANDIDATE_NAME" --cwd "$RELEASE_DIR"
+pm2 start "$RUNTIME_DIR/server.js" --name "$CANDIDATE_NAME" --cwd "$RUNTIME_DIR"
 
 if ! health_check "$CANDIDATE_PORT"; then
   echo "Candidate release failed health check."
@@ -119,11 +150,11 @@ ln -sfn "$RELEASE_DIR" "$CURRENT_LINK"
 
 set -a
 # shellcheck disable=SC1090
-. "$CURRENT_LINK/.env.exports"
+. "$CURRENT_LINK/$RUNTIME_SUBDIR/.env.exports"
 set +a
 export HOST=127.0.0.1
 export PORT="$MAIN_PORT"
-pm2 start "$CURRENT_LINK/server.js" --name "$APP_NAME" --cwd "$CURRENT_LINK"
+pm2 start "$CURRENT_LINK/$RUNTIME_SUBDIR/server.js" --name "$APP_NAME" --cwd "$CURRENT_LINK/$RUNTIME_SUBDIR"
 
 if ! health_check "$MAIN_PORT"; then
   echo "Live release failed health check. Rolling back..."
@@ -134,11 +165,11 @@ if ! health_check "$MAIN_PORT"; then
     ln -sfn "$OLD_TARGET" "$CURRENT_LINK"
     set -a
     # shellcheck disable=SC1090
-    . "$CURRENT_LINK/.env.exports"
+    . "$CURRENT_LINK/$RUNTIME_SUBDIR/.env.exports"
     set +a
     export HOST=127.0.0.1
     export PORT="$MAIN_PORT"
-    pm2 start "$CURRENT_LINK/server.js" --name "$APP_NAME" --cwd "$CURRENT_LINK"
+    pm2 start "$CURRENT_LINK/$RUNTIME_SUBDIR/server.js" --name "$APP_NAME" --cwd "$CURRENT_LINK/$RUNTIME_SUBDIR"
     health_check "$MAIN_PORT"
   fi
 

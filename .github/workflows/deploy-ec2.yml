@@ -28,30 +28,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10.27.0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: pnpm
-
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build application
-        run: NODE_OPTIONS=--max-old-space-size=3072 pnpm build
-
-      - name: Package standalone release
+      - name: Package source release
         id: package
         shell: bash
         run: |
@@ -61,16 +44,8 @@ jobs:
           artifact_name="${release_id}.tar.gz"
           artifact_key="dev/${artifact_name}"
 
-          mkdir -p dist/release/.next
-          cp -R .next/standalone/. dist/release/
-          cp -R .next/static dist/release/.next/static
-          mkdir -p dist/release/node_modules/@swc
-          cp -R node_modules/@swc/helpers dist/release/node_modules/@swc/helpers
-          if [ -d public ]; then
-            cp -R public dist/release/public
-          fi
-
-          tar -C dist/release -czf "dist/${artifact_name}" .
+          mkdir -p dist
+          git archive --format=tar.gz --output "dist/${artifact_name}" HEAD
 
           echo "release_id=${release_id}" >> "$GITHUB_OUTPUT"
           echo "artifact_name=${artifact_name}" >> "$GITHUB_OUTPUT"
