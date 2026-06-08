@@ -70,7 +70,7 @@ rm -rf "$RELEASE_DIR"
 mkdir -p "$RELEASE_DIR"
 
 log "Downloading release artifact"
-aws s3 cp "s3://${RELEASE_BUCKET}/${ARTIFACT_KEY}" "$ARTIFACT_PATH" --region "$AWS_REGION"
+aws s3 cp "s3://${RELEASE_BUCKET}/${ARTIFACT_KEY}" "$ARTIFACT_PATH" --region "$AWS_REGION" --no-progress
 tar -xzf "$ARTIFACT_PATH" -C "$RELEASE_DIR"
 
 log "Fetching app secrets"
