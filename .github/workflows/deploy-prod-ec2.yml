@@ -20,7 +20,6 @@ jobs:
     env:
       AWS_REGION: ${{ vars.AWS_REGION }}
       AWS_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-      RELEASE_BUCKET: ${{ vars.PROD_RELEASE_BUCKET }}
       INSTANCE_ID: ${{ vars.PROD_INSTANCE_ID }}
       SECRET_ID: ${{ vars.PROD_SECRET_ID }}
 
@@ -34,29 +33,6 @@ jobs:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      - name: Package source release
-        id: package
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          release_id="prod-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
-          artifact_name="${release_id}.tar.gz"
-          artifact_key="prod/${artifact_name}"
-
-          mkdir -p dist
-          git archive --format=tar.gz --output "dist/${artifact_name}" HEAD
-
-          echo "release_id=${release_id}" >> "$GITHUB_OUTPUT"
-          echo "artifact_name=${artifact_name}" >> "$GITHUB_OUTPUT"
-          echo "artifact_key=${artifact_key}" >> "$GITHUB_OUTPUT"
-
-      - name: Upload release artifact
-        run: |
-          aws s3 cp \
-            "dist/${{ steps.package.outputs.artifact_name }}" \
-            "s3://${RELEASE_BUCKET}/${{ steps.package.outputs.artifact_key }}"
-
       - name: Deploy via SSM
         id: deploy
         shell: bash
@@ -67,8 +43,8 @@ jobs:
             aws ssm send-command \
               --document-name "AWS-RunShellScript" \
               --instance-ids "${INSTANCE_ID}" \
-              --comment "Deploy production release ${{ steps.package.outputs.release_id }}" \
-              --parameters "commands=[\"sudo -u ubuntu -H /opt/infoservices/bin/deploy-release.sh '${RELEASE_BUCKET}' '${{ steps.package.outputs.artifact_key }}' '${SECRET_ID}' '${AWS_REGION}'\"]" \
+              --comment "Deploy production branch production" \
+              --parameters "commands=[\"sudo -u ubuntu -H /usr/local/bin/infoservices-deploy.sh '/var/www/infoservices' 'production' '${SECRET_ID}' '${AWS_REGION}'\"]" \
               --query "Command.CommandId" \
               --output text
           )"
