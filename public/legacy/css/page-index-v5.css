@@ -979,12 +979,12 @@ body.page-index-v5 .ip-clair-lead {
     color: rgba(255, 255, 255, 0.96);
 }
 
-/* Home custom video modal (Bootstrap-independent) */
+/* Home custom video modal (Bootstrap-independent; portaled to body via JS) */
 .home-video-modal {
     position: fixed;
     inset: 0;
     display: none;
-    z-index: 9999;
+    z-index: 10050;
 }
 .home-video-modal.is-open {
     display: block;
@@ -1365,6 +1365,11 @@ body.page-index-v5 .ip-showcase-panel > div {
 }
 .ip-media-overlay {
     background: rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+.ip-side-media-card .js-video-trigger {
+    pointer-events: auto;
+    cursor: pointer;
 }
 .ip-main-overlay {
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(44, 2, 45, 0.86) 76%);
@@ -1379,6 +1384,11 @@ body.page-index-v5 .ip-showcase-panel > div {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 .ip-video-trigger-lg {
     width: 56px;
@@ -1386,6 +1396,23 @@ body.page-index-v5 .ip-showcase-panel > div {
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.25) !important;
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.55);
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+.ip-side-media-card .js-video-trigger:hover,
+.ip-side-media-card .js-video-trigger:focus-visible {
+    transform: scale(1.1);
+    background: rgba(59, 150, 255, 0.28) !important;
+    border-color: rgba(96, 165, 250, 0.65) !important;
+    box-shadow: 0 0 32px rgba(59, 150, 255, 0.45), 0 0 12px rgba(167, 139, 250, 0.35);
+    outline: none;
+}
+.ip-side-media-card .js-video-trigger:hover .bi-play-fill,
+.ip-side-media-card .js-video-trigger:focus-visible .bi-play-fill {
+    color: #dbeafe;
 }
 .ip-video-icon-wrap {
     width: 50px;
@@ -1425,9 +1452,9 @@ body.page-index-v5 .ip-showcase-panel > div {
 }
 */
 
-/* Unique IP — blog card body: max 3 lines (all tabs, md + sm copy) */
-body.page-index-v5 .ip-showcase-panel .ip-blog-copy-md,
-body.page-index-v5 .ip-showcase-panel .ip-blog-copy-sm {
+/* Unique IP — blog card body: max 3 lines (paragraph copy only) */
+body.page-index-v5 .ip-showcase-panel p.ip-blog-copy-md,
+body.page-index-v5 .ip-showcase-panel p.ip-blog-copy-sm {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -1437,14 +1464,30 @@ body.page-index-v5 .ip-showcase-panel .ip-blog-copy-sm {
     word-break: break-word;
 }
 
-body.page-index-v5 .ip-showcase-panel .ip-blog-card h6 {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-height: calc(1.25em * 2);
+/* Challenges / Capabilities lists — show every point (no clamp) */
+body.page-index-v5 .ip-showcase-panel .ip-points-list {
+    display: block;
+    overflow: visible;
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.82rem;
+    font-weight: 300;
+    line-height: 1.45;
+}
+
+body.page-index-v5 .ip-showcase-panel .ip-points-list li {
+    margin-bottom: 0.35rem;
+}
+
+body.page-index-v5 .ip-showcase-panel .ip-points-list li:last-child {
+    margin-bottom: 0;
+}
+
+body.page-index-v5 .ip-showcase-panel .ip-blog-card h6.ip-points-title {
+    display: block;
+    overflow: visible;
+    min-height: 0;
+    margin-bottom: 0.75rem;
 }
 
 /* Figma layout split: ~16% nav + ~84% showcase */

@@ -1,5 +1,6 @@
-import { getPayloadClient } from './legacyMigrationUtils'
+import { EXCEL_AUDIT_PAGE_SECTIONS } from '../seed/excelAuditConfig'
 import { buildWhoWeAreHtmlBlocks, getWhoWeAreHeroBlock } from '../seed/marketingReferenceContent'
+import { getPayloadClient } from './legacyMigrationUtils'
 
 async function run() {
   const payload = await getPayloadClient()
@@ -25,9 +26,10 @@ async function run() {
       pageType: (about.pageType as string) || 'about',
       mainContent: null,
       dynamicSections: {
-        clientImpactEnabled: false,
-        industryFocusEnabled: false,
-        knowledgeHubEnabled: false,
+        ...(typeof about.dynamicSections === 'object' && about.dynamicSections !== null
+          ? (about.dynamicSections as Record<string, unknown>)
+          : {}),
+        ...EXCEL_AUDIT_PAGE_SECTIONS['about-us'],
       },
       layout: [getWhoWeAreHeroBlock(), ...buildWhoWeAreHtmlBlocks()] as never,
     } as never,

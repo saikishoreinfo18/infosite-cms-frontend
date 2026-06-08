@@ -1,4 +1,4 @@
-import { resolveCaseStudyCoverUrl, resolveMediaURL } from '@/lib/mediaUrl'
+import { resolveBlogPostImageUrl, resolveCaseStudyCoverUrl } from '@/lib/mediaUrl'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 type AnyDoc = Record<string, any>
@@ -261,7 +261,7 @@ function knowledgeHubHtml(title: string, items: AnyDoc[]): string {
       const href = `/blogs/${esc(text(post.slug))}`
       const heading = esc(text(post.title) || 'Insight')
       const badge = esc(text(post.category || 'Insights'))
-      const image = post.featureImage && typeof post.featureImage === 'object' ? resolveMediaURL(post.featureImage) : ''
+      const image = resolveBlogPostImageUrl(post) || ''
       return `<div class="col-md-4 d-flex">
   <article class="sd-insight-card w-100 position-relative" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
     ${image ? `<div class="sd-insight-image"><img src="${esc(image)}" alt="${heading}" loading="lazy" /></div>` : ''}

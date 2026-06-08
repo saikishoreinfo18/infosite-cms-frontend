@@ -5,6 +5,7 @@ import {
   HQ_PHONE,
   HQ_ADDRESS,
 } from '@/lib/contactLocations'
+import { CLAIR_AI_EXTERNAL_URL, CONTACT_HERO_CTA_LABEL } from '@/seed/excelAuditConfig'
 
 import { getPayloadClient } from './legacyMigrationUtils'
 
@@ -248,34 +249,26 @@ function contactHtml() {
       <span class="badge rounded-pill v5-badge-outline contact-inline-form-badge mb-3 d-inline-block">GET IN TOUCH</span>
       <h3 class="text-white fw-bold mb-3 fs-4">Start a conversation</h3>
       <p class="text-white-50 small mb-4">Share a few details and our team will follow up.</p>
-      <form>
+      <form data-marketing-form="contact" novalidate>
         <div class="row text-start contact-inline-form-grid g-3">
-          <div class="col-md-6">
-            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">First Name</label>
-            <input type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="John" />
-          </div>
-          <div class="col-md-6">
-            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">Last Name</label>
-            <input type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Doe" />
+          <div class="col-12">
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label" for="contact-inline-name">Full Name</label>
+            <input id="contact-inline-name" name="name" type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Full Name" required />
           </div>
           <div class="col-12">
-            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">Work Email</label>
-            <input type="email" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="john@company.com" />
-          </div>
-          <div class="col-md-6">
-            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">Company</label>
-            <input type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Company Name" />
-          </div>
-          <div class="col-md-6">
-            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">Job Title</label>
-            <input type="text" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Manager" />
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label" for="contact-inline-email">Email</label>
+            <input id="contact-inline-email" name="email" type="email" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Email" required />
           </div>
           <div class="col-12">
-            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label">How can we help?</label>
-            <textarea class="form-control text-white py-3 rounded-3 contact-inline-input" rows="4" placeholder="Tell us about your project..." style="resize: none;"></textarea>
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label" for="contact-inline-phone-number">Phone Number</label>
+            <input id="contact-inline-phone-number" name="phoneNumber" type="tel" class="form-control text-white py-3 rounded-3 contact-inline-input" placeholder="Phone Number" required inputmode="tel" autocomplete="tel" />
           </div>
           <div class="col-12">
-            <button type="submit" class="v5-btn-outline text-decoration-none w-100 contact-send-button contact-inline-submit" style="justify-content: center;">Sent Message</button>
+            <label class="form-label text-white fw-semibold small mb-2 contact-inline-label" for="contact-inline-message">Message</label>
+            <textarea id="contact-inline-message" name="message" class="form-control text-white py-3 rounded-3 contact-inline-input" rows="4" placeholder="Tell Us a Little About What You Need" style="resize: none;"></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="v5-btn-outline text-decoration-none w-100 contact-send-button contact-inline-submit" style="justify-content: center;">Send Message</button>
           </div>
         </div>
       </form>
@@ -400,7 +393,6 @@ async function updateNavigation(payload: PayloadClient) {
   const existing = Array.isArray(current.items) ? (current.items as Array<{ label?: string; href?: string }>) : []
   const desired = [
     { label: 'Capabilities', href: '/capabilities' },
-    { label: 'Industries', href: '/industries' },
     { label: 'Technology', href: '/technology' },
     { label: 'IP & Accelerators', href: '/ip-accelerators' },
     { label: 'Case Studies', href: '/case-studies' },
@@ -460,7 +452,6 @@ async function updateFooterLinks(payload: PayloadClient) {
       title: 'Offerings',
       links: [
         { label: 'Capabilities', href: '/capabilities' },
-        { label: 'Industries', href: '/industries' },
         { label: 'Technology', href: '/technology' },
         { label: 'Case Studies', href: '/case-studies' },
       ],
@@ -469,7 +460,7 @@ async function updateFooterLinks(payload: PayloadClient) {
       title: 'Products',
       links: [
         { label: 'Products', href: '/product' },
-        { label: 'Clair-AI', href: '/ip-clair-ai' },
+        { label: 'Clair-AI', href: CLAIR_AI_EXTERNAL_URL },
         { label: 'IP & Accelerators', href: '/ip-accelerators' },
         { label: 'Observability Accelerator', href: '/product/observability-accelerator' },
       ],
@@ -505,6 +496,7 @@ async function run() {
   await upsertPage(payload, 'industries', {
     title: 'Industries',
     pageType: 'marketing',
+    seo: { noIndex: true },
     legacySourcePath: '/industries',
     mainContent: null,
     layout: [
@@ -534,7 +526,7 @@ async function run() {
         subtitle: 'Reach out for AI, cloud, data, product engineering, and enterprise modernization programs.',
         breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Contact' }],
         ctas: [
-          { label: 'Use Contact Form', href: '#contact-page-form', variant: 'v5-primary' },
+          { label: CONTACT_HERO_CTA_LABEL, href: '#contact-page-form', variant: 'v5-primary' },
           { label: 'Explore Capabilities', href: '/capabilities', variant: 'v5-outline' },
         ],
       }),

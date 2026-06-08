@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useLivePreview } from '@payloadcms/live-preview-react'
 
+import { CaseStudyRequestForm } from '@/components/forms/CaseStudyRequestForm'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { resolveCaseStudyCoverUrl } from '@/lib/mediaUrl'
 
@@ -25,6 +26,7 @@ type Doc = {
   results?: Result[] | null
   heroImage?: MediaLike
   legacyImageUrl?: string | null
+  legacyHtmlPath?: string | null
   awsServices?: { name?: string | null }[] | null
 }
 type RelatedCase = {
@@ -340,6 +342,11 @@ export function LiveCaseStudy({
                     </div>
                   </div>
                 </div>
+
+                <CaseStudyRequestForm
+                  caseStudySlug={merged.slug || ''}
+                  legacyHtmlPath={merged.legacyHtmlPath}
+                />
               </div>
             </div>
           </div>

@@ -19,7 +19,6 @@ export const siteSettingsSeed = {
 export const navigationSeed = {
   items: [
     { label: 'Capabilities', href: '/capabilities' },
-    { label: 'Industries', href: '/industries' },
     { label: 'Technology', href: '/technology' },
     { label: 'IP & Accelerators', href: '/ip-accelerators' },
     { label: 'Case Studies', href: '/case-studies' },
@@ -65,7 +64,6 @@ export const navigationSeed = {
             links: [
               { label: 'Cloud Native Engineering', href: '/capability/cloud-native' },
               { label: 'Application Modernization', href: '/capability/cloud-migration-services' },
-              { label: 'Digital Manufacturing', href: '/capabilities' },
             ],
           },
           {
@@ -80,11 +78,8 @@ export const navigationSeed = {
       },
     ],
     accelerators: [
-      { label: 'Clair AI', href: '/ip-clair-ai', imagePath: '/figma-images/menu-logos/clair.png' },
+      { label: 'Clair AI', href: 'https://clairai.infoservices.com/', imagePath: '/figma-images/menu-logos/clair.png' },
       { label: 'AdContext IQ', href: '/ip-accelerators', imagePath: '/figma-images/menu-logos/adcontext.png' },
-      { label: 'INFOX', href: '/ip-accelerators', imagePath: '/figma-images/menu-logos/INFOX.png' },
-      { label: 'HIRA', href: '/ip-accelerators', imagePath: '/figma-images/menu-logos/HIRA.png' },
-      { label: 'Alert IQ', href: '/ip-accelerators', imagePath: '/figma-images/menu-logos/AlertIQ.png' },
     ],
     partners: [
       { title: 'AWS Partner', href: '/technology/aws', imagePath: '/figma-images/menu-logos/aws.png' },
@@ -116,7 +111,7 @@ export const footerSeed = {
     ],
     form: {
       enabled: true,
-      submitLabel: 'Sent Message',
+      submitLabel: 'Send Message',
     },
   },
   brand: {
@@ -137,13 +132,12 @@ export const footerSeed = {
         { label: 'Data & Analytics Engineering', href: '/capability/data-engineering-analytics' },
         { label: 'Cloud Native Engineering', href: '/capability/cloud-native' },
         { label: 'Managed Services', href: '/capability/managed-service-providers' },
-        { label: 'Industries', href: '/industries' },
       ],
     },
     {
       title: 'Products',
       links: [
-        { label: 'Clair-AI', href: '/ip-clair-ai' },
+        { label: 'Clair-AI', href: 'https://clairai.infoservices.com/' },
         { label: 'LMS & UpSkilly', href: '/ip-accelerators' },
         { label: 'Payment Gateway', href: '/ip-accelerators' },
       ],
