@@ -67,6 +67,7 @@
     "@payloadcms/richtext-lexical": "3.82.1",
     "@payloadcms/storage-s3": "3.82.1",
     "@payloadcms/ui": "3.82.1",
+    "@swc/helpers": "0.5.15",
     "cheerio": "^1.2.0",
     "graphql": "16.8.1",
     "gsap": "^3.13.0",

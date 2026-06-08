@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+  id-token: write
+
 concurrency:
   group: deploy-uat-main
   cancel-in-progress: true
@@ -13,75 +17,134 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      AWS_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+      RELEASE_BUCKET: ${{ vars.DEV_RELEASE_BUCKET }}
+      INSTANCE_ID: ${{ vars.DEV_INSTANCE_ID }}
+      SECRET_ID: ${{ vars.DEV_SECRET_ID }}
 
     steps:
-      - name: Deploy to EC2 over SSH
-        uses: appleboy/ssh-action@v1.2.0
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
         with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USER }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          port: ${{ secrets.EC2_PORT }}
-          command_timeout: 20m
-          script: |
-            set -e
+          version: 10.27.0
 
-            log() {
-              echo
-              echo "=================================================="
-              echo "$1"
-              echo "=================================================="
-            }
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
 
-            export PATH="$HOME/.local/share/pnpm:$PATH:/usr/bin"
-            cd /var/www/infoservices
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
 
-            log "Step 1: Pull latest code from main"
-            git checkout -- next-env.d.ts || true
-            git pull --ff-only origin main
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-            log "Step 2: Install dependencies"
-            pnpm install --frozen-lockfile
+      - name: Build application
+        run: NODE_OPTIONS=--max-old-space-size=3072 pnpm build
 
-            log "Step 3: Skip DB sync"
-            echo "Database sync/restore is intentionally disabled in this workflow."
-            echo "Deploys update code only; database content is managed separately."
+      - name: Package standalone release
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
 
-            log "Step 4: Clear stale Next.js build state"
-            for pid in $(ps -eo pid=,args= | awk '/next[\\/]dist[\\/]bin[\\/]next build --webpack/ && $0 !~ /awk/ { print $1 }'); do
-              kill "$pid" || true
-            done
-            for pid in $(ps -eo pid=,args= | awk '/sh -c next build --webpack/ && $0 !~ /awk/ { print $1 }'); do
-              kill "$pid" || true
-            done
-            rm -f .next/lock || true
+          release_id="dev-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
+          artifact_name="${release_id}.tar.gz"
+          artifact_key="dev/${artifact_name}"
 
-            log "Step 5: Build application"
-            NODE_OPTIONS=--max-old-space-size=3072 pnpm build
+          mkdir -p dist/release/.next
+          cp -R .next/standalone/. dist/release/
+          cp -R .next/static dist/release/.next/static
+          mkdir -p dist/release/node_modules/@swc
+          cp -R node_modules/@swc/helpers dist/release/node_modules/@swc/helpers
+          if [ -d public ]; then
+            cp -R public dist/release/public
+          fi
 
-            log "Step 6: Restart PM2 app"
-            if pm2 describe infoservices >/dev/null 2>&1; then
-              pm2 restart infoservices --update-env
-            else
-              pm2 start "pnpm start" --name infoservices
-            fi
+          tar -C dist/release -czf "dist/${artifact_name}" .
 
-            log "Step 7: Persist PM2 process list"
-            pm2 save
+          echo "release_id=${release_id}" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=${artifact_name}" >> "$GITHUB_OUTPUT"
+          echo "artifact_key=${artifact_key}" >> "$GITHUB_OUTPUT"
 
-            log "Step 8: Verify PM2 status"
-            pm2 status
+      - name: Upload release artifact
+        run: |
+          aws s3 cp \
+            "dist/${{ steps.package.outputs.artifact_name }}" \
+            "s3://${RELEASE_BUCKET}/${{ steps.package.outputs.artifact_key }}"
 
-            log "Step 9: Verify local app health"
-            for attempt in 1 2 3 4 5 6; do
-              if curl -I --max-time 20 http://127.0.0.1:3000; then
+      - name: Deploy via SSM
+        id: deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          command_id="$(
+            aws ssm send-command \
+              --document-name "AWS-RunShellScript" \
+              --instance-ids "${INSTANCE_ID}" \
+              --comment "Deploy UAT release ${{ steps.package.outputs.release_id }}" \
+              --parameters "commands=[\"sudo -u ubuntu -H /opt/infoservices/bin/deploy-release.sh '${RELEASE_BUCKET}' '${{ steps.package.outputs.artifact_key }}' '${SECRET_ID}' '${AWS_REGION}'\"]" \
+              --query "Command.CommandId" \
+              --output text
+          )"
+
+          echo "command_id=${command_id}" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for deploy result
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          command_id="${{ steps.deploy.outputs.command_id }}"
+
+          for _ in {1..60}; do
+            status="$(aws ssm get-command-invocation \
+              --command-id "$command_id" \
+              --instance-id "${INSTANCE_ID}" \
+              --query "Status" \
+              --output text 2>/dev/null || true)"
+
+            case "$status" in
+              Success)
+                aws ssm get-command-invocation \
+                  --command-id "$command_id" \
+                  --instance-id "${INSTANCE_ID}" \
+                  --query "StandardOutputContent" \
+                  --output text
                 exit 0
-              fi
+                ;;
+              Failed|Cancelled|TimedOut|Cancelling)
+                aws ssm get-command-invocation \
+                  --command-id "$command_id" \
+                  --instance-id "${INSTANCE_ID}" \
+                  --query "StandardOutputContent" \
+                  --output text || true
+                aws ssm get-command-invocation \
+                  --command-id "$command_id" \
+                  --instance-id "${INSTANCE_ID}" \
+                  --query "StandardErrorContent" \
+                  --output text || true
+                exit 1
+                ;;
+              Pending|InProgress|Delayed|"")
+                sleep 10
+                ;;
+              *)
+                echo "Unexpected SSM status: $status"
+                sleep 10
+                ;;
+            esac
+          done
 
-              echo "Health check attempt $attempt failed, waiting 5s before retry..."
-              sleep 5
-            done
-
-            echo "App did not become healthy on http://127.0.0.1:3000 after retries."
-            pm2 logs infoservices --lines 80 --nostream || true
-            exit 1
+          echo "Timed out waiting for SSM deploy command to finish."
+          exit 1
