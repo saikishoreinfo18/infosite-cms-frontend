@@ -6,6 +6,7 @@ import {
   HQ_ADDRESS,
 } from '@/lib/contactLocations'
 import { CLAIR_AI_EXTERNAL_URL, CONTACT_HERO_CTA_LABEL } from '@/seed/excelAuditConfig'
+import { getPrivacyPolicyBodyHtml } from '@/seed/marketingReferenceContent'
 
 import { getPayloadClient } from './legacyMigrationUtils'
 
@@ -480,6 +481,7 @@ async function updateFooterLinks(payload: PayloadClient) {
     data: {
       ...current,
       columns,
+      legalLinks: [{ label: 'Privacy Policy', href: '/privacy-policy' }],
       contactSection: {
         ...(typeof current.contactSection === 'object' && current.contactSection !== null
           ? (current.contactSection as Record<string, unknown>)
@@ -568,11 +570,32 @@ async function run() {
     ],
   })
 
+  await upsertPage(payload, 'privacy-policy', {
+    title: 'Privacy Policy',
+    pageType: 'marketing',
+    legacySourcePath: '/privacy-policy',
+    seo: {
+      metaTitle: 'Privacy Policy | Data Protection & Compliance',
+      metaDescription:
+        'Learn about our commitment to safeguarding your data and privacy, including how we use cookies and tracking technologies.',
+    },
+    mainContent: null,
+    layout: [
+      pageHero({
+        eyebrow: 'LEGAL',
+        title: 'PRIVACY POLICY',
+        subtitle: 'How we protect and process your information.',
+        breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }],
+      }),
+      htmlBlock('Privacy policy body', getPrivacyPolicyBodyHtml()),
+    ],
+  })
+
   await updateNavigation(payload)
   await updateSiteSettingsContact(payload)
   await updateFooterLinks(payload)
 
-  console.log('Ensured industries, contact, technology, product landing pages, and contact globals.')
+  console.log('Ensured industries, contact, technology, product, privacy-policy pages, and footer links.')
   process.exit(0)
 }
 

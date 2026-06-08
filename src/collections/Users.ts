@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { adminOnlyField, usersAccess } from '@/access/roles'
+
 export const Users: CollectionConfig = {
   slug: 'users',
   auth: {
@@ -9,7 +11,9 @@ export const Users: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'email',
+    hidden: ({ user }) => user?.role !== 'admin',
   },
+  access: usersAccess,
   fields: [
     {
       name: 'name',
@@ -19,8 +23,15 @@ export const Users: CollectionConfig = {
       name: 'role',
       type: 'select',
       defaultValue: 'editor',
-      options: ['admin', 'editor'],
+      options: [
+        { label: 'Admin', value: 'admin' },
+        { label: 'Editor', value: 'editor' },
+        { label: 'Blog Editor', value: 'blogEditor' },
+      ],
       required: true,
+      access: {
+        update: adminOnlyField,
+      },
     },
   ],
 }

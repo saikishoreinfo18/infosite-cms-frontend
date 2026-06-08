@@ -38,13 +38,13 @@ function homeInsightsSectionHtml(posts: AnyDoc[]): string {
       const excerpt = esc(text(post.excerpt) || '')
       const category = esc(text(post.category) || 'Blog')
       return `                <div class="col-12">
-                <div class="rounded-5 h-100 p-4 p-md-4 d-flex flex-column content-rounded-card home-insights-side-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                    <span class="badge rounded-pill v5-badge-outline mb-4 align-self-start">${category}</span>
-                    <h4 class="fw-bold text-white mb-3 lh-base">${title}</h4>
-                    <p class="text-white-50 small mb-4 flex-grow-1">${excerpt}</p>
-                    <a href="${href}" class="mt-auto fw-bold small text-decoration-none" style="color: #3B96FF;">Keep Reading &rarr;</a>
-                </div>
-            </div>`
+                        <div class="rounded-5 h-100 p-4 p-md-4 d-flex flex-column content-rounded-card home-insights-side-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                            <span class="badge rounded-pill v5-badge-outline mb-4 align-self-start">${category}</span>
+                            <h4 class="fw-bold text-white mb-3 lh-base">${title}</h4>
+                            <p class="text-white-50 small mb-4 flex-grow-1">${excerpt}</p>
+                            <a href="${href}" class="mt-auto fw-bold small text-decoration-none" style="color: #3B96FF;">Keep Reading &rarr;</a>
+                        </div>
+                    </div>`
     })
     .join('\n')
 
@@ -68,20 +68,16 @@ ${sideCards}
         
         <div class="row g-4 align-items-stretch">
             <div class="col-lg-6">
-                <div class="rounded-5 overflow-hidden h-100 p-4 p-md-5 content-rounded-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                    <div class="row g-4 align-items-center">
-                        <div class="col-md-6">
-                            <div class="rounded-3 shadow-lg overflow-hidden position-relative" style="height: clamp(220px, 40vw, 380px); border: 1px solid rgba(255,255,255,0.2);">
-                                <img src="${esc(featuredImage)}" class="w-100 h-100 object-fit-cover" alt="${featuredTitle}">
-                            </div>
+                <div class="rounded-5 h-100 p-4 p-md-5 content-rounded-card home-insights-featured-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="d-flex flex-column gap-3 h-100">
+                        <span class="badge rounded-pill v5-badge-outline align-self-start mb-1">${featuredCategory}</span>
+                        <div class="home-insights-featured-media rounded-3 shadow-lg overflow-hidden position-relative flex-shrink-0" style="border: 1px solid rgba(255,255,255,0.2);">
+                            <img src="${esc(featuredImage)}" class="w-100 object-fit-cover home-insights-featured-img" alt="${featuredTitle}">
                         </div>
-                        <div class="col-md-6">
-                            <div class="ps-md-3">
-                                <span class="badge rounded-pill v5-badge-outline mb-4">${featuredCategory}</span>
-                                <h3 class="fw-bold text-white mb-3 fs-2">${featuredTitle}</h3>
-                                <p class="text-white-50 small mb-5 lh-base">${featuredExcerpt}</p>
-                                <a href="${featuredHref}" class="v5-btn-outline text-decoration-none w-100 motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.1" data-gsap-hover="lift">Keep Reading</a>
-                            </div>
+                        <div class="home-insights-featured-body d-flex flex-column flex-grow-1">
+                            <h3 class="fw-bold text-white mb-3 fs-2 home-insights-featured-title">${featuredTitle}</h3>
+                            <p class="text-white-50 small mb-4 lh-base flex-grow-1 home-insights-featured-excerpt">${featuredExcerpt}</p>
+                            <a href="${featuredHref}" class="v5-btn-outline text-decoration-none w-100 motion-cta-button home-insights-featured-cta flex-shrink-0">Keep Reading</a>
                         </div>
                     </div>
                 </div>

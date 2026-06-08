@@ -652,6 +652,10 @@ export function getWhitepapersHeroBlock(): Record<string, unknown> {
   }
 }
 
+export function getPrivacyPolicyBodyHtml(): string {
+  return loadSnippet('privacy-policy-body.html')
+}
+
 export function getCaseStudiesHeroBlock(): Record<string, unknown> {
   return {
     blockType: 'hero',

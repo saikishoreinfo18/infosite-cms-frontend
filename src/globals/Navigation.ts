@@ -1,10 +1,16 @@
 import type { GlobalConfig } from 'payload'
 
+import { staffGlobalAccess, hiddenFromBlogEditor } from '@/access/roles'
+
 import { megaMenuFields } from './megaMenuFields'
 
 export const NavigationGlobal: GlobalConfig = {
   slug: 'navigation',
   label: 'Navigation',
+  access: staffGlobalAccess,
+  admin: {
+    hidden: hiddenFromBlogEditor,
+  },
   fields: [
     {
       name: 'appearance',

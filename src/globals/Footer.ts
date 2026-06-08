@@ -1,8 +1,14 @@
 import type { GlobalConfig } from 'payload'
 
+import { staffGlobalAccess, hiddenFromBlogEditor } from '@/access/roles'
+
 export const FooterGlobal: GlobalConfig = {
   slug: 'footer',
   label: 'Footer',
+  access: staffGlobalAccess,
+  admin: {
+    hidden: hiddenFromBlogEditor,
+  },
   fields: [
     {
       name: 'contactSection',
