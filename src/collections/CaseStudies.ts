@@ -1,10 +1,14 @@
 import type { CollectionConfig } from 'payload'
 
+import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
+
 export const CaseStudies: CollectionConfig = {
   slug: 'caseStudies',
+  access: staffCollectionAccess,
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'industry', 'outcome', 'publishedAt'],
+    hidden: hiddenFromBlogEditor,
   },
   fields: [
     { name: 'title', type: 'text', required: true },

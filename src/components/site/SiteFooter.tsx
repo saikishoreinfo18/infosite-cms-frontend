@@ -168,10 +168,7 @@ export function SiteFooter({
 
   const legal = legalLinks?.length
     ? legalLinks
-    : [
-        { label: 'Privacy Policy', href: '#' },
-        { label: 'Terms', href: '#' },
-      ]
+    : [{ label: 'Privacy Policy', href: '/privacy-policy' }]
 
   const brandText =
     brand?.description ||

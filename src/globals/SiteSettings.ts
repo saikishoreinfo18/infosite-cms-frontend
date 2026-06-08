@@ -1,8 +1,14 @@
 import type { GlobalConfig } from 'payload'
 
+import { staffGlobalAccess, hiddenFromBlogEditor } from '@/access/roles'
+
 export const SiteSettingsGlobal: GlobalConfig = {
   slug: 'siteSettings',
   label: 'Site Settings',
+  access: staffGlobalAccess,
+  admin: {
+    hidden: hiddenFromBlogEditor,
+  },
   fields: [
     { name: 'siteName', type: 'text', required: true, defaultValue: 'Info Services' },
     { name: 'siteUrl', type: 'text' },

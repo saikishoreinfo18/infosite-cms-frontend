@@ -156,10 +156,7 @@ export const footerSeed = {
     { label: 'Instagram', href: 'https://www.instagram.com/infoservices__official/', icon: 'bi bi-instagram' },
     { label: 'YouTube', href: 'https://www.youtube.com/@info_services', icon: 'bi bi-youtube' },
   ],
-  legalLinks: [
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms', href: '#' },
-  ],
+  legalLinks: [{ label: 'Privacy Policy', href: '/privacy-policy' }],
   copyright: '© 2026 Info Services. All rights reserved',
 }
 

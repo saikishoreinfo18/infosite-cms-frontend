@@ -1,10 +1,10 @@
 import type { CollectionConfig } from 'payload'
 
+import { mediaAccess } from '@/access/roles'
+
 export const Media: CollectionConfig = {
   slug: 'media',
-  access: {
-    read: () => true,
-  },
+  access: mediaAccess,
   upload: {
     imageSizes: [
       { name: 'card', width: 640, height: 360, fit: 'cover' },
@@ -15,6 +15,7 @@ export const Media: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'alt',
+    group: 'Blog',
   },
   fields: [
     {

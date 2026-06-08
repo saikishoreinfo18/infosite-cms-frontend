@@ -90,6 +90,8 @@ export default buildConfig({
         Logo: '@/components/admin/AdminBrandingLogo#AdminBrandingLogo',
         Icon: '@/components/admin/AdminBrandingIcon#AdminBrandingIcon',
       },
+      beforeDashboard: ['@/components/admin/BlogEditorAdminRedirect#BlogEditorAdminRedirect'],
+      afterNav: ['@/components/admin/BlogEditorAdminRedirect#BlogEditorAdminRedirect'],
     },
     importMap: {
       baseDir: path.resolve(dirname, 'app/(payload)'),
