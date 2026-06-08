@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export PATH="/snap/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/share/pnpm:$PATH"
+
 if [ "$#" -lt 3 ]; then
   echo "Usage: $0 <release-bucket> <artifact-key> <secret-id> [aws-region]"
   exit 1
