@@ -82,7 +82,7 @@ jobs:
 
           command_id="${{ steps.deploy.outputs.command_id }}"
 
-          for _ in {1..180}; do
+          for _ in {1..120}; do
             status="$(aws ssm get-command-invocation \
               --command-id "$command_id" \
               --instance-id "${INSTANCE_ID}" \
