@@ -165,7 +165,7 @@ export interface LexicalHtmlEmbedBlock {
 export interface User {
   id: number;
   name?: string | null;
-  role: 'admin' | 'editor';
+  role: 'admin' | 'editor' | 'blogEditor';
   updatedAt: string;
   createdAt: string;
   email: string;

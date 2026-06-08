@@ -1,9 +1,13 @@
 import type { CollectionConfig } from 'payload'
 
+import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
+
 export const Whitepapers: CollectionConfig = {
   slug: 'whitepapers',
+  access: staffCollectionAccess,
   admin: {
     useAsTitle: 'title',
+    hidden: hiddenFromBlogEditor,
   },
   fields: [
     { name: 'title', type: 'text', required: true },

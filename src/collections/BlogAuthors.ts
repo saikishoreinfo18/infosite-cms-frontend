@@ -1,15 +1,16 @@
 import type { CollectionConfig } from 'payload'
 
+import { blogRelatedAccess, hiddenFromBlogEditor } from '@/access/roles'
+
 export const BlogAuthors: CollectionConfig = {
   slug: 'blogAuthors',
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'email', 'updatedAt'],
     group: 'Blog',
+    hidden: hiddenFromBlogEditor,
   },
-  access: {
-    read: () => true,
-  },
+  access: blogRelatedAccess,
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },

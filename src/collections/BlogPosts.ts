@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { blogPostsAccess } from '@/access/roles'
+
 export const BlogPosts: CollectionConfig = {
   slug: 'blogPosts',
   admin: {
@@ -7,9 +9,7 @@ export const BlogPosts: CollectionConfig = {
     defaultColumns: ['title', 'status', 'publishedAt'],
     group: 'Blog',
   },
-  access: {
-    read: () => true,
-  },
+  access: blogPostsAccess,
   fields: [
     { name: 'title', type: 'text', required: true },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },
