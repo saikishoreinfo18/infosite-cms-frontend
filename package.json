@@ -38,6 +38,7 @@
     "pages:ensure-marketing": "tsx src/scripts/ensureMarketingPagesAndLinks.ts",
     "pages:ensure-ai-ml-v2": "tsx src/scripts/ensureAiMlServicesV2Page.ts",
     "pages:refresh-about": "tsx src/scripts/refreshAboutUsPage.ts",
+    "pages:refresh-home-unique-ip": "tsx src/scripts/refreshHomeUniqueIpSection.ts",
     "pages:apply-excel-audit": "tsx src/scripts/applyExcelAuditFixes.ts",
     "cms:fix-case-studies": "tsx src/scripts/fixCaseStudyLegacyContent.ts",
     "cms:sync-blog-parity": "tsx src/scripts/syncBlogParityFromExcel.ts",

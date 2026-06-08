@@ -1,18 +1,29 @@
-import fs from 'node:fs'
-import path from 'node:path'
-
 import * as cheerio from 'cheerio'
 
 import {
   MISSING_PRODUCTION_BLOGS,
   UAT_ONLY_BLOG_SLUGS,
 } from '../seed/excelAuditConfig'
-import { buildLexicalFromHtml, getPayloadClient } from './legacyMigrationUtils'
+import {
+  buildLexicalFromHtml,
+  ensureMediaForSource,
+  getPayloadClient,
+} from './legacyMigrationUtils'
 
 const PRODUCTION_ORIGIN = 'https://www.infoservices.com'
 
 function cleanText(value?: string | null) {
   return (value || '').replace(/\s+/g, ' ').trim()
+}
+
+function extractOgImage($: cheerio.CheerioAPI): string {
+  const candidates = [
+    $('meta[property="og:image"]').attr('content'),
+    $('meta[name="og:image"]').attr('content'),
+    $('meta[property="twitter:image"]').attr('content'),
+    $('meta[name="twitter:image"]').attr('content'),
+  ]
+  return cleanText(candidates.find((value) => value && value.trim()) || '')
 }
 
 async function fetchProductionBlogMeta(legacyPath: string) {
@@ -23,11 +34,34 @@ async function fetchProductionBlogMeta(legacyPath: string) {
   const $ = cheerio.load(html)
   const title = cleanText($('h1').first().text() || $('title').text())
   const excerpt = cleanText($('meta[name="description"]').attr('content') || $('p').first().text()).slice(0, 280)
-  return { title, excerpt, html }
+  const ogImage = extractOgImage($)
+  return { title, excerpt, html, ogImage }
+}
+
+async function attachFeatureImage(
+  payload: Awaited<ReturnType<typeof getPayloadClient>>,
+  postId: unknown,
+  imageUrl: string,
+  alt: string,
+  cache: Map<string, number | string>,
+) {
+  if (!imageUrl) return
+  const mediaId = await ensureMediaForSource(payload, imageUrl, alt, cache)
+  if (!mediaId) return
+  await payload.update({
+    collection: 'blogPosts',
+    id: postId as never,
+    data: {
+      featureImage: mediaId,
+      legacyImageUrl: imageUrl,
+    } as never,
+    overrideAccess: true,
+  })
 }
 
 async function run() {
   const payload = await getPayloadClient()
+  const mediaCache = new Map<string, number | string>()
 
   for (const slug of UAT_ONLY_BLOG_SLUGS) {
     const found = await payload.find({
@@ -60,30 +94,54 @@ async function run() {
       depth: 0,
       overrideAccess: true,
     })
-    if (existing.docs[0]) {
-      console.log(`[blog-parity] already exists: ${target.slug}`)
-      continue
-    }
+    const post = existing.docs[0] as {
+      id?: unknown
+      title?: string
+      featureImage?: unknown
+      legacyImageUrl?: string | null
+    } | undefined
 
     try {
       const meta = await fetchProductionBlogMeta(target.legacyPath)
-      await payload.create({
-        collection: 'blogPosts',
-        data: {
-          title: meta.title || target.slug.replace(/-/g, ' '),
-          slug: target.slug,
-          status: 'published',
-          category: target.category,
-          excerpt: meta.excerpt || meta.title,
-          legacyCanonicalPath: target.legacyPath,
-          content: buildLexicalFromHtml(meta.html, `Production import — ${target.slug}`),
-          publishedAt: new Date().toISOString(),
-        } as never,
-        overrideAccess: true,
-      })
-      console.log(`[blog-parity] imported missing slug: ${target.slug}`)
+
+      if (!post) {
+        const created = await payload.create({
+          collection: 'blogPosts',
+          data: {
+            title: meta.title || target.slug.replace(/-/g, ' '),
+            slug: target.slug,
+            status: 'published',
+            category: target.category,
+            excerpt: meta.excerpt || meta.title,
+            legacyCanonicalPath: target.legacyPath,
+            content: buildLexicalFromHtml(meta.html, `Production import — ${target.slug}`),
+            publishedAt: new Date().toISOString(),
+            legacyImageUrl: meta.ogImage || undefined,
+          } as never,
+          overrideAccess: true,
+        })
+        if (meta.ogImage) {
+          await attachFeatureImage(
+            payload,
+            created.id,
+            meta.ogImage,
+            meta.title || target.slug,
+            mediaCache,
+          )
+        }
+        console.log(`[blog-parity] imported missing slug: ${target.slug}`)
+        continue
+      }
+
+      const needsImage = !post.featureImage && !post.legacyImageUrl
+      if (needsImage && meta.ogImage) {
+        await attachFeatureImage(payload, post.id, meta.ogImage, post.title || target.slug, mediaCache)
+        console.log(`[blog-parity] backfilled feature image: ${target.slug}`)
+      } else {
+        console.log(`[blog-parity] already exists: ${target.slug}`)
+      }
     } catch (error) {
-      console.warn(`[blog-parity] failed to import ${target.slug}:`, error)
+      console.warn(`[blog-parity] failed for ${target.slug}:`, error)
     }
   }
 

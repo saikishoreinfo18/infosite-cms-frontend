@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { GetInTouchForm } from '@/components/forms/GetInTouchForm'
 import {
   FOOTER_HQ_ADDRESS_LINE,
   GLOBAL_HUB_LABELS,
@@ -247,105 +248,7 @@ export function SiteFooter({
                     WebkitBackdropFilter: 'blur(16px)',
                   }}
                 >
-                  <form>
-                    <div className="row text-start get-touch-form-grid">
-                      <div className="col-md-6">
-                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">First Name</label>
-                        <input
-                          type="text"
-                          className="form-control text-white py-3 rounded-3 get-touch-input"
-                          placeholder="John"
-                          suppressHydrationWarning
-                          style={{
-                            background: 'rgba(255,255,255,0.05)',
-                            borderColor: 'rgba(255,255,255,0.10)',
-                            fontSize: '0.95rem',
-                          }}
-                        />
-                      </div>
-                      <div className="col-md-6">
-                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">Last Name</label>
-                        <input
-                          type="text"
-                          className="form-control text-white py-3 rounded-3 get-touch-input"
-                          placeholder="Doe"
-                          suppressHydrationWarning
-                          style={{
-                            background: 'rgba(255,255,255,0.05)',
-                            borderColor: 'rgba(255,255,255,0.10)',
-                            fontSize: '0.95rem',
-                          }}
-                        />
-                      </div>
-                      <div className="col-12">
-                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">Work Email</label>
-                        <input
-                          type="email"
-                          className="form-control text-white py-3 rounded-3 get-touch-input"
-                          placeholder="john@company.com"
-                          suppressHydrationWarning
-                          style={{
-                            background: 'rgba(255,255,255,0.05)',
-                            borderColor: 'rgba(255,255,255,0.10)',
-                            fontSize: '0.95rem',
-                          }}
-                        />
-                      </div>
-                      <div className="col-md-6">
-                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">Company</label>
-                        <input
-                          type="text"
-                          className="form-control text-white py-3 rounded-3 get-touch-input"
-                          placeholder="Company Name"
-                          suppressHydrationWarning
-                          style={{
-                            background: 'rgba(255,255,255,0.05)',
-                            borderColor: 'rgba(255,255,255,0.10)',
-                            fontSize: '0.95rem',
-                          }}
-                        />
-                      </div>
-                      <div className="col-md-6">
-                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">Job Title</label>
-                        <input
-                          type="text"
-                          className="form-control text-white py-3 rounded-3 get-touch-input"
-                          placeholder="Manager"
-                          suppressHydrationWarning
-                          style={{
-                            background: 'rgba(255,255,255,0.05)',
-                            borderColor: 'rgba(255,255,255,0.10)',
-                            fontSize: '0.95rem',
-                          }}
-                        />
-                      </div>
-                      <div className="col-12">
-                        <label className="form-label text-white fw-semibold small mb-2 get-touch-label">How can we help?</label>
-                        <textarea
-                          className="form-control text-white py-3 rounded-3 get-touch-input"
-                          rows={4}
-                          placeholder="Tell us about your project..."
-                          suppressHydrationWarning
-                          style={{
-                            background: 'rgba(255,255,255,0.05)',
-                            borderColor: 'rgba(255,255,255,0.10)',
-                            fontSize: '0.95rem',
-                            resize: 'none',
-                          }}
-                        />
-                      </div>
-                      <div className="col-12">
-                        <button
-                          type="submit"
-                          className="v5-btn-outline text-decoration-none w-100 contact-send-button get-touch-submit"
-                          suppressHydrationWarning
-                          style={{ justifyContent: 'center' }}
-                        >
-                          {contactSection?.form?.submitLabel || 'Sent Message'}
-                        </button>
-                      </div>
-                    </div>
-                  </form>
+                  <GetInTouchForm submitLabel={contactSection?.form?.submitLabel} />
                 </div>
               </div>
             ) : null}

@@ -94,27 +94,78 @@
     track.addEventListener('pointerleave', endDrag)
   })
 
-  const videoModalEl = document.getElementById('homeVideoModal')
-  const videoFrame = document.getElementById('homeVideoFrame')
-  if (videoModalEl && videoFrame) {
-    const closeVideoModal = () => {
-      videoModalEl.classList.remove('is-open')
-      videoModalEl.setAttribute('aria-hidden', 'true')
-      videoFrame.setAttribute('src', '')
-      document.body.style.overflow = ''
+  function ensureVideoModalInBody() {
+    const modal = document.getElementById('homeVideoModal')
+    if (modal && modal.parentElement !== document.body) {
+      document.body.appendChild(modal)
     }
+  }
 
-    const openVideoModal = (url) => {
-      videoFrame.setAttribute('src', url)
-      videoModalEl.classList.add('is-open')
-      videoModalEl.setAttribute('aria-hidden', 'false')
-      document.body.style.overflow = 'hidden'
+  function enhanceYouTubeEmbed(url) {
+    if (!url || !/youtube|youtu\.be/i.test(url)) return url
+    let embed = String(url).trim()
+    try {
+      if (/youtu\.be\//i.test(embed)) {
+        const id = embed.split('youtu.be/')[1]?.split(/[?&#]/)[0]
+        if (id) embed = `https://www.youtube-nocookie.com/embed/${id}`
+      } else if (/youtube\.com\/watch/i.test(embed)) {
+        const id = new URL(embed).searchParams.get('v')
+        if (id) embed = `https://www.youtube-nocookie.com/embed/${id}`
+      } else {
+        embed = embed
+          .replace(/^https?:\/\/(www\.)?youtube\.com\/embed/i, 'https://www.youtube-nocookie.com/embed')
+          .replace(/^https?:\/\/(www\.)?youtube-nocookie\.com\/embed/i, 'https://www.youtube-nocookie.com/embed')
+      }
+      const parsed = new URL(embed)
+      parsed.searchParams.set('autoplay', '1')
+      parsed.searchParams.set('rel', '0')
+      parsed.searchParams.set('modestbranding', '1')
+      parsed.searchParams.set('iv_load_policy', '3')
+      parsed.searchParams.set('playsinline', '1')
+      parsed.searchParams.set('origin', window.location.origin)
+      return parsed.toString()
+    } catch {
+      return embed
     }
+  }
+
+  function getVideoModalNodes() {
+    ensureVideoModalInBody()
+    return {
+      modal: document.getElementById('homeVideoModal'),
+      frame: document.getElementById('homeVideoFrame'),
+    }
+  }
+
+  function closeVideoModal() {
+    const { modal, frame } = getVideoModalNodes()
+    if (!modal || !frame) return
+    modal.classList.remove('is-open')
+    modal.setAttribute('aria-hidden', 'true')
+    frame.setAttribute('src', '')
+    document.body.style.overflow = ''
+  }
+
+  function openVideoModal(url) {
+    const { modal, frame } = getVideoModalNodes()
+    if (!modal || !frame) return
+    frame.setAttribute('src', enhanceYouTubeEmbed(url))
+    modal.classList.add('is-open')
+    modal.setAttribute('aria-hidden', 'false')
+    document.body.style.overflow = 'hidden'
+  }
+
+  ensureVideoModalInBody()
+  document.addEventListener('site-content-ready', ensureVideoModalInBody)
+
+  if (!document.documentElement.dataset.homeVideoBound) {
+    document.documentElement.dataset.homeVideoBound = '1'
 
     document.addEventListener('click', (event) => {
       const trigger = event.target.closest('.js-video-trigger')
       if (trigger) {
         event.preventDefault()
+        event.stopPropagation()
         const videoUrl = trigger.getAttribute('data-video-url')
         if (videoUrl) openVideoModal(videoUrl)
         return
@@ -127,7 +178,8 @@
     })
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && videoModalEl.classList.contains('is-open')) {
+      const { modal } = getVideoModalNodes()
+      if (event.key === 'Escape' && modal?.classList.contains('is-open')) {
         closeVideoModal()
       }
     })

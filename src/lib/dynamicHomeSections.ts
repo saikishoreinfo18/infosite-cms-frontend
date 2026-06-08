@@ -1,4 +1,4 @@
-import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolveBlogPostImageUrl } from '@/lib/mediaUrl'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 type AnyDoc = Record<string, unknown>
@@ -17,17 +17,7 @@ function text(value: unknown): string {
 }
 
 function postImage(post: AnyDoc): string {
-  const feature = post.featureImage
-  if (feature && typeof feature === 'object' && 'url' in feature) {
-    const url = resolveMediaURL(feature as { url?: string | null })
-    if (url) return url
-  }
-  const hero = post.heroImage
-  if (hero && typeof hero === 'object' && 'url' in hero) {
-    const url = resolveMediaURL(hero as { url?: string | null })
-    if (url) return url
-  }
-  return ''
+  return resolveBlogPostImageUrl(post) || ''
 }
 
 function homeInsightsSectionHtml(posts: AnyDoc[]): string {
@@ -107,26 +97,29 @@ function patchImpactBlogCard(html: string, post: AnyDoc | undefined): string {
   const href = `/blogs/${text(post.slug)}`
   const title = esc(text(post.title) || 'Latest insight')
   const excerpt = esc(text(post.excerpt) || '')
-  const image = postImage(post) || resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-top.jpg')
+  const image = postImage(post)
+  const impactBlogImg = image
+    ? `<img src="${esc(image)}" class="w-100 h-100 object-fit-cover" style="position: absolute; inset: 0; object-position: top center;" alt="" loading="lazy" decoding="async" />`
+    : `<div class="w-100 h-100" style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(59,150,255,0.35), rgba(15,23,42,0.95));" aria-hidden="true"></div>`
 
   let next = html
   next = next.replace(/href="\/blogs\/data-platform-modernization-risks"/g, `href="${href}"`)
-  next = next.replace(/data-home-blog-featured/g, '')
-  if (next.includes('impact-inline-link') && next.includes('impact-card-top')) {
-    next = next.replace(
-      /<h4 class="fw-bolder text-white mb-2">[^<]*<\/h4>/,
-      `<h4 class="fw-bolder text-white mb-2">${title}</h4>`,
-    )
-    next = next.replace(
-      /<p class="text-white-50 small mb-3 lh-sm">[^<]*(?:&amp;[^;]*;)?[^<]*<\/p>\s*<a href="[^"]*" class="impact-inline-link"/,
-      `<p class="text-white-50 small mb-3 lh-sm">${excerpt}</p>\n                                <a href="${href}" class="impact-inline-link"`,
-    )
-    next = next.replace(/impact-card-top\.jpg/g, image.replace(/^\//, '').includes('http') ? image : image)
-    next = next.replace(
-      /src="\/legacy\/images\/figma-home\/impact-card-top\.jpg"/,
-      `src="${esc(image)}"`,
-    )
-  }
+  next = next.replace(/\sdata-home-blog-featured/g, '')
+  if (!next.includes('impact-inline-link')) return next
+
+  next = next.replace(
+    /<h4 class="fw-bolder text-white mb-2">[^<]*<\/h4>/,
+    `<h4 class="fw-bolder text-white mb-2">${title}</h4>`,
+  )
+  next = next.replace(
+    /<p class="text-white-50 small mb-3 lh-sm">[^<]*(?:&amp;[^;]*;)?[^<]*<\/p>\s*<a href="[^"]*" class="impact-inline-link"/,
+    `<p class="text-white-50 small mb-3 lh-sm">${excerpt}</p>\n                                <a href="${href}" class="impact-inline-link"`,
+  )
+  // Replace the entire image column content — avoid duplicate/mangled src from partial replaces.
+  next = next.replace(
+    /(<div class="col-sm-5 position-relative"[^>]*>)[\s\S]*?(<\/div>\s*<div class="col-sm-7">)/,
+    `$1\n                            ${impactBlogImg}\n                        $2`,
+  )
   return next
 }
 

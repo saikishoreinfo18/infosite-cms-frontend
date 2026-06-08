@@ -167,12 +167,6 @@ const WHO_WE_ARE_TEAM: WhoWeAreLeader[] = [
     linkedin: 'https://www.linkedin.com/in/alvinpaul247/',
   },
   {
-    name: 'Vamsidhar Vavilikolanu',
-    title: 'Head - Human Resources',
-    file: 'vamshi.webp',
-    linkedin: 'https://www.linkedin.com/in/vamsidhar-vavilikolanu-2792602/',
-  },
-  {
     name: 'Kiran Kumar Ramadurgam',
     title: 'Head - Digital Marketing',
     file: 'kiran.webp',
@@ -198,7 +192,7 @@ const ECOSYSTEM_PARTNERS: { name: string; logo: string }[] = [
   { name: 'SAP', logo: `${PARTNER_LOGOS}/SAP.png` },
 ]
 
-function buildLeadershipHtml(): string {
+function buildLeadershipAndEcosystemHtml(): string {
   const cards = WHO_WE_ARE_TEAM.map(
     (m) => {
       const imgSrc = `${LEADERSHIP_IMAGES}/${m.file}`
@@ -221,17 +215,40 @@ function buildLeadershipHtml(): string {
     },
   ).join('')
 
+  const logos = ECOSYSTEM_PARTNERS.map(
+    (p) => `
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="v5-glass-card theme-v2-card p-4 text-center h-100 d-flex align-items-center justify-content-center" style="min-height: 120px;">
+                        <img src="${p.logo}" alt="${attrEscape(p.name)}" class="ecosystem-logo" loading="lazy" decoding="async">
+                    </div>
+                </div>`,
+  ).join('')
+
   return `
-<!-- SECTION: LEADERSHIP TEAM GRID -->
+<!-- SECTION 4: LEADERSHIP TEAM GRID (V5 Unified) -->
 <section class="py-5" id="team" style="background: var(--bg-dark);">
     <div class="container py-5">
         <div class="text-center mb-5">
-            <span class="sd-eyebrow justify-content-center mb-3">Our Team</span>
-            <h2 class="display-4 fw-bold text-white">Our <span class="v5-gradient-text">Team</span></h2>
+            <span class="sd-eyebrow justify-content-center mb-3">Our Leadership</span>
+            <h2 class="display-4 fw-bold text-white">Our <span class="v5-gradient-text">Leadership</span></h2>
             <p class="v5-lead mx-auto">A group of visionaries, innovators, and seasoned experts who drive our mission to empower businesses to thrive in a digital-first world.</p>
         </div>
         <div class="row g-4">
 ${cards}
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 5: STRATEGIC ECOSYSTEM (V5 Style - Brand Logos) -->
+<section class="py-5" style="background: var(--bg-dark);">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <span class="sd-eyebrow justify-content-center mb-3">Strategic Ecosystem</span>
+            <h2 class="display-5 fw-bold text-white">Our Strategic <span class="v5-gradient-text">Ecosystem</span></h2>
+            <p class="v5-lead mx-auto">Collaborating with the world's leading technology platforms to drive mission-critical transformation.</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+${logos}
         </div>
     </div>
 </section>
@@ -248,7 +265,8 @@ export function getWhoWeAreHeroBlock(): Record<string, unknown> {
     overlay: 'v5',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Who We Are' }],
     eyebrow: 'WHO WE ARE',
-    title: 'About <span class="v5-gradient-text">Info Services</span>',
+    title:
+      'Engineering Intelligent Products, Solutions & Business Outcomes with AI, Cloud & Enterprise Platforms',
     titleIsHtml: true,
     heroTitleClass: 'inner-hero-title',
     subtitle:
@@ -256,17 +274,17 @@ export function getWhoWeAreHeroBlock(): Record<string, unknown> {
     backgroundType: 'video',
     backgroundVideo: '/legacy/images/media/Banner1-1.mp4',
     ctas: [
-      { label: 'Our Mission', href: '#mission', variant: 'v5-primary' },
-      { label: 'Our Team', href: '#team', variant: 'v5-outline' },
+      { label: 'Our Capabilities', href: '/capabilities', variant: 'v5-primary' },
+      { label: 'Our Mission', href: '#mission', variant: 'v5-outline' },
     ],
   }
 }
 
 export function buildWhoWeAreHtmlBlocks(): HtmlEmbedBlock[] {
   const top = loadSnippet('who-we-are-part-a.html')
-  const mid = buildLeadershipHtml()
+  const mid = buildLeadershipAndEcosystemHtml()
   const end = loadSnippet('who-we-are-part-b-end.html')
-  return [embed('Who we are — mission through team', `${top}\n${mid}\n${end}`)]
+  return [embed('Who we are — mission through digital enterprise', `${top}\n${mid}\n${end}`)]
 }
 
 export function getCareersHeroBlock(): Record<string, unknown> {
