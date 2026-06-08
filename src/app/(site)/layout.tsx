@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 import { AiSearchStripBridge } from '@/components/chat/AiSearchStripBridge'
+import { MarketingFormsBridge } from '@/components/forms/MarketingFormsBridge'
 import { ChatLauncher } from '@/components/chat/ChatLauncher'
 import { ChatModal } from '@/components/chat/ChatModal'
 import { ChatProvider } from '@/components/chat/ChatProvider'
@@ -325,6 +326,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           <main>{children}</main>
           <SiteFooter {...buildSiteFooterProps({ footer, siteSettings })} />
           <BootstrapScripts />
+          <MarketingFormsBridge />
           <SitePageMotion />
           {aiSearchEnabled ? (
             <>
