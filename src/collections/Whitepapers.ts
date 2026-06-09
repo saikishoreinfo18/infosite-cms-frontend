@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
+import { revalidateWhitepaperDeleteHook, revalidateWhitepaperHook } from '@/hooks/revalidateFrontend'
 
 export const Whitepapers: CollectionConfig = {
   slug: 'whitepapers',
@@ -8,6 +9,10 @@ export const Whitepapers: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     hidden: hiddenFromBlogEditor,
+  },
+  hooks: {
+    afterChange: [revalidateWhitepaperHook],
+    afterDelete: [revalidateWhitepaperDeleteHook],
   },
   fields: [
     { name: 'title', type: 'text', required: true },

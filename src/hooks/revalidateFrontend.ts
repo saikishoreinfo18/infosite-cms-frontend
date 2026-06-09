@@ -1,0 +1,86 @@
+import type {
+  CollectionAfterChangeHook,
+  CollectionAfterDeleteHook,
+  GlobalAfterChangeHook,
+} from 'payload'
+
+import {
+  revalidateBlogAuthor,
+  revalidateBlogPost,
+  revalidateBlogTag,
+  revalidateCaseStudy,
+  revalidateEntireSite,
+  revalidateHomePage,
+  revalidatePageBySlug,
+  revalidateSiteLayout,
+  revalidateWhitepaper,
+} from '@/lib/revalidateSite'
+
+type SlugDoc = { slug?: string | null }
+
+export const revalidateLayoutGlobalHook: GlobalAfterChangeHook = async () => {
+  revalidateSiteLayout()
+}
+
+export const revalidateHomeGlobalHook: GlobalAfterChangeHook = async () => {
+  revalidateHomePage()
+  revalidateSiteLayout()
+}
+
+export const revalidatePageHook: CollectionAfterChangeHook = async ({ doc }) => {
+  revalidatePageBySlug((doc as SlugDoc)?.slug)
+  revalidateHomePage()
+}
+
+export const revalidatePageDeleteHook: CollectionAfterDeleteHook = async ({ doc }) => {
+  revalidatePageBySlug((doc as SlugDoc)?.slug)
+  revalidateHomePage()
+}
+
+export const revalidateBlogPostHook: CollectionAfterChangeHook = async ({ doc }) => {
+  revalidateBlogPost((doc as SlugDoc)?.slug)
+}
+
+export const revalidateBlogPostDeleteHook: CollectionAfterDeleteHook = async ({ doc }) => {
+  revalidateBlogPost((doc as SlugDoc)?.slug)
+}
+
+export const revalidateBlogTagHook: CollectionAfterChangeHook = async ({ doc }) => {
+  revalidateBlogTag((doc as SlugDoc)?.slug)
+}
+
+export const revalidateBlogTagDeleteHook: CollectionAfterDeleteHook = async ({ doc }) => {
+  revalidateBlogTag((doc as SlugDoc)?.slug)
+}
+
+export const revalidateBlogAuthorHook: CollectionAfterChangeHook = async ({ doc }) => {
+  revalidateBlogAuthor((doc as SlugDoc)?.slug)
+}
+
+export const revalidateBlogAuthorDeleteHook: CollectionAfterDeleteHook = async ({ doc }) => {
+  revalidateBlogAuthor((doc as SlugDoc)?.slug)
+}
+
+export const revalidateCaseStudyHook: CollectionAfterChangeHook = async ({ doc }) => {
+  revalidateCaseStudy((doc as SlugDoc)?.slug)
+}
+
+export const revalidateCaseStudyDeleteHook: CollectionAfterDeleteHook = async ({ doc }) => {
+  revalidateCaseStudy((doc as SlugDoc)?.slug)
+}
+
+export const revalidateWhitepaperHook: CollectionAfterChangeHook = async ({ doc }) => {
+  revalidateWhitepaper((doc as SlugDoc)?.slug)
+}
+
+export const revalidateWhitepaperDeleteHook: CollectionAfterDeleteHook = async ({ doc }) => {
+  revalidateWhitepaper((doc as SlugDoc)?.slug)
+}
+
+export const revalidateMediaHook: CollectionAfterChangeHook = async () => {
+  revalidateEntireSite()
+}
+
+export const revalidateMediaDeleteHook: CollectionAfterDeleteHook = async () => {
+  revalidateEntireSite()
+}

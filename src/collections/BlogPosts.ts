@@ -1,15 +1,23 @@
 import type { CollectionConfig } from 'payload'
 
 import { blogPostsAccess } from '@/access/roles'
+import { revalidateBlogPostDeleteHook, revalidateBlogPostHook } from '@/hooks/revalidateFrontend'
+import { syncBlogPostAuthorsHook } from '@/hooks/syncBlogPostAuthors'
 
 export const BlogPosts: CollectionConfig = {
   slug: 'blogPosts',
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'status', 'publishedAt'],
+    defaultColumns: ['title', 'author', 'authors', 'status', 'publishedAt'],
+    listSearchableFields: ['title', 'slug', 'author'],
     group: 'Blog',
   },
   access: blogPostsAccess,
+  hooks: {
+    beforeChange: [syncBlogPostAuthorsHook],
+    afterChange: [revalidateBlogPostHook],
+    afterDelete: [revalidateBlogPostDeleteHook],
+  },
   fields: [
     { name: 'title', type: 'text', required: true },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },

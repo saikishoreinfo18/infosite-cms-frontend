@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { staffGlobalAccess, hiddenFromBlogEditor } from '@/access/roles'
+import { revalidateLayoutGlobalHook } from '@/hooks/revalidateFrontend'
 
 export const FooterGlobal: GlobalConfig = {
   slug: 'footer',
@@ -8,6 +9,9 @@ export const FooterGlobal: GlobalConfig = {
   access: staffGlobalAccess,
   admin: {
     hidden: hiddenFromBlogEditor,
+  },
+  hooks: {
+    afterChange: [revalidateLayoutGlobalHook],
   },
   fields: [
     {
