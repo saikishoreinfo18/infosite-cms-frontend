@@ -2,6 +2,7 @@ import '../globals.css'
 
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { unstable_noStore as noStore } from 'next/cache'
 
 import { AiSearchStripBridge } from '@/components/chat/AiSearchStripBridge'
 import { MarketingFormsBridge } from '@/components/forms/MarketingFormsBridge'
@@ -45,6 +46,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
+  // Always read navigation/footer from DB (not a stale ISR layout snapshot).
+  noStore()
   const payload = await getPayloadClient()
   const [siteSettings, navigation, footer] = await Promise.all([
     getSiteSettings(),
