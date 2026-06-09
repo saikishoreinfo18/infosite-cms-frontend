@@ -22,6 +22,7 @@ import { NavigationGlobal } from './globals/Navigation'
 import { SiteSettingsGlobal } from './globals/SiteSettings'
 import { lexicalHtmlEmbedBlock } from './blocks/lexicalHtmlEmbedBlock'
 import { publicAssetPath } from './lib/publicAssetPath'
+import { getPublicServerURL } from './lib/publicServerUrl'
 import { resolveLivePreviewURL } from './lib/resolveLivePreviewURL'
 import { buildMediaPublicUrl, isS3StorageEnabled } from './lib/s3PublicUrl'
 
@@ -58,10 +59,7 @@ const plugins = isS3StorageEnabled()
     ]
   : []
 
-const serverURL =
-  process.env.PAYLOAD_PUBLIC_SERVER_URL ||
-  process.env.NEXT_PUBLIC_SERVER_URL ||
-  'http://localhost:3000'
+const serverURL = getPublicServerURL()
 
 export default buildConfig({
   serverURL,
@@ -90,7 +88,10 @@ export default buildConfig({
         Logo: '@/components/admin/AdminBrandingLogo#AdminBrandingLogo',
         Icon: '@/components/admin/AdminBrandingIcon#AdminBrandingIcon',
       },
-      beforeDashboard: ['@/components/admin/BlogEditorAdminRedirect#BlogEditorAdminRedirect'],
+      beforeDashboard: [
+        '@/components/admin/ClearSiteCachePanel#ClearSiteCachePanel',
+        '@/components/admin/BlogEditorAdminRedirect#BlogEditorAdminRedirect',
+      ],
       afterNav: ['@/components/admin/BlogEditorAdminRedirect#BlogEditorAdminRedirect'],
     },
     importMap: {

@@ -194,7 +194,7 @@ export interface Media {
   alt: string;
   caption?: string | null;
   /**
-   * Resolved public S3/CloudFront URL for this file (from upload `url`).
+   * Resolved public S3/CloudFront URL (synced from upload on save).
    */
   legacyImageUrl?: string | null;
   prefix?: string | null;
@@ -1645,6 +1645,9 @@ export interface Navigation {
      */
     navbarLink?: string | null;
   };
+  /**
+   * Each row controls whether a header link appears. Remove a row to hide that link (e.g. delete Careers to remove it from the site). Use labels like “Who We Are”, “Careers”, “Blogs”, etc.
+   */
   items?:
     | {
         label: string;

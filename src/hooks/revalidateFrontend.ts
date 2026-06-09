@@ -11,6 +11,7 @@ import {
   revalidateCaseStudy,
   revalidateEntireSite,
   revalidateHomePage,
+  revalidateMediaAssets,
   revalidatePageBySlug,
   revalidateSiteLayout,
   revalidateWhitepaper,
@@ -19,7 +20,8 @@ import {
 type SlugDoc = { slug?: string | null }
 
 export const revalidateLayoutGlobalHook: GlobalAfterChangeHook = async () => {
-  revalidateSiteLayout()
+  // Navigation/footer affect every page — invalidate layout + main indexes.
+  revalidateEntireSite()
 }
 
 export const revalidateHomeGlobalHook: GlobalAfterChangeHook = async () => {
@@ -79,8 +81,10 @@ export const revalidateWhitepaperDeleteHook: CollectionAfterDeleteHook = async (
 
 export const revalidateMediaHook: CollectionAfterChangeHook = async () => {
   revalidateEntireSite()
+  revalidateMediaAssets()
 }
 
 export const revalidateMediaDeleteHook: CollectionAfterDeleteHook = async () => {
   revalidateEntireSite()
+  revalidateMediaAssets()
 }

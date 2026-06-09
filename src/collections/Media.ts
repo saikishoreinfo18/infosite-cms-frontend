@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { mediaAccess } from '@/access/roles'
 import { revalidateMediaDeleteHook, revalidateMediaHook } from '@/hooks/revalidateFrontend'
+import { syncMediaPublicUrlHook } from '@/hooks/syncMediaPublicUrl'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -19,6 +20,7 @@ export const Media: CollectionConfig = {
     group: 'Blog',
   },
   hooks: {
+    beforeChange: [syncMediaPublicUrlHook],
     afterChange: [revalidateMediaHook],
     afterDelete: [revalidateMediaDeleteHook],
   },
@@ -35,12 +37,17 @@ export const Media: CollectionConfig = {
     {
       name: 'legacyImageUrl',
       type: 'text',
-      label: 'Public Media URL (S3)',
       index: true,
       admin: {
+        hidden: true,
+        description: 'Resolved public S3/CloudFront URL (synced from upload on save).',
+      },
+    },
+    {
+      name: 'publicMediaUrl',
+      type: 'ui',
+      admin: {
         position: 'sidebar',
-        readOnly: true,
-        description: 'Resolved public S3/CloudFront URL for this file (from upload `url`).',
         components: {
           Field: '@/components/admin/MediaPublicUrlField#MediaPublicUrlField',
         },

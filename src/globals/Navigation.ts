@@ -41,6 +41,11 @@ export const NavigationGlobal: GlobalConfig = {
     {
       name: 'items',
       type: 'array',
+      label: 'Top navigation links',
+      admin: {
+        description:
+          'Each row controls whether a header link appears. Remove a row to hide that link (e.g. delete Careers to remove it from the site). Use labels like “Who We Are”, “Careers”, “Blogs”, etc.',
+      },
       fields: [
         { name: 'label', type: 'text', required: true },
         { name: 'href', type: 'text', required: true },

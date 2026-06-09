@@ -1,11 +1,14 @@
 'use client'
 
-import { useField, useFormFields } from '@payloadcms/ui'
-import React from 'react'
+import { useFormFields } from '@payloadcms/ui'
 
 import { resolveAssetUrl } from '@/lib/mediaUrl'
 
 type Props = {
+  data?: {
+    url?: string | null
+    legacyImageUrl?: string | null
+  }
   field?: {
     label?: string
     admin?: {
@@ -14,15 +17,21 @@ type Props = {
   }
 }
 
-/** Sidebar field: shows the resolved public S3/CloudFront URL for a media upload. */
-export function MediaPublicUrlField({ field }: Props) {
-  const { value: legacyValue } = useField<string>({ path: 'legacyImageUrl' })
-  const uploadUrl = useFormFields(([fields]) => fields.url?.value as string | undefined)
+/** Sidebar read-only preview of the resolved public media URL (S3/CDN). */
+export function MediaPublicUrlField({ data, field }: Props) {
+  const uploadUrl = useFormFields(([fields]) => {
+    const value = fields?.url?.value
+    return typeof value === 'string' ? value : undefined
+  })
 
-  const publicUrl =
-    resolveAssetUrl(uploadUrl) ||
-    resolveAssetUrl(legacyValue) ||
-    ''
+  const legacyValue = useFormFields(([fields]) => {
+    const value = fields?.legacyImageUrl?.value
+    return typeof value === 'string' ? value : undefined
+  })
+
+  const resolvedUpload = resolveAssetUrl(uploadUrl || data?.url || undefined)
+  const resolvedLegacy = resolveAssetUrl(legacyValue || data?.legacyImageUrl || undefined)
+  const publicUrl = resolvedUpload || resolvedLegacy || ''
 
   const importSource =
     legacyValue &&

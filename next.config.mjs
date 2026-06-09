@@ -66,8 +66,13 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/blogs/:category((?!tag$)(?!author$)[^/]+)/:slug',
+        source: '/blogs/:category((?!tag)(?!author)[^/]+)/:slug',
         destination: '/blogs/:slug',
+        permanent: true,
+      },
+      {
+        source: '/author/:slug',
+        destination: '/blogs/author/:slug',
         permanent: true,
       },
       ...loadGhostRedirects(),

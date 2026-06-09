@@ -8,7 +8,17 @@ import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 
-import type { BlogPost, BlogTag } from '@/payload-types'
+import type { BlogAuthor, BlogPost, BlogTag } from '@/payload-types'
+
+async function loadAuthorCatalog(): Promise<BlogAuthor[]> {
+  const payload = await getPayloadClient()
+  const result = await payload.find({
+    collection: 'blogAuthors',
+    limit: 200,
+    depth: 0,
+  })
+  return result.docs as BlogAuthor[]
+}
 
 const POSTS_PER_PAGE = 12
 
@@ -73,7 +83,10 @@ export default async function BlogTagPage({
   if (!tag) notFound()
 
   const page = Math.max(1, Number(pageParam) || 1)
-  const posts = await loadPostsForTag(slug, page)
+  const [posts, authorCatalog] = await Promise.all([
+    loadPostsForTag(slug, page),
+    loadAuthorCatalog(),
+  ])
   const currentPage = posts.page || 1
   const totalPages = posts.totalPages || 1
   const basePath = `/blogs/tag/${encodeURIComponent(slug)}`
@@ -101,7 +114,7 @@ export default async function BlogTagPage({
             <div className="row g-4">
               {(posts.docs as BlogPost[]).map((post) => (
                 <div key={post.id} className="col-md-6 col-lg-4 d-flex">
-                  <BlogPostCard post={post} />
+                  <BlogPostCard post={post} authorCatalog={authorCatalog} />
                 </div>
               ))}
             </div>

@@ -60,6 +60,7 @@
     "cms:patch-css-images-to-html": "python scripts/patch-home-css-images.py"
   },
   "dependencies": {
+    "@aws-sdk/client-cloudfront": "3.1030.0",
     "@aws-sdk/client-s3": "3.1030.0",
     "@libsql/client": "0.14.0",
     "@payloadcms/db-postgres": "3.82.1",

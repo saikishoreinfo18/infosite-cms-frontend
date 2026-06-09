@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolveBlogPostAuthor } from '@/lib/resolveBlogPostAuthor'
 
 import type { BlogAuthor, BlogPost, BlogTag, Media } from '@/payload-types'
 
@@ -19,12 +20,6 @@ function primaryTag(post: BlogPost): BlogTag | null {
   return first || null
 }
 
-function primaryAuthor(post: BlogPost): BlogAuthor | null {
-  const authors = (post.authors || []) as Array<number | BlogAuthor>
-  const first = authors.find((a) => a && typeof a === 'object') as BlogAuthor | undefined
-  return first || null
-}
-
 function featureMedia(post: BlogPost): Media | null {
   const feat = post.featureImage as number | Media | null | undefined
   if (feat && typeof feat === 'object') return feat
@@ -37,12 +32,18 @@ function featureMedia(post: BlogPost): Media | null {
  * Compact insights card using the `glass-blog-card` style from the legacy
  * design so archive / tag / author pages stay visually consistent.
  */
-export function BlogPostCard({ post }: { post: BlogPost }) {
+export function BlogPostCard({
+  post,
+  authorCatalog = [],
+}: {
+  post: BlogPost
+  authorCatalog?: BlogAuthor[]
+}) {
   const tag = primaryTag(post)
   const media = featureMedia(post)
   const imageUrl = resolveMediaURL(media || undefined)
   const tagLabel = tag?.name || post.category || 'Insight'
-  const author = primaryAuthor(post)
+  const author = resolveBlogPostAuthor(post, authorCatalog)
   const authorName = author?.name || post.author || 'Info Services'
 
   return (
