@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
+import { revalidateCaseStudyDeleteHook, revalidateCaseStudyHook } from '@/hooks/revalidateFrontend'
 
 export const CaseStudies: CollectionConfig = {
   slug: 'caseStudies',
@@ -9,6 +10,10 @@ export const CaseStudies: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'industry', 'outcome', 'publishedAt'],
     hidden: hiddenFromBlogEditor,
+  },
+  hooks: {
+    afterChange: [revalidateCaseStudyHook],
+    afterDelete: [revalidateCaseStudyDeleteHook],
   },
   fields: [
     { name: 'title', type: 'text', required: true },

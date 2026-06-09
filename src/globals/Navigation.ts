@@ -2,6 +2,8 @@ import type { GlobalConfig } from 'payload'
 
 import { staffGlobalAccess, hiddenFromBlogEditor } from '@/access/roles'
 
+import { revalidateLayoutGlobalHook } from '@/hooks/revalidateFrontend'
+
 import { megaMenuFields } from './megaMenuFields'
 
 export const NavigationGlobal: GlobalConfig = {
@@ -10,6 +12,9 @@ export const NavigationGlobal: GlobalConfig = {
   access: staffGlobalAccess,
   admin: {
     hidden: hiddenFromBlogEditor,
+  },
+  hooks: {
+    afterChange: [revalidateLayoutGlobalHook],
   },
   fields: [
     {

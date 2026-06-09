@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { staffGlobalAccess, hiddenFromBlogEditor } from '@/access/roles'
+import { revalidateLayoutGlobalHook } from '@/hooks/revalidateFrontend'
 
 export const SiteSettingsGlobal: GlobalConfig = {
   slug: 'siteSettings',
@@ -8,6 +9,9 @@ export const SiteSettingsGlobal: GlobalConfig = {
   access: staffGlobalAccess,
   admin: {
     hidden: hiddenFromBlogEditor,
+  },
+  hooks: {
+    afterChange: [revalidateLayoutGlobalHook],
   },
   fields: [
     { name: 'siteName', type: 'text', required: true, defaultValue: 'Info Services' },

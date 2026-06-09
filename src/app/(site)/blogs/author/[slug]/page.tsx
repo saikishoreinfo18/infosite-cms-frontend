@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { BlogPostCard } from '@/components/site/BlogPostCard'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
+import { buildPublishedPostsByAuthorWhere } from '@/lib/blogAuthorFilter'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 
@@ -23,13 +24,11 @@ async function loadAuthor(slug: string): Promise<BlogAuthor | null> {
   return (result.docs[0] as BlogAuthor | undefined) ?? null
 }
 
-async function loadPostsForAuthor(slug: string, page: number) {
+async function loadPostsForAuthor(author: BlogAuthor, page: number) {
   const payload = await getPayloadClient()
   return payload.find({
     collection: 'blogPosts',
-    where: {
-      and: [{ status: { equals: 'published' } }, { 'authors.slug': { equals: slug } }],
-    },
+    where: buildPublishedPostsByAuthorWhere(author),
     limit: POSTS_PER_PAGE,
     page,
     sort: '-publishedAt',
@@ -71,7 +70,7 @@ export default async function BlogAuthorPage({
   if (!author) notFound()
 
   const page = Math.max(1, Number(pageParam) || 1)
-  const posts = await loadPostsForAuthor(slug, page)
+  const posts = await loadPostsForAuthor(author, page)
   const currentPage = posts.page || 1
   const totalPages = posts.totalPages || 1
   const basePath = `/blogs/author/${encodeURIComponent(slug)}`

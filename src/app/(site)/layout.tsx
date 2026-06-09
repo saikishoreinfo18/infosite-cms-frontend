@@ -20,6 +20,9 @@ import { getSiteSettings } from '@/lib/siteSettings'
 import { publicAssetPath as siteAsset, publicMediaUrl } from '@/lib/publicAssetPath'
 import { SitePageBackground } from '@/components/site/SitePageBackground'
 
+/** ISR fallback if an on-demand revalidation hook is missed. */
+export const revalidate = 300
+
 export async function generateMetadata(): Promise<Metadata> {
   const siteSettings = await getSiteSettings()
   const name = (siteSettings?.siteName as string) || 'Info Services'

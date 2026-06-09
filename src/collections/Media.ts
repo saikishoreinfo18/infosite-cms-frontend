@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { mediaAccess } from '@/access/roles'
+import { revalidateMediaDeleteHook, revalidateMediaHook } from '@/hooks/revalidateFrontend'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -16,6 +17,10 @@ export const Media: CollectionConfig = {
   admin: {
     useAsTitle: 'alt',
     group: 'Blog',
+  },
+  hooks: {
+    afterChange: [revalidateMediaHook],
+    afterDelete: [revalidateMediaDeleteHook],
   },
   fields: [
     {

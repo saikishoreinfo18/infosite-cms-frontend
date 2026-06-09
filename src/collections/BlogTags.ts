@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { blogRelatedAccess, hiddenFromBlogEditor } from '@/access/roles'
+import { revalidateBlogTagDeleteHook, revalidateBlogTagHook } from '@/hooks/revalidateFrontend'
 
 export const BlogTags: CollectionConfig = {
   slug: 'blogTags',
@@ -11,6 +12,10 @@ export const BlogTags: CollectionConfig = {
     hidden: hiddenFromBlogEditor,
   },
   access: blogRelatedAccess,
+  hooks: {
+    afterChange: [revalidateBlogTagHook],
+    afterDelete: [revalidateBlogTagDeleteHook],
+  },
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },
