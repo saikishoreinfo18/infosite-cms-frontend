@@ -7,7 +7,17 @@ import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
 
-import type { BlogPost, Media } from '@/payload-types'
+import type { BlogAuthor, BlogPost, Media } from '@/payload-types'
+
+async function loadAuthorCatalog(): Promise<BlogAuthor[]> {
+  const payload = await getPayloadClient()
+  const result = await payload.find({
+    collection: 'blogAuthors',
+    limit: 200,
+    depth: 0,
+  })
+  return result.docs as BlogAuthor[]
+}
 
 async function loadPost(slug: string): Promise<BlogPost | null> {
   const payload = await getPayloadClient()
@@ -105,12 +115,20 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   const { slug } = await params
   const post = await loadPost(slug)
   if (!post) notFound()
-  const relatedItems = await loadRelatedPosts(post)
+  const [relatedItems, authorCatalog] = await Promise.all([
+    loadRelatedPosts(post),
+    loadAuthorCatalog(),
+  ])
 
   return (
     <>
       <BodyPageClass className="resource-detail-page" />
-      <LiveBlogPost initialData={post} relatedItems={relatedItems} serverURL={getPublicServerURL()} />
+      <LiveBlogPost
+        initialData={post}
+        relatedItems={relatedItems}
+        serverURL={getPublicServerURL()}
+        authorCatalog={authorCatalog}
+      />
     </>
   )
 }

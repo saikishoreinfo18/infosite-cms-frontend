@@ -7,6 +7,7 @@ import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { buildPublishedPostsByAuthorSlugWhere } from '@/lib/blogAuthorFilter'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolveBlogPostAuthor } from '@/lib/resolveBlogPostAuthor'
 
 import type { Where } from 'payload'
 
@@ -34,12 +35,6 @@ function isObject<T>(value: T | number | null | undefined): value is T {
 function primaryTag(post: BlogPost): BlogTag | null {
   const tags = (post.tags || []) as Array<number | BlogTag>
   const first = tags.find((t): t is BlogTag => isObject<BlogTag>(t))
-  return first || null
-}
-
-function primaryAuthor(post: BlogPost): BlogAuthor | null {
-  const authors = (post.authors || []) as Array<number | BlogAuthor>
-  const first = authors.find((a): a is BlogAuthor => isObject<BlogAuthor>(a))
   return first || null
 }
 
@@ -291,11 +286,11 @@ export default async function BlogArchivePage({
           ) : (
             <div className="row g-4" id="blogGrid">
               {featured ? (
-                <FeaturedCard post={featured} />
+                <FeaturedCard post={featured} authorCatalog={authors} />
               ) : null}
               {gridPosts.map((post) => (
                 <div key={post.id} className="col-lg-4 col-md-6 d-flex">
-                  <BlogPostCard post={post} />
+                  <BlogPostCard post={post} authorCatalog={authors} />
                 </div>
               ))}
             </div>
@@ -339,9 +334,15 @@ export default async function BlogArchivePage({
   )
 }
 
-function FeaturedCard({ post }: { post: BlogPost }) {
+function FeaturedCard({
+  post,
+  authorCatalog,
+}: {
+  post: BlogPost
+  authorCatalog: BlogAuthor[]
+}) {
   const tag = primaryTag(post)
-  const author = primaryAuthor(post)
+  const author = resolveBlogPostAuthor(post, authorCatalog)
   const media = featureMedia(post)
   const imageUrl = resolveMediaURL(media || undefined)
   const authorName = author?.name || post.author || 'Info Services'

@@ -4,7 +4,7 @@ import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import { useMemo } from 'react'
 
 import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
-import { rewriteCmsAssetPathsInHtml } from '@/lib/s3PublicUrl'
+import { normalizeLocalhostAssetUrlsInHtml, rewriteCmsAssetPathsInHtml } from '@/lib/s3PublicUrl'
 
 import type { HTMLConvertersFunction } from '@payloadcms/richtext-lexical/html'
 
@@ -29,11 +29,6 @@ export function LexicalContent({ data }: { data: unknown }) {
     return `${base}${p}`
   }
 
-  const normalizeAssetHost = (inputHtml: string) => {
-    const localhostAsset = /https?:\/\/localhost:3000(\/(?:api\/media\/file|legacy|media)\/[^"'\s<]+)/gi
-    return inputHtml.replace(localhostAsset, (_full, path: string) => prefixForBasePath(path))
-  }
-
   const html = useMemo(() => {
     if (!data || typeof data !== 'object') return ''
     try {
@@ -42,7 +37,13 @@ export function LexicalContent({ data }: { data: unknown }) {
         converters: lexicalToHtmlConverters,
         disableContainer: true,
       })
-      return rewriteCmsAssetPathsInHtml(normalizeAssetHost(converted))
+      const normalized = normalizeLocalhostAssetUrlsInHtml(converted)
+      const rewritten = rewriteCmsAssetPathsInHtml(normalized)
+      if (typeof window === 'undefined') return rewritten
+      return rewritten.replace(
+        /((?:src|href)=["'])(\/(?:api\/media\/file|legacy|figma-images)\/[^"']+)/gi,
+        (_, prefix: string, path: string) => `${prefix}${prefixForBasePath(path)}`,
+      )
     } catch {
       return ''
     }

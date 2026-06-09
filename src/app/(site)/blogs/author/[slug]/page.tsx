@@ -13,6 +13,16 @@ import type { BlogAuthor, BlogPost } from '@/payload-types'
 
 const POSTS_PER_PAGE = 12
 
+async function loadAuthorCatalog(): Promise<BlogAuthor[]> {
+  const payload = await getPayloadClient()
+  const result = await payload.find({
+    collection: 'blogAuthors',
+    limit: 200,
+    depth: 0,
+  })
+  return result.docs as BlogAuthor[]
+}
+
 async function loadAuthor(slug: string): Promise<BlogAuthor | null> {
   const payload = await getPayloadClient()
   const result = await payload.find({
@@ -70,7 +80,10 @@ export default async function BlogAuthorPage({
   if (!author) notFound()
 
   const page = Math.max(1, Number(pageParam) || 1)
-  const posts = await loadPostsForAuthor(author, page)
+  const [posts, authorCatalog] = await Promise.all([
+    loadPostsForAuthor(author, page),
+    loadAuthorCatalog(),
+  ])
   const currentPage = posts.page || 1
   const totalPages = posts.totalPages || 1
   const basePath = `/blogs/author/${encodeURIComponent(slug)}`
@@ -117,7 +130,7 @@ export default async function BlogAuthorPage({
             <div className="row g-4">
               {(posts.docs as BlogPost[]).map((post) => (
                 <div key={post.id} className="col-md-6 col-lg-4 d-flex">
-                  <BlogPostCard post={post} />
+                  <BlogPostCard post={post} authorCatalog={authorCatalog} />
                 </div>
               ))}
             </div>

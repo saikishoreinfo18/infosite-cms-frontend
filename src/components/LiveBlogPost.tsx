@@ -5,6 +5,7 @@ import { useLivePreview } from '@payloadcms/live-preview-react'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { LexicalContent } from '@/components/LexicalContent'
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { resolveBlogPostAuthor } from '@/lib/resolveBlogPostAuthor'
 
 import type { BlogAuthor, BlogPost, BlogTag, Media } from '@/payload-types'
 type RelatedBlog = {
@@ -37,14 +38,6 @@ function formatDate(d?: string | null) {
 
 function isObject<T>(value: T | number | null | undefined): value is T {
   return value != null && typeof value === 'object'
-}
-
-function pickAuthor(post: BlogPost): BlogAuthor | null {
-  const authors = (post.authors || []) as Array<number | BlogAuthor>
-  const first = authors.find((a) => isObject<BlogAuthor>(a)) as BlogAuthor | undefined
-  if (first) return first
-  if (post.author) return { name: post.author } as BlogAuthor
-  return null
 }
 
 function pickTags(post: BlogPost): BlogTag[] {
@@ -90,14 +83,16 @@ export function LiveBlogPost({
   initialData,
   relatedItems = [],
   serverURL,
+  authorCatalog = [],
 }: {
   initialData: BlogPost
   relatedItems?: RelatedBlog[]
   serverURL: string
+  authorCatalog?: BlogAuthor[]
 }) {
   const { data } = useLivePreview<BlogPost>({ initialData, serverURL, depth: 2 })
   const title = data.title || 'Article'
-  const author = pickAuthor(data)
+  const author = resolveBlogPostAuthor(data, authorCatalog)
   const tags = pickTags(data)
   const featureImage = pickFeatureImage(data)
   const featureImageUrl = resolveMediaURL(featureImage || undefined)
