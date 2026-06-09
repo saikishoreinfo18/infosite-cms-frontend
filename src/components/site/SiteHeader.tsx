@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 import { resolveMegaMenu, type MegaMenuData, type ResolvedMegaMenu } from '@/lib/megaMenuDefaults'
+import { resolveNavigationLinks } from '@/lib/resolveNavigationLinks'
 import { LogoWithFallback } from '@/components/site/LogoWithFallback'
 
 type NavItem = { label?: string | null; href?: string | null }
@@ -22,6 +23,7 @@ type Props = {
   items: NavItem[]
   cta: { label?: string | null; href?: string | null }
   megaMenu: ResolvedMegaMenu
+  navLinks: ReturnType<typeof resolveNavigationLinks>
 }
 
 const BASE_PATH = (process.env.NEXT_BASE_PATH || '').trim()
@@ -43,16 +45,6 @@ function toAnchorHref(href: string): string {
   if (!value.startsWith('/')) return value
   if (!BASE_PATH || BASE_PATH === '/') return value
   return `${BASE_PATH}${value}`
-}
-
-function navHrefFromItems(items: NavItem[], labels: string[], fallback: string) {
-  const normalizedLabels = labels.map((label) => label.toLowerCase())
-  const match = items.find((item) => {
-    const text = String(item?.label || '').trim().toLowerCase()
-    return normalizedLabels.some((candidate) => text.includes(candidate))
-  })
-  const href = String(match?.href || '').trim()
-  return toLinkHref(href || fallback)
 }
 
 function WhatWeDoMegaPanel({ megaMenu }: { megaMenu: ResolvedMegaMenu }) {
@@ -151,27 +143,23 @@ function WhatWeDoMegaPanel({ megaMenu }: { megaMenu: ResolvedMegaMenu }) {
   )
 }
 
-function InsightsDropdown() {
+function InsightsDropdown({
+  links,
+}: {
+  links: Array<{ label: string; href: string }>
+}) {
   return (
     <ul
       className="dropdown-menu insights-dropdown-menu border-0 shadow-lg rounded-3 mt-2"
       aria-labelledby="insightsDropdown"
     >
-      <li>
-        <Link className="dropdown-item py-2" href={toLinkHref('/blogs')}>
-          Blogs
-        </Link>
-      </li>
-      <li>
-        <Link className="dropdown-item py-2" href={toLinkHref('/whitepapers')}>
-          Whitepapers
-        </Link>
-      </li>
-      <li>
-        <Link className="dropdown-item py-2" href={toLinkHref('/case-studies')}>
-          Case Studies
-        </Link>
-      </li>
+      {links.map((link) => (
+        <li key={`${link.href}-${link.label}`}>
+          <Link className="dropdown-item py-2" href={toLinkHref(link.href)}>
+            {link.label}
+          </Link>
+        </li>
+      ))}
     </ul>
   )
 }
@@ -311,6 +299,7 @@ export function SiteHeader({
   items,
   cta,
   megaMenu,
+  navLinks,
 }: Props) {
   const fallbackLogoUrl = resolvePublicAssetUrl('/legacy/images/logos/info-services-logo.png')
   const navBg = navAppearance?.navbarBackground || theme?.navbarBackground || '#05070d'
@@ -318,11 +307,11 @@ export function SiteHeader({
   const ctaLabel = cta.label || 'Contact Us'
   const ctaHref = toLinkHref(cta.href || '/contact')
   const primaryLogoUrl = logoUrl || fallbackLogoUrl
-  const whoWeAreHref = navHrefFromItems(items, ['who we are', 'about'], '/about-us')
-  const whatWeDoHref = navHrefFromItems(items, ['what we do', 'capabilities', 'services'], '/capabilities')
-  const industriesHref = navHrefFromItems(items, ['industries'], '/industries')
-  const careersHref = navHrefFromItems(items, ['careers'], '/careers')
-  const insightsHref = navHrefFromItems(items, ['insights', 'blogs'], '/blogs')
+  const whoWeAreHref = toLinkHref(navLinks.whoWeAre)
+  const whatWeDoHref = toLinkHref(navLinks.whatWeDo)
+  const industriesHref = toLinkHref(navLinks.industries)
+  const careersHref = toLinkHref(navLinks.careers)
+  const insightsHref = toLinkHref(navLinks.insights)
 
   return (
     <nav className="navbar navbar-expand-lg site-mega-navbar" id="navbar" style={{ backgroundColor: navBg }}>
@@ -400,7 +389,7 @@ export function SiteHeader({
                 >
                   Insights
                 </a>
-                <InsightsDropdown />
+                <InsightsDropdown links={navLinks.insightsSubmenu} />
               </li>
 
               <li className="nav-item ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center">
@@ -450,6 +439,7 @@ export function buildSiteHeaderProps({ siteSettings, navigation }: FetchHeaderPr
   const items = (Array.isArray(nav?.items) ? nav?.items : []) as NavItem[]
   const headerCTA = (nav?.headerCTA as { label?: string; href?: string }) || {}
   const megaMenu = resolveMegaMenu((nav?.megaMenu as MegaMenuData | null | undefined) || null)
+  const navLinks = resolveNavigationLinks(items)
 
   return {
     siteName: (ss?.siteName as string) || 'Info Services',
@@ -460,5 +450,6 @@ export function buildSiteHeaderProps({ siteSettings, navigation }: FetchHeaderPr
     items,
     cta: { label: headerCTA.label, href: headerCTA.href },
     megaMenu,
+    navLinks,
   }
 }

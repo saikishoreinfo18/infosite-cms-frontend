@@ -20,7 +20,8 @@ import {
 type SlugDoc = { slug?: string | null }
 
 export const revalidateLayoutGlobalHook: GlobalAfterChangeHook = async () => {
-  revalidateSiteLayout()
+  // Navigation/footer affect every page — invalidate layout + main indexes.
+  revalidateEntireSite()
 }
 
 export const revalidateHomeGlobalHook: GlobalAfterChangeHook = async () => {

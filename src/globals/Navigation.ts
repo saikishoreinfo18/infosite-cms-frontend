@@ -41,6 +41,11 @@ export const NavigationGlobal: GlobalConfig = {
     {
       name: 'items',
       type: 'array',
+      label: 'Top navigation links',
+      admin: {
+        description:
+          'Controls main header destinations (Who we are, What we do, Industries, Careers, Insights) and the Insights submenu (Blogs, Whitepapers, Case Studies). Match labels like “Who We Are”, “Blogs”, etc.',
+      },
       fields: [
         { name: 'label', type: 'text', required: true },
         { name: 'href', type: 'text', required: true },
