@@ -1,8 +1,10 @@
 import Link from 'next/link'
 
+import { BlogAuthorFilter } from '@/components/site/BlogAuthorFilter'
 import { BlogPostCard } from '@/components/site/BlogPostCard'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
+import { buildPublishedPostsByAuthorSlugWhere } from '@/lib/blogAuthorFilter'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 
@@ -12,7 +14,7 @@ import type { BlogAuthor, BlogPost, BlogTag, Media } from '@/payload-types'
 
 const POSTS_PER_PAGE = 12
 
-type Search = { tag?: string; category?: string; page?: string; q?: string }
+type Search = { tag?: string; category?: string; author?: string; page?: string; q?: string }
 
 const BLOG_CATEGORY_FILTERS = [
   'Salesforce',
@@ -58,9 +60,35 @@ function formatDate(d?: string | null) {
   }
 }
 
-async function loadPosts(search: Search) {
+async function loadAuthors() {
+  const payload = await getPayloadClient()
+  const result = await payload.find({
+    collection: 'blogAuthors',
+    limit: 100,
+    sort: 'name',
+    depth: 0,
+  })
+  return result.docs as BlogAuthor[]
+}
+
+async function loadPosts(search: Search, activeAuthor?: BlogAuthor | null) {
   const payload = await getPayloadClient()
   const page = Math.max(1, Number(search.page) || 1)
+
+  if (search.author) {
+    return payload.find({
+      collection: 'blogPosts',
+      where: buildPublishedPostsByAuthorSlugWhere(
+        search.author,
+        activeAuthor?.slug === search.author ? activeAuthor.name : undefined,
+      ),
+      limit: POSTS_PER_PAGE,
+      page,
+      sort: '-publishedAt',
+      depth: 2,
+    })
+  }
+
   const clauses: Where[] = [{ status: { equals: 'published' } }]
   if (search.tag) clauses.push({ 'tags.slug': { equals: search.tag } })
   if (search.category) {
@@ -114,23 +142,34 @@ export default async function BlogArchivePage({
   searchParams: Promise<Search>
 }) {
   const params = await searchParams
-  const [posts, tags] = await Promise.all([loadPosts(params), loadTopTags()])
+  const authors = await loadAuthors()
+  const activeAuthorSlug = params.author
+  const activeAuthor = activeAuthorSlug
+    ? authors.find((author) => author.slug === activeAuthorSlug) || null
+    : null
+  const [posts, tags] = await Promise.all([loadPosts(params, activeAuthor), loadTopTags()])
 
   const activeTagSlug = params.tag
   const activeCategory = params.category
   const activeTag = activeTagSlug ? tags.find((t) => t.slug === activeTagSlug) : null
-  const isFirstPage = (posts.page || 1) === 1 && !params.q && !activeCategory
+  const isFirstPage =
+    (posts.page || 1) === 1 && !params.q && !activeCategory && !activeAuthorSlug
 
-  const heroTitle = activeCategory
-    ? `${activeCategory} <span class="text-primary">Insights</span>`
-    : activeTag
-      ? `${activeTag.name} <span class="text-primary">Insights</span>`
-      : 'Intelligence <span class="text-primary">Defined</span> by Impact.'
+  const heroTitle = activeAuthor
+    ? `${activeAuthor.name} <span class="text-primary">Insights</span>`
+    : activeCategory
+      ? `${activeCategory} <span class="text-primary">Insights</span>`
+      : activeTag
+        ? `${activeTag.name} <span class="text-primary">Insights</span>`
+        : 'Intelligence <span class="text-primary">Defined</span> by Impact.'
   const heroSubtitle =
+    activeAuthor?.bio ||
     activeTag?.description ||
     (activeCategory
       ? `Explore published insights focused on ${activeCategory}.`
-      : 'Stay ahead with the latest industry insights, strategic technology trends, and real-world success stories from the front lines of digital transformation.')
+      : activeAuthor
+        ? `All published insights by ${activeAuthor.name}.`
+        : 'Stay ahead with the latest industry insights, strategic technology trends, and real-world success stories from the front lines of digital transformation.')
 
   const postsDocs = posts.docs as BlogPost[]
   const featured = isFirstPage ? postsDocs[0] : null
@@ -138,11 +177,13 @@ export default async function BlogArchivePage({
 
   const totalPages = posts.totalPages || 1
   const currentPage = posts.page || 1
-  const basePath = activeCategory
-    ? `/blogs?category=${encodeURIComponent(activeCategory)}`
-    : activeTagSlug
-      ? `/blogs?tag=${encodeURIComponent(activeTagSlug)}`
-      : '/blogs'
+  const basePath = activeAuthorSlug
+    ? `/blogs?author=${encodeURIComponent(activeAuthorSlug)}`
+    : activeCategory
+      ? `/blogs?category=${encodeURIComponent(activeCategory)}`
+      : activeTagSlug
+        ? `/blogs?tag=${encodeURIComponent(activeTagSlug)}`
+        : '/blogs'
   const pageQuery = (n: number) => `${basePath}${basePath.includes('?') ? '&' : '?'}page=${n}`
 
   const toolbarTags = tags.slice(0, 4)
@@ -154,8 +195,9 @@ export default async function BlogArchivePage({
         overlay="v5"
         breadcrumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Insights', href: activeTag ? '/blogs' : undefined },
-          ...(activeTag ? [{ label: activeTag.name }] : []),
+          { label: 'Insights', href: activeTag || activeAuthor ? '/blogs' : undefined },
+          ...(activeAuthor ? [{ label: activeAuthor.name }] : []),
+          ...(activeTag && !activeAuthor ? [{ label: activeTag.name }] : []),
         ]}
         tag="NEWSROOM & PERSPECTIVES"
         title={heroTitle}
@@ -177,7 +219,7 @@ export default async function BlogArchivePage({
                     <Link
                       href="/blogs"
                       className={`v5-btn-outline v5-btn-sm text-decoration-none${
-                        !activeTagSlug && !activeCategory ? ' active' : ''
+                        !activeTagSlug && !activeCategory && !activeAuthorSlug ? ' active' : ''
                       }`}
                     >
                       All
@@ -195,6 +237,10 @@ export default async function BlogArchivePage({
                     ))}
                   </div>
                 </div>
+                <BlogAuthorFilter
+                  authors={authors.map((author) => ({ slug: author.slug, name: author.name }))}
+                  activeSlug={activeAuthorSlug}
+                />
                 <form
                   action="/blogs"
                   method="get"
@@ -206,6 +252,9 @@ export default async function BlogArchivePage({
                   ) : null}
                   {activeCategory ? (
                     <input type="hidden" name="category" value={activeCategory} />
+                  ) : null}
+                  {activeAuthorSlug ? (
+                    <input type="hidden" name="author" value={activeAuthorSlug} />
                   ) : null}
                   <input
                     type="search"

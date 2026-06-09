@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
+import { revalidatePageDeleteHook, revalidatePageHook } from '@/hooks/revalidateFrontend'
 
 import { pageTabsField } from './pageTabsFields'
 
@@ -18,6 +19,10 @@ export const Pages: CollectionConfig = {
         return slug ? `${base}/${slug}` : base
       },
     },
+  },
+  hooks: {
+    afterChange: [revalidatePageHook],
+    afterDelete: [revalidatePageDeleteHook],
   },
   fields: [pageTabsField],
 }
