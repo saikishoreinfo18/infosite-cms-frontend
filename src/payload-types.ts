@@ -194,7 +194,7 @@ export interface Media {
   alt: string;
   caption?: string | null;
   /**
-   * Resolved public S3/CloudFront URL for this file (from upload `url`).
+   * Resolved public S3/CloudFront URL (synced from upload on save).
    */
   legacyImageUrl?: string | null;
   prefix?: string | null;
