@@ -1,8 +1,14 @@
 import { revalidatePath } from 'next/cache'
 
 import {
+  cloudfrontPaths,
+  invalidateMediaCloudFront,
+  invalidateSiteCloudFront,
+} from '@/lib/cloudfrontInvalidate'
+import {
   revalidateEntireSite,
   revalidateHomePage,
+  revalidateMediaAssets,
   revalidateSiteLayout,
   normalizeContentSlug,
 } from '@/lib/revalidateSite'
@@ -45,20 +51,46 @@ async function handleRevalidate(request: Request) {
   const pathParam = (body.path as string | undefined) || url.searchParams.get('path') || undefined
   const scope = (body.scope as string | undefined) || url.searchParams.get('scope') || 'path'
 
+  const withCloudFront = scope !== 'next-only'
+  const includeMedia = scope === 'all' || scope === 'media' || pathParam === 'all'
+
   if (scope === 'all' || pathParam === 'all') {
     revalidateEntireSite()
-    return Response.json({ ok: true, revalidated: 'all' })
+    if (includeMedia) revalidateMediaAssets()
+    const cloudfront = withCloudFront
+      ? {
+          site: await invalidateSiteCloudFront([...cloudfrontPaths.entireSite()]),
+          media: includeMedia
+            ? await invalidateMediaCloudFront([...cloudfrontPaths.mediaAll()])
+            : undefined,
+        }
+      : undefined
+    return Response.json({ ok: true, revalidated: 'all', cloudfront })
+  }
+
+  if (scope === 'media') {
+    revalidateMediaAssets()
+    const cloudfront = withCloudFront
+      ? { media: await invalidateMediaCloudFront([...cloudfrontPaths.mediaAll()]) }
+      : undefined
+    return Response.json({ ok: true, revalidated: 'media', cloudfront })
   }
 
   if (scope === 'layout') {
     revalidateSiteLayout()
-    return Response.json({ ok: true, revalidated: 'layout' })
+    const cloudfront = withCloudFront
+      ? { site: await invalidateSiteCloudFront([...cloudfrontPaths.layout()]) }
+      : undefined
+    return Response.json({ ok: true, revalidated: 'layout', cloudfront })
   }
 
   if (scope === 'home') {
     revalidateHomePage()
     revalidateSiteLayout()
-    return Response.json({ ok: true, revalidated: 'home' })
+    const cloudfront = withCloudFront
+      ? { site: await invalidateSiteCloudFront([...cloudfrontPaths.home(), ...cloudfrontPaths.layout()]) }
+      : undefined
+    return Response.json({ ok: true, revalidated: 'home', cloudfront })
   }
 
   if (pathParam) {
@@ -68,11 +100,17 @@ async function handleRevalidate(request: Request) {
     }
     const asLayout = scope === 'layout-path'
     revalidatePath(`/${slug}`, asLayout ? 'layout' : 'page')
-    return Response.json({ ok: true, revalidated: `/${slug}` })
+    const cloudfront = withCloudFront
+      ? { site: await invalidateSiteCloudFront([`/${slug}`]) }
+      : undefined
+    return Response.json({ ok: true, revalidated: `/${slug}`, cloudfront })
   }
 
   revalidateEntireSite()
-  return Response.json({ ok: true, revalidated: 'all' })
+  const cloudfront = withCloudFront
+    ? { site: await invalidateSiteCloudFront([...cloudfrontPaths.entireSite()]) }
+    : undefined
+  return Response.json({ ok: true, revalidated: 'all', cloudfront })
 }
 
 export async function GET(request: Request) {
