@@ -415,35 +415,15 @@ body.insights-page {
     opacity: 0.7;
 }
 
-.insights-page .detail-section,
-body.resource-detail-page .detail-section {
+.insights-page .detail-section {
     background: #050810;
     padding: 64px 0 100px;
-    position: relative;
-    z-index: 1;
 }
 
-.insights-page .detail-body,
-body.resource-detail-page .detail-body {
+.insights-page .detail-body {
     color: rgba(255, 255, 255, 0.8);
     font-size: 1.05rem;
     line-height: 1.75;
-    position: relative;
-    z-index: 1;
-}
-
-/* Prevent accidental full-page HTML embeds from hijacking the layout */
-body.resource-detail-page .detail-body .payload-richtext {
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-}
-
-body.resource-detail-page .detail-body .payload-richtext header,
-body.resource-detail-page .detail-body .payload-richtext nav,
-body.resource-detail-page .detail-body .payload-richtext .inner-page-hero,
-body.resource-detail-page .detail-body .payload-richtext .site-header {
-    display: none !important;
 }
 
 .insights-page .detail-body h3 {

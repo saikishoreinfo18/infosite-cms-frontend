@@ -16,18 +16,29 @@ function cleanText(value?: string | null) {
   return (value || '').replace(/\s+/g, ' ').trim()
 }
 
+/** Production blog pages use `article .prose`; CMS pages use `.detail-body`. */
 function extractArticleBodyHtml($: cheerio.CheerioAPI): string {
   const selectors = [
+    'article [class*="prose"]',
+    'article .prose',
     '.detail-body .payload-richtext',
     '.detail-body',
-    '.payload-richtext',
-    'article',
-    'main',
   ]
   for (const selector of selectors) {
-    const el = $(selector).first()
-    const inner = el.html()?.trim()
-    if (inner && inner.length > 80) return inner
+    const nodes = $(selector)
+    if (!nodes.length) continue
+
+    if (selector.includes('prose')) {
+      const combined = nodes
+        .map((_, el) => $.html(el))
+        .get()
+        .join('\n')
+        .trim()
+      if (combined.length > 200) return combined
+    }
+
+    const inner = nodes.first().html()?.trim()
+    if (inner && inner.length > 200) return inner
   }
   return ''
 }
@@ -51,7 +62,8 @@ async function fetchProductionBlogMeta(legacyPath: string) {
   const title = cleanText($('h1').first().text() || $('title').text())
   const excerpt = cleanText($('meta[name="description"]').attr('content') || $('p').first().text()).slice(0, 280)
   const ogImage = extractOgImage($)
-  const articleHtml = extractArticleBodyHtml($) || html
+  const articleHtml = extractArticleBodyHtml($)
+  if (!articleHtml) throw new Error(`No article body found at ${url}`)
   return { title, excerpt, html: articleHtml, ogImage }
 }
 
@@ -150,12 +162,22 @@ async function run() {
         continue
       }
 
+      // These four slugs were imported with full production page HTML — refresh article body only.
+      await payload.update({
+        collection: 'blogPosts',
+        id: post.id as never,
+        data: {
+          content: buildLexicalFromHtml(meta.html, `Production import — ${target.slug}`),
+        } as never,
+        overrideAccess: true,
+        context: { disableHooks: true },
+      })
+      console.log(`[blog-parity] refreshed article body: ${target.slug}`)
+
       const needsImage = !post.featureImage && !post.legacyImageUrl
       if (needsImage && meta.ogImage) {
         await attachFeatureImage(payload, post.id, meta.ogImage, post.title || target.slug, mediaCache)
         console.log(`[blog-parity] backfilled feature image: ${target.slug}`)
-      } else {
-        console.log(`[blog-parity] already exists: ${target.slug}`)
       }
     } catch (error) {
       console.warn(`[blog-parity] failed for ${target.slug}:`, error)

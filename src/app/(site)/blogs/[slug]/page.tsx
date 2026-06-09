@@ -109,7 +109,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <>
-      <BodyPageClass className="insights-page resource-detail-page" />
+      <BodyPageClass className="resource-detail-page" />
       <LiveBlogPost initialData={post} relatedItems={relatedItems} serverURL={getPublicServerURL()} />
     </>
   )

@@ -43,7 +43,6 @@
     "cms:fix-case-studies": "tsx src/scripts/fixCaseStudyLegacyContent.ts",
     "cms:sync-blog-parity": "tsx src/scripts/syncBlogParityFromExcel.ts",
     "cms:sync-blog-authors": "tsx src/scripts/syncBlogAuthorRelationships.ts",
-    "cms:fix-blog-content": "tsx src/scripts/fixCorruptedBlogContent.ts",
     "cms:sync-redirects": "tsx src/scripts/syncLegacyRedirects.ts",
     "cms:apply-audit-fixes": "pnpm pages:ensure-marketing && pnpm pages:refresh-about && pnpm pages:apply-excel-audit && pnpm cms:fix-case-studies && pnpm cms:sync-blog-parity && pnpm cms:sync-blog-authors && pnpm cms:sync-redirects",
     "pages:refresh-ip": "tsx src/scripts/refreshIpPages.ts",
