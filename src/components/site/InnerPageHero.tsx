@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 
+import { sanitizeAbsoluteAssetUrl } from '@/lib/publicServerUrl'
 import { resolvePublicAssetUrl, rewriteCmsAssetPathsInHtml } from '@/lib/s3PublicUrl'
 
 export type InnerHeroBreadcrumb = { label: string; href?: string | null }
@@ -56,8 +57,14 @@ export function defaultInnerHeroImageSrc(): string {
 
 function normalizeMediaPath(src: string): string {
   const s = src.trim()
+  if (s.startsWith('http://') || s.startsWith('https://')) {
+    const sanitized = sanitizeAbsoluteAssetUrl(s)
+    if (sanitized.startsWith('http://') || sanitized.startsWith('https://')) return sanitized
+    return resolvePublicAssetUrl(sanitized)
+  }
+
   let path = s
-  if (!s.startsWith('http://') && !s.startsWith('https://') && !s.startsWith('/')) {
+  if (!s.startsWith('/')) {
     if (s.startsWith('legacy/')) path = `/${s}`
     else if (s.startsWith('images/')) path = `/legacy/${s}`
     else path = `/${s.replace(/^\/+/, '')}`

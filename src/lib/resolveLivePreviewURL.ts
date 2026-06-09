@@ -1,12 +1,6 @@
 import type { SanitizedCollectionConfig, SanitizedGlobalConfig } from 'payload'
 
-function origin() {
-  const base =
-    process.env.PAYLOAD_PUBLIC_SERVER_URL ||
-    process.env.NEXT_PUBLIC_SERVER_URL ||
-    'http://localhost:3000'
-  return base.replace(/\/$/, '')
-}
+import { getPublicServerURL } from '@/lib/publicServerUrl'
 
 /**
  * Iframe URL for Payload Live Preview (see `admin.livePreview` in payload.config).
@@ -16,7 +10,7 @@ export function resolveLivePreviewURL(args: {
   data: Record<string, any>
   globalConfig?: SanitizedGlobalConfig
 }): string {
-  const root = origin()
+  const root = getPublicServerURL()
 
   const g = args.globalConfig?.slug
   if (g === 'homePage' || g === 'siteSettings' || g === 'navigation' || g === 'footer') {

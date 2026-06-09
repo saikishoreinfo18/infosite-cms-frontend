@@ -1646,7 +1646,7 @@ export interface Navigation {
     navbarLink?: string | null;
   };
   /**
-   * Controls main header destinations (Who we are, What we do, Industries, Careers, Insights) and the Insights submenu (Blogs, Whitepapers, Case Studies). Match labels like “Who We Are”, “Blogs”, etc.
+   * Each row controls whether a header link appears. Remove a row to hide that link (e.g. delete Careers to remove it from the site). Use labels like “Who We Are”, “Careers”, “Blogs”, etc.
    */
   items?:
     | {
