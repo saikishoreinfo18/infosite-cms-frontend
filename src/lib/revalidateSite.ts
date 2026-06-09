@@ -1,5 +1,7 @@
 import { revalidatePath } from 'next/cache'
 
+import { cloudfrontPaths, queueMediaCloudFrontInvalidation, queueSiteCloudFrontInvalidation } from '@/lib/cloudfrontInvalidate'
+
 function safeRevalidate(label: string, fn: () => void) {
   try {
     fn()
@@ -18,12 +20,14 @@ export function revalidateSiteLayout() {
   safeRevalidate('layout', () => {
     revalidatePath('/', 'layout')
   })
+  queueSiteCloudFrontInvalidation([...cloudfrontPaths.layout()])
 }
 
 export function revalidateHomePage() {
   safeRevalidate('home', () => {
     revalidatePath('/')
   })
+  queueSiteCloudFrontInvalidation([...cloudfrontPaths.home()])
 }
 
 export function revalidatePageBySlug(slug: unknown) {
@@ -33,6 +37,7 @@ export function revalidatePageBySlug(slug: unknown) {
   safeRevalidate(`page:${pathSlug}`, () => {
     revalidatePath(`/${pathSlug}`)
   })
+  queueSiteCloudFrontInvalidation([...cloudfrontPaths.page(pathSlug)])
 }
 
 export function revalidateBlogPost(slug: unknown) {
@@ -44,6 +49,7 @@ export function revalidateBlogPost(slug: unknown) {
     revalidatePath('/blogs')
     revalidateHomePage()
   })
+  queueSiteCloudFrontInvalidation([...cloudfrontPaths.blogPost(pathSlug)])
 }
 
 export function revalidateBlogTag(slug: unknown) {
@@ -54,6 +60,7 @@ export function revalidateBlogTag(slug: unknown) {
     revalidatePath(`/blogs/tag/${pathSlug}`)
     revalidatePath('/blogs')
   })
+  queueSiteCloudFrontInvalidation([...cloudfrontPaths.blogTag(pathSlug)])
 }
 
 export function revalidateBlogAuthor(slug: unknown) {
@@ -64,6 +71,7 @@ export function revalidateBlogAuthor(slug: unknown) {
     revalidatePath(`/blogs/author/${pathSlug}`)
     revalidatePath('/blogs')
   })
+  queueSiteCloudFrontInvalidation([...cloudfrontPaths.blogAuthor(pathSlug)])
 }
 
 export function revalidateCaseStudy(slug: unknown) {
@@ -75,6 +83,7 @@ export function revalidateCaseStudy(slug: unknown) {
     revalidatePath('/case-studies')
     revalidateHomePage()
   })
+  queueSiteCloudFrontInvalidation([...cloudfrontPaths.caseStudy(pathSlug)])
 }
 
 export function revalidateWhitepaper(slug: unknown) {
@@ -85,6 +94,7 @@ export function revalidateWhitepaper(slug: unknown) {
     revalidatePath(`/whitepapers/${pathSlug}`)
     revalidatePath('/whitepapers')
   })
+  queueSiteCloudFrontInvalidation([...cloudfrontPaths.whitepaper(pathSlug)])
 }
 
 /** Broad invalidation for media or manual ops. */
@@ -94,4 +104,9 @@ export function revalidateEntireSite() {
   safeRevalidate('blogs-index', () => revalidatePath('/blogs'))
   safeRevalidate('case-studies-index', () => revalidatePath('/case-studies'))
   safeRevalidate('whitepapers-index', () => revalidatePath('/whitepapers'))
+  queueSiteCloudFrontInvalidation([...cloudfrontPaths.entireSite()])
+}
+
+export function revalidateMediaAssets() {
+  queueMediaCloudFrontInvalidation([...cloudfrontPaths.mediaAll()])
 }

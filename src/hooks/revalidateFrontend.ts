@@ -11,6 +11,7 @@ import {
   revalidateCaseStudy,
   revalidateEntireSite,
   revalidateHomePage,
+  revalidateMediaAssets,
   revalidatePageBySlug,
   revalidateSiteLayout,
   revalidateWhitepaper,
@@ -79,8 +80,10 @@ export const revalidateWhitepaperDeleteHook: CollectionAfterDeleteHook = async (
 
 export const revalidateMediaHook: CollectionAfterChangeHook = async () => {
   revalidateEntireSite()
+  revalidateMediaAssets()
 }
 
 export const revalidateMediaDeleteHook: CollectionAfterDeleteHook = async () => {
   revalidateEntireSite()
+  revalidateMediaAssets()
 }
