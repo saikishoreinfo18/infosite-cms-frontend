@@ -1,4 +1,4 @@
-import { getPublicServerURL } from '@/lib/publicServerUrl'
+import { getPublicServerURL, sanitizeAbsoluteAssetUrl } from '@/lib/publicServerUrl'
 import { resolveLegacyAssetPublicUrl } from '@/lib/legacyAssetUrl'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
@@ -16,9 +16,18 @@ export type BlogPostImageFields = {
 }
 
 function absoluteFromSiteRoot(pathOrUrl: string, baseOverride?: string): string {
-  if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) return pathOrUrl
+  const value = pathOrUrl.trim()
+  if (!value) return value
+
+  if (value.startsWith('http://') || value.startsWith('https://')) {
+    return sanitizeAbsoluteAssetUrl(value)
+  }
+
+  // Same-origin relative paths avoid mixed content when env uses a raw HTTP IP.
+  if (value.startsWith('/')) return value
+
   const base = (baseOverride ?? getPublicServerURL()).replace(/\/$/, '')
-  return `${base}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`
+  return `${base}/${value.replace(/^\/+/, '')}`
 }
 
 /**
@@ -29,10 +38,11 @@ export function resolveAssetUrl(pathOrUrl: string | null | undefined, baseOverri
   if (!pathOrUrl?.trim()) return undefined
 
   let value = pathOrUrl.trim()
-  const localhostMatch = value.match(/^https?:\/\/localhost(?::\d+)?(\/.*)$/i)
-  if (localhostMatch) value = localhostMatch[1]
-
-  if (value.startsWith('http://') || value.startsWith('https://')) return value
+  if (value.startsWith('http://') || value.startsWith('https://')) {
+    const sanitized = sanitizeAbsoluteAssetUrl(value)
+    if (sanitized.startsWith('http://') || sanitized.startsWith('https://')) return sanitized
+    value = sanitized
+  }
 
   const cdn = resolvePublicAssetUrl(value)
   if (/^https?:\/\//i.test(cdn)) return cdn
@@ -71,8 +81,9 @@ function resolveCaseStudyAssetUrl(
   if (!pathOrUrl?.trim()) return undefined
 
   let value = pathOrUrl.trim()
-  const localhostMatch = value.match(/^https?:\/\/localhost(?::\d+)?(\/.*)$/i)
-  if (localhostMatch) value = localhostMatch[1]
+  if (value.startsWith('http://') || value.startsWith('https://')) {
+    value = sanitizeAbsoluteAssetUrl(value)
+  }
 
   if (/^https?:\/\//i.test(value) && isCaseStudyCoverPath(value)) {
     const file = value.split('/').pop()

@@ -1,3 +1,5 @@
+import { sanitizeAbsoluteAssetUrl } from '@/lib/publicServerUrl'
+
 /** Shared S3 / CloudFront public URL helpers for Payload config and migration scripts. */
 
 export function isS3StorageEnabled(): boolean {
@@ -45,7 +47,11 @@ export function rewriteLegacyPathToCdn(pathOrUrl: string): string {
 export function resolvePublicAssetUrl(pathOrUrl: string): string {
   const value = pathOrUrl.trim()
   if (!value) return value
-  if (/^https?:\/\//i.test(value)) return value
+  if (/^https?:\/\//i.test(value)) {
+    const sanitized = sanitizeAbsoluteAssetUrl(value)
+    if (/^https?:\/\//i.test(sanitized)) return sanitized
+    return resolvePublicAssetUrl(sanitized)
+  }
 
   const base = getS3PublicBaseUrl()
   if (!base) return value
@@ -115,32 +121,47 @@ export function rewriteCmsAssetPathsInHtml(html: string): string {
     /https?:\/\/localhost(?::\d+)?\/figma-images\//gi,
     `${base}/static/figma-images/`,
   )
+  next = rewriteInsecureOriginAssetUrlsInHtml(next, base)
   return next
 }
 
-/** Normalize hardcoded localhost asset URLs for render (relative paths or CDN). */
+function rewriteInsecureOriginAssetUrlsInHtml(html: string, cdnBase?: string): string {
+  let next = html
+
+  next = next.replace(
+    /https?:\/\/(?:localhost(?::\d+)?|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/api\/media\/file\/([^"'\s>)]+)/gi,
+    (_, encoded) => {
+      const filename = decodeURIComponent(String(encoded))
+      return cdnBase ? `${cdnBase}/media/${filename}` : `/api/media/file/${encoded}`
+    },
+  )
+  next = next.replace(
+    /https?:\/\/(?:localhost(?::\d+)?|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/api\/legacy-files\/([^"'\s>)]+)/gi,
+    (_, encoded) => {
+      const rel = decodeURIComponent(String(encoded))
+      return cdnBase ? `${cdnBase}/legacy/${rel}` : `/api/legacy-files/${encoded}`
+    },
+  )
+  next = next.replace(
+    /https?:\/\/(?:localhost(?::\d+)?|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/legacy\//gi,
+    cdnBase ? `${cdnBase}/legacy/` : '/legacy/',
+  )
+  next = next.replace(
+    /https?:\/\/(?:localhost(?::\d+)?|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/figma-images\//gi,
+    cdnBase ? `${cdnBase}/static/figma-images/` : '/figma-images/',
+  )
+  next = next.replace(
+    /https?:\/\/(?:localhost(?::\d+)?|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)(\/[^"'\s>)]+)/gi,
+    (_, path) => String(path),
+  )
+
+  return next
+}
+
+/** Normalize hardcoded localhost / raw-IP asset URLs for render (relative paths or CDN). */
 export function normalizeLocalhostAssetUrlsInHtml(html: string): string {
   if (!html) return html
 
   const base = getS3PublicBaseUrl()
-  let next = html
-
-  next = next.replace(
-    /https?:\/\/localhost(?::\d+)?\/api\/media\/file\/([^"'\s>)]+)/gi,
-    (_, encoded) => {
-      const filename = decodeURIComponent(String(encoded))
-      return base ? `${base}/media/${filename}` : `/api/media/file/${encoded}`
-    },
-  )
-  next = next.replace(
-    /https?:\/\/localhost(?::\d+)?\/api\/legacy-files\/([^"'\s>)]+)/gi,
-    (_, encoded) => {
-      const rel = decodeURIComponent(String(encoded))
-      return base ? `${base}/legacy/${rel}` : `/api/legacy-files/${encoded}`
-    },
-  )
-  next = next.replace(/https?:\/\/localhost(?::\d+)?\/legacy\//gi, '/legacy/')
-  next = next.replace(/https?:\/\/localhost(?::\d+)?\/figma-images\//gi, '/figma-images/')
-
-  return next
+  return rewriteInsecureOriginAssetUrlsInHtml(html, base)
 }
