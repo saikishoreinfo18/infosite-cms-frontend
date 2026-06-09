@@ -1,4 +1,4 @@
-import { rewriteCmsAssetPathsInHtml } from '@/lib/s3PublicUrl'
+import { normalizeLocalhostAssetUrlsInHtml, rewriteCmsAssetPathsInHtml } from '@/lib/s3PublicUrl'
 
 /** Payload `code` fields (legacy) may store a string or an object — normalize for HTML embed blocks. */
 function normalizeLegacyHtml(html: string): string {
@@ -12,7 +12,8 @@ function normalizeLegacyHtml(html: string): string {
 }
 
 export function getHtmlEmbedMarkup(raw: unknown): string {
-  const finalize = (html: string) => rewriteCmsAssetPathsInHtml(normalizeLegacyHtml(html))
+  const finalize = (html: string) =>
+    rewriteCmsAssetPathsInHtml(normalizeLocalhostAssetUrlsInHtml(normalizeLegacyHtml(html)))
   if (typeof raw === 'string') return finalize(raw)
   if (raw && typeof raw === 'object') {
     const o = raw as Record<string, unknown>

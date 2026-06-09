@@ -100,8 +100,47 @@ export function rewriteCmsAssetPathsInHtml(html: string): string {
   next = next.replace(/url\(\s*\/legacy\//gi, `url(${base}/legacy/`)
   next = next.replace(/url\(\s*\/figma-images\//gi, `url(${base}/static/figma-images/`)
   next = next.replace(
-    /https?:\/\/localhost(?::\d+)?\/(legacy|figma-images|api\/media\/file|api\/legacy-files)\//gi,
-    `${base}/$1/`,
+    /https?:\/\/localhost(?::\d+)?\/api\/media\/file\/([^"'\s>)]+)/gi,
+    (_, encoded) => `${base}/media/${decodeURIComponent(String(encoded))}`,
   )
+  next = next.replace(
+    /https?:\/\/localhost(?::\d+)?\/api\/legacy-files\/([^"'\s>)]+)/gi,
+    (_, encoded) => `${base}/legacy/${decodeURIComponent(String(encoded))}`,
+  )
+  next = next.replace(
+    /https?:\/\/localhost(?::\d+)?\/legacy\//gi,
+    `${base}/legacy/`,
+  )
+  next = next.replace(
+    /https?:\/\/localhost(?::\d+)?\/figma-images\//gi,
+    `${base}/static/figma-images/`,
+  )
+  return next
+}
+
+/** Normalize hardcoded localhost asset URLs for render (relative paths or CDN). */
+export function normalizeLocalhostAssetUrlsInHtml(html: string): string {
+  if (!html) return html
+
+  const base = getS3PublicBaseUrl()
+  let next = html
+
+  next = next.replace(
+    /https?:\/\/localhost(?::\d+)?\/api\/media\/file\/([^"'\s>)]+)/gi,
+    (_, encoded) => {
+      const filename = decodeURIComponent(String(encoded))
+      return base ? `${base}/media/${filename}` : `/api/media/file/${encoded}`
+    },
+  )
+  next = next.replace(
+    /https?:\/\/localhost(?::\d+)?\/api\/legacy-files\/([^"'\s>)]+)/gi,
+    (_, encoded) => {
+      const rel = decodeURIComponent(String(encoded))
+      return base ? `${base}/legacy/${rel}` : `/api/legacy-files/${encoded}`
+    },
+  )
+  next = next.replace(/https?:\/\/localhost(?::\d+)?\/legacy\//gi, '/legacy/')
+  next = next.replace(/https?:\/\/localhost(?::\d+)?\/figma-images\//gi, '/figma-images/')
+
   return next
 }
