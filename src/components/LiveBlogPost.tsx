@@ -119,8 +119,9 @@ export function LiveBlogPost({
     <div className="cms-page-content">
       <InnerPageHero
         overlay="v5"
-        backgroundType="image"
-        image="/generic-banner.jpg"
+        backgroundType={featureImageUrl ? 'image' : 'video'}
+        image={featureImageUrl || undefined}
+        imageAlt={featureImage?.alt || title}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Insights', href: '/blogs' },

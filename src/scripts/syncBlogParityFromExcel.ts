@@ -16,6 +16,22 @@ function cleanText(value?: string | null) {
   return (value || '').replace(/\s+/g, ' ').trim()
 }
 
+function extractArticleBodyHtml($: cheerio.CheerioAPI): string {
+  const selectors = [
+    '.detail-body .payload-richtext',
+    '.detail-body',
+    '.payload-richtext',
+    'article',
+    'main',
+  ]
+  for (const selector of selectors) {
+    const el = $(selector).first()
+    const inner = el.html()?.trim()
+    if (inner && inner.length > 80) return inner
+  }
+  return ''
+}
+
 function extractOgImage($: cheerio.CheerioAPI): string {
   const candidates = [
     $('meta[property="og:image"]').attr('content'),
@@ -35,7 +51,8 @@ async function fetchProductionBlogMeta(legacyPath: string) {
   const title = cleanText($('h1').first().text() || $('title').text())
   const excerpt = cleanText($('meta[name="description"]').attr('content') || $('p').first().text()).slice(0, 280)
   const ogImage = extractOgImage($)
-  return { title, excerpt, html, ogImage }
+  const articleHtml = extractArticleBodyHtml($) || html
+  return { title, excerpt, html: articleHtml, ogImage }
 }
 
 async function attachFeatureImage(
