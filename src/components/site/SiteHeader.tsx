@@ -170,11 +170,8 @@ function MobileMenuPanel({
   siteName,
   ctaHref,
   ctaLabel,
-  whoWeAreHref,
-  whatWeDoHref,
-  industriesHref,
-  careersHref,
-  insightsHref,
+  navLinks,
+  showWhatWeDo,
   megaMenu,
 }: {
   logoSrc: string
@@ -182,11 +179,8 @@ function MobileMenuPanel({
   siteName: string
   ctaHref: string
   ctaLabel: string
-  whoWeAreHref: string
-  whatWeDoHref: string
-  industriesHref: string
-  careersHref: string
-  insightsHref: string
+  navLinks: ReturnType<typeof resolveNavigationLinks>
+  showWhatWeDo: boolean
   megaMenu: ResolvedMegaMenu
 }) {
   const { capabilityColumns, accelerators, partners, acceleratorsTitle, partnersTitle } = megaMenu
@@ -211,12 +205,15 @@ function MobileMenuPanel({
       </div>
       <div className="offcanvas-body">
         <nav className="site-mobile-menu__nav" aria-label="Mobile menu">
-          <Link href={whoWeAreHref} className="site-mobile-menu__link" data-bs-dismiss="offcanvas">
-            Who we are
-          </Link>
+          {navLinks.whoWeAre ? (
+            <Link href={toLinkHref(navLinks.whoWeAre.href)} className="site-mobile-menu__link" data-bs-dismiss="offcanvas">
+              {navLinks.whoWeAre.label}
+            </Link>
+          ) : null}
 
+          {showWhatWeDo ? (
           <details className="site-mobile-menu__group">
-            <summary>What we do</summary>
+            <summary>{navLinks.whatWeDo?.label || 'What we do'}</summary>
             <div className="site-mobile-menu__group-body">
               {capabilityColumns.map((column, colIdx) =>
                 column.groups.map((group, groupIdx) => (
@@ -256,28 +253,36 @@ function MobileMenuPanel({
               </div>
             </div>
           </details>
+          ) : null}
 
-          <Link href={industriesHref} className="site-mobile-menu__link" data-bs-dismiss="offcanvas">
-            Industries
-          </Link>
-          <Link href={careersHref} className="site-mobile-menu__link" data-bs-dismiss="offcanvas">
-            Careers
-          </Link>
+          {navLinks.industries ? (
+            <Link href={toLinkHref(navLinks.industries.href)} className="site-mobile-menu__link" data-bs-dismiss="offcanvas">
+              {navLinks.industries.label}
+            </Link>
+          ) : null}
+          {navLinks.careers ? (
+            <Link href={toLinkHref(navLinks.careers.href)} className="site-mobile-menu__link" data-bs-dismiss="offcanvas">
+              {navLinks.careers.label}
+            </Link>
+          ) : null}
 
-          <details className="site-mobile-menu__group">
-            <summary>Insights</summary>
-            <div className="site-mobile-menu__group-body">
-              <Link href={toLinkHref('/blogs')} className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
-                Blogs
-              </Link>
-              <Link href={toLinkHref('/whitepapers')} className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
-                Whitepapers
-              </Link>
-              <Link href={toLinkHref('/case-studies')} className="site-mobile-menu__sublink" data-bs-dismiss="offcanvas">
-                Case Studies
-              </Link>
-            </div>
-          </details>
+          {navLinks.insights && navLinks.insightsSubmenu.length > 0 ? (
+            <details className="site-mobile-menu__group">
+              <summary>{navLinks.insights.label}</summary>
+              <div className="site-mobile-menu__group-body">
+                {navLinks.insightsSubmenu.map((link) => (
+                  <Link
+                    key={`${link.href}-${link.label}`}
+                    href={toLinkHref(link.href)}
+                    className="site-mobile-menu__sublink"
+                    data-bs-dismiss="offcanvas"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </details>
+          ) : null}
         </nav>
 
         <div className="site-mobile-menu__cta-wrap">
@@ -307,11 +312,7 @@ export function SiteHeader({
   const ctaLabel = cta.label || 'Contact Us'
   const ctaHref = toLinkHref(cta.href || '/contact')
   const primaryLogoUrl = logoUrl || fallbackLogoUrl
-  const whoWeAreHref = toLinkHref(navLinks.whoWeAre)
-  const whatWeDoHref = toLinkHref(navLinks.whatWeDo)
-  const industriesHref = toLinkHref(navLinks.industries)
-  const careersHref = toLinkHref(navLinks.careers)
-  const insightsHref = toLinkHref(navLinks.insights)
+  const showWhatWeDo = Boolean(navLinks.whatWeDo || megaMenu.capabilityColumns.length)
 
   return (
     <nav className="navbar navbar-expand-lg site-mega-navbar" id="navbar" style={{ backgroundColor: navBg }}>
@@ -342,55 +343,75 @@ export function SiteHeader({
 
           <div className="collapse navbar-collapse d-none d-lg-block" id="navbarNav">
             <ul className="navbar-nav ms-auto align-items-lg-center">
-              <li className="nav-item">
-                <Link className="nav-link px-3" href={whoWeAreHref} style={{ color: linkColor, fontSize: '1rem' }}>
-                  Who we are
-                </Link>
-              </li>
+              {navLinks.whoWeAre ? (
+                <li className="nav-item">
+                  <Link
+                    className="nav-link px-3"
+                    href={toLinkHref(navLinks.whoWeAre.href)}
+                    style={{ color: linkColor, fontSize: '1rem' }}
+                  >
+                    {navLinks.whoWeAre.label}
+                  </Link>
+                </li>
+              ) : null}
 
-              {/* What we do — white mega menu (reference: legacy includes/header.php) */}
-              <li className="nav-item dropdown position-static">
-                <a
-                  className="nav-link dropdown-toggle px-3"
-                  href={toAnchorHref(whatWeDoHref)}
-                  id="whatWeDoDropdown"
-                  role="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                  style={{ color: linkColor, fontSize: '1rem' }}
-                >
-                  What we do
-                </a>
-                <WhatWeDoMegaPanel megaMenu={megaMenu} />
-              </li>
+              {showWhatWeDo ? (
+                <li className="nav-item dropdown position-static">
+                  <a
+                    className="nav-link dropdown-toggle px-3"
+                    href={toAnchorHref(navLinks.whatWeDo?.href || '/capabilities')}
+                    id="whatWeDoDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    style={{ color: linkColor, fontSize: '1rem' }}
+                  >
+                    {navLinks.whatWeDo?.label || 'What we do'}
+                  </a>
+                  <WhatWeDoMegaPanel megaMenu={megaMenu} />
+                </li>
+              ) : null}
 
-              <li className="nav-item">
-                <Link className="nav-link px-3" href={industriesHref} style={{ color: linkColor, fontSize: '1rem' }}>
-                  Industries
-                </Link>
-              </li>
+              {navLinks.industries ? (
+                <li className="nav-item">
+                  <Link
+                    className="nav-link px-3"
+                    href={toLinkHref(navLinks.industries.href)}
+                    style={{ color: linkColor, fontSize: '1rem' }}
+                  >
+                    {navLinks.industries.label}
+                  </Link>
+                </li>
+              ) : null}
 
-              <li className="nav-item">
-                <Link className="nav-link px-3" href={careersHref} style={{ color: linkColor, fontSize: '1rem' }}>
-                  Careers
-                </Link>
-              </li>
+              {navLinks.careers ? (
+                <li className="nav-item">
+                  <Link
+                    className="nav-link px-3"
+                    href={toLinkHref(navLinks.careers.href)}
+                    style={{ color: linkColor, fontSize: '1rem' }}
+                  >
+                    {navLinks.careers.label}
+                  </Link>
+                </li>
+              ) : null}
 
-              {/* Insights — compact dark dropdown */}
-              <li className="nav-item dropdown px-2">
-                <a
-                  className="nav-link dropdown-toggle px-3"
-                  href={toAnchorHref(insightsHref)}
-                  id="insightsDropdown"
-                  role="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                  style={{ color: linkColor, fontSize: '1rem' }}
-                >
-                  Insights
-                </a>
-                <InsightsDropdown links={navLinks.insightsSubmenu} />
-              </li>
+              {navLinks.insights && navLinks.insightsSubmenu.length > 0 ? (
+                <li className="nav-item dropdown px-2">
+                  <a
+                    className="nav-link dropdown-toggle px-3"
+                    href={toAnchorHref(navLinks.insights.href)}
+                    id="insightsDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    style={{ color: linkColor, fontSize: '1rem' }}
+                  >
+                    {navLinks.insights.label}
+                  </a>
+                  <InsightsDropdown links={navLinks.insightsSubmenu} />
+                </li>
+              ) : null}
 
               <li className="nav-item ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center">
                 <Link
@@ -412,11 +433,8 @@ export function SiteHeader({
         siteName={siteName}
         ctaHref={ctaHref}
         ctaLabel={ctaLabel}
-        whoWeAreHref={whoWeAreHref}
-        whatWeDoHref={whatWeDoHref}
-        industriesHref={industriesHref}
-        careersHref={careersHref}
-        insightsHref={insightsHref}
+        navLinks={navLinks}
+        showWhatWeDo={showWhatWeDo}
         megaMenu={megaMenu}
       />
     </nav>
