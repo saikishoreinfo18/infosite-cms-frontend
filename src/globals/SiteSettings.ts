@@ -2,6 +2,11 @@ import type { GlobalConfig } from 'payload'
 
 import { staffGlobalAccess, hiddenFromBlogEditor } from '@/access/roles'
 import { revalidateLayoutGlobalHook } from '@/hooks/revalidateFrontend'
+import {
+  DEFAULT_GA4_MEASUREMENT_ID,
+  DEFAULT_GOOGLE_SITE_VERIFICATION,
+  DEFAULT_GTM_CONTAINER_ID,
+} from '@/lib/siteAnalytics'
 
 export const SiteSettingsGlobal: GlobalConfig = {
   slug: 'siteSettings',
@@ -100,6 +105,88 @@ export const SiteSettingsGlobal: GlobalConfig = {
         { name: 'title', type: 'text' },
         { name: 'description', type: 'textarea' },
         { name: 'ogImage', type: 'relationship', relationTo: 'media' },
+      ],
+    },
+    {
+      name: 'analytics',
+      type: 'group',
+      label: 'Analytics & tracking',
+      admin: {
+        description: 'Google Analytics 4, Tag Manager, and Search Console verification. Changes apply site-wide after save.',
+      },
+      fields: [
+        {
+          name: 'enableGtm',
+          type: 'checkbox',
+          label: 'Enable Google Tag Manager',
+          defaultValue: true,
+        },
+        {
+          name: 'gtmContainerId',
+          type: 'text',
+          label: 'GTM container ID',
+          defaultValue: DEFAULT_GTM_CONTAINER_ID,
+          admin: { placeholder: 'GTM-XXXXXXX' },
+        },
+        {
+          name: 'enableGa4',
+          type: 'checkbox',
+          label: 'Enable GA4 (gtag.js)',
+          defaultValue: true,
+          admin: {
+            description: 'Disable if GA4 is loaded only through GTM to avoid duplicate hits.',
+          },
+        },
+        {
+          name: 'ga4MeasurementId',
+          type: 'text',
+          label: 'GA4 measurement ID',
+          defaultValue: DEFAULT_GA4_MEASUREMENT_ID,
+          admin: { placeholder: 'G-XXXXXXXXXX' },
+        },
+        {
+          name: 'googleSiteVerification',
+          type: 'text',
+          label: 'Google Search Console verification',
+          defaultValue: DEFAULT_GOOGLE_SITE_VERIFICATION,
+          admin: {
+            description: 'Meta tag content value (not the full HTML tag).',
+          },
+        },
+      ],
+    },
+    {
+      name: 'seoFiles',
+      type: 'group',
+      label: 'Sitemap, robots & LLMs',
+      admin: {
+        description: 'Controls /sitemap.xml, /robots.txt, and /llms.txt. Sitemap is generated automatically from CMS content.',
+      },
+      fields: [
+        {
+          name: 'sitemapEnabled',
+          type: 'checkbox',
+          label: 'Enable dynamic sitemap',
+          defaultValue: true,
+        },
+        {
+          name: 'robotsTxt',
+          type: 'textarea',
+          label: 'robots.txt body',
+          admin: {
+            rows: 10,
+            description: 'Leave empty to use the default (allow public pages, block /admin and /api, include sitemap URL).',
+          },
+        },
+        {
+          name: 'llmsTxt',
+          type: 'textarea',
+          label: 'llms.txt body',
+          admin: {
+            rows: 14,
+            description: 'Plain text served at /llms.txt for AI crawlers. Leave empty for a generated default.',
+          },
+        },
       ],
     },
     {
