@@ -104,6 +104,9 @@ export function revalidateEntireSite() {
   safeRevalidate('blogs-index', () => revalidatePath('/blogs'))
   safeRevalidate('case-studies-index', () => revalidatePath('/case-studies'))
   safeRevalidate('whitepapers-index', () => revalidatePath('/whitepapers'))
+  safeRevalidate('robots-txt', () => revalidatePath('/robots.txt'))
+  safeRevalidate('llms-txt', () => revalidatePath('/llms.txt'))
+  safeRevalidate('sitemap-xml', () => revalidatePath('/sitemap.xml'))
   queueSiteCloudFrontInvalidation([...cloudfrontPaths.entireSite()])
 }
 
