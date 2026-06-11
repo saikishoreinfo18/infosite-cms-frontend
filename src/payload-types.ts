@@ -236,7 +236,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * URL segment (e.g. who-we-are → /who-we-are). Use the "Live Preview" button in the top-right to open the actual page URL.
+   * URL segment without a leading slash (e.g. who-we-are → /who-we-are). Leading/trailing slashes are stripped on save.
    */
   slug: string;
   pageType: 'marketing' | 'partner' | 'about' | 'careers' | 'ip';
