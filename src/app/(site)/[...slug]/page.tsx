@@ -10,6 +10,7 @@ import { withDynamicInnerSections } from '@/lib/dynamicInnerSections'
 import { resolveAiSearchEnabled } from '@/lib/aiSearch'
 import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
+import { normalizeContentSlug } from '@/lib/revalidateSite'
 import { getSiteSettings } from '@/lib/siteSettings'
 
 function pathFromParams(slug: string | string[]) {
@@ -130,40 +131,47 @@ function normalizeInnerHero(page: Record<string, unknown>, pathSlug: string): Re
   return { ...page, layout }
 }
 
-async function findPageByPath(pathSlug: string) {
-  const payload = await getPayloadClient()
+function slugLookupVariants(slug: string): string[] {
+  const normalized = normalizeContentSlug(slug)
+  if (!normalized) return []
+  return normalized === slug ? [slug, `/${slug}`] : [normalized, slug, `/${normalized}`]
+}
 
-  const direct = await payload.find({
+async function findPageBySlugCandidates(payload: Awaited<ReturnType<typeof getPayloadClient>>, candidates: string[]) {
+  const unique = [...new Set(candidates.filter(Boolean))]
+  if (!unique.length) return null
+
+  const result = await payload.find({
     collection: 'pages',
-    where: { slug: { equals: pathSlug } },
+    where: {
+      or: unique.map((slug) => ({ slug: { equals: slug } })),
+    },
     limit: 1,
     depth: 2,
   })
-  if (direct.docs[0]) return { page: direct.docs[0], matchedSlug: pathSlug, canonicalSlug: pathSlug }
+  return result.docs[0] ?? null
+}
 
-  const legacySlug = toLegacyFlatSlug(pathSlug)
-  if (legacySlug !== pathSlug) {
-    const legacy = await payload.find({
-      collection: 'pages',
-      where: { slug: { equals: legacySlug } },
-      limit: 1,
-      depth: 2,
-    })
-    if (legacy.docs[0]) return { page: legacy.docs[0], matchedSlug: legacySlug, canonicalSlug: pathSlug }
+async function findPageByPath(pathSlug: string) {
+  const payload = await getPayloadClient()
+  const canonicalSlug = normalizeContentSlug(pathSlug) || pathSlug
+
+  const direct = await findPageBySlugCandidates(payload, slugLookupVariants(pathSlug))
+  if (direct) return { page: direct, matchedSlug: pathSlug, canonicalSlug }
+
+  const legacySlug = toLegacyFlatSlug(canonicalSlug)
+  if (legacySlug !== canonicalSlug) {
+    const legacy = await findPageBySlugCandidates(payload, slugLookupVariants(legacySlug))
+    if (legacy) return { page: legacy, matchedSlug: legacySlug, canonicalSlug }
   }
 
   // Accept old flattened URLs and redirect to canonical nested URL.
-  const canonicalFromFlat = fromLegacyFlatPath(pathSlug)
-  if (canonicalFromFlat && canonicalFromFlat !== pathSlug) {
-    const canonical = await payload.find({
-      collection: 'pages',
-      where: { slug: { equals: canonicalFromFlat } },
-      limit: 1,
-      depth: 2,
-    })
-    if (canonical.docs[0]) {
+  const canonicalFromFlat = fromLegacyFlatPath(canonicalSlug)
+  if (canonicalFromFlat && canonicalFromFlat !== canonicalSlug) {
+    const canonical = await findPageBySlugCandidates(payload, slugLookupVariants(canonicalFromFlat))
+    if (canonical) {
       return {
-        page: canonical.docs[0],
+        page: canonical,
         matchedSlug: pathSlug,
         canonicalSlug: canonicalFromFlat,
       }

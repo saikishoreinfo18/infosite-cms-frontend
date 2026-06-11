@@ -19,13 +19,16 @@ import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPayloadClient } from '@/lib/payload'
 import { getSiteSettings } from '@/lib/siteSettings'
 import { publicAssetPath as siteAsset, publicMediaUrl } from '@/lib/publicAssetPath'
+import { MarketingAnalyticsBody, MarketingAnalyticsHead } from '@/components/site/MarketingAnalytics'
 import { SitePageBackground } from '@/components/site/SitePageBackground'
+import { resolveSiteAnalytics } from '@/lib/siteAnalytics'
 
 /** ISR fallback if an on-demand revalidation hook is missed. */
 export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteSettings = await getSiteSettings()
+  const analytics = resolveSiteAnalytics(siteSettings)
   const name = (siteSettings?.siteName as string) || 'Info Services'
   const desc = (siteSettings as { defaultSEO?: { description?: string } })?.defaultSEO?.description
   const favicon = siteSettings?.favicon
@@ -42,6 +45,9 @@ export async function generateMetadata(): Promise<Metadata> {
       : {
           icon: [{ url: defaultFavicon, sizes: 'any' }],
         },
+    verification: analytics.googleSiteVerification
+      ? { google: analytics.googleSiteVerification }
+      : undefined,
   }
 }
 
@@ -56,12 +62,19 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   ])
 
   const aiSearchEnabled = resolveAiSearchEnabled(siteSettings)
+  const analytics = resolveSiteAnalytics(siteSettings)
   const theme = siteSettings?.theme as Parameters<typeof SiteThemeStyle>[0]['theme']
   const customCss = siteSettings?.customCss as string | undefined
 
   return (
     <html lang="en">
       <head>
+        <MarketingAnalyticsHead
+          enableGa4={analytics.enableGa4}
+          enableGtm={analytics.enableGtm}
+          ga4MeasurementId={analytics.ga4MeasurementId}
+          gtmContainerId={analytics.gtmContainerId}
+        />
         <link
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
           rel="stylesheet"
@@ -326,6 +339,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         `}</style>
       </head>
       <body>
+        <MarketingAnalyticsBody enableGtm={analytics.enableGtm} gtmContainerId={analytics.gtmContainerId} />
         <SitePageBackground />
         <ChatProvider>
           <SiteHeader {...buildSiteHeaderProps({ siteSettings, navigation })} />

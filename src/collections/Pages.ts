@@ -1,9 +1,18 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
 import { revalidatePageDeleteHook, revalidatePageHook } from '@/hooks/revalidateFrontend'
+import { normalizeContentSlug } from '@/lib/revalidateSite'
 
 import { pageTabsField } from './pageTabsFields'
+
+const normalizePageSlugHook: CollectionBeforeChangeHook = ({ data }) => {
+  if (typeof data?.slug === 'string') {
+    const normalized = normalizeContentSlug(data.slug)
+    if (normalized) data.slug = normalized
+  }
+  return data
+}
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -21,6 +30,7 @@ export const Pages: CollectionConfig = {
     },
   },
   hooks: {
+    beforeChange: [normalizePageSlugHook],
     afterChange: [revalidatePageHook],
     afterDelete: [revalidatePageDeleteHook],
   },

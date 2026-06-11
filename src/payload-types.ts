@@ -236,7 +236,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * URL segment (e.g. who-we-are → /who-we-are). Use the "Live Preview" button in the top-right to open the actual page URL.
+   * URL segment without a leading slash (e.g. who-we-are → /who-we-are). Leading/trailing slashes are stripped on save.
    */
   slug: string;
   pageType: 'marketing' | 'partner' | 'about' | 'careers' | 'ip';
@@ -1618,6 +1618,36 @@ export interface SiteSetting {
     description?: string | null;
     ogImage?: (number | null) | Media;
   };
+  /**
+   * Google Analytics 4, Tag Manager, and Search Console verification. Changes apply site-wide after save.
+   */
+  analytics?: {
+    enableGtm?: boolean | null;
+    gtmContainerId?: string | null;
+    /**
+     * Disable if GA4 is loaded only through GTM to avoid duplicate hits.
+     */
+    enableGa4?: boolean | null;
+    ga4MeasurementId?: string | null;
+    /**
+     * Meta tag content value (not the full HTML tag).
+     */
+    googleSiteVerification?: string | null;
+  };
+  /**
+   * Controls /sitemap.xml, /robots.txt, and /llms.txt. Sitemap is generated automatically from CMS content.
+   */
+  seoFiles?: {
+    sitemapEnabled?: boolean | null;
+    /**
+     * Leave empty to use the default (allow public pages, block /admin and /api, include sitemap URL).
+     */
+    robotsTxt?: string | null;
+    /**
+     * Plain text served at /llms.txt for AI crawlers. Leave empty for a generated default.
+     */
+    llmsTxt?: string | null;
+  };
   contact?: {
     email?: string | null;
     phone?: string | null;
@@ -2036,6 +2066,22 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         ogImage?: T;
+      };
+  analytics?:
+    | T
+    | {
+        enableGtm?: T;
+        gtmContainerId?: T;
+        enableGa4?: T;
+        ga4MeasurementId?: T;
+        googleSiteVerification?: T;
+      };
+  seoFiles?:
+    | T
+    | {
+        sitemapEnabled?: T;
+        robotsTxt?: T;
+        llmsTxt?: T;
       };
   contact?:
     | T
