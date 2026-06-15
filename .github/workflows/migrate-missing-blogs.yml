@@ -1,0 +1,74 @@
+name: Migrate Missing Blog Posts from Ghost
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      AWS_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+      INSTANCE_ID: ${{ vars.PROD_INSTANCE_ID }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Copy migration script to EC2
+        run: |
+          SCRIPT_B64=$(base64 -w 0 migrate-missing-posts.mjs)
+          CMD_ID=$(aws ssm send-command \
+            --instance-ids "${INSTANCE_ID}" \
+            --document-name "AWS-RunShellScript" \
+            --parameters "commands=[\"echo '${SCRIPT_B64}' | base64 -d > /tmp/migrate-missing-posts.mjs && echo SCRIPT_COPIED\"],executionTimeout=[\"30\"]" \
+            --query "Command.CommandId" --output text)
+          echo "Copy CMD: $CMD_ID"
+          sleep 10
+          aws ssm get-command-invocation \
+            --command-id "$CMD_ID" --instance-id "${INSTANCE_ID}" \
+            --query "StandardOutputContent" --output text
+
+      - name: Run migration on EC2
+        id: migrate
+        run: |
+          CMD_ID=$(aws ssm send-command \
+            --instance-ids "${INSTANCE_ID}" \
+            --document-name "AWS-RunShellScript" \
+            --parameters "commands=[\"sudo -u ubuntu node /tmp/migrate-missing-posts.mjs 2>&1\"],executionTimeout=[\"600\"]" \
+            --query "Command.CommandId" --output text)
+          echo "Migration CMD: $CMD_ID"
+          echo "cmd_id=${CMD_ID}" >> "$GITHUB_OUTPUT"
+
+          # Poll for completion (max 10 min)
+          for i in $(seq 1 30); do
+            sleep 20
+            STATUS=$(aws ssm get-command-invocation \
+              --command-id "$CMD_ID" --instance-id "${INSTANCE_ID}" \
+              --query "Status" --output text 2>/dev/null || echo "Pending")
+            echo "[$i] Status: $STATUS"
+            if [[ "$STATUS" == "Success" || "$STATUS" == "Failed" || "$STATUS" == "TimedOut" ]]; then
+              break
+            fi
+          done
+
+          echo "=== OUTPUT ==="
+          aws ssm get-command-invocation \
+            --command-id "$CMD_ID" --instance-id "${INSTANCE_ID}" \
+            --query "StandardOutputContent" --output text
+
+          echo "=== STDERR ==="
+          aws ssm get-command-invocation \
+            --command-id "$CMD_ID" --instance-id "${INSTANCE_ID}" \
+            --query "StandardErrorContent" --output text
+
+          [[ "$STATUS" == "Success" ]] || { echo "Migration FAILED with status: $STATUS"; exit 1; }
