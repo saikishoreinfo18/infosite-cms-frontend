@@ -44,7 +44,7 @@ jobs:
               --document-name "AWS-RunShellScript" \
               --instance-ids "${INSTANCE_ID}" \
               --comment "Deploy UAT branch main" \
-              --parameters "commands=[\"sudo -u ubuntu -H /usr/local/bin/infoservices-deploy.sh '/var/www/infoservices' 'main' '${SECRET_ID}' '${AWS_REGION}'\"]" \
+              --parameters "commands=[\"sudo -u ubuntu -H /usr/local/bin/infoservices-deploy.sh '/var/www/infoservices' 'main' '${SECRET_ID}' '${AWS_REGION}'\"],executionTimeout=[\"3600\"]" \
               --query "Command.CommandId" \
               --output text
           )"
