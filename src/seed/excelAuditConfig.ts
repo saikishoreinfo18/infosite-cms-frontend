@@ -12,7 +12,7 @@ export type DynamicSectionConfig = {
 /** Map page slug → dynamicSections overrides (layout HTML unchanged; injected bands only). */
 export const EXCEL_AUDIT_PAGE_SECTIONS: Record<string, DynamicSectionConfig> = {
   'about-us': {
-    clientImpactEnabled: true,
+    clientImpactEnabled: false,
     industryFocusEnabled: false,
     knowledgeHubEnabled: false,
   },

@@ -6,6 +6,7 @@ import { LiveCMSBlocks } from '@/components/LiveCMSBlocks'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { applyCanonicalIpMarketingLayout } from '@/lib/canonicalIpMarketingLayout'
 import { applyFallbackMarketingLayout } from '@/lib/fallbackMarketingLayouts'
+import { sanitizeAboutUsPage } from '@/lib/sanitizeAboutUsLayout'
 import { withDynamicInnerSections } from '@/lib/dynamicInnerSections'
 import { resolveAiSearchEnabled } from '@/lib/aiSearch'
 import { getPayloadClient } from '@/lib/payload'
@@ -241,9 +242,11 @@ export default async function GenericPage({ params }: { params: Promise<{ slug: 
     pathSlug,
     found.page as unknown as Record<string, unknown>,
   )
+  const aboutUsSanitized =
+    pathSlug === 'about-us' ? sanitizeAboutUsPage(pageForRender) : pageForRender
   const renderedPage = serviceDetailLike
-    ? await withDynamicInnerSections(pageForRender, await getPayloadClient())
-    : pageForRender
+    ? await withDynamicInnerSections(aboutUsSanitized, await getPayloadClient())
+    : aboutUsSanitized
   const hydratedPage = applyFallbackMarketingLayout(
     renderedPage as unknown as Record<string, unknown>,
     pathSlug,
