@@ -13,6 +13,8 @@
       const on = i === index
       panel.classList.toggle('active', on)
       panel.classList.remove('is-stacked')
+      panel.setAttribute('aria-hidden', on ? 'false' : 'true')
+      panel.style.display = on ? 'block' : 'none'
       if (on) {
         const id = panel.getAttribute('data-ip')
         setActiveNav(id)
@@ -32,11 +34,13 @@
   navBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault()
+      e.stopPropagation()
       const id = btn.getAttribute('data-ip-target')
       const targetPanel = document.getElementById('ip-panel-' + id)
       if (!targetPanel) return
 
       const index = Array.from(panels).indexOf(targetPanel)
+      if (index < 0) return
       setActivePanel(index)
       if (typeof targetPanel.focus === 'function') {
         targetPanel.focus({ preventScroll: true })

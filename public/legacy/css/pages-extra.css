@@ -3416,3 +3416,10 @@ body.page-ip-clair.theme-v2-page {
     font-size: 0.62rem;
     line-height: 1.35;
 }
+
+/* Stray CMS video blocks sometimes render below About Us content */
+body.page-about-v5 .html-embed-root .v5-hero-section,
+body.page-about-v5 .html-embed-root .v5-hero-video-bg,
+body.page-about-v5 .html-embed-root #homeVideoModal {
+    display: none !important;
+}

@@ -985,9 +985,11 @@ body.page-index-v5 .ip-clair-lead {
     inset: 0;
     display: none;
     z-index: 10050;
+    pointer-events: none;
 }
 .home-video-modal.is-open {
     display: block;
+    pointer-events: auto;
 }
 .home-video-modal__backdrop {
     position: absolute;
@@ -1373,6 +1375,15 @@ body.page-index-v5 .ip-showcase-panel > div {
 }
 .ip-main-overlay {
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(44, 2, 45, 0.86) 76%);
+    pointer-events: none;
+}
+body.page-index-v5 #unique-ip .ip-showcase-panel .card-img-overlay {
+    pointer-events: auto;
+}
+body.page-index-v5 .ip-showcase-panel:not(.active) {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 .ip-side-media-card {
     min-height: 230px;
