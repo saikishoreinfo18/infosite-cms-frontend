@@ -1,18 +1,13 @@
-/** Strip stray video / hero blocks that sometimes appear below About Us page content in CMS HTML. */
-function stripTrailingVideoFromHtml(html: string): string {
-  let out = html
+import { stripHomeVideoModal } from '@/lib/blockHtml'
 
-  out = out.replace(/<div[^>]*id=["']homeVideoModal["'][\s\S]*?<\/div>\s*<\/div>\s*<\/div>/gi, '')
+/** Strip stray video / hero blocks that sometimes appear in About Us CMS HTML. */
+function stripTrailingVideoFromHtml(html: string): string {
+  let out = stripHomeVideoModal(html)
+
   out = out.replace(/<section[^>]*class="[^"]*v5-hero-section[^"]*"[\s\S]*?<\/section>/gi, '')
-  out = out.replace(
-    /<section[^>]*>[\s\S]*?who-we-are\.mp4[\s\S]*?<\/section>/gi,
-    '',
-  )
+  out = out.replace(/<section[^>]*>[\s\S]*?who-we-are\.mp4[\s\S]*?<\/section>/gi, '')
   out = out.replace(/<video[\s\S]*?who-we-are\.mp4[\s\S]*?<\/video>/gi, '')
-  out = out.replace(
-    /<div[^>]*class="[^"]*v5-hero-video-bg[^"]*"[\s\S]*?<\/div>/gi,
-    '',
-  )
+  out = out.replace(/<div[^>]*class="[^"]*v5-hero-video-bg[^"]*"[\s\S]*?<\/div>/gi, '')
 
   return out.trim()
 }
