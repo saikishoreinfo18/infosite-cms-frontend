@@ -13,7 +13,7 @@ export function HomeVideoModalGuard() {
     if (!modal) return
     modal.classList.remove('is-open')
     modal.setAttribute('aria-hidden', 'true')
-    document.getElementById('homeVideoFrame')?.setAttribute('src', '')
+    document.getElementById('homeVideoFrame')?.removeAttribute('src')
     document.body.style.overflow = ''
     modal.remove()
   }, [pathname])

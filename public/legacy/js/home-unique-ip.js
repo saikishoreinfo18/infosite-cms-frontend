@@ -1,14 +1,23 @@
 /**
  * Unique IP & Accelerators — left nav tabs switch content on click only (no scroll-sync).
- * Migrated from inline script in index.php (keeps admin HTML free of <script>).
+ * Uses document-level delegation so clicks keep working after CMS HTML re-injection / client nav.
  */
 ;(function () {
-  const section = document.getElementById('unique-ip')
-  if (!section) return
-  const panels = section.querySelectorAll('.ip-showcase-panel')
-  const navBtns = section.querySelectorAll('.ip-nav-btn[data-ip-target]')
+  function getSection() {
+    return document.getElementById('unique-ip')
+  }
 
-  function setActivePanel(index) {
+  function setActiveNav(section, id) {
+    section.querySelectorAll('.ip-nav-btn[data-ip-target]').forEach((btn) => {
+      const on = btn.getAttribute('data-ip-target') === id
+      btn.classList.toggle('active', on)
+      if (on) btn.setAttribute('aria-current', 'true')
+      else btn.removeAttribute('aria-current')
+    })
+  }
+
+  function setActivePanel(section, index) {
+    const panels = section.querySelectorAll('.ip-showcase-panel')
     panels.forEach((panel, i) => {
       const on = i === index
       panel.classList.toggle('active', on)
@@ -17,41 +26,66 @@
       panel.style.display = on ? 'block' : 'none'
       if (on) {
         const id = panel.getAttribute('data-ip')
-        setActiveNav(id)
+        if (id) setActiveNav(section, id)
       }
     })
   }
 
-  function setActiveNav(id) {
-    navBtns.forEach((btn) => {
-      const on = btn.getAttribute('data-ip-target') === id
-      btn.classList.toggle('active', on)
-      if (on) btn.setAttribute('aria-current', 'true')
-      else btn.removeAttribute('aria-current')
-    })
+  function activateByTarget(section, targetId) {
+    const targetPanel = document.getElementById('ip-panel-' + targetId)
+    if (!targetPanel || !section.contains(targetPanel)) return false
+
+    const panels = section.querySelectorAll('.ip-showcase-panel')
+    const index = Array.from(panels).indexOf(targetPanel)
+    if (index < 0) return false
+
+    setActivePanel(section, index)
+    if (typeof targetPanel.focus === 'function') {
+      targetPanel.focus({ preventScroll: true })
+    }
+    return true
   }
 
-  navBtns.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault()
-      e.stopPropagation()
-      const id = btn.getAttribute('data-ip-target')
-      const targetPanel = document.getElementById('ip-panel-' + id)
-      if (!targetPanel) return
+  function initUniqueIp() {
+    const section = getSection()
+    if (!section) return
 
-      const index = Array.from(panels).indexOf(targetPanel)
-      if (index < 0) return
-      setActivePanel(index)
-      if (typeof targetPanel.focus === 'function') {
-        targetPanel.focus({ preventScroll: true })
-      }
-    })
-  })
+    const panels = section.querySelectorAll('.ip-showcase-panel')
+    if (!panels.length) return
 
-  setActivePanel(0)
+    let activeIndex = Array.from(panels).findIndex((panel) => panel.classList.contains('active'))
+    if (activeIndex < 0) activeIndex = 0
+    setActivePanel(section, activeIndex)
+  }
+
+  function onDocumentClick(event) {
+    const btn = event.target.closest('#unique-ip .ip-nav-btn[data-ip-target]')
+    if (!btn) return
+
+    const section = getSection()
+    if (!section || !section.contains(btn)) return
+
+    event.preventDefault()
+    event.stopPropagation()
+
+    const targetId = btn.getAttribute('data-ip-target')
+    if (targetId) activateByTarget(section, targetId)
+  }
+
+  if (!document.documentElement.dataset.uniqueIpBound) {
+    document.documentElement.dataset.uniqueIpBound = '1'
+    document.addEventListener('click', onDocumentClick, true)
+    document.addEventListener('site-content-ready', initUniqueIp)
+  }
+
+  initUniqueIp()
+  window.initUniqueIp = initUniqueIp
 
   // Testimonials: enable desktop mouse drag for native horizontal track
   document.querySelectorAll('.testimonials-css-track').forEach((track) => {
+    if (track.dataset.dragBound === '1') return
+    track.dataset.dragBound = '1'
+
     let isDown = false
     let startX = 0
     let scrollStart = 0
@@ -146,7 +180,7 @@
     if (!modal || !frame) return
     modal.classList.remove('is-open')
     modal.setAttribute('aria-hidden', 'true')
-    frame.setAttribute('src', '')
+    frame.removeAttribute('src')
     document.body.style.overflow = ''
   }
 
