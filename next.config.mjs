@@ -78,6 +78,18 @@ const nextConfig = {
       ...loadGhostRedirects(),
     ]
   },
+  async rewrites() {
+    return [
+      {
+        source: '/aws-migration-services',
+        destination: 'https://layout-redesign.d2xj7dcejxgba1.amplifyapp.com/aws-migration-services',
+      },
+      {
+        source: '/aws-migration-services/:path*',
+        destination: 'https://layout-redesign.d2xj7dcejxgba1.amplifyapp.com/aws-migration-services/:path*',
+      },
+    ]
+  },
 }
 
 export default withPayload(nextConfig)
