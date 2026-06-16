@@ -100,7 +100,8 @@
 
   function ensureVideoModalInBody() {
     const modal = document.getElementById('homeVideoModal')
-    if (modal && modal.parentElement !== document.body) {
+    if (!modal) return
+    if (modal.parentElement !== document.body) {
       document.body.appendChild(modal)
     }
   }
@@ -134,7 +135,6 @@
   }
 
   function getVideoModalNodes() {
-    ensureVideoModalInBody()
     return {
       modal: document.getElementById('homeVideoModal'),
       frame: document.getElementById('homeVideoFrame'),
@@ -153,14 +153,12 @@
   function openVideoModal(url) {
     const { modal, frame } = getVideoModalNodes()
     if (!modal || !frame) return
+    ensureVideoModalInBody()
     frame.setAttribute('src', enhanceYouTubeEmbed(url))
     modal.classList.add('is-open')
     modal.setAttribute('aria-hidden', 'false')
     document.body.style.overflow = 'hidden'
   }
-
-  ensureVideoModalInBody()
-  document.addEventListener('site-content-ready', ensureVideoModalInBody)
 
   if (!document.documentElement.dataset.homeVideoBound) {
     document.documentElement.dataset.homeVideoBound = '1'

@@ -20,6 +20,7 @@ import { getPayloadClient } from '@/lib/payload'
 import { getSiteSettings } from '@/lib/siteSettings'
 import { publicAssetPath as siteAsset, publicMediaUrl } from '@/lib/publicAssetPath'
 import { MarketingAnalyticsBody, MarketingAnalyticsHead } from '@/components/site/MarketingAnalytics'
+import { HomeVideoModalGuard } from '@/components/site/HomeVideoModalGuard'
 import { SitePageBackground } from '@/components/site/SitePageBackground'
 import { resolveSiteAnalytics } from '@/lib/siteAnalytics'
 
@@ -340,6 +341,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       </head>
       <body>
         <MarketingAnalyticsBody enableGtm={analytics.enableGtm} gtmContainerId={analytics.gtmContainerId} />
+        <HomeVideoModalGuard />
         <SitePageBackground />
         <ChatProvider>
           <SiteHeader {...buildSiteHeaderProps({ siteSettings, navigation })} />
