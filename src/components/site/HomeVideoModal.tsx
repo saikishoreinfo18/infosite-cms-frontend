@@ -21,7 +21,6 @@ export function HomeVideoModal() {
           <div className="ratio ratio-16x9">
             <iframe
               id="homeVideoFrame"
-              src=""
               title="Home Video"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen

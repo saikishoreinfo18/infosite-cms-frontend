@@ -1384,6 +1384,13 @@ body.page-index-v5 .ip-showcase-panel:not(.active) {
     display: none !important;
     visibility: hidden !important;
     pointer-events: none !important;
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
 }
 .ip-side-media-card {
     min-height: 230px;
@@ -1518,11 +1525,27 @@ body.page-index-v5 .ip-showcase-panel .ip-blog-card h6.ip-points-title {
         flex: 0 0 calc(16.04% - var(--ip-gap));
         max-width: calc(16.04% - var(--ip-gap));
         margin-right: var(--ip-gap);
+        position: relative;
+        z-index: 30;
+        pointer-events: auto;
     }
     body.page-index-v5 .ip-showcase-panel-col {
         flex: 0 0 83.96%;
         max-width: 83.96%;
         padding-left: 24px !important;
+        position: relative;
+        z-index: 10;
+    }
+    body.page-index-v5 #ip-showcase-nav-desktop {
+        position: relative;
+        z-index: 31;
+        pointer-events: auto;
+    }
+    body.page-index-v5 #ip-showcase-nav-desktop .ip-nav-btn {
+        position: relative;
+        z-index: 32;
+        pointer-events: auto;
+        cursor: pointer;
     }
 }
 

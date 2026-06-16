@@ -2,6 +2,7 @@ import Script from 'next/script'
 
 import { LiveCMSBlocks } from '@/components/LiveCMSBlocks'
 import { HomeVideoModal } from '@/components/site/HomeVideoModal'
+import { HomeUniqueIpBridge } from '@/components/site/HomeUniqueIpBridge'
 import { resolveAiSearchEnabled } from '@/lib/aiSearch'
 import { withDynamicHomeSections } from '@/lib/dynamicHomeSections'
 import { getPayloadClient } from '@/lib/payload'
@@ -38,6 +39,7 @@ export default async function HomePage() {
         aiSearchEnabled={aiSearchEnabled}
       />
       <HomeVideoModal />
+      <HomeUniqueIpBridge />
       <Script src="/legacy/js/home-unique-ip.js" strategy="afterInteractive" />
     </>
   )
