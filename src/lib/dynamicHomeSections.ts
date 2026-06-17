@@ -145,6 +145,7 @@ const PARTNER_TECH_LINKS: Array<{ pattern: string; href: string }> = [
   { pattern: 'partner-logos/SAP.png', href: '/technology/sap' },
   { pattern: 'partner-logos/ServiceNow_logo.png', href: '/technology/servicenow' },
   { pattern: 'partner-logos/Salesforce.png', href: '/technology/salesforce' },
+  { pattern: 'partner-logos/snowflake.svg', href: '/technology/snowflake' },
 ]
 
 function wrapPartnerLogos(html: string): string {

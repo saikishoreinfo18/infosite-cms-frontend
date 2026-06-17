@@ -543,6 +543,9 @@ export interface BlogPost {
    * Deprecated.
    */
   legacyImageUrl?: string | null;
+  /**
+   * Publication date shown on the blog listing and post header. Edit this to correct imported or migrated dates.
+   */
   publishedAt?: string | null;
   /**
    * Minutes, derived from plaintext word count.

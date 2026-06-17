@@ -110,6 +110,26 @@ body {
   height: auto;
 }
 
+/* Homepage video modal — global so it stays hidden when leaked onto other routes */
+.home-video-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10050;
+  pointer-events: none;
+}
+
+.home-video-modal.is-open {
+  display: block;
+  pointer-events: auto;
+}
+
+body:not(.page-index-v5) #homeVideoModal {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
 .section {
   padding: 56px 0;
 }

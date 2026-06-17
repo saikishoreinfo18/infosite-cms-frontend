@@ -20,8 +20,10 @@ import { getPayloadClient } from '@/lib/payload'
 import { getSiteSettings } from '@/lib/siteSettings'
 import { publicAssetPath as siteAsset, publicMediaUrl } from '@/lib/publicAssetPath'
 import { MarketingAnalyticsBody, MarketingAnalyticsHead } from '@/components/site/MarketingAnalytics'
+import { HomeVideoModalGuard } from '@/components/site/HomeVideoModalGuard'
 import { SitePageBackground } from '@/components/site/SitePageBackground'
 import { resolveSiteAnalytics } from '@/lib/siteAnalytics'
+import { buildSiteBootScript } from '@/lib/bodyPageClass'
 
 /** ISR fallback if an on-demand revalidation hook is missed. */
 export const revalidate = 300
@@ -67,7 +69,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const customCss = siteSettings?.customCss as string | undefined
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <MarketingAnalyticsHead
           enableGa4={analytics.enableGa4}
@@ -78,6 +80,16 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <link
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
           rel="stylesheet"
+        />
+        <link
+          rel="preload"
+          href={siteAsset('/legacy/css/design-tokens.css')}
+          as="style"
+        />
+        <link
+          rel="preload"
+          href={siteAsset('/legacy/css/styles.css')}
+          as="style"
         />
         <link
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
@@ -92,6 +104,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <link href={siteAsset('/legacy/css/inner-hero.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/inner-pages-polish.css')} rel="stylesheet" />
         {/* Legacy page skins (scoped via body classes — see BodyPageClass on routes) */}
+        <link href={siteAsset('/legacy/css/page-index-v5.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/page-services-v5.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/servicedel.css')} rel="stylesheet" />
         <link href={siteAsset('/legacy/css/service-approach-v2.css')} rel="stylesheet" />
@@ -100,6 +113,25 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         {aiSearchEnabled ? <link href={siteAsset('/legacy/css/chat.css')} rel="stylesheet" /> : null}
         <SiteThemeStyle theme={theme} customCss={customCss} />
         <style>{`
+          body:not([data-site-booted]) main {
+            opacity: 0;
+          }
+
+          body[data-site-booted] main {
+            opacity: 1;
+            transition: opacity 0.15s ease-out;
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            body:not([data-site-booted]) main {
+              opacity: 1;
+            }
+
+            body[data-site-booted] main {
+              transition: none;
+            }
+          }
+
           body {
             background-color: #05070d !important;
           }
@@ -338,8 +370,10 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           }
         `}</style>
       </head>
-      <body>
+      <body className="legacy-php theme-v2-page" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: buildSiteBootScript() }} />
         <MarketingAnalyticsBody enableGtm={analytics.enableGtm} gtmContainerId={analytics.gtmContainerId} />
+        <HomeVideoModalGuard />
         <SitePageBackground />
         <ChatProvider>
           <SiteHeader {...buildSiteHeaderProps({ siteSettings, navigation })} />

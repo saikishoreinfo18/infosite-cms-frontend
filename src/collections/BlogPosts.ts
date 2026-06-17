@@ -67,7 +67,17 @@ export const BlogPosts: CollectionConfig = {
       },
     },
     { name: 'legacyImageUrl', type: 'text', admin: { description: 'Deprecated.' } },
-    { name: 'publishedAt', type: 'date', index: true },
+    {
+      name: 'publishedAt',
+      type: 'date',
+      index: true,
+      admin: {
+        position: 'sidebar',
+        date: { pickerAppearance: 'dayAndTime' },
+        description:
+          'Publication date shown on the blog listing and post header. Edit this to correct imported or migrated dates.',
+      },
+    },
     { name: 'readingTime', type: 'number', admin: { description: 'Minutes, derived from plaintext word count.' } },
     {
       name: 'authors',

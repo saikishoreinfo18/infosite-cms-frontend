@@ -11,9 +11,39 @@ function normalizeLegacyHtml(html: string): string {
     .replace(/â€˜|â€™/g, "'")
 }
 
+/** Homepage video modal must not live in CMS embeds — it is rendered via HomeVideoModal on `/` only. */
+export function stripHomeVideoModal(html: string): string {
+  let out = html.replace(/<!--\s*HOME VIDEO MODAL[\s\S]*?-->\s*/gi, '')
+  const match = out.match(/<div[^>]*id=["']homeVideoModal["'][^>]*>/i)
+  if (!match || match.index === undefined) return out.trim()
+
+  const start = match.index
+  let depth = 0
+  let i = start
+  while (i < out.length) {
+    const slice = out.slice(i)
+    if (/^<div[\s>]/i.test(slice)) {
+      depth += 1
+      i += slice.match(/^<div[\s>]/i)![0].length
+      continue
+    }
+    if (/^<\/div>/i.test(slice)) {
+      depth -= 1
+      i += 6
+      if (depth === 0) return (out.slice(0, start) + out.slice(i)).trim()
+      continue
+    }
+    i += 1
+  }
+
+  return out.slice(0, start).trim()
+}
+
 export function getHtmlEmbedMarkup(raw: unknown): string {
   const finalize = (html: string) =>
-    rewriteCmsAssetPathsInHtml(normalizeLocalhostAssetUrlsInHtml(normalizeLegacyHtml(html)))
+    stripHomeVideoModal(
+      rewriteCmsAssetPathsInHtml(normalizeLocalhostAssetUrlsInHtml(normalizeLegacyHtml(html))),
+    )
   if (typeof raw === 'string') return finalize(raw)
   if (raw && typeof raw === 'object') {
     const o = raw as Record<string, unknown>
