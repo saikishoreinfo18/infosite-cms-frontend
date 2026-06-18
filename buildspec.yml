@@ -1,0 +1,78 @@
+version: 0.2
+
+# CodeBuild recipe for the dev website CMS.
+# Runs INSIDE the VPC (private subnet + NAT) so it can reach the private RDS
+# during `next build` (ISR prerender) and during `payload migrate`.
+#
+# Flow: install deps -> build image -> run migrations -> push image -> emit
+# imagedefinitions.json for the CodePipeline ECS deploy stage.
+
+env:
+  variables:
+    AWS_REGION: us-east-1
+    ECR_REPO: infoservices-website-cms-dev
+    SECRET_ID: infoservices/website-cms/dev/app
+    CONTAINER_NAME: web
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+    commands:
+      - corepack enable
+      - corepack prepare pnpm@10.27.0 --activate
+
+  pre_build:
+    commands:
+      - export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - export ECR_URI="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}"
+      - export IMAGE_TAG="${CODEBUILD_RESOLVED_SOURCE_VERSION:-manual}"
+      - export SHORT_TAG="${IMAGE_TAG:0:12}"
+      - echo "Image will be ${ECR_URI}:${SHORT_TAG}"
+      - echo "Fetching build secrets from Secrets Manager..."
+      - export SECRET_JSON=$(aws secretsmanager get-secret-value --secret-id "$SECRET_ID" --query SecretString --output text)
+      - export DATABASE_URL=$(echo "$SECRET_JSON" | jq -r '.DATABASE_URL')
+      - export PAYLOAD_SECRET=$(echo "$SECRET_JSON" | jq -r '.PAYLOAD_SECRET')
+      - export NEXT_PUBLIC_SERVER_URL=$(echo "$SECRET_JSON" | jq -r '.NEXT_PUBLIC_SERVER_URL // .PAYLOAD_PUBLIC_SERVER_URL // empty')
+      - export PAYLOAD_PUBLIC_SERVER_URL=$(echo "$SECRET_JSON" | jq -r '.PAYLOAD_PUBLIC_SERVER_URL // empty')
+      - export S3_BUCKET=$(echo "$SECRET_JSON" | jq -r '.S3_BUCKET // empty')
+      - export S3_REGION=$(echo "$SECRET_JSON" | jq -r '.S3_REGION // "us-east-1"')
+      - export S3_PUBLIC_BASE_URL=$(echo "$SECRET_JSON" | jq -r '.S3_PUBLIC_BASE_URL // empty')
+      - export S3_ACCESS_KEY_ID=$(echo "$SECRET_JSON" | jq -r '.S3_ACCESS_KEY_ID // empty')
+      - export S3_SECRET_ACCESS_KEY=$(echo "$SECRET_JSON" | jq -r '.S3_SECRET_ACCESS_KEY // empty')
+      - echo "Logging in to ECR..."
+      - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+      - echo "Installing node deps (for migration step)..."
+      - pnpm install --frozen-lockfile
+
+  build:
+    commands:
+      - echo "Building Docker image..."
+      - export DOCKER_BUILDKIT=1
+      - |
+        docker build \
+          --build-arg PAYLOAD_DATABASE=postgres \
+          --build-arg DATABASE_URL="$DATABASE_URL" \
+          --build-arg PAYLOAD_SECRET="$PAYLOAD_SECRET" \
+          --build-arg NEXT_PUBLIC_SERVER_URL="$NEXT_PUBLIC_SERVER_URL" \
+          --build-arg PAYLOAD_PUBLIC_SERVER_URL="$PAYLOAD_PUBLIC_SERVER_URL" \
+          --build-arg S3_BUCKET="$S3_BUCKET" \
+          --build-arg S3_REGION="$S3_REGION" \
+          --build-arg S3_PUBLIC_BASE_URL="$S3_PUBLIC_BASE_URL" \
+          --build-arg S3_ACCESS_KEY_ID="$S3_ACCESS_KEY_ID" \
+          --build-arg S3_SECRET_ACCESS_KEY="$S3_SECRET_ACCESS_KEY" \
+          -t "${ECR_URI}:${SHORT_TAG}" -t "${ECR_URI}:latest" .
+      - echo "Running Payload migrations against dev RDS..."
+      - PAYLOAD_DATABASE=postgres NODE_ENV=production pnpm payload migrate
+
+  post_build:
+    commands:
+      - echo "Pushing image to ECR..."
+      - docker push "${ECR_URI}:${SHORT_TAG}"
+      - docker push "${ECR_URI}:latest"
+      - printf '[{"name":"%s","imageUri":"%s"}]' "$CONTAINER_NAME" "${ECR_URI}:${SHORT_TAG}" > imagedefinitions.json
+      - echo "Wrote imagedefinitions.json:" && cat imagedefinitions.json
+
+artifacts:
+  files:
+    - imagedefinitions.json
