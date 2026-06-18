@@ -1,0 +1,40 @@
+# Dependencies & build output (rebuilt inside the image)
+node_modules
+.next
+.git
+.github
+
+# Local env / secrets — never copy into the image
+.env
+.env.*
+*.pem
+*.b64
+prod-github-key.b64
+
+# SQLite local dev DB
+*.db
+payload.db
+
+# Logs & OS cruft
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode
+.idea
+
+# Session/temp artifacts (one-off scripts, dumps, patches)
+temp-*
+*.dump
+*.bundle
+.codex-remote-attachments
+bootstrap-prod.sh
+dev-db-*.sh
+prod-db-*.sh
+migrate-missing-posts.*
+email-api-*
+
+# Docs that don't belong in the runtime image
+README.md
+*.md
