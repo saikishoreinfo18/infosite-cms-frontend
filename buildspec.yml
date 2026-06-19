@@ -1,11 +1,15 @@
 version: 0.2
 
 # CodeBuild recipe for the dev website CMS.
-# Runs INSIDE the VPC (private subnet + NAT) so it can reach the private RDS
-# during `next build` (ISR prerender) and during `payload migrate`.
+# Runs INSIDE the VPC (private subnet + NAT) so `next build` can reach the
+# private RDS for ISR prerendering during the Docker build.
 #
-# Flow: install deps -> build image -> run migrations -> push image -> emit
-# imagedefinitions.json for the CodePipeline ECS deploy stage.
+# Flow: fetch build secrets -> docker build (image) -> push to ECR ->
+# emit imagedefinitions.json for the CodePipeline ECS deploy stage.
+#
+# NOTE: database migrations are intentionally NOT run here. Migrations are a
+# deliberate, separately-triggered step (never automatic on deploy) so a
+# deploy can never alter the database as a side effect.
 
 env:
   variables:
@@ -15,19 +19,12 @@ env:
     CONTAINER_NAME: web
 
 phases:
-  install:
-    runtime-versions:
-      nodejs: 22
-    commands:
-      - corepack enable
-      - corepack prepare pnpm@10.27.0 --activate
-
   pre_build:
     commands:
       - export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
       - export ECR_URI="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}"
       - export IMAGE_TAG="${CODEBUILD_RESOLVED_SOURCE_VERSION:-manual}"
-      - export SHORT_TAG="${IMAGE_TAG:0:12}"
+      - export SHORT_TAG=$(echo "$IMAGE_TAG" | cut -c1-12)
       - echo "Image will be ${ECR_URI}:${SHORT_TAG}"
       - echo "Fetching build secrets from Secrets Manager..."
       - export SECRET_JSON=$(aws secretsmanager get-secret-value --secret-id "$SECRET_ID" --query SecretString --output text)
@@ -42,8 +39,6 @@ phases:
       - export S3_SECRET_ACCESS_KEY=$(echo "$SECRET_JSON" | jq -r '.S3_SECRET_ACCESS_KEY // empty')
       - echo "Logging in to ECR..."
       - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
-      - echo "Installing node deps (for migration step)..."
-      - pnpm install --frozen-lockfile
 
   build:
     commands:
@@ -62,8 +57,6 @@ phases:
           --build-arg S3_ACCESS_KEY_ID="$S3_ACCESS_KEY_ID" \
           --build-arg S3_SECRET_ACCESS_KEY="$S3_SECRET_ACCESS_KEY" \
           -t "${ECR_URI}:${SHORT_TAG}" -t "${ECR_URI}:latest" .
-      - echo "Running Payload migrations against dev RDS..."
-      - PAYLOAD_DATABASE=postgres NODE_ENV=production pnpm payload migrate
 
   post_build:
     commands:
