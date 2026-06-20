@@ -14,9 +14,9 @@ version: 0.2
 env:
   variables:
     AWS_REGION: us-east-1
-    ECR_REPO: infoservices-website-cms-dev
-    SECRET_ID: infoservices/website-cms/dev/app
     CONTAINER_NAME: web
+    # ECR_REPO and SECRET_ID are set per-environment by the CodeBuild project
+    # (dev project -> dev repo/secret, prod project -> prod repo/secret).
 
 phases:
   pre_build:
