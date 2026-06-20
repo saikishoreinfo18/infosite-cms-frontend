@@ -1,142 +1,124 @@
-# Payload Site Migration
+# InfoServices Website — Payload CMS + Next.js
 
-This folder contains the Payload CMS + Next.js application that replaces the legacy PHP/XAMPP site under `d:\xampp\htdocs\kinfo2`.
+The marketing website and CMS for **infoservices.com**, built on **Payload CMS 3** and
+**Next.js 16 (App Router)**. Content is authored in the Payload admin, stored in **PostgreSQL
+(RDS)**, with media on **S3**. The site runs on **AWS ECS Fargate** behind an **ALB** and
+**CloudFront**, deployed by a **CodePipeline** CI/CD pipeline.
 
-## What is included
-
-- Payload config with **SQLite by default** (or PostgreSQL when `PAYLOAD_DATABASE=postgres` and `DATABASE_URL` are set)
-- S3 + CloudFront storage for `media`, static legacy assets, and migration scripts — see [docs/S3_MEDIA_SETUP.md](docs/S3_MEDIA_SETUP.md)
-- Collections: `users`, `media`, `pages`, `services`, `blogPosts`, `caseStudies`, `whitepapers`, plus blog metadata collections
-- Globals: `siteSettings`, `navigation`, `footer`, `homePage`
-- Next.js routes: `/`, `/[...slug]`, `/services`, `/services/[slug]`, `/blogs`, `/blogs/[slug]`, `/case-studies`, `/case-studies/[slug]`, `/whitepapers`, `/whitepapers/[slug]`, Payload admin under `/admin`
-- Legacy content seed: `pnpm seed:legacy`
-
-## Local setup
-
-1. **Node.js** `20.9.0+` and **pnpm** (see `packageManager` in `package.json`)
-2. Copy **`.env.example`** → **`.env`** and adjust secrets and URLs
-3. **SQLite (default):** ensure `DATABASE_URL` points at your `payload.db` (or rely on the default `file:…/payload.db` next to this package)
-4. Install and run:
-
-```bash
-pnpm install
-pnpm dev
-pnpm generate:types
-pnpm seed:legacy
-```
-
-If you use **npm**:
-
-```bash
-npm install --legacy-peer-deps
-npm run dev
-```
-
-## Commands
-
-| Command | Purpose |
-|--------|---------|
-| `pnpm dev` | Next.js dev server |
-| `pnpm build` | Production build (`next build --webpack`) |
-| `pnpm start` | Run production build locally |
-| `pnpm lint` | Typecheck (`tsc --noEmit`) |
-| `pnpm seed:legacy` | Seed/update globals and default content from `src/seed` |
-| `pnpm audit:public-assets` | Report unreferenced images under `public/` (uses `payload.db` when present) |
-
-## Production deployment
-
-Deploy from a machine that has **pnpm**, **tar**, **OpenSSH** (`ssh` / `scp`), and network access to the server. Run all paths from **`payload-site/`** (the folder that contains `package.json`).
-
-### 1. Server prerequisites (one-time or when stack changes)
-
-- **Node.js** `20.9.0+` and **pnpm** on the server
-- App directory owned by an app user (e.g. `infoservices`) under something like `/var/www/infoservices`
-- **systemd** (or equivalent) running the app via **PM2** (e.g. `pm2-infoservices`); **Nginx** (or another reverse proxy) terminating TLS and forwarding to the Node port
-- **`.env` on the server** (never copied by deploy scripts): set at least `PAYLOAD_SECRET`, database URL, and **public site URLs** so media and links are not built as `localhost`:
-
-  - `PAYLOAD_PUBLIC_SERVER_URL` — canonical public origin, e.g. `https://your-domain.com` or `http://YOUR_IP`
-  - `NEXT_PUBLIC_SERVER_URL` — same value is typical for this app
-
-- For **heavy builds**, set `NODE_OPTIONS=--max-old-space-size=2048` (or similar) for the user that runs `pnpm build`
-
-### 2. Pre-deploy checks (local)
-
-```bash
-pnpm lint
-pnpm build
-```
-
-Optional: `pnpm audit:public-assets` to catch orphan static files before release.
-
-### 3. Deploy application code
-
-The script packs the project (excluding `.git`, `node_modules`, `.next`, `.env`, and SQLite files), uploads it, extracts on the server, runs `pnpm install`, `pnpm build`, and restarts PM2.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\deploy-local-to-server.ps1 `
-  -RemoteHost "YOUR_SERVER_IP_OR_HOST"
-```
-
-Common optional flags: `-RemoteUser`, `-RemotePort`, `-RemotePath`, `-RemoteAppUser`, `-SkipInstall`, `-SkipBuild`, `-NoRestart`.
-
-**Note:** `.env` is **not** included in the archive. Create or edit `.env` on the server separately.
-
-More examples and flags: [`scripts/DEPLOY_SYNC_USAGE.md`](scripts/DEPLOY_SYNC_USAGE.md).
-
-### 4. Deploy content (database + optional media)
-
-After **code** is on the server, push **SQLite** (and optionally `media/`) so production CMS content matches your machine:
-
-1. **Check** local DB counts and freshness:
-
-   ```bash
-   pnpm run db:verify
-   ```
-
-2. **Push** database (stops PM2 briefly, copies `payload.db`, restarts):
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\scripts\sync-content.ps1 `
-     -Direction push `
-     -RemoteHost "YOUR_SERVER_IP_OR_HOST"
-   ```
-
-   Add `-IncludeMedia` to also replace remote `media/` from your project (larger upload).
-
-**One-shot (code + build + DB verify + DB push)** — run from a shell where **SSH keys** for the server are loaded:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\deploy-code-and-content.ps1 `
-  -RemoteHost "YOUR_SERVER_IP_OR_HOST"
-```
-
-Optional: `-IncludeMedia`, `-SkipLintBuild`, `-SkipCodeDeploy`, `-SkipDbVerify`.
-
-**Pull server → local**
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\sync-content.ps1 `
-  -Direction pull `
-  -RemoteHost "YOUR_SERVER_IP_OR_HOST" `
-  -IncludeMedia
-```
-
-The sync script may stop the app briefly while copying `payload.db` to avoid corruption. If you replace the database **manually**, remove stale **`payload.db-wal`** and **`payload.db-shm`** on the server when swapping in a new main `payload.db` file so SQLite does not replay an old journal into the new file.
-
-### 5. After deploy
-
-- Confirm **HTTP 200** on `/` and `/admin/login`
-- Hard-refresh the browser or verify **logo/media URLs** use your public origin (not `localhost`)
-- If you use **Nginx**, confirm `proxy_pass` targets the same port your PM2 process listens on
-
-### 6. Scripts folder in production
-
-The [`scripts/`](scripts/) directory is **not** required for `next start` at runtime. Keep it in the **git clone** on the server if you want to run deploy/sync or other `pnpm`/PowerShell helpers from there; a minimal artifact deploy may omit it only if you never run those commands on that host.
+> **New here?** Read this file for the overview, then:
+> - [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) — full dev + prod AWS architecture and resource IDs
+> - [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md) — how to create & run database migrations safely
+> - [`.agents/`](.agents/) — machine-readable context for AI coding agents (Claude, Codex, etc.)
 
 ---
 
-## Next migration tasks
+## Tech stack
 
-- Move remaining homepage sections from legacy PHP into structured blocks where still missing
-- Expand seeds from legacy PHP sources where needed
-- Replace any remaining placeholder rendering with full Lexical/React blocks where applicable
+| Layer | Choice |
+|-------|--------|
+| CMS | Payload CMS `3.82` |
+| Framework | Next.js `16` (App Router, standalone output), React `19` |
+| Database | PostgreSQL (Amazon RDS) via `@payloadcms/db-postgres` |
+| Media storage | Amazon S3 (`@payloadcms/storage-s3`), served direct from S3 (public-read) |
+| Rich text | Lexical (`@payloadcms/richtext-lexical`) + a custom HTML-embed block |
+| Runtime | Docker image on ECS Fargate, behind ALB + CloudFront |
+| CI/CD | GitHub → CodeConnection → CodeBuild (in-VPC) → ECS rolling deploy |
+| Package manager | pnpm `10.27.0` (Node `>=20.9`) |
+
+Local development can also use **SQLite** (`PAYLOAD_DATABASE=sqlite`); production is always Postgres.
+
+## Application layout
+
+```
+src/
+  app/
+    (site)/        Next.js public site routes (ISR, revalidate=300)
+    (payload)/     Payload admin + GraphQL
+    api/           contact, case-study, chat, revalidate, preview, seed, robots, llms.txt
+  collections/     Users, Media, Pages, BlogPosts, BlogTags, BlogAuthors, CaseStudies, Whitepapers
+  globals/         HomePage, SiteSettings, Navigation, Footer
+  blocks/          Lexical blocks (incl. HTML embed)
+  components/      React components (site + admin)
+  lib/             helpers (e.g. publicServerUrl, body classes)
+  migrations/      Payload/Drizzle SQL migrations (see docs/MIGRATIONS.md)
+  seed/            seed content for globals/collections
+  scripts/         one-off content import/maintenance scripts (run with tsx)
+```
+
+Public routes: `/`, `/[...slug]`, `/services`, `/case-studies`, `/blogs`, `/whitepapers`,
+`/capabilities`, admin at `/admin`.
+
+---
+
+## Local development
+
+1. **Prerequisites:** Node `>=20.9`, `pnpm@10.27.0` (`corepack enable` or `npm i -g pnpm@10.27.0`).
+2. Copy env: `cp .env.example .env` and fill in values. For a quick local start you can use SQLite
+   (`PAYLOAD_DATABASE=sqlite`) and skip the S3 keys; for parity with prod use a local/dev Postgres.
+3. Install and run:
+
+   ```bash
+   pnpm install
+   pnpm dev            # http://localhost:3000  (admin at /admin)
+   ```
+
+Useful commands:
+
+| Command | Purpose |
+|---------|---------|
+| `pnpm dev` | Next.js dev server |
+| `pnpm build` | Production build (`next build --webpack`) — needs DB reachable (ISR prerender) |
+| `pnpm start` | Run the production build locally |
+| `pnpm lint` | Typecheck (`tsc --noEmit`) |
+| `pnpm generate:types` | Regenerate `payload-types.ts` from collections/globals |
+| `pnpm payload` | Payload CLI (e.g. `pnpm payload migrate:create`) |
+| `pnpm seed:legacy` | Seed/update globals and default content |
+
+> **Schema changed?** Whenever you change a collection/global field, generate types
+> (`pnpm generate:types`) **and** create a migration (`pnpm payload migrate:create`). See
+> [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md). Deploys never run migrations automatically.
+
+---
+
+## Environments & deployment
+
+Two long-lived branches drive two environments. **Pushing to the branch is the deploy.**
+
+| Branch | Environment | URL | Pipeline gate |
+|--------|-------------|-----|---------------|
+| `main` | **dev** | `cms-uat.infoservices.com` (no-indexed) | auto-deploy |
+| `production` | **prod** | `www.infoservices.com` | **manual approval** before deploy |
+
+Flow for both: **GitHub push → CodeConnection (Source) → CodeBuild builds the Docker image
+in-VPC (so `next build` can reach RDS for ISR) → push to ECR → ECS rolling deploy (zero
+downtime)**. Prod adds a manual approval step between build and deploy.
+
+```bash
+# Ship to dev
+git push origin main
+
+# Promote to prod (then approve the pipeline in the CodePipeline console)
+git checkout production && git merge main && git push origin production
+```
+
+Rolling deploys mean no downtime; if a prod deploy misbehaves, ECS keeps the previous tasks until
+the new ones are healthy. See [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) for resource names,
+rollback steps, and the build/runtime config (`Dockerfile`, `buildspec.yml`).
+
+### Build / runtime config
+
+- [`Dockerfile`](Dockerfile) — multi-stage build, Next.js standalone output, non-root runtime.
+- [`buildspec.yml`](buildspec.yml) — CodeBuild recipe. **Build-only — never runs migrations.**
+- Secrets (DB URL, `PAYLOAD_SECRET`, S3 creds, canonical URL) come from **AWS Secrets Manager**,
+  injected at build time (CodeBuild) and runtime (ECS task definition). See `.env.example` for the
+  full list of variables.
+
+---
+
+## Other docs
+
+- [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) — AWS architecture, dev + prod resource IDs, rollback.
+- [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md) — database migration workflow.
+- [`docs/S3_MEDIA_SETUP.md`](docs/S3_MEDIA_SETUP.md) — media storage configuration.
+- [`docs/cms-getting-started.md`](docs/cms-getting-started.md) — authoring in the CMS.
+- [`.agents/`](.agents/) — context pack for AI coding agents; keep it current (see `.agents/README.md`).
