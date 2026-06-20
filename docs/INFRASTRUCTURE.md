@@ -59,7 +59,8 @@ gate between build and deploy.
 
 - **URL:** `cms-uat.infoservices.com` (Route 53 zone `Z015789629WP8T39HEUX`, A-record ALIAS → ALB).
   **No-indexed** at the ALB (see below). No CloudFront — DNS points straight at the ALB.
-- **Branch:** `main` → CodePipeline `infoservices-website-cms-dev` (auto-deploy, no approval gate).
+- **Branch:** `sandbox` → CodePipeline `infoservices-website-cms-dev` (auto-deploy, no approval gate).
+  (`main` is a non-deploying integration branch — wired to no pipeline.)
 - **ECR:** `infoservices-website-cms-dev`.
 - **ECS:** cluster/service `infoservices-website-cms-dev` / `-svc` (Fargate, 1 task, downsized).
   Task def family `infoservices-website-cms-dev`, container `web`, port 3000.
@@ -112,9 +113,14 @@ gate between build and deploy.
 
 ## Deploying
 
+Branch model: `sandbox` → dev (auto), `main` → integration (no deploy), `production` → prod (manual gate).
+
 ```bash
 # dev
-git push origin main                       # auto build + rolling deploy
+git checkout sandbox && git merge main && git push origin sandbox   # auto build + rolling deploy
+
+# integrate (no deploy)
+git checkout main && git merge sandbox && git push origin main
 
 # prod
 git checkout production && git merge main && git push origin production

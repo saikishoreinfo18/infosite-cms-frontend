@@ -5,11 +5,15 @@ touches AWS, secrets, or the database.
 
 ## Deploy
 
-Pushing the branch is the deploy.
+Branch model: `sandbox` → dev (auto), `main` → integration (no deploy), `production` → prod (manual
+gate). Promotion flow: feature → sandbox → main → production.
 
 ```bash
-# dev — auto build + rolling deploy
-git push origin main
+# dev — auto build + rolling deploy to cms-uat
+git checkout sandbox && git merge main && git push origin sandbox
+
+# integrate to main — no deploy
+git checkout main && git merge sandbox && git push origin main
 
 # prod — then approve the gate in the CodePipeline console
 git checkout production && git merge main && git push origin production

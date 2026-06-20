@@ -31,5 +31,6 @@ now, not its history. (Git history is the record of the past.)
 ## Conventions worth knowing up front
 
 - AWS naming: `infoservices-website-cms-{env}-*`; region `us-east-1`; account `571166455241`.
-- Branches: `main` = dev, `production` = prod. Pushing the branch is the deploy.
+- Branches: `sandbox` = dev (auto-deploy), `production` = prod (manual gate), `main` = non-deploying
+  integration branch. Promotion: feature → sandbox → main → production.
 - The database is sacred: **deploys never migrate**, and agents never hand-edit prod data.

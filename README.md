@@ -82,22 +82,35 @@ Useful commands:
 
 ## Environments & deployment
 
-Two long-lived branches drive two environments. **Pushing to the branch is the deploy.**
+Three branches. **`sandbox` and `production` deploy; `main` does not.**
 
-| Branch | Environment | URL | Pipeline gate |
-|--------|-------------|-----|---------------|
-| `main` | **dev** | `cms-uat.infoservices.com` (no-indexed) | auto-deploy |
-| `production` | **prod** | `www.infoservices.com` | **manual approval** before deploy |
+| Branch | Role | Environment | Pipeline |
+|--------|------|-------------|----------|
+| `sandbox` | dev / testing | `cms-uat.infoservices.com` (no-indexed) | auto-deploy |
+| `main` | integration / source of truth | — | **none** (no deploy) |
+| `production` | release | `www.infoservices.com` | **manual approval** before deploy |
 
-Flow for both: **GitHub push → CodeConnection (Source) → CodeBuild builds the Docker image
-in-VPC (so `next build` can reach RDS for ISR) → push to ECR → ECS rolling deploy (zero
-downtime)**. Prod adds a manual approval step between build and deploy.
+`main` is a non-deploying aggregator: it holds the stable, integrated history but is not wired to any
+pipeline. Promotion flow:
+
+```
+feature → sandbox  (auto-deploys to cms-uat — test here)
+        → main     (merge; integrate; no deploy)
+        → production (release to www — manual approval)
+```
+
+Deploy mechanics for `sandbox`/`production`: **GitHub push → CodeConnection (Source) → CodeBuild
+builds the Docker image in-VPC (so `next build` can reach RDS for ISR) → push to ECR → ECS rolling
+deploy (zero downtime)**. Prod adds a manual approval step between build and deploy.
 
 ```bash
-# Ship to dev
-git push origin main
+# Test on dev
+git checkout sandbox && git merge main && git push origin sandbox
 
-# Promote to prod (then approve the pipeline in the CodePipeline console)
+# Integrate to main (no deploy)
+git checkout main && git merge sandbox && git push origin main
+
+# Release to prod (then approve the pipeline in the CodePipeline console)
 git checkout production && git merge main && git push origin production
 ```
 

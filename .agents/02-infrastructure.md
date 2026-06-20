@@ -36,7 +36,7 @@ rolling deploy. Prod has a manual approval gate before deploy.
 
 | Resource | Value |
 |---|---|
-| Branch / pipeline | `main` / `infoservices-website-cms-dev` (auto-deploy) |
+| Branch / pipeline | `sandbox` / `infoservices-website-cms-dev` (auto-deploy). `main` deploys nothing. |
 | ECR | `infoservices-website-cms-dev` |
 | ECS | cluster/svc `infoservices-website-cms-dev` / `-svc`; container `web`; task def `infoservices-website-cms-dev` |
 | ALB / TG | `infoservices-web-cms-dev-alb` / `infoservices-web-cms-dev-tg` |
