@@ -50,6 +50,22 @@ Public routes: `/`, `/[...slug]`, `/services`, `/case-studies`, `/blogs`, `/whit
 
 ---
 
+## Architecture
+
+Two environments, same blueprint. **DEV** (`sandbox` branch) serves `cms-uat.infoservices.com`
+directly off the ALB, is no-indexed, and auto-deploys. **PROD** (`production` branch) serves
+`www.infoservices.com` through CloudFront and requires a manual approval before each deploy. Both
+run the app on ECS Fargate in private subnets, with RDS PostgreSQL and S3 media, built by an in-VPC
+CodeBuild pipeline. Full details in [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md).
+
+### Dev
+
+![Dev architecture](docs/diagrams/dev-architecture.webp)
+
+### Prod
+
+![Prod architecture](docs/diagrams/prod-architecture.webp)
+
 ## Local development
 
 1. **Prerequisites:** Node `>=20.9`, `pnpm@10.27.0` (`corepack enable` or `npm i -g pnpm@10.27.0`).

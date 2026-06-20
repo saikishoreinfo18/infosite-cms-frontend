@@ -10,6 +10,9 @@ a condensed machine-readable version lives in [`../.agents/02-infrastructure.md`
 
 ## Architecture
 
+Visual diagrams: [dev](diagrams/dev-architecture.webp) · [prod](diagrams/prod-architecture.webp)
+(also embedded in the [README](../README.md#architecture)).
+
 ```
                  ┌──────────────┐
    viewers ────▶ │  CloudFront  │  (HTTPS, caching, custom domain)
