@@ -3,8 +3,10 @@
 import { useLivePreview } from '@payloadcms/live-preview-react'
 import { useMemo } from 'react'
 
+import { HtmlEmbedClient } from '@/components/HtmlEmbedClient'
 import { LexicalContent } from '@/components/LexicalContent'
 import { RenderBlocks } from '@/components/RenderBlocks'
+import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
 
 type Block = { blockType?: string }
 
@@ -42,7 +44,11 @@ export function LiveCMSBlocks({
       {data.mainContent && !hasLayout ? (
         <section className="legacy-main-body text-white" style={{ background: 'var(--bg-dark, #05070d)' }}>
           <div className="html-embed-fullbleed html-embed-root text-white-50">
-            <LexicalContent data={data.mainContent} />
+            {typeof data.mainContent === 'string' ? (
+              <HtmlEmbedClient html={getHtmlEmbedMarkup(data.mainContent)} />
+            ) : (
+              <LexicalContent data={data.mainContent} />
+            )}
           </div>
         </section>
       ) : null}

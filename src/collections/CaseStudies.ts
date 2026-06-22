@@ -35,8 +35,25 @@ export const CaseStudies: CollectionConfig = {
     { name: 'client', type: 'text' },
     { name: 'publishedAt', type: 'date' },
     { name: 'excerpt', type: 'textarea', required: true },
-    { name: 'heroImage', type: 'relationship', relationTo: 'media' },
-    { name: 'legacyImageUrl', type: 'text' },
+    {
+      name: 'heroImage',
+      label: 'Uploaded Image',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description:
+          'Upload or select a Media image. If set, this image is used before the Legacy Image URL.',
+      },
+    },
+    {
+      name: 'legacyImageUrl',
+      label: 'Legacy Image URL',
+      type: 'text',
+      admin: {
+        description:
+          'Optional pasted image URL/path. Existing imported values stay here and are used when no Uploaded Image is selected.',
+      },
+    },
     {
       name: 'legacyHtmlPath',
       type: 'text',

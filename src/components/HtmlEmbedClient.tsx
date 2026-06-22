@@ -24,23 +24,16 @@ export function HtmlEmbedClient({ html, className }: { html: string; className?:
 
   useLayoutEffect(() => {
     const el = ref.current
-    if (!el || !html) return
+    if (!el) return
+
+    el.innerHTML = html || ''
+    if (!html) return
+
     normalizeInlineBgSections(el)
     queueMicrotask(() => {
       el.dispatchEvent(new CustomEvent('site-content-ready', { bubbles: true }))
     })
   }, [html])
 
-  if (!html) {
-    return <div ref={ref} className={className} suppressHydrationWarning />
-  }
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      dangerouslySetInnerHTML={{ __html: html }}
-      suppressHydrationWarning
-    />
-  )
+  return <div ref={ref} className={className} suppressHydrationWarning />
 }

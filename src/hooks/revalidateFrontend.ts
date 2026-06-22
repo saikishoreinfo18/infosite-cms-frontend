@@ -29,7 +29,9 @@ export const revalidateHomeGlobalHook: GlobalAfterChangeHook = async () => {
   revalidateSiteLayout()
 }
 
-export const revalidatePageHook: CollectionAfterChangeHook = async ({ doc }) => {
+export const revalidatePageHook: CollectionAfterChangeHook = async ({ context, doc }) => {
+  if (context.skipRevalidate) return
+
   revalidatePageBySlug((doc as SlugDoc)?.slug)
   revalidateHomePage()
 }

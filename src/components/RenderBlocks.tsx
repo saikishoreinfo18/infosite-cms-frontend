@@ -32,6 +32,19 @@ function stripMarkup(value: unknown): string {
     .trim()
 }
 
+function getLexicalHtmlEmbedHtml(data: unknown): unknown {
+  if (!data || typeof data !== 'object') return null
+
+  const root = (data as { root?: { children?: unknown[] } }).root
+  const children = Array.isArray(root?.children) ? root.children : []
+  if (children.length !== 1) return null
+
+  const child = children[0] as { fields?: { blockType?: unknown; html?: unknown }; type?: unknown }
+  if (child?.type !== 'block' || child.fields?.blockType !== 'lexicalHtmlEmbed') return null
+
+  return child.fields.html
+}
+
 function TrustedByContent({ block }: { block: Block }) {
   const logos = (block.logos || []) as { label?: string }[]
   const items = logos.length ? [...logos, ...logos] : logos
@@ -192,6 +205,19 @@ export function RenderBlocks({
             )
           }
           case 'richText':
+            {
+              const html = getLexicalHtmlEmbedHtml(block.content)
+              if (html) {
+                return (
+                  <div
+                    key={keyOf(block, index)}
+                    className={block.fullBleed === false ? 'container py-2' : 'html-embed-fullbleed'}
+                  >
+                    <HtmlEmbedClient html={getHtmlEmbedMarkup(html)} className="html-embed-root" />
+                  </div>
+                )
+              }
+            }
             return (
               <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container prose-block">
