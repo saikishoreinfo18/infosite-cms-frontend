@@ -1,5 +1,7 @@
 import type { Block } from 'payload'
 
+import { ckeditorHtmlField } from './ckeditorHtmlField'
+
 const linkFields = [
   { name: 'label', type: 'text' },
   { name: 'href', type: 'text' },
@@ -268,17 +270,17 @@ export const HtmlEmbedBlock: Block = {
       type: 'text',
       admin: { description: 'Editorial label (not shown on site).' },
     },
-    {
+    ckeditorHtmlField({
       name: 'html',
-      type: 'textarea',
       required: true,
       validate: () => true,
+      editorHeight: 520,
       admin: {
         rows: 14,
         description:
-          'Markup only — no <script> tags (behaviors live in public/legacy/js, e.g. home-unique-ip.js). Regenerate: pnpm run extract:home',
+          'HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.',
       },
-    },
+    }),
     {
       name: 'fullBleed',
       type: 'checkbox',

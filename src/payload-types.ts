@@ -151,7 +151,7 @@ export interface LexicalHtmlEmbedBlock {
    */
   label?: string | null;
   /**
-   * Markup only (no script tags). For homepage IP tabs use /legacy/js/home-unique-ip.js.
+   * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
    */
   html: string;
   id?: string | null;
@@ -256,23 +256,9 @@ export interface Page {
    */
   legacySourcePath?: string | null;
   /**
-   * Visual editor — this is the main “page body” editors expect.
+   * HTML editor for the main page body. Use source view when preserving legacy section classes or custom markup.
    */
-  mainContent?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  mainContent?: string | null;
   layout?:
     | (
         | {
@@ -489,7 +475,7 @@ export interface Page {
              */
             label?: string | null;
             /**
-             * Markup only — no <script> tags (behaviors live in public/legacy/js, e.g. home-unique-ip.js). Regenerate: pnpm run extract:home
+             * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
              */
             html: string;
             /**
@@ -671,7 +657,13 @@ export interface CaseStudy {
   client?: string | null;
   publishedAt?: string | null;
   excerpt: string;
+  /**
+   * Upload or select a Media image. If set, this image is used before the Legacy Image URL.
+   */
   heroImage?: (number | null) | Media;
+  /**
+   * Optional pasted image URL/path. Existing imported values stay here and are used when no Uploaded Image is selected.
+   */
   legacyImageUrl?: string | null;
   legacyHtmlPath?: string | null;
   background?: string | null;
@@ -1547,7 +1539,7 @@ export interface HomePage {
              */
             label?: string | null;
             /**
-             * Markup only — no <script> tags (behaviors live in public/legacy/js, e.g. home-unique-ip.js). Regenerate: pnpm run extract:home
+             * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
              */
             html: string;
             /**
