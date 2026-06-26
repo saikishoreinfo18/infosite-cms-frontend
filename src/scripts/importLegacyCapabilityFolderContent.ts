@@ -477,6 +477,7 @@ function buildServiceDetailLikeBlocks(params: {
   faqItems: Array<{ question?: string; answer?: string }>
   industries: Array<{ id?: string; title?: string; description?: string }>
   caseStudies: Array<{ title?: string; description?: string; link?: string; path?: string }>
+  certificate?: { heading?: string; paragraph?: string; imagePath?: string | null }
 }): LayoutBlock[] {
   const asText = (value: unknown) => cleanText(typeof value === 'string' ? value : String(value ?? ''))
   const items = params.serviceItems
@@ -632,7 +633,27 @@ function buildServiceDetailLikeBlocks(params: {
       )
     : null
 
-  return [metrics, navigator, ...(cases ? [cases] : []), ...(industries ? [industries] : []), ...(faq ? [faq] : [])]
+  const certImage = cleanText(params.certificate?.imagePath || '')
+  const partners = certImage
+    ? htmlBlock(
+        'Technology partners',
+        `<section class="sd-partners-section"><div class="container"><p class="sd-partners-label">${escapeHtml(
+          cleanText(params.certificate?.heading || 'Certified Technology Partners'),
+        )}</p><div class="sd-partners-row sd-partners-row--center"><img src="${escapeHtml(
+          certImage,
+        )}" alt="${escapeHtml(cleanText(params.certificate?.heading || 'Technology partner'))}" class="sd-partners-logo" style="max-height:48px;width:auto;" loading="lazy" /></div></div></section>`,
+        true,
+      )
+    : null
+
+  return [
+    metrics,
+    navigator,
+    ...(cases ? [cases] : []),
+    ...(industries ? [industries] : []),
+    ...(partners ? [partners] : []),
+    ...(faq ? [faq] : []),
+  ]
 }
 
 function buildRouteMappings(): RouteMapping[] {
@@ -734,6 +755,11 @@ function buildHeroBlock(params: {
   }
 }
 
+function supplementaryLayoutBlocks(folderBlocks: LayoutBlock[]): LayoutBlock[] {
+  const keep = new Set(['Legacy certificates', 'Technology partners', 'Legacy banner summary'])
+  return folderBlocks.slice(1).filter((block) => keep.has(String(block.label || block.blockName || '')))
+}
+
 async function run() {
   const payload = await getPayloadClient()
   const pages = await payload.find({
@@ -772,6 +798,7 @@ async function run() {
     const faqItems = extractFaqItems(mapping.folderPath)
     const industriesInfo = extractIndustriesInfo(mapping.folderPath)
     const caseStudies = extractCaseStudies(mapping.folderPath)
+    const certificate = extractCertificateInfo(mapping.folderPath)
 
     if (
       serviceItems.length &&
@@ -783,7 +810,17 @@ async function run() {
         mapping.slug === 'us/detroit' ||
         mapping.slug === 'in/chennai')
     ) {
-      layout = [hero, ...buildServiceDetailLikeBlocks({ serviceItems, faqItems, industries: industriesInfo.contents, caseStudies })]
+      layout = [
+        hero,
+        ...buildServiceDetailLikeBlocks({
+          serviceItems,
+          faqItems,
+          industries: industriesInfo.contents,
+          caseStudies,
+          certificate,
+        }),
+        ...supplementaryLayoutBlocks(layout),
+      ]
     }
 
     if (layout.length <= 1) continue

@@ -9,6 +9,9 @@ import { getPublicServerURL } from '@/lib/publicServerUrl'
 
 import type { BlogAuthor, BlogPost, Media } from '@/payload-types'
 
+/** Fresher blog detail pages when on-demand revalidation is missed. */
+export const revalidate = 60
+
 async function loadAuthorCatalog(): Promise<BlogAuthor[]> {
   const payload = await getPayloadClient()
   const result = await payload.find({

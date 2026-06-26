@@ -170,3 +170,23 @@ export function resolveBlogPostImageUrl(
   if (legacy) return resolveAssetUrl(legacy, baseOverride)
   return undefined
 }
+
+export type WhitepaperImageFields = {
+  heroImage?: MediaLike
+  legacyImageUrl?: string | null
+}
+
+/** Whitepaper card image: heroImage → legacyImageUrl. */
+export function resolveWhitepaperCoverUrl(
+  item: WhitepaperImageFields,
+  baseOverride?: string,
+): string | undefined {
+  const hero = item.heroImage
+  if (hero && typeof hero === 'object') {
+    const url = resolveMediaURL(hero, baseOverride)
+    if (url) return url
+  }
+  const legacy = (item.legacyImageUrl || '').trim()
+  if (legacy) return resolveAssetUrl(legacy, baseOverride)
+  return undefined
+}

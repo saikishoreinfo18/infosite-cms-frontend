@@ -158,7 +158,8 @@ export const cloudfrontPaths = {
   layout: () => ['/*'] as const,
   home: () => ['/', '/index.html'] as const,
   page: (slug: string) => [`/${slug}`] as const,
-  blogPost: (slug: string) => ['/', '/blogs', `/blogs/${slug}`] as const,
+  blogPost: (slug: string) =>
+    ['/', '/blogs', '/blogs/*', `/blogs/${slug}`, '/blogs/tag/*', '/blogs/author/*'] as const,
   blogTag: (slug: string) => ['/blogs', `/blogs/tag/${slug}`] as const,
   blogAuthor: (slug: string) => ['/blogs', `/blogs/author/${slug}`] as const,
   caseStudy: (slug: string) => ['/', '/case-studies', `/case-studies/${slug}`] as const,

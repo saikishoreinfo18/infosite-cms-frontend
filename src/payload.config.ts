@@ -20,6 +20,7 @@ import { FooterGlobal } from './globals/Footer'
 import { HomePageGlobal } from './globals/HomePage'
 import { NavigationGlobal } from './globals/Navigation'
 import { SiteSettingsGlobal } from './globals/SiteSettings'
+import { lexicalFaqBlock } from './blocks/lexicalFaqBlock'
 import { lexicalHtmlEmbedBlock } from './blocks/lexicalHtmlEmbedBlock'
 import { publicAssetPath } from './lib/publicAssetPath'
 import { getPublicServerURL } from './lib/publicServerUrl'
@@ -109,9 +110,12 @@ export default buildConfig({
         resolveLivePreviewURL({ collectionConfig, data, globalConfig }),
     },
   },
-  blocks: [lexicalHtmlEmbedBlock],
+  blocks: [lexicalHtmlEmbedBlock, lexicalFaqBlock],
   editor: lexicalEditor({
-    features: ({ defaultFeatures }) => [...defaultFeatures, BlocksFeature({ blocks: ['lexicalHtmlEmbed'] })],
+    features: ({ defaultFeatures }) => [
+      ...defaultFeatures,
+      BlocksFeature({ blocks: ['lexicalHtmlEmbed', 'lexicalFaq'] }),
+    ],
   }),
   secret: process.env.PAYLOAD_SECRET || 'replace-me',
   collections: [Users, Media, Pages, BlogPosts, BlogTags, BlogAuthors, CaseStudies, Whitepapers],

@@ -1,4 +1,5 @@
 import { resolveBlogPostImageUrl, resolveCaseStudyCoverUrl } from '@/lib/mediaUrl'
+import { buildPublishedPostsByTagIdsWhere, resolveBlogTagIds } from '@/lib/blogTagFilter'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 type AnyDoc = Record<string, any>
@@ -119,7 +120,28 @@ function replaceFirstByLabels(layout: AnyDoc[], labels: string[], nextBlock: Any
   return [...layout, nextBlock]
 }
 
-function caseStudiesSectionHtml(title: string, items: AnyDoc[]): string {
+function findBlockByLabels(layout: AnyDoc[], labels: string[]): AnyDoc | null {
+  return layout.find((b) => labels.includes(String(b?.label || b?.blockName || ''))) || null
+}
+
+function isGeneratedIndustryHtml(html: string): boolean {
+  return html.includes('sd-industry-grid') && html.includes('sd-industry-bullets')
+}
+
+function parseBulletLines(raw: unknown): string[] {
+  return String(raw || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(0, 4)
+}
+
+function caseStudiesSectionHtml(
+  title: string,
+  items: AnyDoc[],
+  ctaLabel = 'View All Case Studies',
+  ctaHref = '/case-studies',
+): string {
   const cards = items
     .map((item) => {
       const href = `/case-studies/${esc(text(item.slug))}`
@@ -152,8 +174,8 @@ function caseStudiesSectionHtml(title: string, items: AnyDoc[]): string {
         <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">${esc(title)}</h2>
       </div>
       <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
-        <a href="/case-studies" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
-          View All Case Studies <i class="bi bi-arrow-right ms-2"></i>
+        <a href="${esc(ctaHref)}" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
+          ${esc(ctaLabel)} <i class="bi bi-arrow-right ms-2"></i>
         </a>
       </div>
     </div>
@@ -162,7 +184,19 @@ function caseStudiesSectionHtml(title: string, items: AnyDoc[]): string {
 </section>`
 }
 
-function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): string {
+function industrySectionHtml(
+  title: string,
+  subtitle: string,
+  items: AnyDoc[],
+  options: {
+    panelTag?: string
+    panelTitle?: string
+    panelLead?: string
+    bullets?: string[]
+    ctaLabel?: string
+    ctaHref?: string
+  } = {},
+): string {
   const industryCatalog = [
     { id: 'media', label: 'Media & Ent.', icon: 'bi-play-btn-fill' },
     { id: 'manufacturing', label: 'Manufacturing', icon: 'bi-gear-fill' },
@@ -206,10 +240,17 @@ function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): 
     .flatMap((item) => [text(item.outcome), text(item.excerpt)])
     .filter(Boolean)
     .slice(0, 4)
-  const paddedBullets = [...bullets]
+  const paddedBullets = [...(options.bullets?.length ? options.bullets : bullets)]
   while (paddedBullets.length < 4) {
     paddedBullets.push('Outcome-led roadmaps aligned to business KPIs.')
   }
+  const panelTag = esc(options.panelTag || 'Industry blueprint')
+  const panelTitle = esc(options.panelTitle || 'Tailored solutions aligned to business outcomes')
+  const panelLead = esc(
+    options.panelLead || 'Use the tabs above to view sector-specific focus areas and implementation themes.',
+  )
+  const ctaLabel = esc(options.ctaLabel || 'Explore All Industries')
+  const ctaHref = esc(options.ctaHref || '/industries')
 
   return `<section class="sd-industries-section">
   <div class="container position-relative z-1">
@@ -219,8 +260,8 @@ function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): 
         <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">${esc(subtitle)}</h2>
       </div>
       <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
-        <a href="/industries" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
-          Explore All Industries <i class="bi bi-arrow-right ms-2"></i>
+        <a href="${ctaHref}" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
+          ${ctaLabel} <i class="bi bi-arrow-right ms-2"></i>
         </a>
       </div>
     </div>
@@ -228,9 +269,9 @@ function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): 
     <div class="sd-industry-bullets">
       <div class="sd-industry-tab-panel">
         <div class="sd-industry-panel-copy" data-gsap="cardReveal" data-gsap-delay="0.08">
-          <span class="sd-pane-tag" data-gsap="fadeIn" data-gsap-delay="0.05">Industry blueprint</span>
-          <h3 class="sd-pane-title" data-gsap="textReveal" data-gsap-delay="0.1">Tailored solutions aligned to business outcomes</h3>
-          <p class="sd-pane-lead" data-gsap="fadeIn" data-gsap-delay="0.16">Use the tabs above to view sector-specific focus areas and implementation themes.</p>
+          <span class="sd-pane-tag" data-gsap="fadeIn" data-gsap-delay="0.05">${panelTag}</span>
+          <h3 class="sd-pane-title" data-gsap="textReveal" data-gsap-delay="0.1">${panelTitle}</h3>
+          <p class="sd-pane-lead" data-gsap="fadeIn" data-gsap-delay="0.16">${panelLead}</p>
           <div class="row g-4">
             <div class="col-lg-6">
               <ul class="sd-bullet-list" data-gsap="fadeIn" data-gsap-delay="0.2">
@@ -255,7 +296,12 @@ function industrySectionHtml(title: string, subtitle: string, items: AnyDoc[]): 
 </section>`
 }
 
-function knowledgeHubHtml(title: string, items: AnyDoc[]): string {
+function knowledgeHubHtml(
+  title: string,
+  items: AnyDoc[],
+  ctaLabel = 'All Articles',
+  ctaHref = '/blogs',
+): string {
   const cards = items
     .map((post) => {
       const href = `/blogs/${esc(text(post.slug))}`
@@ -283,8 +329,8 @@ function knowledgeHubHtml(title: string, items: AnyDoc[]): string {
         <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">${esc(title)}</h2>
       </div>
       <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <a href="/blogs" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
-          All Articles <i class="bi bi-arrow-right ms-2"></i>
+        <a href="${esc(ctaHref)}" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
+          ${esc(ctaLabel)} <i class="bi bi-arrow-right ms-2"></i>
         </a>
       </div>
     </div>
@@ -365,7 +411,12 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
     const filtered = applyCaseFilter(allCases, text(cfg.caseStudyFilterBy || 'none'), text(cfg.caseStudyFilterValue || ''))
     const selected = filtered.slice(0, 3)
     if (selected.length) {
-      const html = caseStudiesSectionHtml(text(cfg.clientImpactTitle || 'Client Impact'), selected)
+      const html = caseStudiesSectionHtml(
+        text(cfg.clientImpactTitle || 'Client Impact'),
+        selected,
+        text(cfg.clientImpactCtaLabel || 'View All Case Studies'),
+        text(cfg.clientImpactCtaHref || '/case-studies'),
+      )
       const block = ensureHtmlBlock('Client Impact', html)
       const labels = ['Client Impact', 'Case studies', 'Legacy case studies']
       const next = replaceFirstByLabels(layout, labels, block)
@@ -374,40 +425,80 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
   }
 
   if (industryFocusEnabled) {
-    const filtered = applyCaseFilter(allCases, text(cfg.industryFilterBy || 'none'), text(cfg.industryFilterValue || ''))
-    const byIndustry = new Map<string, AnyDoc>()
-    for (const item of filtered) {
-      const key = text(item.industry).toLowerCase() || text(item.slug)
-      if (!byIndustry.has(key)) byIndustry.set(key, item)
-      if (byIndustry.size >= 6) break
-    }
-    const selected = Array.from(byIndustry.values())
-    if (selected.length) {
-      const html = industrySectionHtml(
-        text(cfg.industryFocusTitle || 'Industry Focus'),
-        text(cfg.industryFocusSubtitle || 'Tailored Solutions'),
-        selected,
-      )
-      const block = ensureHtmlBlock('Industry Focus', html)
-      const labels = ['Industry Focus', 'Industry solutions', 'Legacy industries']
-      const next = replaceFirstByLabels(layout, labels, block)
-      layout.splice(0, layout.length, ...next)
+    const industryLabels = ['Industry Focus', 'Industry solutions', 'Legacy industries']
+    const existingIndustry = findBlockByLabels(layout, industryLabels)
+    const useCmsIndustry =
+      cfg.industryFocusUseCmsContent === true ||
+      (existingIndustry?.blockType === 'htmlEmbed' &&
+        String(existingIndustry.html || '').length > 200 &&
+        !isGeneratedIndustryHtml(String(existingIndustry.html || '')))
+
+    if (!useCmsIndustry) {
+      const filtered = applyCaseFilter(allCases, text(cfg.industryFilterBy || 'none'), text(cfg.industryFilterValue || ''))
+      const byIndustry = new Map<string, AnyDoc>()
+      for (const item of filtered) {
+        const key = text(item.industry).toLowerCase() || text(item.slug)
+        if (!byIndustry.has(key)) byIndustry.set(key, item)
+        if (byIndustry.size >= 6) break
+      }
+      const selected = Array.from(byIndustry.values())
+      if (selected.length) {
+        const html = industrySectionHtml(
+          text(cfg.industryFocusTitle || 'Industry Focus'),
+          text(cfg.industryFocusSubtitle || 'Tailored Solutions'),
+          selected,
+          {
+            panelTag: text(cfg.industryPanelTag || 'Industry blueprint'),
+            panelTitle: text(cfg.industryPanelTitle || 'Tailored solutions aligned to business outcomes'),
+            panelLead: text(
+              cfg.industryPanelLead ||
+                'Use the tabs above to view sector-specific focus areas and implementation themes.',
+            ),
+            bullets: parseBulletLines(cfg.industryPanelBullets),
+            ctaLabel: text(cfg.industryCtaLabel || 'Explore All Industries'),
+            ctaHref: text(cfg.industryCtaHref || '/industries'),
+          },
+        )
+        const block = ensureHtmlBlock('Industry Focus', html)
+        const next = replaceFirstByLabels(layout, industryLabels, block)
+        layout.splice(0, layout.length, ...next)
+      }
     }
   }
 
   if (knowledgeHubEnabled) {
-    const postsRes = await payload.find({
-      collection: 'blogPosts',
-      where: { status: { equals: 'published' } },
-      sort: '-publishedAt',
-      limit: 60,
-      depth: 1,
-    })
-    const posts = Array.isArray(postsRes.docs) ? postsRes.docs : []
-    const filtered = applyBlogFilter(posts, text(cfg.knowledgeHubFilterBy || 'none'), text(cfg.knowledgeHubFilterValue || ''))
-    const selected = filtered.slice(0, 3)
+    const hubTagIds = resolveBlogTagIds(cfg.knowledgeHubTags)
+    let selected: AnyDoc[] = []
+
+    if (hubTagIds.length) {
+      const taggedPostsRes = await payload.find({
+        collection: 'blogPosts',
+        where: buildPublishedPostsByTagIdsWhere(hubTagIds),
+        sort: '-publishedAt',
+        limit: 3,
+        depth: 1,
+      })
+      selected = Array.isArray(taggedPostsRes.docs) ? taggedPostsRes.docs : []
+    } else {
+      const postsRes = await payload.find({
+        collection: 'blogPosts',
+        where: { status: { equals: 'published' } },
+        sort: '-publishedAt',
+        limit: 60,
+        depth: 1,
+      })
+      const posts = Array.isArray(postsRes.docs) ? postsRes.docs : []
+      const filtered = applyBlogFilter(posts, text(cfg.knowledgeHubFilterBy || 'none'), text(cfg.knowledgeHubFilterValue || ''))
+      selected = filtered.slice(0, 3)
+    }
+
     if (selected.length) {
-      const html = knowledgeHubHtml(text(cfg.knowledgeHubTitle || 'Latest blogs and expert perspectives'), selected)
+      const html = knowledgeHubHtml(
+        text(cfg.knowledgeHubTitle || 'Latest blogs and expert perspectives'),
+        selected,
+        text(cfg.knowledgeHubCtaLabel || 'All Articles'),
+        text(cfg.knowledgeHubCtaHref || '/blogs'),
+      )
       const block = ensureHtmlBlock('Knowledge Hub', html)
       const labels = ['Knowledge Hub', 'Insights']
       const next = replaceFirstByLabels(layout, labels, block)

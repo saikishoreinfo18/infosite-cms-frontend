@@ -35,6 +35,14 @@ export const CaseStudies: CollectionConfig = {
     { name: 'client', type: 'text' },
     { name: 'publishedAt', type: 'date' },
     { name: 'excerpt', type: 'textarea', required: true },
+    {
+      name: 'content',
+      type: 'richText',
+      admin: {
+        description:
+          'Optional rich body with images, tables, and FAQ blocks. Shown below the executive summary when set.',
+      },
+    },
     { name: 'heroImage', type: 'relationship', relationTo: 'media' },
     { name: 'legacyImageUrl', type: 'text' },
     {

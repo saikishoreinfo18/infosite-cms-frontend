@@ -21,13 +21,21 @@ type Appearance = {
 type ContactSection = {
   eyebrow?: string | null
   title?: string | null
+  titleSubline?: string | null
   highlight?: string | null
+  highlightColor?: string | null
   description?: string | null
+  hubsTitle?: string | null
+  hubs?: Array<{ label?: string | null; href?: string | null } | string> | null
   details?: ContactDetail[] | null
-  hubs?: string[] | null
+  contactColumnAddress?: string | null
   form?: { enabled?: boolean | null; submitLabel?: string | null } | null
 }
-type Brand = { description?: string | null; locations?: string | null }
+type Brand = {
+  description?: string | null
+  locationsTitle?: string | null
+  locations?: string | null
+}
 
 type Props = {
   siteName: string
@@ -56,22 +64,44 @@ type ResolvedAppearance = {
   linkColor: string
 }
 
-const DEFAULT_HUBS = GLOBAL_HUB_LABELS
+const DEFAULT_HUBS = GLOBAL_HUB_LABELS.map((label) => ({ label, href: defaultHubHref(label) }))
 const DEFAULT_LOCATIONS = GLOBAL_LOCATIONS_LINE
 
-/** Hubs with dedicated location pages — keys are normalized hub labels from CMS. */
-const HUB_PAGE_LINKS: Record<string, string> = {
-  'detroit (hq)': '/us/detroit',
-  detroit: '/us/detroit',
-  chennai: '/in/chennai',
+function defaultHubHref(label: string): string | undefined {
+  const key = label.trim().toLowerCase()
+  if (key.includes('detroit')) return '/us/detroit'
+  if (key === 'chennai') return '/in/chennai'
+  if (key === 'hyderabad') return '/in/hyderabad'
+  return undefined
 }
 
-function hubHref(city: string): string | undefined {
-  const key = city.trim().toLowerCase()
-  if (HUB_PAGE_LINKS[key]) return HUB_PAGE_LINKS[key]
-  if (key.startsWith('detroit')) return '/us/detroit'
-  if (key.startsWith('chennai')) return '/in/chennai'
-  return undefined
+function resolveHubEntries(contactSection?: ContactSection | null): Array<{ label: string; href?: string }> {
+  const raw = contactSection?.hubs
+  if (!raw?.length) return DEFAULT_HUBS
+
+  const entries: Array<{ label: string; href?: string }> = []
+  for (const item of raw) {
+    if (typeof item === 'string') {
+      const label = item.trim()
+      if (label) entries.push({ label, href: defaultHubHref(label) })
+      continue
+    }
+    const label = String(item?.label || '').trim()
+    if (!label) continue
+    const href = String(item?.href || '').trim() || defaultHubHref(label)
+    entries.push({ label, ...(href ? { href } : {}) })
+  }
+  return entries.length ? entries : DEFAULT_HUBS
+}
+
+function resolveContactColumnAddress(contactSection?: ContactSection | null): string {
+  const fromField = String(contactSection?.contactColumnAddress || '').trim()
+  if (fromField) return fromField
+  const fromDetails = contactSection?.details?.find(
+    (row) => String(row.label || '').trim().toLowerCase() === 'hq address',
+  )?.value
+  if (fromDetails) return String(fromDetails)
+  return FOOTER_HQ_ADDRESS_LINE
 }
 
 function solidColor(value: string | null | undefined, fallback: string) {
@@ -163,8 +193,11 @@ export function SiteFooter({
     linkColor: solidColor(merged.linkColor, defaultAppearance.linkColor),
   }
   const year = new Date().getFullYear()
-  const hubs = contactSection?.hubs?.length ? contactSection.hubs : DEFAULT_HUBS
+  const hubs = resolveHubEntries(contactSection)
   const locations = brand?.locations || DEFAULT_LOCATIONS
+  const locationsTitle = brand?.locationsTitle || 'Global Locations'
+  const contactColumnAddress = resolveContactColumnAddress(contactSection)
+  const highlightColor = contactSection?.highlightColor || '#3B96FF'
 
   const legal = legalLinks?.length
     ? legalLinks
@@ -194,8 +227,8 @@ export function SiteFooter({
               <h2 className="display-3 fw-bold text-white mb-4 lh-sm get-touch-title">
                 {contactSection?.title || 'Start a Conversation'}{' '}
                 <span className="d-block">
-                  that Drive{' '}
-                  <span style={{ color: '#3B96FF' }}>
+                  {contactSection?.titleSubline || 'that Drive'}{' '}
+                  <span style={{ color: highlightColor }}>
                     {contactSection?.highlight || 'Impact'}
                   </span>
                 </span>
@@ -208,24 +241,24 @@ export function SiteFooter({
 
               {/* Global Hubs grid */}
               <p className="text-white fw-bold mb-3 get-touch-hubs-title">
-                Global Hubs
+                {contactSection?.hubsTitle || 'Global Hubs'}
               </p>
               <div className="row g-2 g-md-3">
-                {hubs.map((city) => {
-                  const href = hubHref(city)
+                {hubs.map((hub) => {
+                  const href = hub.href
                   return (
-                    <div key={city} className="col-6 d-flex align-items-center gap-2">
-                      <i className="bi bi-geo-alt-fill flex-shrink-0" style={{ color: '#3B96FF', fontSize: '0.8rem' }} />
+                    <div key={hub.label} className="col-6 d-flex align-items-center gap-2">
+                      <i className="bi bi-geo-alt-fill flex-shrink-0" style={{ color: highlightColor, fontSize: '0.8rem' }} />
                       {href ? (
                         <Link
                           href={href}
                           className="small get-touch-hub text-decoration-none"
                           style={{ color: '#8ccfff', fontWeight: 600 }}
                         >
-                          {city}
+                          {hub.label}
                         </Link>
                       ) : (
-                        <span className="text-white-50 small get-touch-hub">{city}</span>
+                        <span className="text-white-50 small get-touch-hub">{hub.label}</span>
                       )}
                     </div>
                   )
@@ -281,7 +314,7 @@ export function SiteFooter({
                 {brandText}
               </p>
               <p className="text-white fw-bold mb-2 footer-locations-title">
-                Global Locations
+                {locationsTitle}
               </p>
               <p className="text-white-50 mb-0 footer-locations-copy">
                 {locations}
@@ -301,7 +334,7 @@ export function SiteFooter({
                         {col.title}
                       </h5>
                       {String(col.title || '').trim().toLowerCase() === 'contact' ? (
-                        <p className="mb-0 footer-contact-address">{FOOTER_HQ_ADDRESS_LINE}</p>
+                        <p className="mb-0 footer-contact-address">{contactColumnAddress}</p>
                       ) : (
                         <ul className="list-unstyled footer-links mb-0">
                           {(col.links || []).map((l, i) => (

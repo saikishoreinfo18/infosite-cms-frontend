@@ -1,12 +1,19 @@
 import {
   CONTACT_OFFICES,
   FOOTER_HQ_ADDRESS_LINE,
+  GLOBAL_LOCATIONS_LINE,
   HQ_EMAIL,
   HQ_PHONE,
   HQ_ADDRESS,
+  defaultGlobalHubEntries,
 } from '@/lib/contactLocations'
 import { CLAIR_AI_EXTERNAL_URL, CONTACT_HERO_CTA_LABEL } from '@/seed/excelAuditConfig'
 import { getPrivacyPolicyBodyHtml } from '@/seed/marketingReferenceContent'
+import {
+  defaultCapabilitiesLayoutBlocks,
+  ensureCapabilitiesPortfolioPlaceholder,
+} from '@/lib/withDynamicCapabilitiesPortfolio'
+import { layoutHasPortfolioMarker } from '@/lib/capabilitiesPortfolio'
 
 import { getPayloadClient } from './legacyMigrationUtils'
 
@@ -441,6 +448,15 @@ async function updateFooterLinks(payload: PayloadClient) {
   const footer = await payload.findGlobal({ slug: 'footer', depth: 0 }).catch(() => null)
   const current = (footer && typeof footer === 'object' ? footer : {}) as Record<string, unknown>
 
+  const existingContact =
+    typeof current.contactSection === 'object' && current.contactSection !== null
+      ? (current.contactSection as Record<string, unknown>)
+      : {}
+  const existingBrand =
+    typeof current.brand === 'object' && current.brand !== null
+      ? (current.brand as Record<string, unknown>)
+      : {}
+
   const contactDetails = [
     { label: 'HQ Address', value: FOOTER_HQ_ADDRESS_LINE, icon: 'bi bi-geo-alt-fill' },
     { label: 'Phone', value: HQ_PHONE, icon: 'bi bi-telephone-fill' },
@@ -483,13 +499,71 @@ async function updateFooterLinks(payload: PayloadClient) {
       columns,
       legalLinks: [{ label: 'Privacy Policy', href: '/privacy-policy' }],
       contactSection: {
-        ...(typeof current.contactSection === 'object' && current.contactSection !== null
-          ? (current.contactSection as Record<string, unknown>)
-          : {}),
+        ...existingContact,
+        titleSubline: existingContact.titleSubline || 'that Drive',
+        hubsTitle: existingContact.hubsTitle || 'Global Hubs',
+        highlightColor: existingContact.highlightColor || '#3B96FF',
+        contactColumnAddress: existingContact.contactColumnAddress || FOOTER_HQ_ADDRESS_LINE,
+        hubs:
+          Array.isArray(existingContact.hubs) && existingContact.hubs.length > 0
+            ? existingContact.hubs
+            : defaultGlobalHubEntries(),
         details: contactDetails,
+      },
+      brand: {
+        ...existingBrand,
+        locationsTitle: existingBrand.locationsTitle || 'Global Locations',
+        locations: existingBrand.locations || GLOBAL_LOCATIONS_LINE,
       },
     } as never,
   })
+}
+
+async function ensureCapabilitiesPage(payload: PayloadClient) {
+  const found = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'capabilities' } } as never,
+    limit: 1,
+    depth: 0,
+  })
+
+  if (!found.docs[0]) {
+    await payload.create({
+      collection: 'pages',
+      data: {
+        slug: 'capabilities',
+        title: 'Capabilities',
+        pageType: 'marketing',
+        legacySourcePath: '/capabilities',
+        mainContent: null,
+        layout: defaultCapabilitiesLayoutBlocks(),
+      } as never,
+    })
+    console.log('Created Pages → capabilities')
+    return
+  }
+
+  await payload.update({
+    collection: 'pages',
+    id: found.docs[0].id as never,
+    data: {
+      title: 'Capabilities',
+      pageType: 'marketing',
+      legacySourcePath: '/capabilities',
+    } as never,
+  })
+
+  const existing = found.docs[0] as Record<string, unknown>
+  const next = ensureCapabilitiesPortfolioPlaceholder(existing)
+  if (!layoutHasPortfolioMarker(Array.isArray(existing.layout) ? (existing.layout as unknown[]) : [])) {
+    await payload.update({
+      collection: 'pages',
+      id: found.docs[0].id as never,
+      data: {
+        layout: next.layout,
+      } as never,
+    })
+  }
 }
 
 async function run() {
@@ -535,6 +609,8 @@ async function run() {
       htmlBlock('Contact channels', contactHtml()),
     ],
   })
+
+  await ensureCapabilitiesPage(payload)
 
   await upsertPage(payload, 'technology', {
     title: 'Technology',
@@ -595,7 +671,7 @@ async function run() {
   await updateSiteSettingsContact(payload)
   await updateFooterLinks(payload)
 
-  console.log('Ensured industries, contact, technology, product, privacy-policy pages, and footer links.')
+  console.log('Ensured industries, contact, capabilities, technology, product, privacy-policy pages, and footer links.')
   process.exit(0)
 }
 

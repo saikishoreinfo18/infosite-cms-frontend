@@ -75,6 +75,8 @@ sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.
 sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/syncLegacyRedirects.ts'
 sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/refreshCareersPage.ts'
 sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/refreshIpPages.ts'
+sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/applyQaRenderingFixes.ts'
+sudo -u REMOTE_APPUSER bash -c 'cd REMOTE_PATH && set -a && [ -f .env ] && . ./.env && set +a && pnpm exec tsx src/scripts/migrateBlogFaqsToLexicalBlock.ts --apply'
 RESTART_BLOCK
 curl -sS -I --max-time 20 http://127.0.0.1/contact | head -n 5
 '@

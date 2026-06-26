@@ -8,7 +8,9 @@
   },
   "packageManager": "pnpm@10.27.0",
   "scripts": {
-    "dev": "next dev --webpack",
+    "dev": "node scripts/dev.mjs",
+    "dev:clean": "node scripts/dev.mjs --clean",
+    "dev:3001": "node scripts/dev.mjs --port 3001 --no-kill",
     "prebuild": "node scripts/migrate-sqlite-s3-prefix.mjs",
     "build": "next build --webpack",
     "start": "next start",
@@ -29,6 +31,9 @@
     "import:legacy:all": "pnpm import:legacy:casestudies && pnpm import:legacy:whitepapers && pnpm import:legacy:pages && pnpm import:legacy:capabilities && pnpm import:legacy:aws && pnpm import:legacy:locations && pnpm import:legacy:aaro && pnpm import:legacy:seo",
     "db:reset-sqlite": "node scripts/reset-sqlite-db.mjs",
     "db:dump": "node scripts/db-dump.mjs",
+    "db:restore": "node scripts/db-restore.mjs --from client",
+    "db:restore:client": "node scripts/db-restore.mjs --from client",
+    "db:restore:snapshot": "node scripts/db-restore.mjs --from snapshot",
     "db:verify": "node scripts/db-verify-local.mjs",
     "cms:migrate-db": "tsx src/scripts/migrateSqliteToPostgres.ts",
     "db:migrate-s3-prefix": "node scripts/migrate-sqlite-s3-prefix.mjs",
@@ -43,8 +48,11 @@
     "cms:fix-case-studies": "tsx src/scripts/fixCaseStudyLegacyContent.ts",
     "cms:sync-blog-parity": "tsx src/scripts/syncBlogParityFromExcel.ts",
     "cms:sync-blog-authors": "tsx src/scripts/syncBlogAuthorRelationships.ts",
+    "cms:migrate-blog-faqs": "tsx src/scripts/migrateBlogFaqsToLexicalBlock.ts",
+    "cms:apply-qa-fixes": "tsx src/scripts/applyQaRenderingFixes.ts",
     "cms:sync-redirects": "tsx src/scripts/syncLegacyRedirects.ts",
     "cms:apply-audit-fixes": "pnpm pages:ensure-marketing && pnpm pages:refresh-about && pnpm pages:apply-excel-audit && pnpm cms:fix-case-studies && pnpm cms:sync-blog-parity && pnpm cms:sync-blog-authors && pnpm cms:sync-redirects",
+    "cms:apply-prod-content": "pnpm cms:apply-audit-fixes && pnpm cms:apply-qa-fixes && pnpm cms:migrate-blog-faqs --apply",
     "pages:refresh-ip": "tsx src/scripts/refreshIpPages.ts",
     "import:legacy:capability-folders": "tsx src/scripts/importLegacyCapabilityFolderContent.ts",
     "pages:ensure-approach-v2": "tsx src/scripts/ensureCapabilityApproachV2Layouts.ts",
@@ -76,7 +84,7 @@
     "payload": "3.82.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "sharp": "0.34.1"
+    "sharp": "0.34.5"
   },
   "devDependencies": {
     "@types/node": "22.15.17",
@@ -89,6 +97,9 @@
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"
-    ]
+    ],
+    "overrides": {
+      "sharp": "0.34.5"
+    }
   }
 }

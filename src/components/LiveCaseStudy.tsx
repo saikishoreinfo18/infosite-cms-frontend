@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useLivePreview } from '@payloadcms/live-preview-react'
 
 import { CaseStudyRequestForm } from '@/components/forms/CaseStudyRequestForm'
+import { LexicalContent } from '@/components/LexicalContent'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { resolveCaseStudyCoverUrl } from '@/lib/mediaUrl'
 
@@ -23,6 +24,7 @@ type Doc = {
   strategy?: string | null
   solutionOverview?: string | null
   resiliency?: string | null
+  content?: unknown
   results?: Result[] | null
   heroImage?: MediaLike
   legacyImageUrl?: string | null
@@ -96,8 +98,13 @@ export function LiveCaseStudy({
     resiliency: data.resiliency || initialData.resiliency,
     results: data.results?.length ? data.results : initialData.results,
     awsServices: data.awsServices?.length ? data.awsServices : initialData.awsServices,
+    content: data.content ?? initialData.content,
   }
   const title = merged.title || 'Case study'
+  const hasLexicalContent =
+    merged.content &&
+    typeof merged.content === 'object' &&
+    Boolean((merged.content as { root?: unknown }).root)
   const summary = merged.background || merged.excerpt || ''
   const meta =
     merged.outcome || merged.publishedAt
@@ -148,6 +155,12 @@ export function LiveCaseStudy({
                     </div>
                   </div>
                 </div>
+
+                {hasLexicalContent ? (
+                  <div className="mb-5">
+                    <LexicalContent data={merged.content} />
+                  </div>
+                ) : null}
 
                 <div className="case-accordion-wrap mb-5 position-relative">
                   <div className="accordion accordion-flush" id="caseStudyAccordion">

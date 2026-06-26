@@ -4,9 +4,24 @@ import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import { useMemo } from 'react'
 
 import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
+import {
+  renderArticleFaqAccordionHtml,
+  transformLegacyFaqInHtml,
+} from '@/lib/faqAccordionHtml'
 import { normalizeLocalhostAssetUrlsInHtml, rewriteCmsAssetPathsInHtml } from '@/lib/s3PublicUrl'
 
 import type { HTMLConvertersFunction } from '@payloadcms/richtext-lexical/html'
+
+function wrapTablesInScrollContainers(html: string): string {
+  return html.replace(/<table\b[\s\S]*?<\/table>/gi, (tableHtml, offset, full) => {
+    const before = full.slice(Math.max(0, offset - 160), offset)
+    if (/<div[^>]*class=["'][^"']*table-scroll/i.test(before)) return tableHtml
+    if (/wp-block-table/i.test(before) && before.lastIndexOf('<figure') > before.lastIndexOf('</figure>')) {
+      return tableHtml
+    }
+    return `<div class="table-scroll">${tableHtml}</div>`
+  })
+}
 
 /** Extends default Lexical→HTML with our Lexical “HTML section” block (main body / rich text blocks). */
 const lexicalToHtmlConverters: HTMLConvertersFunction = ({ defaultConverters }) => ({
@@ -15,6 +30,30 @@ const lexicalToHtmlConverters: HTMLConvertersFunction = ({ defaultConverters }) 
     ...(defaultConverters.blocks ?? {}),
     lexicalHtmlEmbed: ({ node }: { node: { fields?: { html?: unknown } } }) =>
       getHtmlEmbedMarkup(node.fields?.html),
+    lexicalFaq: ({
+      node,
+    }: {
+      node: {
+        fields?: {
+          id?: string | null
+          title?: string | null
+          items?: Array<{ question?: string | null; answer?: string | null }> | null
+        }
+      }
+    }) => {
+      const items = (node.fields?.items || [])
+        .map((item) => ({
+          question: String(item?.question || '').trim(),
+          answer: String(item?.answer || '').trim(),
+        }))
+        .filter((item) => item.question && item.answer)
+      if (!items.length) return ''
+      return renderArticleFaqAccordionHtml({
+        title: node.fields?.title || 'FAQ',
+        items,
+        accordionId: node.fields?.id ? `article-faq-${node.fields.id}` : undefined,
+      })
+    },
   },
 })
 
@@ -39,8 +78,10 @@ export function LexicalContent({ data }: { data: unknown }) {
       })
       const normalized = normalizeLocalhostAssetUrlsInHtml(converted)
       const rewritten = rewriteCmsAssetPathsInHtml(normalized)
-      if (typeof window === 'undefined') return rewritten
-      return rewritten.replace(
+      const withTables = wrapTablesInScrollContainers(rewritten)
+      const withFaqs = transformLegacyFaqInHtml(withTables)
+      if (typeof window === 'undefined') return withFaqs
+      return withFaqs.replace(
         /((?:src|href)=["'])(\/(?:api\/media\/file|legacy|figma-images)\/[^"']+)/gi,
         (_, prefix: string, path: string) => `${prefix}${prefixForBasePath(path)}`,
       )

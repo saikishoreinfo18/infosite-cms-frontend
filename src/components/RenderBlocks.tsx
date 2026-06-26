@@ -4,7 +4,7 @@ import { HtmlEmbedClient } from '@/components/HtmlEmbedClient'
 import { LexicalContent } from '@/components/LexicalContent'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
-import { resolveAssetUrl } from '@/lib/mediaUrl'
+import { resolveAssetUrl, resolveMediaURL } from '@/lib/mediaUrl'
 import { publicMediaUrl } from '@/lib/publicAssetPath'
 
 type Block = Record<string, any> & { blockType?: string; id?: string | null }
@@ -281,17 +281,25 @@ export function RenderBlocks({
               <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container">
                   {block.title ? <h2 className="text-white theme-v2-title" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
-                  <div className="logo-grid">
-                    {(block.items || []).map((item: any, itemIndex: number) => (
-                      <div
-                        key={`${item.name}-${itemIndex}`}
-                        className="card-panel theme-v2-card text-white"
-                        data-gsap="scaleIn"
-                        data-gsap-delay={String(Math.min(itemIndex * 0.04, 0.24))}
-                      >
-                        {item.name}
-                      </div>
-                    ))}
+                  <div className="logo-grid sd-partners-row">
+                    {(block.items || []).map((item: any, itemIndex: number) => {
+                      const logoUrl = resolveMediaURL(item.logo)
+                      return (
+                        <div
+                          key={`${item.name}-${itemIndex}`}
+                          className="card-panel theme-v2-card text-white partner-logo-card"
+                          data-gsap="scaleIn"
+                          data-gsap-delay={String(Math.min(itemIndex * 0.04, 0.24))}
+                        >
+                          {logoUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={logoUrl} alt={item.name || 'Partner logo'} className="partner-logo-card__img" loading="lazy" />
+                          ) : (
+                            item.name
+                          )}
+                        </div>
+                      )
+                    })}
                   </div>
                 </div>
               </section>

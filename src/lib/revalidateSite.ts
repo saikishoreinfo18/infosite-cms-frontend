@@ -47,6 +47,7 @@ export function revalidateBlogPost(slug: unknown) {
   safeRevalidate(`blog:${pathSlug}`, () => {
     revalidatePath(`/blogs/${pathSlug}`)
     revalidatePath('/blogs')
+    revalidatePath('/sitemap.xml')
     revalidateHomePage()
   })
   queueSiteCloudFrontInvalidation([...cloudfrontPaths.blogPost(pathSlug)])
@@ -59,6 +60,7 @@ export function revalidateBlogTag(slug: unknown) {
   safeRevalidate(`blog-tag:${pathSlug}`, () => {
     revalidatePath(`/blogs/tag/${pathSlug}`)
     revalidatePath('/blogs')
+    revalidatePath('/sitemap.xml')
   })
   queueSiteCloudFrontInvalidation([...cloudfrontPaths.blogTag(pathSlug)])
 }
@@ -70,6 +72,7 @@ export function revalidateBlogAuthor(slug: unknown) {
   safeRevalidate(`blog-author:${pathSlug}`, () => {
     revalidatePath(`/blogs/author/${pathSlug}`)
     revalidatePath('/blogs')
+    revalidatePath('/sitemap.xml')
   })
   queueSiteCloudFrontInvalidation([...cloudfrontPaths.blogAuthor(pathSlug)])
 }

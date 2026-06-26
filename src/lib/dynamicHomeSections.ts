@@ -1,7 +1,18 @@
-import { resolveBlogPostImageUrl } from '@/lib/mediaUrl'
+import {
+  resolveBlogPostImageUrl,
+  resolveCaseStudyCoverUrl,
+  resolveWhitepaperCoverUrl,
+} from '@/lib/mediaUrl'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 type AnyDoc = Record<string, unknown>
+
+type HomeResources = {
+  caseStudy?: AnyDoc
+  useCase?: AnyDoc
+  blog?: AnyDoc
+  whitepaper?: AnyDoc
+}
 
 function esc(value: string): string {
   return String(value || '')
@@ -18,6 +29,208 @@ function text(value: unknown): string {
 
 function postImage(post: AnyDoc): string {
   return resolveBlogPostImageUrl(post) || ''
+}
+
+function caseImage(item: AnyDoc, fallback: string): string {
+  return resolveCaseStudyCoverUrl(item) || resolvePublicAssetUrl(fallback)
+}
+
+function paperImage(item: AnyDoc, fallback: string): string {
+  return resolveWhitepaperCoverUrl(item) || resolvePublicAssetUrl(fallback)
+}
+
+function homeImpactResourcesSectionHtml(resources: HomeResources): string {
+  const featured = resources.caseStudy
+  const blog = resources.blog
+  const useCase = resources.useCase
+  const whitepaper = resources.whitepaper
+
+  const featuredTitle = esc(text(featured?.title) || 'AI Interview Agent Cuts Workload by 40%')
+  const featuredExcerpt = esc(
+    text(featured?.excerpt) ||
+      'Simplify database management with AWS RDS. We deliver secure, scalable, and cost-efficient relational database solutions with automated backups, performance optimization, and AI-powered insights.',
+  )
+  const featuredHref = featured ? `/case-studies/${esc(text(featured.slug))}` : '/case-studies'
+  const featuredMetric = esc(text(featured?.outcome) || 'Workload -40%')
+  const featuredImage = featured
+    ? esc(caseImage(featured, '/legacy/images/figma-home/impact-card-main.jpg'))
+    : esc(resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-main.jpg'))
+
+  const blogTitle = esc(text(blog?.title) || 'Data Platform Modernization Delays: 5 Risks for Modern Enterprises')
+  const blogExcerpt = esc(
+    text(blog?.excerpt) ||
+      'Legacy data platforms slow AI adoption, increase costs and limit scalability. Explore key risks of delaying modernization and how lakehouse architectures solve them.',
+  )
+  const blogHref = blog ? `/blogs/${esc(text(blog.slug))}` : '/blogs'
+  const blogImage = blog
+    ? esc(postImage(blog) || resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-top.jpg'))
+    : esc(resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-top.jpg'))
+
+  const useCaseTitle = esc(text(useCase?.title) || 'Corporate Travel Meets Convenience')
+  const useCaseExcerpt = esc(
+    text(useCase?.outcome) ||
+      text(useCase?.excerpt) ||
+      'One-click, policy-compliant flight booking with 70% faster turnaround',
+  )
+  const useCaseHref = useCase ? `/case-studies/${esc(text(useCase.slug))}` : '/case-studies'
+  const useCaseImage = useCase
+    ? esc(caseImage(useCase, '/legacy/images/figma-home/impact-card-small-1.jpg'))
+    : esc(resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-small-1.jpg'))
+
+  const paperTitle = esc(text(whitepaper?.title) || 'AI Intelligence Advancing Better Health')
+  const paperExcerpt = esc(
+    text(whitepaper?.excerpt) || 'AI transforms healthcare with data, automation, and smart analytics.',
+  )
+  const paperHref = whitepaper ? `/whitepapers/${esc(text(whitepaper.slug))}` : '/whitepapers'
+  const paperImageSrc = whitepaper
+    ? esc(paperImage(whitepaper, '/legacy/images/figma-home/impact-card-small-2.jpg'))
+    : esc(resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-small-2.jpg'))
+
+  return `<!-- IMPACT / RESOURCES — dark Figma -->
+<div class="py-5 position-relative impact-section" data-home-impact-section>
+    <style>
+        .impact-section .impact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem !important;
+            transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .impact-section .impact-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(78, 143, 255, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        .impact-section .impact-pill-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .impact-section .impact-metric {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #3B96FF;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .impact-section .text-white-50 {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+        .impact-section .impact-grid {
+            row-gap: 1.5rem;
+        }
+        @media (min-width: 992px) {
+            .impact-section .impact-grid {
+                display: flex;
+                align-items: stretch;
+                flex-wrap: nowrap;
+                column-gap: 0;
+            }
+            .impact-section .impact-col-left {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+            .impact-section .impact-col-right {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+        .impact-section .impact-inline-link {
+            color: #60a5fa;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.25s ease;
+        }
+        .impact-section .impact-inline-link:hover { gap: 10px; color: #93c5fd; }
+    </style>
+    <div class="container position-relative z-2">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+            <div class="mb-4 mb-md-0">
+                <span class="badge rounded-pill mb-3 px-3 py-2 fw-medium bg-transparent" style="letter-spacing: 0.5px; border: 1px solid #3B96FF; color: #3B96FF;">RESOURCES</span>
+                <h2 class="home-section-title display-3 mb-0" data-gsap="textReveal" data-gsap-delay="0.08">Impact That Matters</h2>
+            </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch mt-3 impact-grid">
+            <div class="col-md-6 impact-col-left">
+                <div class="card impact-card h-100 overflow-hidden border-0 shadow-lg" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="impact-img impact-img-main border-0"><img src="${featuredImage}" alt="${featuredTitle}" class="impact-img-photo" loading="lazy" decoding="async" /></div>
+                    <div class="card-body p-4 p-md-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                                <span class="impact-pill-outline">Case study</span>
+                                <span class="impact-metric">
+                                    <i class="bi bi-graph-down-arrow" aria-hidden="true"></i>
+                                    ${featuredMetric}
+                                </span>
+                            </div>
+                            <h3 class="fw-bold text-white mb-3">${featuredTitle}</h3>
+                            <p class="text-white-50 mb-4 small">${featuredExcerpt}</p>
+                        </div>
+                        <a href="${featuredHref}" class="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button align-self-start">Explore the Impact</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 d-flex flex-column gap-4 impact-col-right">
+                <div class="card impact-card overflow-hidden border-0 shadow-lg" style="min-height: 200px;" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="row g-0 h-100 align-items-stretch">
+                        <div class="col-sm-5 position-relative" style="min-height: 200px;">
+                            <img src="${blogImage}" class="w-100 h-100 object-fit-cover" style="position: absolute; inset: 0; object-position: top center;" alt="${blogTitle}" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="col-sm-7">
+                            <div class="p-4 p-md-4 d-flex flex-column justify-content-center h-100">
+                                <span class="impact-pill-outline mb-2 align-self-start">Blog</span>
+                                <h4 class="fw-bolder text-white mb-2">${blogTitle}</h4>
+                                <p class="text-white-50 small mb-3 lh-sm">${blogExcerpt}</p>
+                                <a href="${blogHref}" class="impact-inline-link" data-home-blog-featured>Keep Reading <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 flex-grow-1">
+                    <div class="col-6 col-sm-6">
+                        <div class="card impact-card h-100 d-flex flex-column border-0 overflow-hidden shadow-lg" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                            <div class="impact-img impact-img-small impact-img-small-1"><img src="${useCaseImage}" alt="${useCaseTitle}" class="impact-img-photo" loading="lazy" decoding="async" /></div>
+                            <div class="card-body p-3 p-md-4 d-flex flex-column">
+                                <span class="impact-pill-outline mb-2 align-self-start">Use Case</span>
+                                <h6 class="fw-bold text-white mb-2 lh-base">${useCaseTitle}</h6>
+                                <p class="text-white-50 small mb-3" style="font-size: 0.82rem;">${useCaseExcerpt}</p>
+                                <a href="${useCaseHref}" class="impact-inline-link small mt-auto">Explore Our Approach <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-sm-6">
+                        <div class="card impact-card h-100 d-flex flex-column border-0 overflow-hidden shadow-lg" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                            <div class="impact-img impact-img-small impact-img-small-2"><img src="${paperImageSrc}" alt="${paperTitle}" class="impact-img-photo" loading="lazy" decoding="async" /></div>
+                            <div class="card-body p-3 p-md-4 d-flex flex-column">
+                                <span class="impact-pill-outline mb-2 align-self-start">Whitepaper</span>
+                                <h6 class="fw-bold text-white mb-2 lh-base">${paperTitle}</h6>
+                                <p class="text-white-50 small mb-3" style="font-size: 0.82rem;">${paperExcerpt}</p>
+                                <a href="${paperHref}" class="impact-inline-link small mt-auto">Download <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>`
 }
 
 function homeInsightsSectionHtml(posts: AnyDoc[]): string {
@@ -88,35 +301,18 @@ ${sideColumn}
 </div>`
 }
 
-function patchImpactBlogCard(html: string, post: AnyDoc | undefined): string {
-  if (!post) return html
-  const href = `/blogs/${text(post.slug)}`
-  const title = esc(text(post.title) || 'Latest insight')
-  const excerpt = esc(text(post.excerpt) || '')
-  const image = postImage(post)
-  const impactBlogImg = image
-    ? `<img src="${esc(image)}" class="w-100 h-100 object-fit-cover" style="position: absolute; inset: 0; object-position: top center;" alt="" loading="lazy" decoding="async" />`
-    : `<div class="w-100 h-100" style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(59,150,255,0.35), rgba(15,23,42,0.95));" aria-hidden="true"></div>`
-
-  let next = html
-  next = next.replace(/href="\/blogs\/data-platform-modernization-risks"/g, `href="${href}"`)
-  next = next.replace(/\sdata-home-blog-featured/g, '')
-  if (!next.includes('impact-inline-link')) return next
-
-  next = next.replace(
-    /<h4 class="fw-bolder text-white mb-2">[^<]*<\/h4>/,
-    `<h4 class="fw-bolder text-white mb-2">${title}</h4>`,
-  )
-  next = next.replace(
-    /<p class="text-white-50 small mb-3 lh-sm">[^<]*(?:&amp;[^;]*;)?[^<]*<\/p>\s*<a href="[^"]*" class="impact-inline-link"/,
-    `<p class="text-white-50 small mb-3 lh-sm">${excerpt}</p>\n                                <a href="${href}" class="impact-inline-link"`,
-  )
-  // Replace the entire image column content — avoid duplicate/mangled src from partial replaces.
-  next = next.replace(
-    /(<div class="col-sm-5 position-relative"[^>]*>)[\s\S]*?(<\/div>\s*<div class="col-sm-7">)/,
-    `$1\n                            ${impactBlogImg}\n                        $2`,
-  )
-  return next
+function replaceImpactSection(html: string, sectionHtml: string): string {
+  const startMarkers = ['<!-- IMPACT / RESOURCES', 'data-home-impact-section', 'Impact That Matters']
+  const endMarker = '<!-- TECH PARTNERS'
+  const startIdx = startMarkers.reduce((best, marker) => {
+    const idx = html.indexOf(marker)
+    if (idx < 0) return best
+    return best < 0 ? idx : Math.min(best, idx)
+  }, -1)
+  if (startIdx < 0) return html
+  const endIdx = html.indexOf(endMarker, startIdx)
+  if (endIdx < 0) return html
+  return html.slice(0, startIdx) + sectionHtml + '\n\n' + html.slice(endIdx)
 }
 
 function replaceInsightsSection(html: string, sectionHtml: string): string {
@@ -160,22 +356,17 @@ function wrapPartnerLogos(html: string): string {
   return next
 }
 
-function patchHtmlBlock(html: string, posts: AnyDoc[]): string {
+function patchHtmlBlock(html: string, posts: AnyDoc[], resources: HomeResources): string {
   let next = html
   if (html.includes('partner_block')) {
     next = wrapPartnerLogos(next)
   }
-  if (posts.length) {
-    next = patchImpactBlogCard(next, posts[0])
-    if (next.includes('data-home-insights-section') || next.includes('Latest Insights')) {
-      next = replaceInsightsSection(next, homeInsightsSectionHtml(posts))
-    }
+  if (html.includes('impact-section') || html.includes('Impact That Matters')) {
+    next = replaceImpactSection(next, homeImpactResourcesSectionHtml(resources))
   }
-  next = next.replace(/href="\/blogs\/data-platform-modernization-risks"/g, posts[0] ? `/blogs/${text(posts[0].slug)}` : '/blogs')
-  next = next.replace(/href="#" class="v5-btn-outline text-decoration-none motion-cta-button"[^>]*>Get Started<\/a>/g, (match) => {
-    if (match.includes('partner_block') || html.includes('partner_block')) return match
-    return match
-  })
+  if (posts.length && (next.includes('data-home-insights-section') || next.includes('Latest Insights'))) {
+    next = replaceInsightsSection(next, homeInsightsSectionHtml(posts))
+  }
   if (html.includes('partner_block')) {
     next = next.replace(
       /(<div class="py-5 position-relative partner_block">[\s\S]*?<a )href="#"/,
@@ -185,33 +376,62 @@ function patchHtmlBlock(html: string, posts: AnyDoc[]): string {
   return next
 }
 
-export async function withDynamicHomeSections(home: AnyDoc, payload: { find: (args: Record<string, unknown>) => Promise<{ docs?: unknown[] }> }): Promise<AnyDoc> {
+function isDynamicHomeHtml(html: string): boolean {
+  return (
+    html.includes('impact-section') ||
+    html.includes('Impact That Matters') ||
+    html.includes('data-home-insights-section') ||
+    html.includes('Latest Insights') ||
+    html.includes('partner_block')
+  )
+}
+
+export async function withDynamicHomeSections(home: AnyDoc, payload: any): Promise<AnyDoc> {
   const layout = Array.isArray(home.layout) ? [...(home.layout as AnyDoc[])] : []
   if (!layout.length) return home
 
-  const postsRes = await payload.find({
-    collection: 'blogPosts',
-    where: { status: { equals: 'published' } },
-    sort: '-publishedAt',
-    limit: 3,
-    depth: 1,
-  })
+  const [postsRes, casesRes, papersRes] = await Promise.all([
+    payload.find({
+      collection: 'blogPosts',
+      where: { status: { equals: 'published' } },
+      sort: '-publishedAt',
+      limit: 3,
+      depth: 1,
+    }),
+    payload.find({
+      collection: 'caseStudies',
+      sort: '-publishedAt',
+      limit: 2,
+      depth: 1,
+    }),
+    payload.find({
+      collection: 'whitepapers',
+      sort: '-publishedAt',
+      limit: 1,
+      depth: 1,
+    }),
+  ])
+
   const posts = (Array.isArray(postsRes.docs) ? postsRes.docs : []) as AnyDoc[]
-  if (!posts.length) return home
+  const cases = (Array.isArray(casesRes.docs) ? casesRes.docs : []) as AnyDoc[]
+  const papers = (Array.isArray(papersRes.docs) ? papersRes.docs : []) as AnyDoc[]
+
+  const resources: HomeResources = {
+    caseStudy: cases[0],
+    useCase: cases[1],
+    blog: posts[0],
+    whitepaper: papers[0],
+  }
+
+  if (!resources.caseStudy && !resources.blog && !resources.useCase && !resources.whitepaper && !posts.length) {
+    return home
+  }
 
   const nextLayout = layout.map((block) => {
     if (block?.blockType !== 'htmlEmbed' || typeof block.html !== 'string') return block
     const html = block.html as string
-    if (
-      !html.includes('data-platform-modernization-risks') &&
-      !html.includes('data-home-insights-section') &&
-      !html.includes('data-home-blog-featured') &&
-      !html.includes('Latest Insights') &&
-      !html.includes('partner_block')
-    ) {
-      return block
-    }
-    return { ...block, html: patchHtmlBlock(html, posts) }
+    if (!isDynamicHomeHtml(html)) return block
+    return { ...block, html: patchHtmlBlock(html, posts, resources) }
   })
 
   return { ...home, layout: nextLayout }

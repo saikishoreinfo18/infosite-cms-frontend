@@ -41,9 +41,11 @@ Optional: `-IncludeMedia`, `-SkipLintBuild`, `-SkipCodeDeploy`, `-SkipDbVerify`,
 After code changes, run locally before push:
 
 ```bash
-pnpm cms:apply-audit-fixes
+pnpm cms:apply-prod-content
 pnpm run db:verify
 ```
+
+Full production runbook (QA fixes): [docs/PROD_DEPLOY_QA_FIXES.md](../docs/PROD_DEPLOY_QA_FIXES.md)
 
 ## 1c) Verify local DB only
 

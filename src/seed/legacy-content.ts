@@ -1,3 +1,9 @@
+import {
+  FOOTER_HQ_ADDRESS_LINE,
+  GLOBAL_LOCATIONS_LINE,
+  defaultGlobalHubEntries,
+} from '@/lib/contactLocations'
+
 export const siteSettingsSeed = {
   siteName: 'Info Services',
   logoAlt: 'Info Services',
@@ -97,9 +103,14 @@ export const footerSeed = {
   contactSection: {
     eyebrow: 'GET IN TOUCH',
     title: 'Start a Conversation',
+    titleSubline: 'that Drive',
     highlight: 'Impact',
+    highlightColor: '#3B96FF',
     description:
       'Ready to accelerate your digital transformation? Our experts are here to help you navigate the future',
+    hubsTitle: 'Global Hubs',
+    hubs: defaultGlobalHubEntries(),
+    contactColumnAddress: FOOTER_HQ_ADDRESS_LINE,
     details: [
       {
         label: 'HQ Address',
@@ -117,6 +128,8 @@ export const footerSeed = {
   brand: {
     description:
       "A Women-Owned Minority Business Enterprise enabling clients' transition to a Digital Enterprise by leveraging Cloud, Analytics, Digital, Infrastructure & Security paradigms",
+    locationsTitle: 'Global Locations',
+    locations: GLOBAL_LOCATIONS_LINE,
   },
   appearance: {
     background: '#02040a',

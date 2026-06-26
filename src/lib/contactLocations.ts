@@ -85,6 +85,17 @@ export const GLOBAL_LOCATIONS_LINE = GLOBAL_HUB_LABELS.join(' • ')
 
 export const FOOTER_HQ_ADDRESS_LINE = `Detroit (HQ) ${HQ_ADDRESS}`
 
+export function defaultGlobalHubEntries(): Array<{ label: string; href: string }> {
+  return GLOBAL_HUB_LABELS.map((label) => {
+    const key = label.toLowerCase()
+    let href = ''
+    if (key.includes('detroit')) href = '/us/detroit'
+    else if (key === 'chennai') href = '/in/chennai'
+    else if (key === 'hyderabad') href = '/in/hyderabad'
+    return { label, href }
+  })
+}
+
 /** Legacy short slug → canonical CMS case study slug */
 export const CASE_STUDY_SLUG_ALIASES: Record<string, string> = {
   'streaming-data': 'test-automation-framework-for-streaming-data',
