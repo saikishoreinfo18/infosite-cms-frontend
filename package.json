@@ -70,6 +70,8 @@
   "dependencies": {
     "@aws-sdk/client-cloudfront": "3.1030.0",
     "@aws-sdk/client-s3": "3.1030.0",
+    "@ckeditor/ckeditor5-react": "^11.2.0",
+    "@libsql/client": "0.14.0",
     "@payloadcms/db-postgres": "3.82.1",
     "@payloadcms/db-sqlite": "3.82.1",
     "@payloadcms/live-preview-react": "3.82.1",
@@ -77,7 +79,9 @@
     "@payloadcms/richtext-lexical": "3.82.1",
     "@payloadcms/storage-s3": "3.82.1",
     "@payloadcms/ui": "3.82.1",
+    "@swc/helpers": "0.5.15",
     "cheerio": "^1.2.0",
+    "ckeditor5": "^48.2.0",
     "graphql": "16.8.1",
     "gsap": "^3.13.0",
     "next": "16.2.3",
@@ -87,9 +91,11 @@
     "sharp": "0.34.5"
   },
   "devDependencies": {
+    "@types/jsdom": "^28.0.3",
     "@types/node": "22.15.17",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "jsdom": "^29.1.1",
     "tsx": "4.21.0",
     "typescript": "5.7.3"
   },

@@ -1,6 +1,7 @@
 import type { Field } from 'payload'
 
 import { pageLayoutBlocks } from '../fields/blocks'
+import { ckeditorHtmlField } from '../fields/ckeditorHtmlField'
 
 const seoFields: Field[] = [
   { name: 'title', type: 'text' },
@@ -74,13 +75,14 @@ export const pageTabsField: Field = {
       description:
         'Primary WYSIWYG content (headings, paragraphs, lists, links). Use this for the long narrative that lived as raw HTML in PHP below the hero.',
       fields: [
-        {
+        ckeditorHtmlField({
           name: 'mainContent',
-          type: 'richText',
+          editorHeight: 520,
           admin: {
-            description: 'Visual editor — this is the main “page body” editors expect.',
+            description:
+              'HTML editor for the main page body. Use source view when preserving legacy section classes or custom markup.',
           },
-        },
+        }),
       ],
     },
     {

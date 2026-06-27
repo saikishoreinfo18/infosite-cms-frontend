@@ -99,8 +99,7 @@ function resolveCaseStudyAssetUrl(
 }
 
 /**
- * Case study card / hero image: prefer absolute `legacyImageUrl` (reliable CDN),
- * then Payload `heroImage`, then relative legacy path under `/legacy/`.
+ * Case study card / hero image: prefer Payload uploads, then existing legacy URLs.
  * `baseOverride` is used by live preview (e.g. pass `serverURL` from `useLivePreview`).
  */
 export function resolveCaseStudyCoverUrl(
@@ -108,6 +107,12 @@ export function resolveCaseStudyCoverUrl(
   baseOverride?: string,
 ): string | undefined {
   const legacy = (item.legacyImageUrl || '').trim()
+
+  const hero = item.heroImage
+  if (hero && typeof hero === 'object' && hero.url) {
+    const url = resolveCaseStudyAssetUrl(hero.url, baseOverride)
+    if (url) return url
+  }
 
   if (legacy) {
     if (isCaseStudyCoverPath(legacy)) {
@@ -130,12 +135,6 @@ export function resolveCaseStudyCoverUrl(
       const url = resolveCaseStudyAssetUrl(legacy, baseOverride)
       if (url && !isBrokenBrowserAssetUrl(url)) return url
     }
-  }
-
-  const hero = item.heroImage
-  if (hero && typeof hero === 'object' && hero.url) {
-    const url = resolveCaseStudyAssetUrl(hero.url, baseOverride)
-    if (url) return url
   }
 
   if (legacy) {

@@ -26,6 +26,7 @@ export function HtmlEmbedClient({ html, className }: { html: string; className?:
     if (!el) return
     el.innerHTML = html || ''
     if (!html) return
+
     normalizeInlineBgSections(el)
     queueMicrotask(() => {
       el.dispatchEvent(new CustomEvent('site-content-ready', { bubbles: true }))
