@@ -1,15 +1,21 @@
 import * as migration_20260607_132847_initial from './20260607_132847_initial';
 import * as migration_20260608_add_blog_editor_role from './20260608_add_blog_editor_role';
+import * as migration_20260627_093642_qa_fixes_june2026 from './20260627_093642_qa_fixes_june2026';
 
 export const migrations = [
   {
     up: migration_20260607_132847_initial.up,
     down: migration_20260607_132847_initial.down,
-    name: '20260607_132847_initial'
+    name: '20260607_132847_initial',
   },
   {
     up: migration_20260608_add_blog_editor_role.up,
     down: migration_20260608_add_blog_editor_role.down,
-    name: '20260608_add_blog_editor_role'
+    name: '20260608_add_blog_editor_role',
+  },
+  {
+    up: migration_20260627_093642_qa_fixes_june2026.up,
+    down: migration_20260627_093642_qa_fixes_june2026.down,
+    name: '20260627_093642_qa_fixes_june2026'
   },
 ];
