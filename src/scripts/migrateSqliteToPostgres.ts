@@ -172,11 +172,13 @@ function runPsql(postgresUrl: string, sql: string) {
     process.platform === 'win32'
       ? 'C:\\Program Files\\PostgreSQL\\17\\bin\\psql.exe'
       : 'psql'
+  const psqlUrl = new URL(postgresUrl)
+  psqlUrl.searchParams.delete('uselibpqcompat')
   const tmp = path.join(process.cwd(), 'db', 'migration-export', `_psql-${Date.now()}.sql`)
   fs.mkdirSync(path.dirname(tmp), { recursive: true })
   fs.writeFileSync(tmp, sql, 'utf8')
   try {
-    execFileSync(psql, [postgresUrl, '-v', 'ON_ERROR_STOP=1', '-f', tmp], { stdio: 'inherit' })
+    execFileSync(psql, [psqlUrl.toString(), '-v', 'ON_ERROR_STOP=1', '-f', tmp], { stdio: 'inherit' })
   } finally {
     fs.unlinkSync(tmp)
   }

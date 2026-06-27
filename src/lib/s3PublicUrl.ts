@@ -43,13 +43,31 @@ export function rewriteLegacyPathToCdn(pathOrUrl: string): string {
   return resolvePublicAssetUrl(pathOrUrl)
 }
 
+/**
+ * If a full S3 direct URL matches the configured bucket, rewrite it to use
+ * the CDN base (CloudFront). No-ops when CDN base equals the S3 base or is unset.
+ */
+export function normalizeS3Url(url: string): string {
+  const cdnBase = getS3PublicBaseUrl()
+  if (!cdnBase) return url
+  const bucket = process.env.S3_BUCKET?.trim()
+  const region = process.env.S3_REGION?.trim()
+  if (!bucket || !region) return url
+  const s3Base = `https://${bucket}.s3.${region}.amazonaws.com`
+  if (cdnBase === s3Base) return url
+  if (url.toLowerCase().startsWith(s3Base.toLowerCase())) {
+    return cdnBase + url.slice(s3Base.length)
+  }
+  return url
+}
+
 /** Map a site-root asset path to its public S3/CloudFront URL when storage is configured. */
 export function resolvePublicAssetUrl(pathOrUrl: string): string {
   const value = pathOrUrl.trim()
   if (!value) return value
   if (/^https?:\/\//i.test(value)) {
     const sanitized = sanitizeAbsoluteAssetUrl(value)
-    if (/^https?:\/\//i.test(sanitized)) return sanitized
+    if (/^https?:\/\//i.test(sanitized)) return normalizeS3Url(sanitized)
     return resolvePublicAssetUrl(sanitized)
   }
 
@@ -93,6 +111,16 @@ export function rewriteCmsAssetPathsInHtml(html: string): string {
   if (!base || !html) return html
 
   let next = normalizeSmartQuotes(html)
+
+  // Rewrite direct S3 URLs to CDN
+  const bucket = process.env.S3_BUCKET?.trim()
+  const region = process.env.S3_REGION?.trim()
+  if (bucket && region) {
+    const s3Base = `https://${bucket}.s3.${region}.amazonaws.com`
+    if (base !== s3Base) {
+      next = next.replace(new RegExp(s3Base.replace(/\./g, '\\.'), 'gi'), base)
+    }
+  }
   next = next.replace(/(["'(])\/legacy\//g, (_, quote) => `${quote}${base}/legacy/`)
   next = next.replace(/(["'(])\/figma-images\//g, (_, quote) => `${quote}${base}/static/figma-images/`)
   next = next.replace(/(["'(])\/api\/legacy-files\/([^"'()>\s]+)/g, (_, quote, encoded) => {

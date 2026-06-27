@@ -44,3 +44,13 @@ asset-audit-report.md
 
 # Local exports / scratch
 issue-tracker*.json
+
+# Operational scratch / one-off artifacts (never commit — may contain secrets)
+temp-*
+*-resync*.sh
+*.bundle
+*.b64
+*.dump
+prod-ssh-config.txt
+prod-github-key.*
+.codex-remote-attachments/

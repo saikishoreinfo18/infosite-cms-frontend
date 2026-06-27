@@ -48,8 +48,8 @@ function sqlitePath() {
 
 const { path: dbPath, url: dbUrl } = sqlitePath()
 if (!existsSync(dbPath)) {
-  console.error('[db:migrate-s3-prefix] Missing database file:', dbPath)
-  process.exit(1)
+  console.log('[db:migrate-s3-prefix] Missing SQLite database file — skipping:', dbPath)
+  process.exit(0)
 }
 
 const client = createClient({ url: dbUrl })

@@ -41,6 +41,7 @@ const publicMediaCdnBase = getPublicMediaCdnBase()
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
   env: {
     NEXT_PUBLIC_SERVER_URL:
       process.env.PAYLOAD_PUBLIC_SERVER_URL || process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000',
@@ -75,6 +76,18 @@ const nextConfig = {
         permanent: true,
       },
       ...loadGhostRedirects(),
+    ]
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/aws-migration-services',
+        destination: 'https://layout-redesign.d2xj7dcejxgba1.amplifyapp.com/aws-migration-services',
+      },
+      {
+        source: '/aws-migration-services/:path*',
+        destination: 'https://layout-redesign.d2xj7dcejxgba1.amplifyapp.com/aws-migration-services/:path*',
+      },
     ]
   },
 }
