@@ -581,7 +581,8 @@ body.page-servicedel-v5 .sd-metric-val {
 
 body.theme-v2-page .sd-metric-key,
 body.insights-page .sd-metric-key,
-body.page-servicedel-v5 .sd-metric-key {
+body.page-servicedel-v5 .sd-metric-key,
+body.page-servicedel-v5 .dbl-metric-label {
   display: block;
   color: #eef3ff;
   margin-top: 0.35rem;

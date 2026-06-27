@@ -1,6 +1,7 @@
 import type { Field } from 'payload'
 
 import { pageLayoutBlocks } from '../fields/blocks'
+import { ckeditorHtmlField } from '../fields/ckeditorHtmlField'
 
 const seoFields: Field[] = [
   { name: 'title', type: 'text' },
@@ -74,13 +75,14 @@ export const pageTabsField: Field = {
       description:
         'Primary WYSIWYG content (headings, paragraphs, lists, links). Use this for the long narrative that lived as raw HTML in PHP below the hero.',
       fields: [
-        {
+        ckeditorHtmlField({
           name: 'mainContent',
-          type: 'richText',
+          editorHeight: 520,
           admin: {
-            description: 'Visual editor — this is the main “page body” editors expect.',
+            description:
+              'HTML editor for the main page body. Use source view when preserving legacy section classes or custom markup.',
           },
-        },
+        }),
       ],
     },
     {
@@ -110,6 +112,8 @@ export const pageTabsField: Field = {
           fields: [
             { name: 'clientImpactEnabled', type: 'checkbox', defaultValue: true },
             { name: 'clientImpactTitle', type: 'text', defaultValue: 'Client Impact' },
+            { name: 'clientImpactCtaLabel', type: 'text', defaultValue: 'View All Case Studies' },
+            { name: 'clientImpactCtaHref', type: 'text', defaultValue: '/case-studies' },
             {
               name: 'caseStudyFilterBy',
               type: 'select',
@@ -124,8 +128,38 @@ export const pageTabsField: Field = {
             { name: 'caseStudyFilterValue', type: 'text' },
 
             { name: 'industryFocusEnabled', type: 'checkbox', defaultValue: true },
+            {
+              name: 'industryFocusUseCmsContent',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: {
+                description:
+                  'When enabled, the Industry solutions HTML block in Layout is shown as-is instead of being replaced with dynamic case-study content.',
+              },
+            },
             { name: 'industryFocusTitle', type: 'text', defaultValue: 'Industry Focus' },
             { name: 'industryFocusSubtitle', type: 'text', defaultValue: 'Tailored Solutions' },
+            { name: 'industryPanelTag', type: 'text', defaultValue: 'Industry blueprint' },
+            {
+              name: 'industryPanelTitle',
+              type: 'text',
+              defaultValue: 'Tailored solutions aligned to business outcomes',
+            },
+            {
+              name: 'industryPanelLead',
+              type: 'textarea',
+              defaultValue: 'Use the tabs above to view sector-specific focus areas and implementation themes.',
+            },
+            {
+              name: 'industryPanelBullets',
+              type: 'textarea',
+              admin: {
+                rows: 4,
+                description: 'One bullet per line (up to 4 shown in the industry blueprint panel).',
+              },
+            },
+            { name: 'industryCtaLabel', type: 'text', defaultValue: 'Explore All Industries' },
+            { name: 'industryCtaHref', type: 'text', defaultValue: '/industries' },
             {
               name: 'industryFilterBy',
               type: 'select',
@@ -141,10 +175,25 @@ export const pageTabsField: Field = {
 
             { name: 'knowledgeHubEnabled', type: 'checkbox', defaultValue: true },
             { name: 'knowledgeHubTitle', type: 'text', defaultValue: 'Latest blogs and expert perspectives' },
+            { name: 'knowledgeHubCtaLabel', type: 'text', defaultValue: 'All Articles' },
+            { name: 'knowledgeHubCtaHref', type: 'text', defaultValue: '/blogs' },
+            {
+              name: 'knowledgeHubTags',
+              type: 'relationship',
+              relationTo: 'blogTags',
+              hasMany: true,
+              admin: {
+                description:
+                  'Optional blog topics for this page. When set, the Knowledge Hub shows published posts matching any selected tag; when empty, latest published posts are shown.',
+              },
+            },
             {
               name: 'knowledgeHubFilterBy',
               type: 'select',
               defaultValue: 'none',
+              admin: {
+                description: 'Legacy text filter — used only when Knowledge Hub tags above are empty.',
+              },
               options: [
                 { label: 'None', value: 'none' },
                 { label: 'Category', value: 'category' },
@@ -152,7 +201,13 @@ export const pageTabsField: Field = {
                 { label: 'Title contains', value: 'title' },
               ],
             },
-            { name: 'knowledgeHubFilterValue', type: 'text' },
+            {
+              name: 'knowledgeHubFilterValue',
+              type: 'text',
+              admin: {
+                description: 'Legacy filter value — used only when Knowledge Hub tags above are empty.',
+              },
+            },
           ],
         },
       ],

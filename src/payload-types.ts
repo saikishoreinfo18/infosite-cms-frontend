@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {
     lexicalHtmlEmbed: LexicalHtmlEmbedBlock;
+    lexicalFaq: LexicalFaqBlock;
   };
   collections: {
     users: User;
@@ -151,12 +152,30 @@ export interface LexicalHtmlEmbedBlock {
    */
   label?: string | null;
   /**
-   * Markup only (no script tags). For homepage IP tabs use /legacy/js/home-unique-ip.js.
+   * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
    */
   html: string;
   id?: string | null;
   blockName?: string | null;
   blockType: 'lexicalHtmlEmbed';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LexicalFaqBlock".
+ */
+export interface LexicalFaqBlock {
+  /**
+   * Section heading shown above the accordion.
+   */
+  title?: string | null;
+  items: {
+    question: string;
+    answer: string;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'lexicalFaq';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -256,23 +275,9 @@ export interface Page {
    */
   legacySourcePath?: string | null;
   /**
-   * Visual editor — this is the main “page body” editors expect.
+   * HTML editor for the main page body. Use source view when preserving legacy section classes or custom markup.
    */
-  mainContent?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  mainContent?: string | null;
   layout?:
     | (
         | {
@@ -489,7 +494,7 @@ export interface Page {
              */
             label?: string | null;
             /**
-             * Markup only — no <script> tags (behaviors live in public/legacy/js, e.g. home-unique-ip.js). Regenerate: pnpm run extract:home
+             * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
              */
             html: string;
             /**
@@ -505,18 +510,72 @@ export interface Page {
   dynamicSections?: {
     clientImpactEnabled?: boolean | null;
     clientImpactTitle?: string | null;
+    clientImpactCtaLabel?: string | null;
+    clientImpactCtaHref?: string | null;
     caseStudyFilterBy?: ('none' | 'industry' | 'outcome' | 'title') | null;
     caseStudyFilterValue?: string | null;
     industryFocusEnabled?: boolean | null;
+    /**
+     * When enabled, the Industry solutions HTML block in Layout is shown as-is instead of being replaced with dynamic case-study content.
+     */
+    industryFocusUseCmsContent?: boolean | null;
     industryFocusTitle?: string | null;
     industryFocusSubtitle?: string | null;
+    industryPanelTag?: string | null;
+    industryPanelTitle?: string | null;
+    industryPanelLead?: string | null;
+    /**
+     * One bullet per line (up to 4 shown in the industry blueprint panel).
+     */
+    industryPanelBullets?: string | null;
+    industryCtaLabel?: string | null;
+    industryCtaHref?: string | null;
     industryFilterBy?: ('none' | 'industry' | 'outcome' | 'title') | null;
     industryFilterValue?: string | null;
     knowledgeHubEnabled?: boolean | null;
     knowledgeHubTitle?: string | null;
+    knowledgeHubCtaLabel?: string | null;
+    knowledgeHubCtaHref?: string | null;
+    /**
+     * Optional blog topics for this page. When set, the Knowledge Hub shows published posts matching any selected tag; when empty, latest published posts are shown.
+     */
+    knowledgeHubTags?: (number | BlogTag)[] | null;
+    /**
+     * Legacy text filter — used only when Knowledge Hub tags above are empty.
+     */
     knowledgeHubFilterBy?: ('none' | 'category' | 'tagSlug' | 'title') | null;
+    /**
+     * Legacy filter value — used only when Knowledge Hub tags above are empty.
+     */
     knowledgeHubFilterValue?: string | null;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogTags".
+ */
+export interface BlogTag {
+  id: number;
+  name: string;
+  slug: string;
+  description?: string | null;
+  featureImage?: (number | null) | Media;
+  visibility?: ('public' | 'internal') | null;
+  accentColor?: string | null;
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+    canonicalUrl?: string | null;
+    ogTitle?: string | null;
+    ogDescription?: string | null;
+    ogImage?: (number | null) | Media;
+    twitterTitle?: string | null;
+    twitterDescription?: string | null;
+    twitterImage?: (number | null) | Media;
+  };
+  legacyGhostId?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -633,33 +692,6 @@ export interface BlogAuthor {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blogTags".
- */
-export interface BlogTag {
-  id: number;
-  name: string;
-  slug: string;
-  description?: string | null;
-  featureImage?: (number | null) | Media;
-  visibility?: ('public' | 'internal') | null;
-  accentColor?: string | null;
-  seo?: {
-    metaTitle?: string | null;
-    metaDescription?: string | null;
-    canonicalUrl?: string | null;
-    ogTitle?: string | null;
-    ogDescription?: string | null;
-    ogImage?: (number | null) | Media;
-    twitterTitle?: string | null;
-    twitterDescription?: string | null;
-    twitterImage?: (number | null) | Media;
-  };
-  legacyGhostId?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "caseStudies".
  */
 export interface CaseStudy {
@@ -671,7 +703,31 @@ export interface CaseStudy {
   client?: string | null;
   publishedAt?: string | null;
   excerpt: string;
+  /**
+   * Optional rich body with images, tables, and FAQ blocks. Shown below the executive summary when set.
+   */
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Upload or select a Media image. If set, this image is used before the Legacy Image URL.
+   */
   heroImage?: (number | null) | Media;
+  /**
+   * Optional pasted image URL/path. Existing imported values stay here and are used when no Uploaded Image is selected.
+   */
   legacyImageUrl?: string | null;
   legacyHtmlPath?: string | null;
   background?: string | null;
@@ -1102,15 +1158,27 @@ export interface PagesSelect<T extends boolean = true> {
     | {
         clientImpactEnabled?: T;
         clientImpactTitle?: T;
+        clientImpactCtaLabel?: T;
+        clientImpactCtaHref?: T;
         caseStudyFilterBy?: T;
         caseStudyFilterValue?: T;
         industryFocusEnabled?: T;
+        industryFocusUseCmsContent?: T;
         industryFocusTitle?: T;
         industryFocusSubtitle?: T;
+        industryPanelTag?: T;
+        industryPanelTitle?: T;
+        industryPanelLead?: T;
+        industryPanelBullets?: T;
+        industryCtaLabel?: T;
+        industryCtaHref?: T;
         industryFilterBy?: T;
         industryFilterValue?: T;
         knowledgeHubEnabled?: T;
         knowledgeHubTitle?: T;
+        knowledgeHubCtaLabel?: T;
+        knowledgeHubCtaHref?: T;
+        knowledgeHubTags?: T;
         knowledgeHubFilterBy?: T;
         knowledgeHubFilterValue?: T;
       };
@@ -1221,6 +1289,7 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   client?: T;
   publishedAt?: T;
   excerpt?: T;
+  content?: T;
   heroImage?: T;
   legacyImageUrl?: T;
   legacyHtmlPath?: T;
@@ -1547,7 +1616,7 @@ export interface HomePage {
              */
             label?: string | null;
             /**
-             * Markup only — no <script> tags (behaviors live in public/legacy/js, e.g. home-unique-ip.js). Regenerate: pnpm run extract:home
+             * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
              */
             html: string;
             /**
@@ -1773,11 +1842,48 @@ export interface Navigation {
  */
 export interface Footer {
   id: number;
+  /**
+   * Site-wide block above the footer (heading, global hubs, and contact form).
+   */
   contactSection: {
     eyebrow?: string | null;
+    /**
+     * Main heading — first line.
+     */
     title: string;
+    /**
+     * Second line of the heading, shown before the highlighted word.
+     */
+    titleSubline?: string | null;
+    /**
+     * Highlighted word at the end of the heading (accent color).
+     */
     highlight?: string | null;
+    /**
+     * Hex color for the highlighted heading word.
+     */
+    highlightColor?: string | null;
     description?: string | null;
+    /**
+     * Label above the office / hub list.
+     */
+    hubsTitle?: string | null;
+    /**
+     * Office locations shown in the grid. Add an optional link path to make a hub clickable.
+     */
+    hubs?:
+      | {
+          label: string;
+          /**
+           * Optional path (e.g. /us/detroit). Leave empty for plain text.
+           */
+          href?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Optional contact details (e.g. HQ address used in the footer Contact column).
+     */
     details?:
       | {
           label: string;
@@ -1789,6 +1895,10 @@ export interface Footer {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Address text shown in the footer when a link column is titled "Contact".
+     */
+    contactColumnAddress?: string | null;
     form?: {
       enabled?: boolean | null;
       submitLabel?: string | null;
@@ -1796,6 +1906,14 @@ export interface Footer {
   };
   brand?: {
     description?: string | null;
+    /**
+     * Label above the locations summary in the footer brand column.
+     */
+    locationsTitle?: string | null;
+    /**
+     * One-line summary of office locations (shown under Global Locations).
+     */
+    locations?: string | null;
   };
   appearance?: {
     /**
@@ -2179,8 +2297,18 @@ export interface FooterSelect<T extends boolean = true> {
     | {
         eyebrow?: T;
         title?: T;
+        titleSubline?: T;
         highlight?: T;
+        highlightColor?: T;
         description?: T;
+        hubsTitle?: T;
+        hubs?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
         details?:
           | T
           | {
@@ -2189,6 +2317,7 @@ export interface FooterSelect<T extends boolean = true> {
               icon?: T;
               id?: T;
             };
+        contactColumnAddress?: T;
         form?:
           | T
           | {
@@ -2200,6 +2329,8 @@ export interface FooterSelect<T extends boolean = true> {
     | T
     | {
         description?: T;
+        locationsTitle?: T;
+        locations?: T;
       };
   appearance?:
     | T

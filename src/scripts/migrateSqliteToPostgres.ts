@@ -136,7 +136,7 @@ async function exportAll(cli: Cli) {
       page += 1
     }
     const file = path.join(EXPORT_DIR, `${slug}.json`)
-    fs.writeFileSync(file, JSON.stringify(docs, null, 2), 'utf8')
+    if (!cli.dryRun) fs.writeFileSync(file, JSON.stringify(docs, null, 2), 'utf8')
     manifest[slug] = docs.length
     console.log(`[export] ${slug}: ${docs.length}`)
   }
@@ -144,13 +144,13 @@ async function exportAll(cli: Cli) {
   for (const slug of GLOBALS) {
     const doc = await payload.findGlobal({ slug, depth: 0 })
     const file = path.join(EXPORT_DIR, `global-${slug}.json`)
-    fs.writeFileSync(file, JSON.stringify(doc, null, 2), 'utf8')
+    if (!cli.dryRun) fs.writeFileSync(file, JSON.stringify(doc, null, 2), 'utf8')
     manifest[`global:${slug}`] = 1
     console.log(`[export] global:${slug}: 1`)
   }
 
   const manifestPath = path.join(EXPORT_DIR, 'manifest.json')
-  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8')
+  if (!cli.dryRun) fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8')
   console.log('[export] done', manifest)
   await payload.db.destroy?.()
 }

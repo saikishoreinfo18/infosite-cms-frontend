@@ -29,7 +29,9 @@ export const revalidateHomeGlobalHook: GlobalAfterChangeHook = async () => {
   revalidateSiteLayout()
 }
 
-export const revalidatePageHook: CollectionAfterChangeHook = async ({ doc }) => {
+export const revalidatePageHook: CollectionAfterChangeHook = async ({ context, doc }) => {
+  if (context.skipRevalidate) return
+
   revalidatePageBySlug((doc as SlugDoc)?.slug)
   revalidateHomePage()
 }
@@ -39,8 +41,13 @@ export const revalidatePageDeleteHook: CollectionAfterDeleteHook = async ({ doc 
   revalidateHomePage()
 }
 
-export const revalidateBlogPostHook: CollectionAfterChangeHook = async ({ doc }) => {
+export const revalidateBlogPostHook: CollectionAfterChangeHook = async ({ doc, previousDoc }) => {
   revalidateBlogPost((doc as SlugDoc)?.slug)
+  const prevSlug = (previousDoc as SlugDoc | undefined)?.slug
+  const nextSlug = (doc as SlugDoc)?.slug
+  if (prevSlug && nextSlug && prevSlug !== nextSlug) {
+    revalidateBlogPost(prevSlug)
+  }
 }
 
 export const revalidateBlogPostDeleteHook: CollectionAfterDeleteHook = async ({ doc }) => {

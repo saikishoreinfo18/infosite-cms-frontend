@@ -119,7 +119,7 @@ export function InnerPageHero({
   backgroundType,
   overlay: _overlay,
   breadcrumbs,
-  tag: _tag,
+  tag,
   title,
   titleHtml,
   titleClass,
@@ -158,6 +158,12 @@ export function InnerPageHero({
         <div className="row">
           <div className="col-lg-8 col-xl-7">
             {breadcrumbs?.length ? <BreadcrumbsNav items={breadcrumbs} /> : null}
+
+            {tag?.trim() ? (
+              <p className="sd-eyebrow inner-hero-eyebrow mb-2" data-gsap="fadeIn" data-gsap-delay="0.06">
+                {tag.trim()}
+              </p>
+            ) : null}
 
             <h1 className={h1Class} data-gsap="textReveal" data-gsap-delay="0.1">
               {safeTitle}

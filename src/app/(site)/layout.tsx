@@ -12,6 +12,7 @@ import { ChatProvider } from '@/components/chat/ChatProvider'
 import { BootstrapScripts } from '@/components/legacy/BootstrapScripts'
 import { buildSiteFooterProps, SiteFooter } from '@/components/site/SiteFooter'
 import { buildSiteHeaderProps, SiteHeader } from '@/components/site/SiteHeader'
+import { SitePageLoader } from '@/components/site/SitePageLoader'
 import { SitePageMotion } from '@/components/site/SitePageMotion'
 import { SiteThemeStyle } from '@/components/site/SiteThemeStyle'
 import { resolveAiSearchEnabled } from '@/lib/aiSearch'
@@ -375,6 +376,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <MarketingAnalyticsBody enableGtm={analytics.enableGtm} gtmContainerId={analytics.gtmContainerId} />
         <HomeVideoModalGuard />
         <SitePageBackground />
+        <SitePageLoader />
         <ChatProvider>
           <SiteHeader {...buildSiteHeaderProps({ siteSettings, navigation })} />
           <main>{children}</main>

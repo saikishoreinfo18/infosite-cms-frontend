@@ -1,3 +1,5 @@
+import { defaultCapabilitiesLayoutBlocks } from '@/lib/withDynamicCapabilitiesPortfolio'
+
 type LayoutBlock = Record<string, unknown>
 
 function heroBlock({
@@ -131,6 +133,15 @@ export function applyFallbackMarketingLayout(page: Record<string, unknown>, slug
         }),
         htmlEmbed('Product fallback content', productHtml),
       ],
+    }
+  }
+
+  if (slug === 'capabilities') {
+    return {
+      ...page,
+      title: page.title || 'Capabilities',
+      pageType: page.pageType || 'marketing',
+      layout: defaultCapabilitiesLayoutBlocks(),
     }
   }
 

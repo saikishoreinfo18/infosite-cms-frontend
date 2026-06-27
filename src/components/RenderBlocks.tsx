@@ -4,7 +4,7 @@ import { HtmlEmbedClient } from '@/components/HtmlEmbedClient'
 import { LexicalContent } from '@/components/LexicalContent'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
-import { resolveAssetUrl } from '@/lib/mediaUrl'
+import { resolveAssetUrl, resolveMediaURL } from '@/lib/mediaUrl'
 import { publicMediaUrl } from '@/lib/publicAssetPath'
 
 type Block = Record<string, any> & { blockType?: string; id?: string | null }
@@ -30,6 +30,19 @@ function stripMarkup(value: unknown): string {
     .replace(/&nbsp;/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+function getLexicalHtmlEmbedHtml(data: unknown): unknown {
+  if (!data || typeof data !== 'object') return null
+
+  const root = (data as { root?: { children?: unknown[] } }).root
+  const children = Array.isArray(root?.children) ? root.children : []
+  if (children.length !== 1) return null
+
+  const child = children[0] as { fields?: { blockType?: unknown; html?: unknown }; type?: unknown }
+  if (child?.type !== 'block' || child.fields?.blockType !== 'lexicalHtmlEmbed') return null
+
+  return child.fields.html
 }
 
 function TrustedByContent({ block }: { block: Block }) {
@@ -192,6 +205,19 @@ export function RenderBlocks({
             )
           }
           case 'richText':
+            {
+              const html = getLexicalHtmlEmbedHtml(block.content)
+              if (html) {
+                return (
+                  <div
+                    key={keyOf(block, index)}
+                    className={block.fullBleed === false ? 'container py-2' : 'html-embed-fullbleed'}
+                  >
+                    <HtmlEmbedClient html={getHtmlEmbedMarkup(html)} className="html-embed-root" />
+                  </div>
+                )
+              }
+            }
             return (
               <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container prose-block">
@@ -281,17 +307,25 @@ export function RenderBlocks({
               <section key={keyOf(block, index)} className="section theme-v2-section text-white">
                 <div className="container">
                   {block.title ? <h2 className="text-white theme-v2-title" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
-                  <div className="logo-grid">
-                    {(block.items || []).map((item: any, itemIndex: number) => (
-                      <div
-                        key={`${item.name}-${itemIndex}`}
-                        className="card-panel theme-v2-card text-white"
-                        data-gsap="scaleIn"
-                        data-gsap-delay={String(Math.min(itemIndex * 0.04, 0.24))}
-                      >
-                        {item.name}
-                      </div>
-                    ))}
+                  <div className="logo-grid sd-partners-row">
+                    {(block.items || []).map((item: any, itemIndex: number) => {
+                      const logoUrl = resolveMediaURL(item.logo)
+                      return (
+                        <div
+                          key={`${item.name}-${itemIndex}`}
+                          className="card-panel theme-v2-card text-white partner-logo-card"
+                          data-gsap="scaleIn"
+                          data-gsap-delay={String(Math.min(itemIndex * 0.04, 0.24))}
+                        >
+                          {logoUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={logoUrl} alt={item.name || 'Partner logo'} className="partner-logo-card__img" loading="lazy" />
+                          ) : (
+                            item.name
+                          )}
+                        </div>
+                      )
+                    })}
                   </div>
                 </div>
               </section>

@@ -408,6 +408,7 @@ export function SitePageMotion() {
     }
 
     document.addEventListener('site-content-ready', scheduleRescan)
+    document.addEventListener('site-page-ready', scheduleRescan)
     const bootId = window.setTimeout(wire, 0)
 
     return () => {
@@ -415,6 +416,7 @@ export function SitePageMotion() {
       window.clearTimeout(bootId)
       if (rescanId !== undefined) window.clearTimeout(rescanId)
       document.removeEventListener('site-content-ready', scheduleRescan)
+      document.removeEventListener('site-page-ready', scheduleRescan)
       dispose()
     }
   }, [pathname])

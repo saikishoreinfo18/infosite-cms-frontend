@@ -420,13 +420,15 @@ body.insights-page {
     padding: 64px 0 100px;
 }
 
-.insights-page .detail-body {
+.insights-page .detail-body,
+.detail-body {
     color: rgba(255, 255, 255, 0.8);
     font-size: 1.05rem;
     line-height: 1.75;
 }
 
-.insights-page .detail-body h3 {
+.insights-page .detail-body h3,
+.detail-body h3 {
     color: #fff;
     font-size: 1.35rem;
     font-weight: 600;
@@ -434,11 +436,15 @@ body.insights-page {
     margin-bottom: 1rem;
 }
 
-.insights-page .detail-body p {
+.insights-page .detail-body p,
+.detail-body p {
     margin-bottom: 1.25rem;
 }
 
-.insights-page .detail-body ul, .insights-page .detail-body ol {
+.insights-page .detail-body ul,
+.insights-page .detail-body ol,
+.detail-body ul,
+.detail-body ol {
     margin-bottom: 1.25rem;
     padding-left: 1.5rem;
 }
