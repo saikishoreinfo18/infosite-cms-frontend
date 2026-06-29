@@ -396,10 +396,14 @@
         var activeRail = root.querySelector('.sd-approach-v2-rail-btn.active')
         var railScroll = root.querySelector('.sd-approach-v2-rail-scroll')
         if (activeRail && railScroll) {
-          var btnRect = activeRail.getBoundingClientRect()
-          var scrollRect = railScroll.getBoundingClientRect()
-          if (btnRect.top < scrollRect.top || btnRect.bottom > scrollRect.bottom) {
-            activeRail.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+          var btnTop = activeRail.offsetTop
+          var btnBottom = btnTop + activeRail.offsetHeight
+          var viewTop = railScroll.scrollTop
+          var viewBottom = viewTop + railScroll.clientHeight
+          if (btnTop < viewTop) {
+            railScroll.scrollTo({ top: btnTop - 8, behavior: 'smooth' })
+          } else if (btnBottom > viewBottom) {
+            railScroll.scrollTo({ top: btnBottom - railScroll.clientHeight + 8, behavior: 'smooth' })
           }
         }
       }
@@ -414,11 +418,15 @@
       }
 
       function indexFromScroll() {
+        var n = stepHeads.length
+        if (n <= 1) return '0'
         var range = scrollRange()
-        var progress = (window.pageYOffset - range.start) / (range.end - range.start)
+        var span = range.end - range.start
+        if (span <= 0) return '0'
+        var progress = (window.pageYOffset - range.start) / span
         progress = Math.max(0, Math.min(1, progress))
-        if (stepHeads.length <= 1) return '0'
-        return String(Math.floor(progress * (stepHeads.length - 1) + 0.0001))
+        if (progress >= 0.96) return String(n - 1)
+        return String(Math.round(progress * (n - 1)))
       }
 
       function scrollToIndex(index) {

@@ -41,5 +41,38 @@ export const homeTabsField: Field = {
         },
       ],
     },
+    {
+      label: 'Unique IP & Accelerators',
+      description:
+        'Structured fields for the homepage Unique IP section. When accelerators are set, title, lead, and nav labels are patched at render time into the #unique-ip HTML embed.',
+      fields: [
+        { name: 'uniqueIpTitle', type: 'text', defaultValue: 'Unique IP & Accelerators' },
+        {
+          name: 'uniqueIpLead',
+          type: 'textarea',
+          defaultValue:
+            'Driving business transformation with deeper insights and faster time-to-market.',
+        },
+        {
+          name: 'uniqueIpAccelerators',
+          type: 'array',
+          labels: { singular: 'Accelerator', plural: 'Accelerators' },
+          fields: [
+            {
+              name: 'key',
+              type: 'text',
+              required: true,
+              admin: {
+                description: 'Panel id suffix, e.g. clairai → ip-panel-clairai (must match existing HTML data-ip).',
+              },
+            },
+            { name: 'label', type: 'text', required: true },
+            { name: 'externalHref', type: 'text' },
+            { name: 'image', type: 'upload', relationTo: 'media' },
+            { name: 'description', type: 'textarea' },
+          ],
+        },
+      ],
+    },
   ],
 }

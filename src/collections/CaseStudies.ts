@@ -44,6 +44,14 @@ export const CaseStudies: CollectionConfig = {
       },
     },
     {
+      name: 'pdf',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description: 'Optional PDF download for this case study (shown in sidebar when set).',
+      },
+    },
+    {
       name: 'heroImage',
       label: 'Uploaded Image',
       type: 'upload',

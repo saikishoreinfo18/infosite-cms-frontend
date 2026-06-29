@@ -6,7 +6,7 @@ import { useLivePreview } from '@payloadcms/live-preview-react'
 import { CaseStudyRequestForm } from '@/components/forms/CaseStudyRequestForm'
 import { LexicalContent } from '@/components/LexicalContent'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
-import { resolveCaseStudyCoverUrl } from '@/lib/mediaUrl'
+import { resolveCaseStudyCoverUrl, resolveMediaURL } from '@/lib/mediaUrl'
 
 type Result = { result?: string | null }
 type MediaLike = { url?: string | null } | number | null | undefined
@@ -25,6 +25,7 @@ type Doc = {
   solutionOverview?: string | null
   resiliency?: string | null
   content?: unknown
+  pdf?: MediaLike
   results?: Result[] | null
   heroImage?: MediaLike
   legacyImageUrl?: string | null
@@ -99,8 +100,10 @@ export function LiveCaseStudy({
     results: data.results?.length ? data.results : initialData.results,
     awsServices: data.awsServices?.length ? data.awsServices : initialData.awsServices,
     content: data.content ?? initialData.content,
+    pdf: data.pdf ?? initialData.pdf,
   }
   const title = merged.title || 'Case study'
+  const pdfHref = resolveMediaURL(merged.pdf, serverURL)
   const hasLexicalContent =
     merged.content &&
     typeof merged.content === 'object' &&
@@ -353,6 +356,19 @@ export function LiveCaseStudy({
                       </small>
                       <span className="text-white fw-medium small">{merged.outcome}</span>
                     </div>
+                    {pdfHref ? (
+                      <div>
+                        <a
+                          href={pdfHref}
+                          className="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          download
+                        >
+                          Download PDF <i className="bi bi-download ms-2" aria-hidden="true" />
+                        </a>
+                      </div>
+                    ) : null}
                   </div>
                 </div>
 

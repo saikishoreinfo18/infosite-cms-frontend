@@ -1,6 +1,7 @@
 import {
   resolveBlogPostImageUrl,
   resolveCaseStudyCoverUrl,
+  resolveMediaURL,
   resolveWhitepaperCoverUrl,
 } from '@/lib/mediaUrl'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
@@ -356,7 +357,79 @@ function wrapPartnerLogos(html: string): string {
   return next
 }
 
-function patchHtmlBlock(html: string, posts: AnyDoc[], resources: HomeResources): string {
+function patchUniqueIpSection(html: string, home: AnyDoc): string {
+  if (!html.includes('id="unique-ip"')) return html
+
+  const title = text(home.uniqueIpTitle) || 'Unique IP & Accelerators'
+  const lead =
+    text(home.uniqueIpLead) ||
+    'Driving business transformation with deeper insights and faster time-to-market.'
+  const accelerators = Array.isArray(home.uniqueIpAccelerators)
+    ? (home.uniqueIpAccelerators as AnyDoc[])
+    : []
+
+  let next = html
+  next = next.replace(
+    /(<h2 class="home-section-title[^"]*"[^>]*>)([\s\S]*?)(<\/h2>)/,
+    `$1${esc(title)}$3`,
+  )
+  next = next.replace(
+    /(<p class="home-section-lead[^"]*"[^>]*>)([\s\S]*?)(<\/p>)/,
+    `$1\n                    ${esc(lead)}\n                $3`,
+  )
+
+  for (const item of accelerators) {
+    const key = text(item.key)
+    const label = text(item.label)
+    if (!key || !label) continue
+
+    const btnRe = new RegExp(
+      `(<button[^>]*data-ip-target="${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>\\s*<span>)`,
+      'i',
+    )
+    next = next.replace(btnRe, `$1${esc(label)}`)
+
+    const mobileBtnRe = new RegExp(
+      `(<button[^>]*class="ip-nav-btn[^"]*"[^>]*data-ip-target="${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>)`,
+      'gi',
+    )
+    next = next.replace(mobileBtnRe, (match) => {
+      if (match.includes('<span>')) return match
+      return match.replace(/>$/, `>${esc(label)}`)
+    })
+
+    const desc = text(item.description)
+    if (desc) {
+      const panelRe = new RegExp(
+        `(<article[^>]*id="ip-panel-${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[\\s\\S]*?<p class="card-text[^"]*ip-panel-lead"[^>]*>)([\\s\\S]*?)(<\\/p>)`,
+        'i',
+      )
+      next = next.replace(panelRe, `$1${esc(desc)}$3`)
+    }
+
+    const imageUrl = item.image ? resolveMediaURL(item.image as never) : ''
+    if (imageUrl) {
+      const panelImgRe = new RegExp(
+        `(<article[^>]*id="ip-panel-${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[\\s\\S]*?<img[^>]*class="[^"]*ip-main-card[^"]*"[^>]*src=")([^"]*)`,
+        'i',
+      )
+      next = next.replace(panelImgRe, `$1${esc(imageUrl)}`)
+    }
+
+    const href = text(item.externalHref)
+    if (href) {
+      const ctaRe = new RegExp(
+        `(<article[^>]*id="ip-panel-${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[\\s\\S]*?<a href=")([^"]*)(" class="v5-btn-outline)`,
+        'i',
+      )
+      next = next.replace(ctaRe, `$1${esc(href)}$3`)
+    }
+  }
+
+  return next
+}
+
+function patchHtmlBlock(html: string, posts: AnyDoc[], resources: HomeResources, home: AnyDoc): string {
   let next = html
   if (html.includes('partner_block')) {
     next = wrapPartnerLogos(next)
@@ -366,6 +439,9 @@ function patchHtmlBlock(html: string, posts: AnyDoc[], resources: HomeResources)
   }
   if (posts.length && (next.includes('data-home-insights-section') || next.includes('Latest Insights'))) {
     next = replaceInsightsSection(next, homeInsightsSectionHtml(posts))
+  }
+  if (html.includes('id="unique-ip"')) {
+    next = patchUniqueIpSection(next, home)
   }
   if (html.includes('partner_block')) {
     next = next.replace(
@@ -382,7 +458,8 @@ function isDynamicHomeHtml(html: string): boolean {
     html.includes('Impact That Matters') ||
     html.includes('data-home-insights-section') ||
     html.includes('Latest Insights') ||
-    html.includes('partner_block')
+    html.includes('partner_block') ||
+    html.includes('id="unique-ip"')
   )
 }
 
@@ -431,7 +508,7 @@ export async function withDynamicHomeSections(home: AnyDoc, payload: any): Promi
     if (block?.blockType !== 'htmlEmbed' || typeof block.html !== 'string') return block
     const html = block.html as string
     if (!isDynamicHomeHtml(html)) return block
-    return { ...block, html: patchHtmlBlock(html, posts, resources) }
+    return { ...block, html: patchHtmlBlock(html, posts, resources, home) }
   })
 
   return { ...home, layout: nextLayout }
