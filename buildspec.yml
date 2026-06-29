@@ -45,7 +45,7 @@ phases:
       - echo "Building Docker image..."
       - export DOCKER_BUILDKIT=1
       - |
-        docker build \
+        docker build --progress=plain \
           --build-arg PAYLOAD_DATABASE=postgres \
           --build-arg DATABASE_URL="$DATABASE_URL" \
           --build-arg PAYLOAD_SECRET="$PAYLOAD_SECRET" \
