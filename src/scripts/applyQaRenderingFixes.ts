@@ -49,9 +49,19 @@ function slugNeedsMetricsPatch(slug: string): boolean {
   return METRICS_SLUG_PREFIXES.some((prefix) => slug.startsWith(prefix)) || slug === 'us/detroit' || slug === 'in/chennai'
 }
 
+function layoutHasApproachV2(layout: unknown): boolean {
+  if (!Array.isArray(layout)) return false
+  return layout.some((block) => {
+    if (!block || typeof block !== 'object') return false
+    const html = String((block as Block).html || '')
+    return html.includes('sd-approach-v2') || html.includes('sd-approach-v2-inner-tabs')
+  })
+}
+
 async function run() {
   const payload = await getPayloadClient()
   let industryUpdated = 0
+  let approachUpdated = 0
   let layoutUpdated = 0
 
   for (const slug of LOCATION_INDUSTRY_CMS_SLUGS) {
@@ -107,6 +117,42 @@ async function run() {
     for (const doc of result.docs) {
       const row = doc as Record<string, unknown>
       const slug = String(row.slug || '')
+
+      const existingDyn =
+        row.dynamicSections && typeof row.dynamicSections === 'object'
+          ? (row.dynamicSections as Record<string, unknown>)
+          : {}
+
+      const needsCapabilityIndustry = slug.startsWith('capability/')
+      const needsApproachCms = layoutHasApproachV2(row.layout)
+      const dynPatch: Record<string, unknown> = {}
+      if (needsCapabilityIndustry && existingDyn.industryFocusUseCmsContent !== true) {
+        dynPatch.industryFocusEnabled = true
+        dynPatch.industryFocusUseCmsContent = true
+      }
+      if (needsApproachCms && existingDyn.approachUseCmsContent !== true) {
+        dynPatch.approachUseCmsContent = true
+      }
+
+      if (Object.keys(dynPatch).length) {
+        await payload.update({
+          collection: 'pages',
+          id: row.id as never,
+          data: {
+            dynamicSections: { ...existingDyn, ...dynPatch },
+          } as never,
+          overrideAccess: true,
+        })
+        if (needsCapabilityIndustry) {
+          industryUpdated += 1
+          console.log(`[qa-fix] ${slug} — enabled industryFocusUseCmsContent`)
+        }
+        if (needsApproachCms) {
+          approachUpdated += 1
+          console.log(`[qa-fix] ${slug} — enabled approachUseCmsContent`)
+        }
+      }
+
       if (!slugNeedsMetricsPatch(slug)) continue
 
       const { layout, changed } = patchLayoutBlocks(row.layout)
@@ -126,7 +172,9 @@ async function run() {
     page += 1
   }
 
-  console.log(`[qa-fix] done — ${industryUpdated} location pages, ${layoutUpdated} layout HTML patches`)
+  console.log(
+    `[qa-fix] done — ${industryUpdated} industry flags, ${approachUpdated} approach flags, ${layoutUpdated} layout HTML patches`,
+  )
 }
 
 run().catch((error) => {

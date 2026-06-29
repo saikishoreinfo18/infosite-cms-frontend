@@ -519,6 +519,14 @@ export interface Page {
      * When enabled, the Industry solutions HTML block in Layout is shown as-is instead of being replaced with dynamic case-study content.
      */
     industryFocusUseCmsContent?: boolean | null;
+    /**
+     * When enabled, Our Approach / capability navigator HTML in Layout is preserved. Disables dynamic navigator injection for this page.
+     */
+    approachUseCmsContent?: boolean | null;
+    /**
+     * Capabilities page only (/capabilities). Auto rebuilds the portfolio grid from child capability pages; Manual keeps your saved HTML embed.
+     */
+    capabilitiesPortfolioMode?: ('auto' | 'manual') | null;
     industryFocusTitle?: string | null;
     industryFocusSubtitle?: string | null;
     industryPanelTag?: string | null;
@@ -721,6 +729,10 @@ export interface CaseStudy {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Optional PDF download for this case study (shown in sidebar when set).
+   */
+  pdf?: (number | null) | Media;
   /**
    * Upload or select a Media image. If set, this image is used before the Legacy Image URL.
    */
@@ -1164,6 +1176,8 @@ export interface PagesSelect<T extends boolean = true> {
         caseStudyFilterValue?: T;
         industryFocusEnabled?: T;
         industryFocusUseCmsContent?: T;
+        approachUseCmsContent?: T;
+        capabilitiesPortfolioMode?: T;
         industryFocusTitle?: T;
         industryFocusSubtitle?: T;
         industryPanelTag?: T;
@@ -1290,6 +1304,7 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   publishedAt?: T;
   excerpt?: T;
   content?: T;
+  pdf?: T;
   heroImage?: T;
   legacyImageUrl?: T;
   legacyHtmlPath?: T;
@@ -1628,6 +1643,21 @@ export interface HomePage {
             blockType: 'htmlEmbed';
           }
       )[]
+    | null;
+  uniqueIpTitle?: string | null;
+  uniqueIpLead?: string | null;
+  uniqueIpAccelerators?:
+    | {
+        /**
+         * Panel id suffix, e.g. clairai → ip-panel-clairai (must match existing HTML data-ip).
+         */
+        key: string;
+        label: string;
+        externalHref?: string | null;
+        image?: (number | null) | Media;
+        description?: string | null;
+        id?: string | null;
+      }[]
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2155,6 +2185,18 @@ export interface HomePageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+      };
+  uniqueIpTitle?: T;
+  uniqueIpLead?: T;
+  uniqueIpAccelerators?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        externalHref?: T;
+        image?: T;
+        description?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

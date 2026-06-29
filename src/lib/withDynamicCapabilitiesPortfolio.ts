@@ -15,6 +15,9 @@ export async function withDynamicCapabilitiesPortfolio(page: AnyDoc, payload: an
   const slug = String(page.slug || '').replace(/^\/+/, '')
   if (slug !== 'capabilities') return page
 
+  const cfg = (page.dynamicSections || {}) as AnyDoc
+  if (cfg.capabilitiesPortfolioMode === 'manual') return page
+
   const layout = Array.isArray(page.layout) ? [...(page.layout as AnyDoc[])] : []
   const items = await fetchCapabilityPortfolioItems(payload)
   const portfolioHtml = buildCapabilitiesPortfolioHtml(items)

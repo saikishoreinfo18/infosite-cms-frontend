@@ -125,6 +125,7 @@ function findBlockByLabels(layout: AnyDoc[], labels: string[]): AnyDoc | null {
 }
 
 function isGeneratedIndustryHtml(html: string): boolean {
+  if (html.trim().length < 80) return false
   return html.includes('sd-industry-grid') && html.includes('sd-industry-bullets')
 }
 
@@ -296,6 +297,29 @@ function industrySectionHtml(
 </section>`
 }
 
+function knowledgeHubEmptyHtml(title: string, ctaLabel = 'All Articles', ctaHref = '/blogs'): string {
+  return `<section class="sd-insights-section">
+  <div class="container">
+    <div class="row align-items-end sd-section-header mb-0">
+      <div class="col-lg-8">
+        <span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">Knowledge Hub</span>
+        <h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">${esc(title)}</h2>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <a href="${esc(ctaHref)}" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
+          ${esc(ctaLabel)} <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+    <div class="row g-4 mt-4">
+      <div class="col-12">
+        <p class="text-white-50 mb-0">No published articles match the selected tags yet. Assign matching tags on blog posts or clear the tag filter to show latest posts.</p>
+      </div>
+    </div>
+  </div>
+</section>`
+}
+
 function knowledgeHubHtml(
   title: string,
   items: AnyDoc[],
@@ -374,11 +398,12 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
   const knowledgeHubEnabled = cfg.knowledgeHubEnabled !== false
 
   const slugStr = String(page.slug || '')
+  const approachUseCms = cfg.approachUseCmsContent === true
   const hasApproachV2Embed = layout.some(
     (b) =>
       String(b?.html || '').includes('sd-approach-v2') || String(b?.html || '').includes('sd-approach-v2-inner-tabs'),
   )
-  const skipCapabilityNavigator = slugStr.endsWith('-v2') || hasApproachV2Embed
+  const skipCapabilityNavigator = slugStr.endsWith('-v2') || hasApproachV2Embed || approachUseCms
 
   const hasTimeline = layout.some((b) => {
     const html = String(b?.html || '')
@@ -492,13 +517,18 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
       selected = filtered.slice(0, 3)
     }
 
+    const hubTitle = text(cfg.knowledgeHubTitle || 'Latest blogs and expert perspectives')
+    const hubCtaLabel = text(cfg.knowledgeHubCtaLabel || 'All Articles')
+    const hubCtaHref = text(cfg.knowledgeHubCtaHref || '/blogs')
+
     if (selected.length) {
-      const html = knowledgeHubHtml(
-        text(cfg.knowledgeHubTitle || 'Latest blogs and expert perspectives'),
-        selected,
-        text(cfg.knowledgeHubCtaLabel || 'All Articles'),
-        text(cfg.knowledgeHubCtaHref || '/blogs'),
-      )
+      const html = knowledgeHubHtml(hubTitle, selected, hubCtaLabel, hubCtaHref)
+      const block = ensureHtmlBlock('Knowledge Hub', html)
+      const labels = ['Knowledge Hub', 'Insights']
+      const next = replaceFirstByLabels(layout, labels, block)
+      layout.splice(0, layout.length, ...next)
+    } else if (hubTagIds.length) {
+      const html = knowledgeHubEmptyHtml(hubTitle, hubCtaLabel, hubCtaHref)
       const block = ensureHtmlBlock('Knowledge Hub', html)
       const labels = ['Knowledge Hub', 'Insights']
       const next = replaceFirstByLabels(layout, labels, block)

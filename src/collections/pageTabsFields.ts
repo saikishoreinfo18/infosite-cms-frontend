@@ -137,6 +137,28 @@ export const pageTabsField: Field = {
                   'When enabled, the Industry solutions HTML block in Layout is shown as-is instead of being replaced with dynamic case-study content.',
               },
             },
+            {
+              name: 'approachUseCmsContent',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: {
+                description:
+                  'When enabled, Our Approach / capability navigator HTML in Layout is preserved. Disables dynamic navigator injection for this page.',
+              },
+            },
+            {
+              name: 'capabilitiesPortfolioMode',
+              type: 'select',
+              defaultValue: 'auto',
+              options: [
+                { label: 'Auto (from capability pages)', value: 'auto' },
+                { label: 'Manual (use saved portfolio HTML)', value: 'manual' },
+              ],
+              admin: {
+                description:
+                  'Capabilities page only (/capabilities). Auto rebuilds the portfolio grid from child capability pages; Manual keeps your saved HTML embed.',
+              },
+            },
             { name: 'industryFocusTitle', type: 'text', defaultValue: 'Industry Focus' },
             { name: 'industryFocusSubtitle', type: 'text', defaultValue: 'Tailored Solutions' },
             { name: 'industryPanelTag', type: 'text', defaultValue: 'Industry blueprint' },
