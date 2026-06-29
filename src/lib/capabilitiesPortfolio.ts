@@ -45,7 +45,12 @@ export function capabilityVisualBySlug(slug: string): string {
 }
 
 export function capabilitiesPortfolioPlaceholderHtml(): string {
-  return `<div ${CAPABILITIES_PORTFOLIO_MARKER} aria-hidden="true"></div>`
+  return `<div ${CAPABILITIES_PORTFOLIO_MARKER}>
+  <p style="margin:0;padding:1rem;border:1px dashed rgba(59,150,255,0.45);border-radius:8px;color:#94a3b8;font-size:0.9rem;">
+    <strong>Capability portfolio (auto-generated)</strong> — this block is replaced on the live site with cards from all <code>capability/*</code> pages.
+    To edit manually: open this page → Dynamic Feeds → set <em>Capabilities portfolio mode</em> to <strong>Manual</strong>, then replace this HTML with your custom portfolio markup.
+  </p>
+</div>`
 }
 
 function esc(value: string): string {

@@ -278,7 +278,7 @@ export const HtmlEmbedBlock: Block = {
       admin: {
         rows: 14,
         description:
-          'HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.',
+          'HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js. For /capabilities “Capability portfolio” block: content is auto-generated unless Dynamic Feeds → portfolio mode is Manual.',
       },
     }),
     {

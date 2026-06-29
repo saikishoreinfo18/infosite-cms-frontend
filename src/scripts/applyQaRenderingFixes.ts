@@ -1,6 +1,7 @@
 /**
  * QA rendering fixes — CMS flags + HTML normalization (no full layout re-import).
  */
+import { capabilitiesPortfolioPlaceholderHtml } from '@/lib/capabilitiesPortfolio'
 import { getPayloadClient } from '@/lib/payload'
 
 type Block = Record<string, unknown>
@@ -172,8 +173,44 @@ async function run() {
     page += 1
   }
 
+  let portfolioUpdated = 0
+  const capPage = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'capabilities' } },
+    limit: 1,
+    depth: 0,
+  })
+  const cap = capPage.docs[0] as Record<string, unknown> | undefined
+  if (cap?.id && Array.isArray(cap.layout)) {
+    const placeholder = capabilitiesPortfolioPlaceholderHtml()
+    let changed = false
+    const layout = (cap.layout as Block[]).map((block) => {
+      if (block?.blockType !== 'htmlEmbed') return block
+      const label = String(block.label || block.blockName || '').toLowerCase()
+      const html = String(block.html || '')
+      const isPortfolio =
+        label.includes('capability portfolio') ||
+        html.includes('data-capabilities-portfolio') ||
+        html.includes('CAPABILITIES_PORTFOLIO')
+      if (!isPortfolio) return block
+      if (html.length > 280 && html.includes('auto-generated')) return block
+      changed = true
+      return { ...block, html: placeholder }
+    })
+    if (changed) {
+      await payload.update({
+        collection: 'pages',
+        id: cap.id as never,
+        data: { layout } as never,
+        overrideAccess: true,
+      })
+      portfolioUpdated = 1
+      console.log('[qa-fix] capabilities — portfolio placeholder HTML updated for CMS editor')
+    }
+  }
+
   console.log(
-    `[qa-fix] done — ${industryUpdated} industry flags, ${approachUpdated} approach flags, ${layoutUpdated} layout HTML patches`,
+    `[qa-fix] done — ${industryUpdated} industry flags, ${approachUpdated} approach flags, ${layoutUpdated} layout HTML patches, ${portfolioUpdated} capabilities portfolio`,
   )
 }
 
