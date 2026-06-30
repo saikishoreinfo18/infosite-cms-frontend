@@ -261,6 +261,47 @@ export const AiSearchStripBlock: Block = {
   ],
 }
 
+export const CapabilityPortfolioBlock: Block = {
+  slug: 'capabilityPortfolio',
+  labels: { singular: 'Capability portfolio', plural: 'Capability portfolios' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'What we do' },
+    { name: 'title', type: 'text', defaultValue: 'Capability portfolio', required: true },
+    {
+      name: 'cards',
+      type: 'array',
+      labels: { singular: 'Capability card', plural: 'Capability cards' },
+      minRows: 1,
+      admin: {
+        description: 'Add, remove, or reorder capability cards shown on /capabilities. Fully editable — not auto-generated.',
+      },
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        { name: 'excerpt', type: 'textarea' },
+        {
+          name: 'href',
+          type: 'text',
+          required: true,
+          admin: { description: 'Link target, e.g. /capability/ai-and-ml-services' },
+        },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          admin: { description: 'Card image (upload). Used before legacy URL below.' },
+        },
+        {
+          name: 'legacyImageUrl',
+          type: 'text',
+          admin: {
+            description: 'Optional image path/URL when no upload is set, e.g. /legacy/images/services-industries/services/AI-and-Machine-Learning.jpg',
+          },
+        },
+      ],
+    },
+  ],
+}
+
 export const HtmlEmbedBlock: Block = {
   slug: 'htmlEmbed',
   labels: { singular: 'HTML embed', plural: 'HTML embeds' },
@@ -278,7 +319,7 @@ export const HtmlEmbedBlock: Block = {
       admin: {
         rows: 14,
         description:
-          'HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js. For /capabilities “Capability portfolio” block: content is auto-generated unless Dynamic Feeds → portfolio mode is Manual.',
+          'HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.',
       },
     }),
     {
@@ -301,5 +342,6 @@ export const pageLayoutBlocks = [
   TestimonialRowBlock,
   LogoGridBlock,
   TabbedServicesBlock,
+  CapabilityPortfolioBlock,
   HtmlEmbedBlock,
 ]

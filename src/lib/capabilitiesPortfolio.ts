@@ -21,27 +21,31 @@ function text(value: unknown): string {
   return String(value || '').trim()
 }
 
-export function capabilityVisualBySlug(slug: string): string {
+export function capabilityLegacyImagePath(slug: string): string {
   const s = slug.toLowerCase()
   if (s.includes('ai') || s.includes('machine') || s.includes('gen')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
+    return '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg'
   }
   if (s.includes('cloud') || s.includes('xops')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg')
+    return '/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg'
   }
   if (s.includes('business-intelligence') || s.includes('salesforce') || s.includes('quality')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Business-Intelligence.jpg')
+    return '/legacy/images/services-industries/services/Business-Intelligence.jpg'
   }
   if (s.includes('data')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Data-Engineering.jpg')
+    return '/legacy/images/services-industries/services/Data-Engineering.jpg'
   }
   if (s.includes('cyber') || s.includes('security')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Cyber-Security.jpg')
+    return '/legacy/images/services-industries/services/Cyber-Security.jpg'
   }
   if (s.includes('mobility') || s.includes('embedded')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Mobility-Services.jpg')
+    return '/legacy/images/services-industries/services/Mobility-Services.jpg'
   }
-  return publicMediaUrl('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
+  return '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg'
+}
+
+export function capabilityVisualBySlug(slug: string): string {
+  return publicMediaUrl(capabilityLegacyImagePath(slug))
 }
 
 export function capabilitiesPortfolioPlaceholderHtml(): string {

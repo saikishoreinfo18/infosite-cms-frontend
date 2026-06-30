@@ -489,6 +489,35 @@ export interface Page {
             blockType: 'tabbedServices';
           }
         | {
+            eyebrow?: string | null;
+            title: string;
+            /**
+             * Add, remove, or reorder capability cards shown on /capabilities. Fully editable — not auto-generated.
+             */
+            cards?:
+              | {
+                  title: string;
+                  excerpt?: string | null;
+                  /**
+                   * Link target, e.g. /capability/ai-and-ml-services
+                   */
+                  href: string;
+                  /**
+                   * Card image (upload). Used before legacy URL below.
+                   */
+                  image?: (number | null) | Media;
+                  /**
+                   * Optional image path/URL when no upload is set, e.g. /legacy/images/services-industries/services/AI-and-Machine-Learning.jpg
+                   */
+                  legacyImageUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'capabilityPortfolio';
+          }
+        | {
             /**
              * Editorial label (not shown on site).
              */
@@ -523,10 +552,6 @@ export interface Page {
      * When enabled, Our Approach / capability navigator HTML in Layout is preserved. Disables dynamic navigator injection for this page.
      */
     approachUseCmsContent?: boolean | null;
-    /**
-     * Capabilities page only (/capabilities). Auto rebuilds the portfolio grid from child capability pages; Manual keeps your saved HTML embed.
-     */
-    capabilitiesPortfolioMode?: ('auto' | 'manual') | null;
     industryFocusTitle?: string | null;
     industryFocusSubtitle?: string | null;
     industryPanelTag?: string | null;
@@ -1155,6 +1180,24 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        capabilityPortfolio?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    excerpt?: T;
+                    href?: T;
+                    image?: T;
+                    legacyImageUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         htmlEmbed?:
           | T
           | {
@@ -1177,7 +1220,6 @@ export interface PagesSelect<T extends boolean = true> {
         industryFocusEnabled?: T;
         industryFocusUseCmsContent?: T;
         approachUseCmsContent?: T;
-        capabilitiesPortfolioMode?: T;
         industryFocusTitle?: T;
         industryFocusSubtitle?: T;
         industryPanelTag?: T;
@@ -1624,6 +1666,35 @@ export interface HomePage {
             id?: string | null;
             blockName?: string | null;
             blockType: 'tabbedServices';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            /**
+             * Add, remove, or reorder capability cards shown on /capabilities. Fully editable — not auto-generated.
+             */
+            cards?:
+              | {
+                  title: string;
+                  excerpt?: string | null;
+                  /**
+                   * Link target, e.g. /capability/ai-and-ml-services
+                   */
+                  href: string;
+                  /**
+                   * Card image (upload). Used before legacy URL below.
+                   */
+                  image?: (number | null) | Media;
+                  /**
+                   * Optional image path/URL when no upload is set, e.g. /legacy/images/services-industries/services/AI-and-Machine-Learning.jpg
+                   */
+                  legacyImageUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'capabilityPortfolio';
           }
         | {
             /**
@@ -2171,6 +2242,24 @@ export interface HomePageSelect<T extends boolean = true> {
                     label?: T;
                     title?: T;
                     body?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        capabilityPortfolio?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    excerpt?: T;
+                    href?: T;
+                    image?: T;
+                    legacyImageUrl?: T;
                     id?: T;
                   };
               id?: T;

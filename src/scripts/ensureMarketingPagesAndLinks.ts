@@ -10,10 +10,12 @@ import {
 import { CLAIR_AI_EXTERNAL_URL, CONTACT_HERO_CTA_LABEL } from '@/seed/excelAuditConfig'
 import { getPrivacyPolicyBodyHtml } from '@/seed/marketingReferenceContent'
 import {
+  buildCapabilityPortfolioBlockFromPages,
   defaultCapabilitiesLayoutBlocks,
-  ensureCapabilitiesPortfolioPlaceholder,
-} from '@/lib/withDynamicCapabilitiesPortfolio'
-import { layoutHasPortfolioMarker } from '@/lib/capabilitiesPortfolio'
+  ensureCapabilitiesPortfolioBlock,
+  layoutHasCapabilityPortfolioBlock,
+  migrateLayoutToCapabilityPortfolioBlock,
+} from '@/lib/capabilitiesPageLayout'
 
 import { getPayloadClient } from './legacyMigrationUtils'
 
@@ -528,6 +530,8 @@ async function ensureCapabilitiesPage(payload: PayloadClient) {
   })
 
   if (!found.docs[0]) {
+    const portfolioBlock = await buildCapabilityPortfolioBlockFromPages(payload)
+    const hero = defaultCapabilitiesLayoutBlocks()[0]
     await payload.create({
       collection: 'pages',
       data: {
@@ -536,7 +540,7 @@ async function ensureCapabilitiesPage(payload: PayloadClient) {
         pageType: 'marketing',
         legacySourcePath: '/capabilities',
         mainContent: null,
-        layout: defaultCapabilitiesLayoutBlocks(),
+        layout: [hero, portfolioBlock],
       } as never,
     })
     console.log('Created Pages → capabilities')
@@ -554,14 +558,26 @@ async function ensureCapabilitiesPage(payload: PayloadClient) {
   })
 
   const existing = found.docs[0] as Record<string, unknown>
-  const next = ensureCapabilitiesPortfolioPlaceholder(existing)
-  if (!layoutHasPortfolioMarker(Array.isArray(existing.layout) ? (existing.layout as unknown[]) : [])) {
+  const layout = Array.isArray(existing.layout) ? (existing.layout as Record<string, unknown>[]) : []
+
+  if (!layoutHasCapabilityPortfolioBlock(layout)) {
+    const portfolioBlock = await buildCapabilityPortfolioBlockFromPages(payload)
+    const nextLayout = migrateLayoutToCapabilityPortfolioBlock(layout, portfolioBlock)
     await payload.update({
       collection: 'pages',
       id: found.docs[0].id as never,
-      data: {
-        layout: next.layout,
-      } as never,
+      data: { layout: nextLayout } as never,
+    })
+    console.log('Updated Pages → capabilities (capabilityPortfolio block)')
+    return
+  }
+
+  const next = ensureCapabilitiesPortfolioBlock(existing)
+  if (next.layout !== existing.layout) {
+    await payload.update({
+      collection: 'pages',
+      id: found.docs[0].id as never,
+      data: { layout: next.layout } as never,
     })
   }
 }

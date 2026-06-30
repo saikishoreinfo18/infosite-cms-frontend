@@ -2,6 +2,7 @@
 
 import { HtmlEmbedClient } from '@/components/HtmlEmbedClient'
 import { LexicalContent } from '@/components/LexicalContent'
+import { CapabilityPortfolio } from '@/components/site/CapabilityPortfolio'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
 import { resolveAssetUrl, resolveMediaURL } from '@/lib/mediaUrl'
@@ -156,6 +157,15 @@ export function RenderBlocks({
                   </form>
                 </div>
               </section>
+            )
+          case 'capabilityPortfolio':
+            return (
+              <CapabilityPortfolio
+                key={keyOf(block, index)}
+                eyebrow={block.eyebrow}
+                title={block.title}
+                cards={block.cards}
+              />
             )
           case 'htmlEmbed':
             return (
