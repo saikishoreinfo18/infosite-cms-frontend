@@ -1,12 +1,21 @@
 'use client'
 
+import type { ReactNode } from 'react'
+
 import { HtmlEmbedClient } from '@/components/HtmlEmbedClient'
 import { LexicalContent } from '@/components/LexicalContent'
+import { ApproachV2 } from '@/components/site/ApproachV2'
+import { AiSearchStrip } from '@/components/site/AiSearchStrip'
 import { CapabilityPortfolio } from '@/components/site/CapabilityPortfolio'
+import { CaseStudiesRow } from '@/components/site/CaseStudiesRow'
+import { IndustryFocus } from '@/components/site/IndustryFocus'
+import { KnowledgeHub } from '@/components/site/KnowledgeHub'
+import { MetricsBar } from '@/components/site/MetricsBar'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
+import { homeBlockKey, isHomeAiSearchBlockType, renderHomeBlockCase } from '@/components/site/home/homeBlockCases'
 import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
+import { isHomeGlassBlock } from '@/lib/homeBlockTypes'
 import { resolveAssetUrl, resolveMediaURL } from '@/lib/mediaUrl'
-import { publicMediaUrl } from '@/lib/publicAssetPath'
 
 type Block = Record<string, any> & { blockType?: string; id?: string | null }
 
@@ -15,7 +24,7 @@ function keyOf(block: Block, index: number) {
 }
 
 function isAiSearchBlock(block: Block): boolean {
-  if (block.blockType === 'aiSearchStrip') return true
+  if (isHomeAiSearchBlockType(block.blockType)) return true
   if (block.blockType === 'htmlEmbed') {
     const markup = getHtmlEmbedMarkup(block.html)
     return /figma-search-strip/i.test(markup)
@@ -72,11 +81,48 @@ function TrustedByContent({ block }: { block: Block }) {
 export function RenderBlocks({
   blocks,
   aiSearchEnabled = false,
+  layoutContext = 'page',
 }: {
   blocks?: Block[] | null
   aiSearchEnabled?: boolean
+  /** `home` enables Figma index blocks + glass-wrap grouping; `page` uses inner-page sd-* blocks. */
+  layoutContext?: 'home' | 'page'
 }) {
   if (!blocks?.length) return null
+
+  if (layoutContext === 'home') {
+    const output: ReactNode[] = []
+    let glassBuffer: ReactNode[] = []
+    let glassKey = ''
+
+    const flushGlass = () => {
+      if (!glassBuffer.length) return
+      output.push(
+        <section
+          key={glassKey}
+          className="sections-glass-wrap container my-4 mb-6 rounded-4 overflow-hidden p-3 p-md-5"
+        >
+          {glassBuffer}
+        </section>,
+      )
+      glassBuffer = []
+    }
+
+    blocks.forEach((block, index) => {
+      if (!aiSearchEnabled && isAiSearchBlock(block)) return
+      const node = renderHomeBlockCase(block, index)
+      if (!node) return
+      if (isHomeGlassBlock(block.blockType)) {
+        if (!glassBuffer.length) glassKey = `glass-wrap-${homeBlockKey(block, index)}`
+        glassBuffer.push(node)
+        return
+      }
+      flushGlass()
+      output.push(node)
+    })
+    flushGlass()
+    return <>{output}</>
+  }
 
   return (
     <>
@@ -93,70 +139,62 @@ export function RenderBlocks({
             return <TrustedByContent key={keyOf(block, index)} block={block} />
           case 'aiSearchStrip':
             return (
-              <section
+              <AiSearchStrip
                 key={keyOf(block, index)}
-                className="figma-search-strip py-5 position-relative z-3"
-                style={{ backgroundColor: '#ffffff' }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={publicMediaUrl('/legacy/images/bg-gradient.svg')}
-                  alt=""
-                  aria-hidden
-                  className="figma-search-strip-bg"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="container py-4 py-md-5 text-center position-relative figma-search-inner">
-                  <h2 className="fw-normal mb-4 px-2 figma-search-heading text-dark" data-gsap="textReveal" data-gsap-delay="0.08">
-                    {(block.heading || '').split('\n').map((line: string, li: number) => (
-                      <span key={li}>
-                        {li > 0 ? <br /> : null}
-                        {line}
-                      </span>
-                    ))}
-                  </h2>
-                  <form
-                    className="figma-ai-search-input-wrap d-flex align-items-center mx-auto"
-                    style={{ maxWidth: 720 }}
-                    data-gsap="scaleIn"
-                    data-gsap-delay="0.16"
-                    role="search"
-                    action="#"
-                  >
-                    <div className="figma-search-icon-wrap d-flex align-items-center justify-content-center flex-shrink-0 me-2">
-                      <div
-                        className="position-relative d-flex align-items-center justify-content-center figma-gear-stack"
-                        style={{ width: 32, height: 32 }}
-                      >
-                        <i className="bi bi-gear-fill position-absolute figma-gear-icon text-secondary" style={{ fontSize: 32 }} />
-                        <i
-                          className="bi bi-cloud-fill position-absolute z-1 figma-cloud-icon text-primary"
-                          style={{ fontSize: '0.72rem', marginTop: 1 }}
-                        />
-                      </div>
-                    </div>
-                    <input
-                      type="text"
-                      name="prompt"
-                      className="form-control border-0 shadow-none py-2 flex-grow-1 rounded-0 figma-search-field"
-                      placeholder={block.placeholder || 'Ask a question'}
-                      aria-label="AI search"
-                      autoComplete="off"
-                    />
-                    <div className="d-flex align-items-center px-2">
-                      <div className="vr figma-search-vr" />
-                    </div>
-                    <button
-                      type="submit"
-                      className="btn d-flex align-items-center justify-content-center flex-shrink-0 me-1 figma-search-btn"
-                      aria-label="Search"
-                    >
-                      <i className="bi bi-search figma-search-icon-mag" />
-                    </button>
-                  </form>
-                </div>
-              </section>
+                variant="inner"
+                heading={block.heading}
+                placeholder={block.placeholder || 'Ask a question'}
+              />
+            )
+          case 'metricsBar':
+            return <MetricsBar key={keyOf(block, index)} items={block.items} />
+          case 'approachV2':
+            return (
+              <ApproachV2
+                key={keyOf(block, index)}
+                eyebrow={block.eyebrow}
+                title={block.title}
+                lead={block.lead}
+                steps={block.steps}
+              />
+            )
+          case 'caseStudiesRow':
+            return (
+              <CaseStudiesRow
+                key={keyOf(block, index)}
+                eyebrow={block.eyebrow}
+                title={block.title}
+                ctaLabel={block.ctaLabel}
+                ctaHref={block.ctaHref}
+                cards={block.cards}
+              />
+            )
+          case 'industryFocus':
+            return (
+              <IndustryFocus
+                key={keyOf(block, index)}
+                eyebrow={block.eyebrow}
+                title={block.title}
+                ctaLabel={block.ctaLabel}
+                ctaHref={block.ctaHref}
+                panelTag={block.panelTag}
+                panelTitle={block.panelTitle}
+                panelLead={block.panelLead}
+                bullets={block.bullets}
+                tabs={block.tabs}
+              />
+            )
+          case 'knowledgeHub':
+            return (
+              <KnowledgeHub
+                key={keyOf(block, index)}
+                eyebrow={block.eyebrow}
+                title={block.title}
+                ctaLabel={block.ctaLabel}
+                ctaHref={block.ctaHref}
+                emptyMessage={block.emptyMessage}
+                articles={block.articles}
+              />
             )
           case 'capabilityPortfolio':
             return (

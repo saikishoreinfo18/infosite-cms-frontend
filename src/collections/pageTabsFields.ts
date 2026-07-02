@@ -87,7 +87,8 @@ export const pageTabsField: Field = {
     },
     {
       label: 'Sections (blocks)',
-      description: 'Optional structured sections: hero, cards, FAQ, etc. Hero blocks render first; then Main body; then remaining blocks.',
+      description:
+        'Composable page sections. Prefer structured blocks from /layout-components — avoid HTML embed (legacy).',
       fields: [
         {
           name: 'layout',

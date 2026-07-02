@@ -5,7 +5,8 @@
  * Usage: pnpm cms:migrate-page-faqs [--apply]
  */
 import { transformLegacyFaqInHtml } from '@/lib/faqAccordionHtml'
-import { getPayloadClient } from '@/lib/payload'
+
+import { getPayloadClient } from './legacyMigrationUtils'
 
 const apply = process.argv.includes('--apply')
 const dryRun = !apply

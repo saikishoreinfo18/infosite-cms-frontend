@@ -171,6 +171,33 @@ export function transformLegacyFaqInHtml(html: string): string {
   return root.html() || html
 }
 
+function collectSdFaqItems($: CheerioAPI, root: cheerio.Cheerio<any>): FaqItem[] {
+  const items: FaqItem[] = []
+  root.find('.sd-faq-section .accordion-item, .accordion-item').each((_, el) => {
+    const item = $(el)
+    const question = item.find('.accordion-button').first().text().replace(/\s+/g, ' ').trim()
+    const answer = item.find('.accordion-body').first().text().replace(/\s+/g, ' ').trim()
+    if (!question || !answer) return
+    items.push({ question: cleanFaqQuestion(question), answer: cleanFaqAnswer(answer) })
+  })
+  return items
+}
+
+function parseSdFaqSection($: CheerioAPI, root: cheerio.Cheerio<any>): FaqSection | null {
+  const section = root.find('.sd-faq-section').first()
+  if (!section.length) return null
+
+  const items = collectSdFaqItems($, section)
+  if (!items.length) return null
+
+  const title =
+    section.find('.sd-section-title, h2').first().text().replace(/\s+/g, ' ').trim() ||
+    section.find('h1,h2,h3,h4,h5,h6').first().text().replace(/\s+/g, ' ').trim() ||
+    'FAQ'
+
+  return { title, items }
+}
+
 export function extractFaqSectionFromHtml(html: string): {
   before: string
   faq: FaqSection | null
@@ -182,6 +209,12 @@ export function extractFaqSectionFromHtml(html: string): {
 
   const $ = cheerio.load(`<div id="faq-split-root">${html}</div>`)
   const root = $('#faq-split-root')
+
+  const sdFaq = parseSdFaqSection($, root)
+  if (sdFaq) {
+    return { before: '', faq: sdFaq, after: '' }
+  }
+
   const heading = root
     .find('h1,h2,h3,h4,h5,h6')
     .filter((_, el) => isFaqHeadingText($(el).text()))

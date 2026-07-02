@@ -376,6 +376,135 @@ export interface Page {
             blockType: 'aiSearchStrip';
           }
         | {
+            items?:
+              | {
+                  /**
+                   * e.g. 2.4M+, 85%, 3.5x
+                   */
+                  value: string;
+                  label: string;
+                  description?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'metricsBar';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            steps?:
+              | {
+                  /**
+                   * Bootstrap icon class
+                   */
+                  icon?: string | null;
+                  /**
+                   * Rail label (short)
+                   */
+                  shortTitle?: string | null;
+                  title: string;
+                  lead: string;
+                  quickLinks?:
+                    | {
+                        label: string;
+                        href: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'approachV2';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            cards?:
+              | {
+                  title?: string | null;
+                  /**
+                   * Industry or category label on card.
+                   */
+                  tag?: string | null;
+                  href?: string | null;
+                  /**
+                   * Optional — fills title, tag, image, and link when set.
+                   */
+                  caseStudy?: (number | null) | CaseStudy;
+                  legacyImageUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'caseStudiesRow';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            panelTag?: string | null;
+            panelTitle?: string | null;
+            panelLead?: string | null;
+            tabs?:
+              | {
+                  /**
+                   * Tab id suffix, e.g. media, manufacturing
+                   */
+                  tabKey: string;
+                  label: string;
+                  /**
+                   * Bootstrap icon class
+                   */
+                  icon?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            bullets?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'industryFocus';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            /**
+             * Shown when no articles are configured in this block.
+             */
+            emptyMessage?: string | null;
+            articles?:
+              | {
+                  title?: string | null;
+                  badge?: string | null;
+                  href?: string | null;
+                  /**
+                   * Optional — fills title, badge, image, and link when set.
+                   */
+                  blogPost?: (number | null) | BlogPost;
+                  legacyImageUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'knowledgeHub';
+          }
+        | {
             content: {
               root: {
                 type: string;
@@ -519,7 +648,7 @@ export interface Page {
           }
         | {
             /**
-             * Editorial label (not shown on site).
+             * Deprecated — use structured layout blocks from /layout-components instead. Editorial label only.
              */
             label?: string | null;
             /**
@@ -587,28 +716,66 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blogTags".
+ * via the `definition` "caseStudies".
  */
-export interface BlogTag {
+export interface CaseStudy {
   id: number;
-  name: string;
+  title: string;
   slug: string;
-  description?: string | null;
-  featureImage?: (number | null) | Media;
-  visibility?: ('public' | 'internal') | null;
-  accentColor?: string | null;
-  seo?: {
-    metaTitle?: string | null;
-    metaDescription?: string | null;
-    canonicalUrl?: string | null;
-    ogTitle?: string | null;
-    ogDescription?: string | null;
-    ogImage?: (number | null) | Media;
-    twitterTitle?: string | null;
-    twitterDescription?: string | null;
-    twitterImage?: (number | null) | Media;
-  };
-  legacyGhostId?: string | null;
+  industry: string;
+  outcome: string;
+  client?: string | null;
+  publishedAt?: string | null;
+  excerpt: string;
+  /**
+   * Optional rich body with images, tables, and FAQ blocks. Shown below the executive summary when set.
+   */
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Optional PDF download for this case study (shown in sidebar when set).
+   */
+  pdf?: (number | null) | Media;
+  /**
+   * Upload or select a Media image. If set, this image is used before the Legacy Image URL.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * Optional pasted image URL/path. Existing imported values stay here and are used when no Uploaded Image is selected.
+   */
+  legacyImageUrl?: string | null;
+  legacyHtmlPath?: string | null;
+  background?: string | null;
+  challenge?: string | null;
+  strategy?: string | null;
+  solutionOverview?: string | null;
+  resiliency?: string | null;
+  jsonLd?: string | null;
+  results?:
+    | {
+        result: string;
+        id?: string | null;
+      }[]
+    | null;
+  awsServices?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -725,66 +892,28 @@ export interface BlogAuthor {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "caseStudies".
+ * via the `definition` "blogTags".
  */
-export interface CaseStudy {
+export interface BlogTag {
   id: number;
-  title: string;
+  name: string;
   slug: string;
-  industry: string;
-  outcome: string;
-  client?: string | null;
-  publishedAt?: string | null;
-  excerpt: string;
-  /**
-   * Optional rich body with images, tables, and FAQ blocks. Shown below the executive summary when set.
-   */
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * Optional PDF download for this case study (shown in sidebar when set).
-   */
-  pdf?: (number | null) | Media;
-  /**
-   * Upload or select a Media image. If set, this image is used before the Legacy Image URL.
-   */
-  heroImage?: (number | null) | Media;
-  /**
-   * Optional pasted image URL/path. Existing imported values stay here and are used when no Uploaded Image is selected.
-   */
-  legacyImageUrl?: string | null;
-  legacyHtmlPath?: string | null;
-  background?: string | null;
-  challenge?: string | null;
-  strategy?: string | null;
-  solutionOverview?: string | null;
-  resiliency?: string | null;
-  jsonLd?: string | null;
-  results?:
-    | {
-        result: string;
-        id?: string | null;
-      }[]
-    | null;
-  awsServices?:
-    | {
-        name: string;
-        id?: string | null;
-      }[]
-    | null;
+  description?: string | null;
+  featureImage?: (number | null) | Media;
+  visibility?: ('public' | 'internal') | null;
+  accentColor?: string | null;
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+    canonicalUrl?: string | null;
+    ogTitle?: string | null;
+    ogDescription?: string | null;
+    ogImage?: (number | null) | Media;
+    twitterTitle?: string | null;
+    twitterDescription?: string | null;
+    twitterImage?: (number | null) | Media;
+  };
+  legacyGhostId?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1065,6 +1194,113 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               heading?: T;
               placeholder?: T;
+              id?: T;
+              blockName?: T;
+            };
+        metricsBar?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        approachV2?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              steps?:
+                | T
+                | {
+                    icon?: T;
+                    shortTitle?: T;
+                    title?: T;
+                    lead?: T;
+                    quickLinks?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        caseStudiesRow?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    tag?: T;
+                    href?: T;
+                    caseStudy?: T;
+                    legacyImageUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        industryFocus?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              panelTag?: T;
+              panelTitle?: T;
+              panelLead?: T;
+              tabs?:
+                | T
+                | {
+                    tabKey?: T;
+                    label?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              bullets?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        knowledgeHub?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              emptyMessage?: T;
+              articles?:
+                | T
+                | {
+                    title?: T;
+                    badge?: T;
+                    href?: T;
+                    blogPost?: T;
+                    legacyImageUrl?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -1458,262 +1694,23 @@ export interface HomePage {
     [k: string]: unknown;
   } | null;
   layout?:
-    | (
-        | {
-            /**
-             * Optional trail above the title (matches includes/hero-inner.php).
-             */
-            breadcrumbs?:
-              | {
-                  label: string;
-                  /**
-                   * URL for this crumb; omit on the last item (current page).
-                   */
-                  href?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            overlay?: ('default' | 'v5') | null;
-            /**
-             * Small label above the title.
-             */
-            eyebrow?: string | null;
-            title: string;
-            /**
-             * Trusted HTML only — renders title field as raw markup inside h1.
-             */
-            titleIsHtml?: boolean | null;
-            /**
-             * Optional h1 class list (default: inner-hero-title).
-             */
-            heroTitleClass?: string | null;
-            /**
-             * Second line with gradient styling.
-             */
-            highlight?: string | null;
-            subtitle?: string | null;
-            /**
-             * Trusted HTML only.
-             */
-            subtitleIsHtml?: boolean | null;
-            /**
-             * Optional HTML below the title (e.g. meta row). Trusted admin content.
-             */
-            metaHtml?: string | null;
-            /**
-             * Choose whether this hero shows a looping video or a static image background.
-             */
-            backgroundType?: ('video' | 'image') | null;
-            /**
-             * Upload a video (MP4 recommended). Used when Background type = Video. Takes precedence over the URL field below.
-             */
-            backgroundVideoFile?: (number | null) | Media;
-            /**
-             * Or paste a video URL/path (default: /legacy/images/media/Banner1.mp4). Ignored when an upload is set.
-             */
-            backgroundVideo?: string | null;
-            /**
-             * Upload an image. Used when Background type = Image. Takes precedence over the URL field below.
-             */
-            backgroundImage?: (number | null) | Media;
-            /**
-             * Or paste an image URL/path (e.g. /generic-banner.jpg). Ignored when an upload is set.
-             */
-            backgroundImageUrl?: string | null;
-            ctas?:
-              | {
-                  label: string;
-                  href?: string | null;
-                  variant?: ('v5-primary' | 'v5-outline' | 'primary' | 'outline') | null;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'hero';
-          }
-        | {
-            eyebrow?: string | null;
-            logos?:
-              | {
-                  label: string;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'trustedByMarquee';
-          }
-        | {
-            /**
-             * Use a line break for two lines.
-             */
-            heading: string;
-            placeholder?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'aiSearchStrip';
-          }
-        | {
-            content: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'richText';
-          }
-        | {
-            eyebrow?: string | null;
-            title: string;
-            body?: string | null;
-            primaryCTA?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            secondaryCTA?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'ctaSection';
-          }
-        | {
-            eyebrow?: string | null;
-            title: string;
-            cards?:
-              | {
-                  label?: string | null;
-                  title: string;
-                  description?: string | null;
-                  image?: (number | null) | Media;
-                  link?: {
-                    label?: string | null;
-                    href?: string | null;
-                  };
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'cardGrid';
-          }
-        | {
-            title?: string | null;
-            items?:
-              | {
-                  question: string;
-                  answer: string;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'faq';
-          }
-        | {
-            title?: string | null;
-            items?:
-              | {
-                  quote: string;
-                  name: string;
-                  role?: string | null;
-                  company?: string | null;
-                  logo?: (number | null) | Media;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'testimonialRow';
-          }
-        | {
-            title?: string | null;
-            items?:
-              | {
-                  name: string;
-                  logo?: (number | null) | Media;
-                  href?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'logoGrid';
-          }
-        | {
-            title: string;
-            tabs?:
-              | {
-                  label: string;
-                  title: string;
-                  body: string;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'tabbedServices';
-          }
-        | {
-            eyebrow?: string | null;
-            title: string;
-            /**
-             * Add, remove, or reorder capability cards shown on /capabilities. Fully editable — not auto-generated.
-             */
-            cards?:
-              | {
-                  title: string;
-                  excerpt?: string | null;
-                  /**
-                   * Link target, e.g. /capability/ai-and-ml-services
-                   */
-                  href: string;
-                  /**
-                   * Card image (upload). Used before legacy URL below.
-                   */
-                  image?: (number | null) | Media;
-                  /**
-                   * Optional image path/URL when no upload is set, e.g. /legacy/images/services-industries/services/AI-and-Machine-Learning.jpg
-                   */
-                  legacyImageUrl?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'capabilityPortfolio';
-          }
-        | {
-            /**
-             * Editorial label (not shown on site).
-             */
-            label?: string | null;
-            /**
-             * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
-             */
-            html: string;
-            /**
-             * When on, no outer container wrapper (use for full-width homepage sections).
-             */
-            fullBleed?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'htmlEmbed';
-          }
-      )[]
+    | {
+        /**
+         * Deprecated — use structured layout blocks from /layout-components instead. Editorial label only.
+         */
+        label?: string | null;
+        /**
+         * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
+         */
+        html: string;
+        /**
+         * When on, no outer container wrapper (use for full-width homepage sections).
+         */
+        fullBleed?: boolean | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'htmlEmbed';
+      }[]
     | null;
   uniqueIpTitle?: string | null;
   uniqueIpLead?: string | null;
@@ -2079,192 +2076,6 @@ export interface HomePageSelect<T extends boolean = true> {
   layout?:
     | T
     | {
-        hero?:
-          | T
-          | {
-              breadcrumbs?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                    id?: T;
-                  };
-              overlay?: T;
-              eyebrow?: T;
-              title?: T;
-              titleIsHtml?: T;
-              heroTitleClass?: T;
-              highlight?: T;
-              subtitle?: T;
-              subtitleIsHtml?: T;
-              metaHtml?: T;
-              backgroundType?: T;
-              backgroundVideoFile?: T;
-              backgroundVideo?: T;
-              backgroundImage?: T;
-              backgroundImageUrl?: T;
-              ctas?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                    variant?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        trustedByMarquee?:
-          | T
-          | {
-              eyebrow?: T;
-              logos?:
-                | T
-                | {
-                    label?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        aiSearchStrip?:
-          | T
-          | {
-              heading?: T;
-              placeholder?: T;
-              id?: T;
-              blockName?: T;
-            };
-        richText?:
-          | T
-          | {
-              content?: T;
-              id?: T;
-              blockName?: T;
-            };
-        ctaSection?:
-          | T
-          | {
-              eyebrow?: T;
-              title?: T;
-              body?: T;
-              primaryCTA?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              secondaryCTA?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        cardGrid?:
-          | T
-          | {
-              eyebrow?: T;
-              title?: T;
-              cards?:
-                | T
-                | {
-                    label?: T;
-                    title?: T;
-                    description?: T;
-                    image?: T;
-                    link?:
-                      | T
-                      | {
-                          label?: T;
-                          href?: T;
-                        };
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        faq?:
-          | T
-          | {
-              title?: T;
-              items?:
-                | T
-                | {
-                    question?: T;
-                    answer?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        testimonialRow?:
-          | T
-          | {
-              title?: T;
-              items?:
-                | T
-                | {
-                    quote?: T;
-                    name?: T;
-                    role?: T;
-                    company?: T;
-                    logo?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        logoGrid?:
-          | T
-          | {
-              title?: T;
-              items?:
-                | T
-                | {
-                    name?: T;
-                    logo?: T;
-                    href?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        tabbedServices?:
-          | T
-          | {
-              title?: T;
-              tabs?:
-                | T
-                | {
-                    label?: T;
-                    title?: T;
-                    body?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        capabilityPortfolio?:
-          | T
-          | {
-              eyebrow?: T;
-              title?: T;
-              cards?:
-                | T
-                | {
-                    title?: T;
-                    excerpt?: T;
-                    href?: T;
-                    image?: T;
-                    legacyImageUrl?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
         htmlEmbed?:
           | T
           | {

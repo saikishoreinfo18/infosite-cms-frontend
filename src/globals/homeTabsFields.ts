@@ -1,6 +1,6 @@
 import type { Field } from 'payload'
 
-import { pageLayoutBlocks } from '../fields/blocks'
+import { homeLayoutBlocks } from '../fields/homeBlocks'
 
 export const homeTabsField: Field = {
   type: 'tabs',
@@ -27,12 +27,12 @@ export const homeTabsField: Field = {
     {
       label: 'Sections (blocks)',
       description:
-        'Composable homepage sections. Large legacy markup is split into separate HTML embed blocks here, one block per section. Order here is the render order. Scripts belong in public/legacy/js.',
+        'Composable homepage sections. Use home-specific blocks from /layout-components (homeHero, homeUniqueIp, etc.). Legacy htmlEmbed is still available for rollback.',
       fields: [
         {
           name: 'layout',
           type: 'blocks',
-          blocks: pageLayoutBlocks,
+          blocks: homeLayoutBlocks,
           required: false,
           minRows: 0,
           admin: {
@@ -44,7 +44,7 @@ export const homeTabsField: Field = {
     {
       label: 'Unique IP & Accelerators',
       description:
-        'Structured fields for the homepage Unique IP section. When accelerators are set, title, lead, and nav labels are patched at render time into the #unique-ip HTML embed.',
+        'Optional overrides for Unique IP when using the homeUniqueIp block with empty accelerators, or legacy htmlEmbed patching.',
       fields: [
         { name: 'uniqueIpTitle', type: 'text', defaultValue: 'Unique IP & Accelerators' },
         {

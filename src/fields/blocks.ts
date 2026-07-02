@@ -261,6 +261,147 @@ export const AiSearchStripBlock: Block = {
   ],
 }
 
+export const MetricsBarBlock: Block = {
+  slug: 'metricsBar',
+  labels: { singular: 'Impact metrics bar', plural: 'Impact metrics bars' },
+  fields: [
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      maxRows: 6,
+      labels: { singular: 'Metric', plural: 'Metrics' },
+      fields: [
+        { name: 'value', type: 'text', required: true, admin: { description: 'e.g. 2.4M+, 85%, 3.5x' } },
+        { name: 'label', type: 'text', required: true },
+        { name: 'description', type: 'text' },
+      ],
+    },
+  ],
+}
+
+export const CaseStudiesRowBlock: Block = {
+  slug: 'caseStudiesRow',
+  labels: { singular: 'Case studies row', plural: 'Case studies rows' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'Client Impact' },
+    { name: 'title', type: 'text', defaultValue: 'Case Studies', required: true },
+    { name: 'ctaLabel', type: 'text', defaultValue: 'View All Case Studies' },
+    { name: 'ctaHref', type: 'text', defaultValue: '/case-studies' },
+    {
+      name: 'cards',
+      type: 'array',
+      labels: { singular: 'Case study card', plural: 'Case study cards' },
+      fields: [
+        { name: 'title', type: 'text' },
+        { name: 'tag', type: 'text', admin: { description: 'Industry or category label on card.' } },
+        { name: 'href', type: 'text' },
+        {
+          name: 'caseStudy',
+          type: 'relationship',
+          relationTo: 'caseStudies',
+          admin: { description: 'Optional — fills title, tag, image, and link when set.' },
+        },
+        { name: 'legacyImageUrl', type: 'text' },
+      ],
+    },
+  ],
+}
+
+export const IndustryFocusBlock: Block = {
+  slug: 'industryFocus',
+  labels: { singular: 'Industry focus', plural: 'Industry focus sections' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'Industry Focus' },
+    { name: 'title', type: 'text', defaultValue: 'Tailored Solutions', required: true },
+    { name: 'ctaLabel', type: 'text', defaultValue: 'Explore All Industries' },
+    { name: 'ctaHref', type: 'text', defaultValue: '/industries' },
+    { name: 'panelTag', type: 'text', defaultValue: 'Industry blueprint' },
+    { name: 'panelTitle', type: 'text', defaultValue: 'Tailored solutions aligned to business outcomes' },
+    { name: 'panelLead', type: 'textarea' },
+    {
+      name: 'tabs',
+      type: 'array',
+      labels: { singular: 'Industry tab', plural: 'Industry tabs' },
+      fields: [
+        { name: 'tabKey', type: 'text', required: true, admin: { description: 'Tab id suffix, e.g. media, manufacturing' } },
+        { name: 'label', type: 'text', required: true },
+        { name: 'icon', type: 'text', defaultValue: 'bi-building', admin: { description: 'Bootstrap icon class' } },
+      ],
+    },
+    {
+      name: 'bullets',
+      type: 'array',
+      maxRows: 4,
+      fields: [{ name: 'text', type: 'text', required: true }],
+    },
+  ],
+}
+
+export const KnowledgeHubBlock: Block = {
+  slug: 'knowledgeHub',
+  labels: { singular: 'Knowledge hub', plural: 'Knowledge hub sections' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'Knowledge Hub' },
+    { name: 'title', type: 'text', defaultValue: 'Latest blogs and expert perspectives', required: true },
+    { name: 'ctaLabel', type: 'text', defaultValue: 'All Articles' },
+    { name: 'ctaHref', type: 'text', defaultValue: '/blogs' },
+    {
+      name: 'emptyMessage',
+      type: 'textarea',
+      admin: { description: 'Shown when no articles are configured in this block.' },
+    },
+    {
+      name: 'articles',
+      type: 'array',
+      labels: { singular: 'Article card', plural: 'Article cards' },
+      fields: [
+        { name: 'title', type: 'text' },
+        { name: 'badge', type: 'text' },
+        { name: 'href', type: 'text' },
+        {
+          name: 'blogPost',
+          type: 'relationship',
+          relationTo: 'blogPosts',
+          admin: { description: 'Optional — fills title, badge, image, and link when set.' },
+        },
+        { name: 'legacyImageUrl', type: 'text' },
+      ],
+    },
+  ],
+}
+
+export const ApproachV2Block: Block = {
+  slug: 'approachV2',
+  labels: { singular: 'Our Approach v2', plural: 'Our Approach v2 sections' },
+  fields: [
+    { name: 'eyebrow', type: 'text', defaultValue: 'Our Approach' },
+    { name: 'title', type: 'text', required: true },
+    { name: 'lead', type: 'textarea' },
+    {
+      name: 'steps',
+      type: 'array',
+      minRows: 1,
+      labels: { singular: 'Approach step', plural: 'Approach steps' },
+      fields: [
+        { name: 'icon', type: 'text', defaultValue: 'bi-cpu-fill', admin: { description: 'Bootstrap icon class' } },
+        { name: 'shortTitle', type: 'text', admin: { description: 'Rail label (short)' } },
+        { name: 'title', type: 'text', required: true },
+        { name: 'lead', type: 'textarea', required: true },
+        {
+          name: 'quickLinks',
+          type: 'array',
+          labels: { singular: 'Quick link', plural: 'Quick links' },
+          fields: [
+            { name: 'label', type: 'text', required: true },
+            { name: 'href', type: 'text', required: true },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
 export const CapabilityPortfolioBlock: Block = {
   slug: 'capabilityPortfolio',
   labels: { singular: 'Capability portfolio', plural: 'Capability portfolios' },
@@ -304,12 +445,15 @@ export const CapabilityPortfolioBlock: Block = {
 
 export const HtmlEmbedBlock: Block = {
   slug: 'htmlEmbed',
-  labels: { singular: 'HTML embed', plural: 'HTML embeds' },
+  labels: { singular: 'HTML embed (legacy)', plural: 'HTML embeds (legacy)' },
   fields: [
     {
       name: 'label',
       type: 'text',
-      admin: { description: 'Editorial label (not shown on site).' },
+      admin: {
+        description:
+          'Deprecated — use structured layout blocks from /layout-components instead. Editorial label only.',
+      },
     },
     ckeditorHtmlField({
       name: 'html',
@@ -335,6 +479,11 @@ export const pageLayoutBlocks = [
   HeroBlock,
   TrustedByMarqueeBlock,
   AiSearchStripBlock,
+  MetricsBarBlock,
+  ApproachV2Block,
+  CaseStudiesRowBlock,
+  IndustryFocusBlock,
+  KnowledgeHubBlock,
   RichTextBlock,
   CTASectionBlock,
   CardGridBlock,

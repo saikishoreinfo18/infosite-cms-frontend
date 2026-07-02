@@ -1,6 +1,7 @@
 'use client'
 
 import { useLivePreview } from '@payloadcms/live-preview-react'
+import type { ComponentProps } from 'react'
 import { useMemo } from 'react'
 
 import { HtmlEmbedClient } from '@/components/HtmlEmbedClient'
@@ -29,10 +30,12 @@ export function LiveCMSBlocks({
   initialData,
   serverURL,
   aiSearchEnabled = false,
+  layoutContext = 'page',
 }: {
   initialData: Doc
   serverURL: string
   aiSearchEnabled?: boolean
+  layoutContext?: 'home' | 'page'
 }) {
   const { data: live } = useLivePreview<Doc>({ initialData, serverURL, depth: 2 })
   const data = useMemo(() => mergePreviewDoc(initialData, live), [initialData, live])
@@ -40,7 +43,11 @@ export function LiveCMSBlocks({
 
   return (
     <div className="cms-page-content">
-      <RenderBlocks blocks={data.layout as any} aiSearchEnabled={aiSearchEnabled} />
+      <RenderBlocks
+        blocks={data.layout as never}
+        aiSearchEnabled={aiSearchEnabled}
+        layoutContext={layoutContext}
+      />
       {data.mainContent && !hasLayout ? (
         <section className="legacy-main-body text-white" style={{ background: 'var(--bg-dark, #05070d)' }}>
           <div className="html-embed-fullbleed html-embed-root text-white-50">
@@ -54,4 +61,11 @@ export function LiveCMSBlocks({
       ) : null}
     </div>
   )
+}
+
+/** @deprecated Use `<LiveCMSBlocks layoutContext="home" />` */
+export function LiveHomeCMSBlocks(
+  props: Omit<ComponentProps<typeof LiveCMSBlocks>, 'layoutContext'>,
+) {
+  return <LiveCMSBlocks {...props} layoutContext="home" />
 }

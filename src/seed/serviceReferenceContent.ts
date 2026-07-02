@@ -1616,3 +1616,58 @@ export function buildCapabilityApproachV2SectionHtml(
 export function buildAiMlApproachV2SectionHtml(): string {
   return buildCapabilityApproachV2SectionHtml('ai-machine-learning', { useAiMlSteps: true })
 }
+
+/** Structured layout block data for approachV2 (no HTML). */
+export function buildApproachV2LayoutBlock(
+  serviceSlug: string,
+  options?: { capabilityRouteSlug?: string; useAiMlSteps?: boolean },
+): Record<string, unknown> | null {
+  const config = detailConfigBySlug[serviceSlug]
+  if (!config) return null
+
+  const allSteps = resolveApproachV2Steps(serviceSlug, config, options)
+  const useAiMlSteps = options?.useAiMlSteps ?? serviceSlug === 'ai-machine-learning'
+  const defaultLinks = useAiMlSteps
+    ? [
+        { label: 'Read Case Study: Global Retail Cloud Transformation', href: '/case-studies' },
+        { label: 'Read Case Study: Healthcare Data Platform Modernization', href: '/case-studies' },
+      ]
+    : buildDefaultCaseStudyQuickLinks().map(([label, href]) => ({ label, href }))
+
+  return {
+    blockType: 'approachV2',
+    blockName: 'Our Approach',
+    eyebrow: 'Our Approach',
+    title: config.enterpriseH2,
+    lead: (config.enterpriseLead || config.implLead || '').trim(),
+    steps: allSteps.map((s) => ({
+      icon: s.icon,
+      shortTitle: s.short || s.title,
+      title: s.title,
+      lead: s.lead,
+      quickLinks: defaultLinks,
+    })),
+  }
+}
+
+/** Structured caseStudiesRow block from capability route slug. */
+export function buildCaseStudiesRowLayoutBlock(capabilityRouteSlug: string): Record<string, unknown> | null {
+  const legacyCases = loadLegacyCaseStudiesForRoute(capabilityRouteSlug)
+  const cases = legacyCases.length ? legacyCases : stripCasesToLegacyCases()
+  if (!cases.length) return null
+
+  return {
+    blockType: 'caseStudiesRow',
+    blockName: 'Case studies',
+    eyebrow: 'Client Impact',
+    title: 'Proven Results Across Global Enterprises',
+    ctaLabel: 'View All Case Studies',
+    ctaHref: '/case-studies',
+    cards: cases.slice(0, 3).map((item) => ({
+      title: item.title,
+      tag: item.tag,
+      href: item.href,
+      legacyImageUrl: item.image,
+    })),
+  }
+}
