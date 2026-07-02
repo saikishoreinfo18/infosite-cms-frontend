@@ -80,6 +80,8 @@ async function main() {
   }
 
   console.log(`${apply ? 'Updated' : 'Would update'} ${updated} page(s). Re-run with --apply to persist.`)
+  await payload.db.destroy?.()
+  process.exit(0)
 }
 
 main().catch((err) => {

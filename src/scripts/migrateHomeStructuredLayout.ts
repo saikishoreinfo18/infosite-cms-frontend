@@ -46,6 +46,7 @@ async function main() {
   console.log('\nMigrated homePage to structured home blocks.')
   console.log('Restart dev server if new block types are not visible in admin yet.')
   await payload.db.destroy?.()
+  process.exit(0)
 }
 
 main().catch((err) => {

@@ -77,6 +77,8 @@ async function main() {
       ? `Dry run — ${updated} of ${scanned} pages would be updated. Re-run with --apply.`
       : `Updated ${updated} of ${scanned} pages.`,
   )
+  await payload.db.destroy?.()
+  process.exit(0)
 }
 
 main().catch((error) => {

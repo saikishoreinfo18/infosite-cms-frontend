@@ -22,6 +22,7 @@ import {
   migrateCapabilityPageLayout,
 } from './capabilityLayoutMigrate'
 import { caseRouteSlugForInnerPage, serviceSlugForInnerPage } from './innerPageServiceMap'
+import { migrateMarketingLandingLayout } from './marketingLayoutMigrate'
 
 type AnyBlock = Record<string, unknown>
 
@@ -241,7 +242,14 @@ export function migrateInnerPageLayout(
     notes.push('strip-redundant')
   }
 
-  return { layout: next, changed, notes }
+  const marketing = migrateMarketingLandingLayout(slug, next)
+  if (marketing.changed) {
+    next = marketing.layout
+    changed = true
+    notes.push(...marketing.notes)
+  }
+
+  return { layout: next, changed, notes: [...new Set(notes)] }
 }
 
 /** Capability pages: full bundle + FAQ + strip redundant embeds. */
