@@ -1,4 +1,10 @@
 import {
+  hydrateHomeStructuredBlock,
+  mergeGlobalUniqueIpIntoBlock,
+  type HomeResources,
+} from '@/lib/homeStructuredHydration'
+import { layoutHasHomeStructuredBlock } from '@/lib/homeBlockTypes'
+import {
   resolveBlogPostImageUrl,
   resolveCaseStudyCoverUrl,
   resolveMediaURL,
@@ -7,13 +13,6 @@ import {
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 type AnyDoc = Record<string, unknown>
-
-type HomeResources = {
-  caseStudy?: AnyDoc
-  useCase?: AnyDoc
-  blog?: AnyDoc
-  whitepaper?: AnyDoc
-}
 
 function esc(value: string): string {
   return String(value || '')
@@ -463,9 +462,18 @@ function isDynamicHomeHtml(html: string): boolean {
   )
 }
 
+function enrichStructuredLayout(layout: AnyDoc[], home: AnyDoc, posts: AnyDoc[], resources: HomeResources): AnyDoc[] {
+  return layout.map((block) => {
+    const merged = mergeGlobalUniqueIpIntoBlock(block, home)
+    return hydrateHomeStructuredBlock(merged, resources, posts)
+  })
+}
+
 export async function withDynamicHomeSections(home: AnyDoc, payload: any): Promise<AnyDoc> {
   const layout = Array.isArray(home.layout) ? [...(home.layout as AnyDoc[])] : []
   if (!layout.length) return home
+
+  const hasStructured = layoutHasHomeStructuredBlock(layout)
 
   const [postsRes, casesRes, papersRes] = await Promise.all([
     payload.find({
@@ -498,6 +506,11 @@ export async function withDynamicHomeSections(home: AnyDoc, payload: any): Promi
     useCase: cases[1],
     blog: posts[0],
     whitepaper: papers[0],
+  }
+
+  if (hasStructured) {
+    const nextLayout = enrichStructuredLayout(layout, home, posts, resources)
+    return { ...home, layout: nextLayout }
   }
 
   if (!resources.caseStudy && !resources.blog && !resources.useCase && !resources.whitepaper && !posts.length) {

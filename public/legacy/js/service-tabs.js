@@ -393,6 +393,19 @@
           head.classList.toggle('active', head.getAttribute('data-v2-stephead') === idx)
         })
 
+        var mainPanel = root.querySelector('.sd-approach-v2-main')
+        if (mainPanel) mainPanel.scrollTop = 0
+
+        var activeHead = root.querySelector('.sd-approach-v2-stephead.active')
+        if (activeHead) {
+          activeHead.querySelectorAll('[data-gsap]').forEach(function (el) {
+            el.style.opacity = '1'
+            el.style.visibility = 'visible'
+            el.style.transform = 'none'
+            el.style.clipPath = 'none'
+          })
+        }
+
         var activeRail = root.querySelector('.sd-approach-v2-rail-btn.active')
         var railScroll = root.querySelector('.sd-approach-v2-rail-scroll')
         if (activeRail && railScroll) {

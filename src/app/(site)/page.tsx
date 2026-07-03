@@ -31,16 +31,32 @@ export default async function HomePage() {
     )
   }
 
+  const layout = Array.isArray(homeWithBlog.layout) ? homeWithBlog.layout : []
+  const needsUniqueIpScript = layout.some((block) => {
+    if (!block || typeof block !== 'object') return false
+    const row = block as { blockType?: string; html?: string }
+    if (row.blockType === 'homeUniqueIp') return true
+    if (row.blockType === 'htmlEmbed' && typeof row.html === 'string') {
+      return row.html.includes('id="unique-ip"') || row.html.includes("id='unique-ip'")
+    }
+    return false
+  })
+
   return (
     <>
       <LiveCMSBlocks
         initialData={homeWithBlog}
         serverURL={getPublicServerURL()}
         aiSearchEnabled={aiSearchEnabled}
+        layoutContext="home"
       />
       <HomeVideoModal />
-      <HomeUniqueIpBridge />
-      <Script src="/legacy/js/home-unique-ip.js" strategy="afterInteractive" />
+      {needsUniqueIpScript ? (
+        <>
+          <HomeUniqueIpBridge />
+          <Script src="/legacy/js/home-unique-ip.js" strategy="afterInteractive" />
+        </>
+      ) : null}
     </>
   )
 }

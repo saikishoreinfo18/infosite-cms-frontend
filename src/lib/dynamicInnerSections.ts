@@ -1,5 +1,6 @@
-import { resolveBlogPostImageUrl, resolveCaseStudyCoverUrl } from '@/lib/mediaUrl'
+import { layoutHasBlockType } from '@/lib/layoutRegistry'
 import { buildPublishedPostsByTagIdsWhere, resolveBlogTagIds } from '@/lib/blogTagFilter'
+import { resolveBlogPostImageUrl, resolveCaseStudyCoverUrl } from '@/lib/mediaUrl'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
 type AnyDoc = Record<string, any>
@@ -403,7 +404,11 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
     (b) =>
       String(b?.html || '').includes('sd-approach-v2') || String(b?.html || '').includes('sd-approach-v2-inner-tabs'),
   )
-  const skipCapabilityNavigator = slugStr.endsWith('-v2') || hasApproachV2Embed || approachUseCms
+  const skipCapabilityNavigator =
+    slugStr.endsWith('-v2') ||
+    hasApproachV2Embed ||
+    approachUseCms ||
+    layoutHasBlockType(layout, 'approachV2')
 
   const hasTimeline = layout.some((b) => {
     const html = String(b?.html || '')
@@ -432,7 +437,7 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
   })
   const allCases = Array.isArray(caseRes.docs) ? caseRes.docs : []
 
-  if (clientImpactEnabled) {
+  if (clientImpactEnabled && !layoutHasBlockType(layout, 'caseStudiesRow')) {
     const filtered = applyCaseFilter(allCases, text(cfg.caseStudyFilterBy || 'none'), text(cfg.caseStudyFilterValue || ''))
     const selected = filtered.slice(0, 3)
     if (selected.length) {
@@ -449,7 +454,7 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
     }
   }
 
-  if (industryFocusEnabled) {
+  if (industryFocusEnabled && !layoutHasBlockType(layout, 'industryFocus')) {
     const industryLabels = ['Industry Focus', 'Industry solutions', 'Legacy industries']
     const existingIndustry = findBlockByLabels(layout, industryLabels)
     const useCmsIndustry =
@@ -491,7 +496,7 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
     }
   }
 
-  if (knowledgeHubEnabled) {
+  if (knowledgeHubEnabled && !layoutHasBlockType(layout, 'knowledgeHub')) {
     const hubTagIds = resolveBlogTagIds(cfg.knowledgeHubTags)
     let selected: AnyDoc[] = []
 

@@ -5,7 +5,8 @@
  * Usage: pnpm cms:migrate-page-faqs [--apply]
  */
 import { transformLegacyFaqInHtml } from '@/lib/faqAccordionHtml'
-import { getPayloadClient } from '@/lib/payload'
+
+import { getPayloadClient } from './legacyMigrationUtils'
 
 const apply = process.argv.includes('--apply')
 const dryRun = !apply
@@ -76,6 +77,8 @@ async function main() {
       ? `Dry run — ${updated} of ${scanned} pages would be updated. Re-run with --apply.`
       : `Updated ${updated} of ${scanned} pages.`,
   )
+  await payload.db.destroy?.()
+  process.exit(0)
 }
 
 main().catch((error) => {

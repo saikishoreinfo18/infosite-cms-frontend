@@ -492,6 +492,10 @@
     .sd-approach-v2-main {
         position: static;
         padding: 2rem 2.25rem 2.5rem;
+        max-height: calc(100vh - 112px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
     }
 
     .sd-approach-v2-service-panel {

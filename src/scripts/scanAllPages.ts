@@ -85,6 +85,17 @@ async function scanOne(row: ScanRow): Promise<Issue | null> {
     if (!body.includes('sd-industries-section')) notes.push('missing sd-industries-section')
     if (!body.includes('sd-insights-section')) notes.push('missing sd-insights-section')
     if (!body.includes('sd-section-header')) notes.push('missing sd-section-header')
+    if (!body.includes('sd-faq-section')) notes.push('missing sd-faq-section')
+    if (body.includes('sd-faq-section') && !body.includes('accordion-button')) {
+      notes.push('faq missing accordion-button')
+    }
+    if (
+      body.includes('Frequently Asked Questions') &&
+      body.includes('theme-v2-card-grid') &&
+      !body.includes('sd-faq-section')
+    ) {
+      notes.push('faq renders as card grid instead of accordion')
+    }
   }
 
   if (!notes.length) return null

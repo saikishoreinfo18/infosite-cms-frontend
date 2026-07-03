@@ -21,31 +21,40 @@ function text(value: unknown): string {
   return String(value || '').trim()
 }
 
-export function capabilityVisualBySlug(slug: string): string {
+export function capabilityLegacyImagePath(slug: string): string {
   const s = slug.toLowerCase()
   if (s.includes('ai') || s.includes('machine') || s.includes('gen')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
+    return '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg'
   }
   if (s.includes('cloud') || s.includes('xops')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg')
+    return '/legacy/images/services-industries/services/Cloud-Native-Engineering.jpg'
   }
   if (s.includes('business-intelligence') || s.includes('salesforce') || s.includes('quality')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Business-Intelligence.jpg')
+    return '/legacy/images/services-industries/services/Business-Intelligence.jpg'
   }
   if (s.includes('data')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Data-Engineering.jpg')
+    return '/legacy/images/services-industries/services/Data-Engineering.jpg'
   }
   if (s.includes('cyber') || s.includes('security')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Cyber-Security.jpg')
+    return '/legacy/images/services-industries/services/Cyber-Security.jpg'
   }
   if (s.includes('mobility') || s.includes('embedded')) {
-    return publicMediaUrl('/legacy/images/services-industries/services/Mobility-Services.jpg')
+    return '/legacy/images/services-industries/services/Mobility-Services.jpg'
   }
-  return publicMediaUrl('/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg')
+  return '/legacy/images/services-industries/services/AI-and-Machine-Learning.jpg'
+}
+
+export function capabilityVisualBySlug(slug: string): string {
+  return publicMediaUrl(capabilityLegacyImagePath(slug))
 }
 
 export function capabilitiesPortfolioPlaceholderHtml(): string {
-  return `<div ${CAPABILITIES_PORTFOLIO_MARKER} aria-hidden="true"></div>`
+  return `<div ${CAPABILITIES_PORTFOLIO_MARKER}>
+  <p style="margin:0;padding:1rem;border:1px dashed rgba(59,150,255,0.45);border-radius:8px;color:#94a3b8;font-size:0.9rem;">
+    <strong>Capability portfolio (auto-generated)</strong> — this block is replaced on the live site with cards from all <code>capability/*</code> pages.
+    To edit manually: open this page → Dynamic Feeds → set <em>Capabilities portfolio mode</em> to <strong>Manual</strong>, then replace this HTML with your custom portfolio markup.
+  </p>
+</div>`
 }
 
 function esc(value: string): string {

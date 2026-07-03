@@ -7,7 +7,6 @@ import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { applyCanonicalIpMarketingLayout } from '@/lib/canonicalIpMarketingLayout'
 import { applyFallbackMarketingLayout } from '@/lib/fallbackMarketingLayouts'
 import { sanitizeAboutUsPage } from '@/lib/sanitizeAboutUsLayout'
-import { withDynamicCapabilitiesPortfolio } from '@/lib/withDynamicCapabilitiesPortfolio'
 import { withDynamicInnerSections } from '@/lib/dynamicInnerSections'
 import { resolveAiSearchEnabled } from '@/lib/aiSearch'
 import { getPayloadClient } from '@/lib/payload'
@@ -247,9 +246,7 @@ export default async function GenericPage({ params }: { params: Promise<{ slug: 
     pathSlug === 'about-us' ? sanitizeAboutUsPage(pageForRender) : pageForRender
   const renderedPage = serviceDetailLike
     ? await withDynamicInnerSections(aboutUsSanitized, await getPayloadClient())
-    : pathSlug === 'capabilities'
-      ? await withDynamicCapabilitiesPortfolio(aboutUsSanitized, await getPayloadClient())
-      : aboutUsSanitized
+    : aboutUsSanitized
   const hydratedPage = applyFallbackMarketingLayout(
     renderedPage as unknown as Record<string, unknown>,
     pathSlug,
