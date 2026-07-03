@@ -8,7 +8,7 @@ import path from 'node:path'
 const cwd = path.resolve(import.meta.dirname, '..')
 const child = spawn(
   'pnpm',
-  ['exec', 'tsx', 'scripts/push-schema-once.ts'],
+  ['exec', 'tsx', 'scripts/push-schema-once.ts', ...(process.argv.includes('--home-structured') ? ['--home-structured'] : [])],
   { cwd, shell: true, stdio: ['pipe', 'inherit', 'inherit'], env: { ...process.env, PAYLOAD_FORCE_DRIZZLE_PUSH: 'true', PAYLOAD_DB_PUSH: 'true', NODE_ENV: 'development' } },
 )
 

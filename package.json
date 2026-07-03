@@ -64,6 +64,8 @@
     "cms:migrate-capability-layouts": "tsx src/scripts/migrateCapabilityLayouts.ts",
     "pages:migrate-home-layout": "tsx src/scripts/migrateHomeLayout.ts",
     "pages:restore-home-legacy": "tsx src/scripts/restoreHomeLegacyLayout.ts",
+    "pages:apply-home-schema": "node scripts/apply-home-sql.mjs",
+    "pages:verify-home-layout": "node --import tsx scripts/verify-home-layout.mjs",
     "pages:migrate-home-structured": "tsx src/scripts/migrateHomeStructuredLayout.ts",
     "cms:migrate-inner-layouts": "tsx src/scripts/migrateInnerPageLayouts.ts",
     "cms:migrate-marketing-landings": "tsx src/scripts/migrateMarketingLandings.ts",

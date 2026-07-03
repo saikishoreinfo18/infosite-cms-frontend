@@ -446,16 +446,13 @@ export const CapabilityPortfolioBlock: Block = {
 export const HtmlEmbedBlock: Block = {
   slug: 'htmlEmbed',
   labels: { singular: 'HTML embed (legacy)', plural: 'HTML embeds (legacy)' },
-  admin: {
-    description: 'Deprecated — prefer structured blocks from /layout-components. Existing embeds remain editable.',
-  },
   fields: [
     {
       name: 'label',
       type: 'text',
       admin: {
         description:
-          'Deprecated — use structured layout blocks from /layout-components instead. Editorial label only.',
+          'Deprecated — prefer structured blocks from /layout-components. Existing embeds remain editable.',
       },
     },
     ckeditorHtmlField({

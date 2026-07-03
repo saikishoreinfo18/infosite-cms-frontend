@@ -40,6 +40,7 @@ async function main() {
 
   console.log('\nRestored homePage to legacy htmlEmbed layout.')
   await payload.db.destroy?.()
+  process.exit(0)
 }
 
 main().catch((err) => {
