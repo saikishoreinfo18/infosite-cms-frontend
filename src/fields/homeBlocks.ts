@@ -46,7 +46,6 @@ const impactCardFields: Field[] = [
 
 export const HomeHeroBlock: Block = {
   slug: 'homeHero',
-  dbName: 'hero',
   labels: { singular: 'Home hero', plural: 'Home heroes' },
   fields: [
     {
@@ -88,7 +87,6 @@ export const HomeHeroBlock: Block = {
 
 export const HomeAiSearchBlock: Block = {
   slug: 'homeAiSearch',
-  dbName: 'ai_search',
   labels: { singular: 'Home AI search strip', plural: 'Home AI search strips' },
   fields: [
     {
@@ -107,7 +105,6 @@ export const HomeAiSearchBlock: Block = {
 
 export const HomeUniqueIpBlock: Block = {
   slug: 'homeUniqueIp',
-  dbName: 'unique_ip',
   labels: { singular: 'Unique IP & Accelerators', plural: 'Unique IP sections' },
   fields: [
     { name: 'title', type: 'text', defaultValue: 'Unique IP & Accelerators' },
@@ -118,7 +115,6 @@ export const HomeUniqueIpBlock: Block = {
     },
     {
       name: 'accelerators',
-      dbName: 'accels',
       type: 'array',
       labels: { singular: 'Accelerator', plural: 'Accelerators' },
       fields: [
@@ -167,8 +163,8 @@ export const HomeUniqueIpBlock: Block = {
           type: 'text',
           admin: { description: 'Optional badge next to brand title (e.g. IQ).' },
         },
-        { name: 'challenges', dbName: 'chal', type: 'array', fields: ipPointFields },
-        { name: 'capabilities', dbName: 'caps', type: 'array', fields: ipPointFields },
+        { name: 'challenges', type: 'array', fields: ipPointFields },
+        { name: 'capabilities', type: 'array', fields: ipPointFields },
       ],
     },
   ],
@@ -176,7 +172,6 @@ export const HomeUniqueIpBlock: Block = {
 
 export const HomeImpactResourcesBlock: Block = {
   slug: 'homeImpactResources',
-  dbName: 'impact_res',
   labels: { singular: 'Home impact & resources', plural: 'Home impact sections' },
   fields: [
     { name: 'eyebrow', type: 'text', defaultValue: 'RESOURCES' },
@@ -211,7 +206,6 @@ export const HomeImpactResourcesBlock: Block = {
 
 export const HomePartnerShowcaseBlock: Block = {
   slug: 'homePartnerShowcase',
-  dbName: 'partners',
   labels: { singular: 'Home partners', plural: 'Home partner sections' },
   fields: [
     { name: 'title', type: 'text', defaultValue: 'Partners' },
@@ -233,7 +227,6 @@ export const HomePartnerShowcaseBlock: Block = {
 
 export const HomeIndustriesShowcaseBlock: Block = {
   slug: 'homeIndustriesShowcase',
-  dbName: 'industries',
   labels: { singular: 'Home industries', plural: 'Home industry sections' },
   fields: [
     { name: 'title', type: 'text', defaultValue: 'Industries' },
@@ -258,7 +251,6 @@ export const HomeIndustriesShowcaseBlock: Block = {
 
 export const HomeInsightsStripBlock: Block = {
   slug: 'homeInsightsStrip',
-  dbName: 'insights',
   labels: { singular: 'Home insights strip', plural: 'Home insights sections' },
   fields: [
     { name: 'eyebrow', type: 'text', defaultValue: 'INSIGHTS & RESOURCES' },
@@ -300,7 +292,6 @@ export const HomeInsightsStripBlock: Block = {
 
 export const HomeTestimonialsBlock: Block = {
   slug: 'homeTestimonials',
-  dbName: 'testimonials',
   labels: { singular: 'Home testimonials', plural: 'Home testimonial sections' },
   fields: [
     { name: 'eyebrow', type: 'text', defaultValue: 'TESTIMONIALS' },
@@ -321,7 +312,6 @@ export const HomeTestimonialsBlock: Block = {
 
 export const HomeJoinTeamBlock: Block = {
   slug: 'homeJoinTeam',
-  dbName: 'join_team',
   labels: { singular: 'Home join team', plural: 'Home join team sections' },
   fields: [
     { name: 'eyebrow', type: 'text', defaultValue: 'JOIN OUR TEAM' },
@@ -362,10 +352,7 @@ export const homeStructuredBlocks = [
   HomeJoinTeamBlock,
 ]
 
-/**
- * Blocks on the Home Page global.
- * Structured blocks are gated until their Postgres tables exist; otherwise Payload cannot load the global.
- */
+/** Structured home blocks + legacy htmlEmbed fallback. */
 export const homeLayoutBlocks =
   process.env.PAYLOAD_HOME_STRUCTURED_BLOCKS === 'true'
     ? [...homeStructuredBlocks, HtmlEmbedBlock]

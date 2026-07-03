@@ -1694,23 +1694,292 @@ export interface HomePage {
     [k: string]: unknown;
   } | null;
   layout?:
-    | {
-        /**
-         * Deprecated — use structured layout blocks from /layout-components instead. Editorial label only.
-         */
-        label?: string | null;
-        /**
-         * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
-         */
-        html: string;
-        /**
-         * When on, no outer container wrapper (use for full-width homepage sections).
-         */
-        fullBleed?: boolean | null;
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'htmlEmbed';
-      }[]
+    | (
+        | {
+            title: string;
+            /**
+             * Gradient accent line (hero-title-accent).
+             */
+            titleAccent?: string | null;
+            backgroundVideo?: (number | null) | Media;
+            backgroundVideoUrl?: string | null;
+            trustedByEyebrow?: string | null;
+            logos?:
+              | {
+                  image?: (number | null) | Media;
+                  /**
+                   * Legacy public path when no media upload is set (e.g. /figma-images/...).
+                   */
+                  imageUrl?: string | null;
+                  alt: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeHero';
+          }
+        | {
+            /**
+             * Line breaks become <br> in the heading.
+             */
+            heading?: string | null;
+            placeholder?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeAiSearch';
+          }
+        | {
+            title?: string | null;
+            lead?: string | null;
+            accelerators?:
+              | {
+                  /**
+                   * Panel id, e.g. clairai → ip-panel-clairai
+                   */
+                  key: string;
+                  label: string;
+                  description?: string | null;
+                  externalHref?: string | null;
+                  /**
+                   * Main card background image.
+                   */
+                  mainImage?: (number | null) | Media;
+                  mainImageUrl?: string | null;
+                  sideImage?: (number | null) | Media;
+                  sideImageUrl?: string | null;
+                  /**
+                   * Optional brand logo overlay (e.g. ClairAI SVG).
+                   */
+                  logoImage?: (number | null) | Media;
+                  logoImageUrl?: string | null;
+                  videoUrl?: string | null;
+                  panelShell?: ('soft' | 'standard') | null;
+                  /**
+                   * Optional text brand title when no logo (e.g. AdContext).
+                   */
+                  brandTitle?: string | null;
+                  /**
+                   * Optional badge next to brand title (e.g. IQ).
+                   */
+                  brandBadge?: string | null;
+                  challenges?:
+                    | {
+                        point: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  capabilities?:
+                    | {
+                        point: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeUniqueIp';
+          }
+        | {
+            eyebrow?: string | null;
+            title?: string | null;
+            /**
+             * Auto fills cards from published case studies, blogs, and whitepapers at render time.
+             */
+            contentSource?: ('auto' | 'manual') | null;
+            featuredCard?: {
+              tag?: string | null;
+              metric?: string | null;
+              metricIcon?: ('bi-graph-down-arrow' | 'bi-graph-up-arrow' | 'bi-lightning-fill') | null;
+              title?: string | null;
+              excerpt?: string | null;
+              href?: string | null;
+              image?: (number | null) | Media;
+              /**
+               * Legacy public path when no media upload is set (e.g. /figma-images/...).
+               */
+              imageUrl?: string | null;
+            };
+            blogCard?: {
+              tag?: string | null;
+              metric?: string | null;
+              metricIcon?: ('bi-graph-down-arrow' | 'bi-graph-up-arrow' | 'bi-lightning-fill') | null;
+              title?: string | null;
+              excerpt?: string | null;
+              href?: string | null;
+              image?: (number | null) | Media;
+              /**
+               * Legacy public path when no media upload is set (e.g. /figma-images/...).
+               */
+              imageUrl?: string | null;
+            };
+            useCaseCard?: {
+              tag?: string | null;
+              metric?: string | null;
+              metricIcon?: ('bi-graph-down-arrow' | 'bi-graph-up-arrow' | 'bi-lightning-fill') | null;
+              title?: string | null;
+              excerpt?: string | null;
+              href?: string | null;
+              image?: (number | null) | Media;
+              /**
+               * Legacy public path when no media upload is set (e.g. /figma-images/...).
+               */
+              imageUrl?: string | null;
+            };
+            whitepaperCard?: {
+              tag?: string | null;
+              metric?: string | null;
+              metricIcon?: ('bi-graph-down-arrow' | 'bi-graph-up-arrow' | 'bi-lightning-fill') | null;
+              title?: string | null;
+              excerpt?: string | null;
+              href?: string | null;
+              image?: (number | null) | Media;
+              /**
+               * Legacy public path when no media upload is set (e.g. /figma-images/...).
+               */
+              imageUrl?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeImpactResources';
+          }
+        | {
+            title?: string | null;
+            lead?: string | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            logos?:
+              | {
+                  image?: (number | null) | Media;
+                  /**
+                   * Legacy public path when no media upload is set (e.g. /figma-images/...).
+                   */
+                  imageUrl?: string | null;
+                  alt: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homePartnerShowcase';
+          }
+        | {
+            title?: string | null;
+            lead?: string | null;
+            industries?:
+              | {
+                  name: string;
+                  description?: string | null;
+                  /**
+                   * Industry icon image.
+                   */
+                  icon?: (number | null) | Media;
+                  iconUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeIndustriesShowcase';
+          }
+        | {
+            eyebrow?: string | null;
+            title?: string | null;
+            lead?: string | null;
+            /**
+             * Auto fills cards from published case studies, blogs, and whitepapers at render time.
+             */
+            contentSource?: ('auto' | 'manual') | null;
+            featured?: {
+              badge?: string | null;
+              title?: string | null;
+              excerpt?: string | null;
+              href?: string | null;
+              ctaLabel?: string | null;
+              image?: (number | null) | Media;
+              /**
+               * Legacy public path when no media upload is set (e.g. /figma-images/...).
+               */
+              imageUrl?: string | null;
+            };
+            sideCards?:
+              | {
+                  badge?: string | null;
+                  title?: string | null;
+                  excerpt?: string | null;
+                  href?: string | null;
+                  ctaLabel?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeInsightsStrip';
+          }
+        | {
+            eyebrow?: string | null;
+            title?: string | null;
+            items?:
+              | {
+                  quoteTitle: string;
+                  quote: string;
+                  author: string;
+                  /**
+                   * Client logo / avatar.
+                   */
+                  avatar?: (number | null) | Media;
+                  avatarUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeTestimonials';
+          }
+        | {
+            eyebrow?: string | null;
+            title?: string | null;
+            titleHighlight?: string | null;
+            body?: string | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            stats?:
+              | {
+                  /**
+                   * Stat icon image.
+                   */
+                  icon?: (number | null) | Media;
+                  iconUrl?: string | null;
+                  value: string;
+                  label: string;
+                  alt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'homeJoinTeam';
+          }
+        | {
+            /**
+             * Deprecated — use structured layout blocks from /layout-components instead. Editorial label only.
+             */
+            label?: string | null;
+            /**
+             * HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.
+             */
+            html: string;
+            /**
+             * When on, no outer container wrapper (use for full-width homepage sections).
+             */
+            fullBleed?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'htmlEmbed';
+          }
+      )[]
     | null;
   uniqueIpTitle?: string | null;
   uniqueIpLead?: string | null;
@@ -2076,6 +2345,235 @@ export interface HomePageSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        homeHero?:
+          | T
+          | {
+              title?: T;
+              titleAccent?: T;
+              backgroundVideo?: T;
+              backgroundVideoUrl?: T;
+              trustedByEyebrow?: T;
+              logos?:
+                | T
+                | {
+                    image?: T;
+                    imageUrl?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        homeAiSearch?:
+          | T
+          | {
+              heading?: T;
+              placeholder?: T;
+              id?: T;
+              blockName?: T;
+            };
+        homeUniqueIp?:
+          | T
+          | {
+              title?: T;
+              lead?: T;
+              accelerators?:
+                | T
+                | {
+                    key?: T;
+                    label?: T;
+                    description?: T;
+                    externalHref?: T;
+                    mainImage?: T;
+                    mainImageUrl?: T;
+                    sideImage?: T;
+                    sideImageUrl?: T;
+                    logoImage?: T;
+                    logoImageUrl?: T;
+                    videoUrl?: T;
+                    panelShell?: T;
+                    brandTitle?: T;
+                    brandBadge?: T;
+                    challenges?:
+                      | T
+                      | {
+                          point?: T;
+                          id?: T;
+                        };
+                    capabilities?:
+                      | T
+                      | {
+                          point?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        homeImpactResources?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              contentSource?: T;
+              featuredCard?:
+                | T
+                | {
+                    tag?: T;
+                    metric?: T;
+                    metricIcon?: T;
+                    title?: T;
+                    excerpt?: T;
+                    href?: T;
+                    image?: T;
+                    imageUrl?: T;
+                  };
+              blogCard?:
+                | T
+                | {
+                    tag?: T;
+                    metric?: T;
+                    metricIcon?: T;
+                    title?: T;
+                    excerpt?: T;
+                    href?: T;
+                    image?: T;
+                    imageUrl?: T;
+                  };
+              useCaseCard?:
+                | T
+                | {
+                    tag?: T;
+                    metric?: T;
+                    metricIcon?: T;
+                    title?: T;
+                    excerpt?: T;
+                    href?: T;
+                    image?: T;
+                    imageUrl?: T;
+                  };
+              whitepaperCard?:
+                | T
+                | {
+                    tag?: T;
+                    metric?: T;
+                    metricIcon?: T;
+                    title?: T;
+                    excerpt?: T;
+                    href?: T;
+                    image?: T;
+                    imageUrl?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        homePartnerShowcase?:
+          | T
+          | {
+              title?: T;
+              lead?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              logos?:
+                | T
+                | {
+                    image?: T;
+                    imageUrl?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        homeIndustriesShowcase?:
+          | T
+          | {
+              title?: T;
+              lead?: T;
+              industries?:
+                | T
+                | {
+                    name?: T;
+                    description?: T;
+                    icon?: T;
+                    iconUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        homeInsightsStrip?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              contentSource?: T;
+              featured?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    excerpt?: T;
+                    href?: T;
+                    ctaLabel?: T;
+                    image?: T;
+                    imageUrl?: T;
+                  };
+              sideCards?:
+                | T
+                | {
+                    badge?: T;
+                    title?: T;
+                    excerpt?: T;
+                    href?: T;
+                    ctaLabel?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        homeTestimonials?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              items?:
+                | T
+                | {
+                    quoteTitle?: T;
+                    quote?: T;
+                    author?: T;
+                    avatar?: T;
+                    avatarUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        homeJoinTeam?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              titleHighlight?: T;
+              body?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              stats?:
+                | T
+                | {
+                    icon?: T;
+                    iconUrl?: T;
+                    value?: T;
+                    label?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         htmlEmbed?:
           | T
           | {

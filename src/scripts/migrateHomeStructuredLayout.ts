@@ -6,9 +6,9 @@
  *   pnpm pages:migrate-home-structured --apply
  */
 
-// Must run before Payload config is loaded (import hoisting).
 process.env.PAYLOAD_MIGRATING = 'true'
 process.env.PAYLOAD_DB_PUSH = 'false'
+process.env.PAYLOAD_HOME_STRUCTURED_BLOCKS = 'true'
 
 const apply = process.argv.includes('--apply')
 
@@ -43,7 +43,20 @@ async function main() {
     context: { disableHooks: true },
   })
 
-  console.log('\nMigrated homePage to structured home blocks.')
+  const verified = await payload.findGlobal({ slug: 'homePage', depth: 1 })
+  const saved = Array.isArray((verified as { layout?: unknown[] }).layout)
+    ? (verified as { layout: unknown[] }).layout
+    : []
+  if (!saved.length) {
+    console.error('\n[migrate-home-structured] ERROR: layout saved empty. Ensure PAYLOAD_HOME_STRUCTURED_BLOCKS=true and run push-schema-once.')
+    process.exit(1)
+  }
+
+  console.log(`\nMigrated homePage to ${saved.length} structured block(s):`)
+  saved.forEach((block, i) => {
+    const row = block as Record<string, unknown>
+    console.log(`  ${i + 1}. ${row.blockType}`)
+  })
   console.log('Restart dev server if new block types are not visible in admin yet.')
   await payload.db.destroy?.()
   process.exit(0)

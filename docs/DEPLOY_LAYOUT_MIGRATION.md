@@ -27,7 +27,20 @@ pnpm build                    # production build
 pnpm payload migrate:status
 pnpm payload migrate
 pnpm cms:sync-migrations
-pnpm exec tsx scripts/push-schema-once.ts   # only if migrate reports missing home/industry tables
+```
+
+**Home structured blocks** (required before `pages:migrate-home-structured`):
+
+```bash
+pnpm pages:apply-home-schema    # creates home_page_blocks_home_* tables (idempotent)
+```
+
+> On Windows dev, Drizzle `push` prompts can hang — use `pages:apply-home-schema` instead of `push-schema-once` for home tables. Set `PAYLOAD_HOME_STRUCTURED_BLOCKS=true` in `.env` so the admin shows home block types.
+
+Legacy fallback (optional):
+
+```bash
+pnpm exec tsx scripts/push-schema-once.ts   # other missing tables only if migrate reports gaps
 ```
 
 ## 3. Data migrations — dry-run first
@@ -40,7 +53,7 @@ pnpm cms:audit-html-embeds
 ## 4. Data migrations — apply
 
 ```bash
-pnpm cms:migrate-all-layouts --apply --skip-home   # recommended on prod until home structured is verified
+pnpm cms:migrate-all-layouts --apply
 ```
 
 Or step-by-step:
@@ -51,7 +64,9 @@ pnpm cms:migrate-capability-layouts --apply
 pnpm cms:migrate-inner-layouts --apply
 pnpm cms:migrate-marketing-landings --apply
 pnpm cms:migrate-page-faqs --apply
-pnpm pages:migrate-home-structured --apply   # optional; test on staging first
+pnpm pages:apply-home-schema
+pnpm pages:migrate-home-structured --apply
+pnpm pages:verify-home-layout
 ```
 
 **Home rollback** (if structured home breaks layout):
@@ -84,7 +99,7 @@ Spot-check URLs:
 | `services`, `databricks` | Custom parallax sections — bespoke migration TBD |
 | `newsrooms`, `partners`, `privacy-policy` | Low-traffic editorial embeds |
 
-Capability and partner landings should have **zero** layout `htmlEmbed` blocks after migration.
+**Home** should have **zero** layout `htmlEmbed` blocks after `pages:migrate-home-structured --apply`.
 
 ## Revalidate warnings
 
