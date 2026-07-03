@@ -4,7 +4,7 @@ import { layoutHasBlockType } from '@/lib/layoutRegistry'
 
 type AnyBlock = Record<string, unknown>
 
-const MARKETING_LANDING_SLUGS = new Set(['industries', 'technology', 'product'])
+const MARKETING_LANDING_SLUGS = new Set(['technology', 'product'])
 
 function parseCardsFromHtml(html: string): AnyBlock[] {
   const $ = cheerio.load(html)

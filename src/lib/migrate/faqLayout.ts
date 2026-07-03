@@ -26,7 +26,7 @@ export function buildFaqBlockFromHtml(html: string): AnyBlock | null {
   return {
     blockType: 'faq',
     blockName: 'FAQ',
-    title: faq.title || 'FAQ',
+    title: faq.title || 'Frequently Asked Questions',
     items: faq.items.map((item) => ({
       question: item.question,
       answer: item.answer,

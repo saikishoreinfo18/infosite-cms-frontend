@@ -297,6 +297,7 @@ const FIELD_DOCS: Record<string, LayoutBlockCatalogEntry['fields']> = {
     { name: 'cards', type: 'array', description: 'Title, description, optional image and link' },
   ],
   faq: [
+    { name: 'title', type: 'text', description: 'Section heading' },
     { name: 'items', type: 'array', description: 'Question and answer pairs' },
   ],
 }

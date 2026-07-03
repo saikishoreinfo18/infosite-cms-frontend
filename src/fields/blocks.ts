@@ -168,7 +168,7 @@ export const CardGridBlock: Block = {
 export const FAQBlock: Block = {
   slug: 'faq',
   fields: [
-    { name: 'title', type: 'text' },
+    { name: 'title', type: 'text', defaultValue: 'Frequently Asked Questions' },
     {
       name: 'items',
       type: 'array',

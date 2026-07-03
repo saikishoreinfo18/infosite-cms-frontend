@@ -94,6 +94,7 @@ export function LayoutComponentsShowcase() {
             </div>
             <div className="layout-component-preview border-top border-secondary border-opacity-25 pt-2">
               {entry.scope === 'home' ? <BodyPageClass className="page-index-v5" /> : null}
+              {entry.scope === 'pages' ? <BodyPageClass className="page-servicedel-v5" /> : null}
               {entry.scope === 'home' ? (
                 <RenderBlocks blocks={[entry.sampleBlock]} aiSearchEnabled layoutContext="home" />
               ) : (

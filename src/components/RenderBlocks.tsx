@@ -8,6 +8,7 @@ import { ApproachV2 } from '@/components/site/ApproachV2'
 import { AiSearchStrip } from '@/components/site/AiSearchStrip'
 import { CapabilityPortfolio } from '@/components/site/CapabilityPortfolio'
 import { CaseStudiesRow } from '@/components/site/CaseStudiesRow'
+import { FaqSection } from '@/components/site/FaqSection'
 import { IndustryFocus } from '@/components/site/IndustryFocus'
 import { KnowledgeHub } from '@/components/site/KnowledgeHub'
 import { MetricsBar } from '@/components/site/MetricsBar'
@@ -309,24 +310,13 @@ export function RenderBlocks({
             )
           case 'faq':
             return (
-              <section key={keyOf(block, index)} className="section theme-v2-section text-white">
-                <div className="container">
-                  {block.title ? <h2 className="text-white theme-v2-title" data-gsap="textReveal" data-gsap-delay="0.08">{block.title}</h2> : null}
-                  <div className="faq-list theme-v2-card-grid">
-                    {(block.items || []).map((item: any, itemIndex: number) => (
-                      <article
-                        key={`${item.question}-${itemIndex}`}
-                        className="card-panel theme-v2-card"
-                        data-gsap="cardReveal"
-                        data-gsap-delay={String(Math.min(itemIndex * 0.06, 0.3))}
-                      >
-                        <h3 className="text-white theme-v2-title">{item.question}</h3>
-                        <p className="text-white-50 theme-v2-copy">{item.answer}</p>
-                      </article>
-                    ))}
-                  </div>
-                </div>
-              </section>
+              <FaqSection
+                key={keyOf(block, index)}
+                eyebrow="Need clarity?"
+                title={block.title || 'Frequently Asked Questions'}
+                items={block.items}
+                accordionId={block.id ? `sdFaqAccordion-${block.id}` : undefined}
+              />
             )
           case 'testimonialRow':
             return (

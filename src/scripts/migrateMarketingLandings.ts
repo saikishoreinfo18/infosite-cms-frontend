@@ -1,5 +1,6 @@
 /**
- * Migrate marketing landing pages (industries, technology, product) from htmlEmbed card grids to cardGrid blocks.
+ * Migrate marketing landing pages (technology, product) from htmlEmbed card grids to cardGrid blocks.
+ * Industries keeps rich industry-landing-card HTML until a dedicated block ships.
  *
  * Usage:
  *   pnpm cms:migrate-marketing-landings
@@ -24,7 +25,7 @@ async function main() {
     collection: 'pages',
     where: slugArg
       ? { slug: { equals: slugArg } }
-      : { slug: { in: ['industries', 'technology', 'product'] } },
+      : { slug: { in: ['technology', 'product'] } },
     limit: 10,
     depth: 0,
   })

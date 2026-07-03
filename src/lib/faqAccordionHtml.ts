@@ -7,6 +7,7 @@ export type FaqItem = {
 }
 
 export type FaqSection = {
+  eyebrow?: string
   title: string
   items: FaqItem[]
 }
@@ -194,8 +195,9 @@ function parseSdFaqSection($: CheerioAPI, root: cheerio.Cheerio<any>): FaqSectio
     section.find('.sd-section-title, h2').first().text().replace(/\s+/g, ' ').trim() ||
     section.find('h1,h2,h3,h4,h5,h6').first().text().replace(/\s+/g, ' ').trim() ||
     'FAQ'
+  const eyebrow = section.find('.sd-eyebrow').first().text().replace(/\s+/g, ' ').trim() || undefined
 
-  return { title, items }
+  return { title, eyebrow, items }
 }
 
 export function extractFaqSectionFromHtml(html: string): {

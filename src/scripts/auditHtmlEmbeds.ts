@@ -111,6 +111,9 @@ async function main() {
     fs.writeFileSync(outPath, header + body, 'utf8')
     console.log(`\nWrote ${outPath}`)
   }
+
+  await payload.db.destroy?.()
+  process.exit(0)
 }
 
 main().catch((err) => {
