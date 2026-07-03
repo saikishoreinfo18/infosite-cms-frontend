@@ -87,7 +87,8 @@ export const pageTabsField: Field = {
     },
     {
       label: 'Sections (blocks)',
-      description: 'Optional structured sections: hero, cards, FAQ, etc. Hero blocks render first; then Main body; then remaining blocks.',
+      description:
+        'Composable page sections. Prefer structured blocks from /layout-components — avoid HTML embed (legacy).',
       fields: [
         {
           name: 'layout',
@@ -144,19 +145,6 @@ export const pageTabsField: Field = {
               admin: {
                 description:
                   'When enabled, Our Approach / capability navigator HTML in Layout is preserved. Disables dynamic navigator injection for this page.',
-              },
-            },
-            {
-              name: 'capabilitiesPortfolioMode',
-              type: 'select',
-              defaultValue: 'auto',
-              options: [
-                { label: 'Auto (from capability pages)', value: 'auto' },
-                { label: 'Manual (use saved portfolio HTML)', value: 'manual' },
-              ],
-              admin: {
-                description:
-                  'Capabilities page only (/capabilities). Auto rebuilds the portfolio grid from child capability pages; Manual keeps your saved HTML embed.',
               },
             },
             { name: 'industryFocusTitle', type: 'text', defaultValue: 'Industry Focus' },

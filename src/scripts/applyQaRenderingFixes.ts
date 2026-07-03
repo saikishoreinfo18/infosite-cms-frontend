@@ -1,6 +1,11 @@
 /**
  * QA rendering fixes — CMS flags + HTML normalization (no full layout re-import).
  */
+import {
+  buildCapabilityPortfolioBlockFromPages,
+  layoutHasCapabilityPortfolioBlock,
+  migrateLayoutToCapabilityPortfolioBlock,
+} from '@/lib/capabilitiesPageLayout'
 import { getPayloadClient } from '@/lib/payload'
 
 type Block = Record<string, unknown>
@@ -172,8 +177,29 @@ async function run() {
     page += 1
   }
 
+  let portfolioUpdated = 0
+  const capPage = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'capabilities' } },
+    limit: 1,
+    depth: 0,
+  })
+  const cap = capPage.docs[0] as Record<string, unknown> | undefined
+  if (cap?.id && Array.isArray(cap.layout) && !layoutHasCapabilityPortfolioBlock(cap.layout as unknown[])) {
+    const portfolioBlock = await buildCapabilityPortfolioBlockFromPages(payload)
+    const layout = migrateLayoutToCapabilityPortfolioBlock(cap.layout as Block[], portfolioBlock)
+    await payload.update({
+      collection: 'pages',
+      id: cap.id as never,
+      data: { layout } as never,
+      overrideAccess: true,
+    })
+    portfolioUpdated = 1
+    console.log('[qa-fix] capabilities — migrated to capabilityPortfolio block')
+  }
+
   console.log(
-    `[qa-fix] done — ${industryUpdated} industry flags, ${approachUpdated} approach flags, ${layoutUpdated} layout HTML patches`,
+    `[qa-fix] done — ${industryUpdated} industry flags, ${approachUpdated} approach flags, ${layoutUpdated} layout HTML patches, ${portfolioUpdated} capabilities portfolio`,
   )
 }
 
