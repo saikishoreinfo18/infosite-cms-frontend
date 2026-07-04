@@ -29,6 +29,9 @@ importers:
       '@payloadcms/db-sqlite':
         specifier: 3.82.1
         version: 3.82.1(@types/pg@8.10.2)(payload@3.82.1(graphql@16.8.1)(typescript@5.7.3))(pg@8.16.3)
+      '@payloadcms/drizzle':
+        specifier: 3.82.1
+        version: 3.82.1(@libsql/client@0.14.0)(@types/pg@8.10.2)(payload@3.82.1(graphql@16.8.1)(typescript@5.7.3))(pg@8.16.3)
       '@payloadcms/live-preview-react':
         specifier: 3.82.1
         version: 3.82.1(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -3515,10 +3518,12 @@ packages:
 
   uuid@10.0.0:
     resolution: {integrity: sha512-8XkAphELsDnEGrDxUOHB3RGvXz6TeuYSGEZBOjtTtPm2lwhGBjLgOzLHB63IUWfBpNucQjND6d3AOudO+H3RWQ==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   uuid@9.0.0:
     resolution: {integrity: sha512-MXcSTerfPa4uqyzStbRoTgt5XIe3x5+42+q1sDuy3R5MDk66URdLMOZe5aPX/SQd+kuYAh0FdP/pO28IkQyTeg==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   vanilla-colorful@0.7.2:
