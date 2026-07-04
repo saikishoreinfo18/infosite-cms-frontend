@@ -12,12 +12,12 @@ This document is for the **Trianz / InfoServices ops team** deploying to UAT or 
 
 | Step | What | When |
 |------|------|------|
-| 1 | Redeploy application (Docker / CodePipeline) | Every code release |
-| 2 | Database schema + data migrations | Once per environment (after backup) |
-| 3 | Set `PAYLOAD_HOME_STRUCTURED_BLOCKS=true` | Required for home CMS blocks in admin |
+| 1 | Database schema + data migrations | **Before** first deploy of layout-migration code (after backup) |
+| 2 | Set `PAYLOAD_HOME_STRUCTURED_BLOCKS=true` | Required for home CMS blocks in admin |
+| 3 | Redeploy application (Docker / CodePipeline) | Every code release |
 | 4 | Verify URLs + CMS | After deploy |
 
-> **Important:** `buildspec.yml` only builds and pushes the Docker image. It does **not** run database migrations. Migrations must be run manually from a host that can reach RDS.
+> **Important:** `buildspec.yml` only builds and pushes the Docker image. It does **not** run database migrations. Run Step 1 from a bastion **before** Step 3 on any environment that has not yet applied the June 2026 layout-block schema (`20260701_165100_layout_blocks_june2026`). The sitemap is generated at runtime (not during Docker build), but ISR pages still need a migrated database at runtime.
 
 ---
 
@@ -30,9 +30,90 @@ This document is for the **Trianz / InfoServices ops team** deploying to UAT or 
 
 ---
 
-## Step 1 — Redeploy application (fixes build failure)
+## Step 1 — Database migrations (UAT first, then prod)
 
-The production build failed on a TypeScript error in `HtmlEmbedBlock`. This is fixed on `main` (commit `cc481b3` or later).
+Run from a host that can reach the target RDS. Set `DATABASE_URL` to that environment’s database.
+
+```bash
+cd payload-site
+git pull origin main
+pnpm install
+```
+
+### 1a. Backup
+
+```bash
+# RDS: create snapshot in AWS Console, OR:
+pg_dump "$DATABASE_URL" -Fc -f backup-$(date +%Y%m%d).dump
+```
+
+### 1b. Schema (DDL)
+
+```bash
+pnpm payload migrate:status
+pnpm payload migrate
+pnpm cms:sync-migrations
+pnpm pages:apply-home-schema
+```
+
+`pages:apply-home-schema` creates `home_page_blocks_home_*` tables. It is idempotent (safe to re-run).
+
+### 1c. Data migrations
+
+**Dry-run first:**
+
+```bash
+pnpm cms:migrate-all-layouts
+pnpm cms:audit-html-embeds
+```
+
+**Apply:**
+
+```bash
+pnpm cms:migrate-all-layouts --apply
+```
+
+Or step-by-step:
+
+```bash
+pnpm cms:migrate-metrics-bar --apply
+pnpm cms:migrate-capability-layouts --apply
+pnpm cms:migrate-inner-layouts --apply
+pnpm cms:migrate-marketing-landings --apply
+pnpm cms:migrate-page-faqs --apply
+pnpm pages:apply-home-schema
+pnpm pages:migrate-home-structured --apply
+pnpm pages:verify-home-layout
+```
+
+### 1d. Restore marketing pages (if industries layout regressed)
+
+```bash
+pnpm pages:ensure-marketing
+```
+
+---
+
+## Step 2 — Environment variables (before or with redeploy)
+
+Add to **Secrets Manager** (or ECS task environment) for the running application:
+
+| Variable | Value | Required |
+|----------|-------|----------|
+| `PAYLOAD_HOME_STRUCTURED_BLOCKS` | `true` | Yes — after home migration |
+| `PAYLOAD_DATABASE` | `postgres` | Yes |
+| `DATABASE_URL` | RDS connection string | Yes |
+| `PAYLOAD_SECRET` | (existing secret) | Yes |
+
+Without `PAYLOAD_HOME_STRUCTURED_BLOCKS=true`, the CMS admin will not show structured home block types (`homeHero`, `homeAiSearch`, etc.).
+
+Restart the ECS task / app after updating secrets.
+
+---
+
+## Step 3 — Redeploy application
+
+Recent build fixes on `main`: TypeScript `HtmlEmbedBlock` error (`cc481b3`), sitemap no longer prerendered during Docker build (avoids `pages_blocks_metrics_bar does not exist` when schema lags code).
 
 ### Option A — CodePipeline / CodeBuild (standard)
 
@@ -66,88 +147,7 @@ Push the image to ECR and update the ECS service as per your existing process.
 
 ---
 
-## Step 2 — Environment variables
-
-Add to **Secrets Manager** (or ECS task environment) for the running application:
-
-| Variable | Value | Required |
-|----------|-------|----------|
-| `PAYLOAD_HOME_STRUCTURED_BLOCKS` | `true` | Yes — after home migration |
-| `PAYLOAD_DATABASE` | `postgres` | Yes |
-| `DATABASE_URL` | RDS connection string | Yes |
-| `PAYLOAD_SECRET` | (existing secret) | Yes |
-
-Without `PAYLOAD_HOME_STRUCTURED_BLOCKS=true`, the CMS admin will not show structured home block types (`homeHero`, `homeAiSearch`, etc.).
-
-Restart the ECS task / app after updating secrets.
-
----
-
-## Step 3 — Database migrations (UAT first, then prod)
-
-Run from a host that can reach the target RDS. Set `DATABASE_URL` to that environment’s database.
-
-```bash
-cd payload-site
-git pull origin main
-pnpm install
-```
-
-### 3a. Backup
-
-```bash
-# RDS: create snapshot in AWS Console, OR:
-pg_dump "$DATABASE_URL" -Fc -f backup-$(date +%Y%m%d).dump
-```
-
-### 3b. Schema (DDL)
-
-```bash
-pnpm payload migrate:status
-pnpm payload migrate
-pnpm cms:sync-migrations
-pnpm pages:apply-home-schema
-```
-
-`pages:apply-home-schema` creates `home_page_blocks_home_*` tables. It is idempotent (safe to re-run).
-
-### 3c. Data migrations
-
-**Dry-run first:**
-
-```bash
-pnpm cms:migrate-all-layouts
-pnpm cms:audit-html-embeds
-```
-
-**Apply:**
-
-```bash
-pnpm cms:migrate-all-layouts --apply
-```
-
-Or step-by-step:
-
-```bash
-pnpm cms:migrate-metrics-bar --apply
-pnpm cms:migrate-capability-layouts --apply
-pnpm cms:migrate-inner-layouts --apply
-pnpm cms:migrate-marketing-landings --apply
-pnpm cms:migrate-page-faqs --apply
-pnpm pages:apply-home-schema
-pnpm pages:migrate-home-structured --apply
-pnpm pages:verify-home-layout
-```
-
-### 3d. Restore marketing pages (if industries layout regressed)
-
-```bash
-pnpm pages:ensure-marketing
-```
-
----
-
-## Step 4 — Verify
+## Step 4 — Verify (after redeploy)
 
 ### CLI checks
 
@@ -189,7 +189,7 @@ Set `PAYLOAD_HOME_STRUCTURED_BLOCKS=false` or remove it, then restart the app.
 
 ### Full database rollback
 
-Restore from the RDS snapshot or `pg_dump` taken in Step 3a.
+Restore from the RDS snapshot or `pg_dump` taken in Step 1a.
 
 ---
 
@@ -217,6 +217,7 @@ Restore from the RDS snapshot or `pg_dump` taken in Step 3a.
 | Issue | Action |
 |-------|--------|
 | Docker build fails on TypeScript | Pull `main` at `cc481b3+`; run `pnpm lint` locally |
+| Build fails: `relation "pages_blocks_metrics_bar" does not exist` on `/sitemap.xml` | Pull latest `main` (sitemap is dynamic). **Also run Step 1 migrations** before redeploy so runtime ISR pages work |
 | Home CMS shows HTML blocks only | Set `PAYLOAD_HOME_STRUCTURED_BLOCKS=true` and restart app |
 | Home layout empty after migrate | Run `pages:restore-home-legacy --apply`, then `pages:apply-home-schema`, then `pages:migrate-home-structured --apply` |
 | `relation "home_page_blocks_home_hero" does not exist` | Run `pnpm pages:apply-home-schema` |
@@ -236,8 +237,10 @@ Restore from the RDS snapshot or `pg_dump` taken in Step 3a.
 
 1. Backup database  
 2. `git pull origin main`  
-3. Run schema + data migrations (Step 3)  
-4. Set `PAYLOAD_HOME_STRUCTURED_BLOCKS=true` in secrets  
-5. Re-run CodePipeline / deploy new image (Step 1)  
-6. Verify (Step 4)  
+3. Run schema + data migrations (**Step 1**)  
+4. Set `PAYLOAD_HOME_STRUCTURED_BLOCKS=true` in secrets (**Step 2**)  
+5. Re-run CodePipeline / deploy new image (**Step 3**)  
+6. Verify (**Step 4**)  
 7. Repeat on production after UAT sign-off  
+
+> Do **not** run CodeBuild (Step 3) on an unmigrated database for layout-migration releases. Runtime page rendering still requires `pnpm payload migrate` and related scripts even though the Docker build no longer prerenders `/sitemap.xml`.
