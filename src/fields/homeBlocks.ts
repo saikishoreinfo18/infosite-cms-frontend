@@ -265,11 +265,11 @@ export const HomeInsightsStripBlock: Block = {
       name: 'featured',
       type: 'group',
       fields: [
-        { name: 'badge', type: 'text', defaultValue: 'Whitepaper' },
+        { name: 'badge', type: 'text', defaultValue: 'Blog' },
         { name: 'title', type: 'text' },
         { name: 'excerpt', type: 'textarea' },
         { name: 'href', type: 'text' },
-        { name: 'ctaLabel', type: 'text', defaultValue: 'Download Now' },
+        { name: 'ctaLabel', type: 'text', defaultValue: 'Keep Reading' },
         ...imageWithLegacyUrl,
       ],
       admin: { condition: (_d, s) => s?.contentSource === 'manual' },

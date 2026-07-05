@@ -86,7 +86,7 @@ export function HomeInsightsStrip({
                         href={featured.href}
                         className="v5-btn-outline text-decoration-none w-100 motion-cta-button home-insights-featured-cta flex-shrink-0"
                       >
-                        {featured.ctaLabel || 'Download Now'}
+                        {featured.ctaLabel || 'Keep Reading'}
                       </a>
                     ) : null}
                   </div>
@@ -95,32 +95,40 @@ export function HomeInsightsStrip({
             </div>
           ) : null}
 
-          {sideCards.map((card, i) => (
-            <div key={`${card.title}-${i}`} className="col-lg-3">
-              <div
-                className="rounded-5 h-100 p-4 p-md-5 d-flex flex-column content-rounded-card home-insights-side-card"
-                style={cardShellStyle}
-                data-gsap="cardReveal"
-                data-gsap-delay="0.08"
-                data-gsap-hover="lift"
-              >
-                {card.badge ? (
-                  <span className="badge rounded-pill v5-badge-outline mb-4 align-self-start">{card.badge}</span>
-                ) : null}
-                <h4 className="fw-bold text-white mb-4 lh-base">{card.title}</h4>
-                {card.excerpt ? <p className="text-white-50 small mb-5">{card.excerpt}</p> : null}
-                {card.href ? (
-                  <a
-                    href={card.href}
-                    className="mt-auto fw-bold small text-decoration-none"
-                    style={{ color: '#3B96FF' }}
-                  >
-                    {card.ctaLabel || 'Keep Reading →'}
-                  </a>
-                ) : null}
+          {sideCards.length > 0 ? (
+            <div className="col-lg-6">
+              <div className="row g-4 h-100">
+                {sideCards.map((card, i) => (
+                  <div key={`${card.title}-${i}`} className="col-12">
+                    <div
+                      className="rounded-5 h-100 p-4 p-md-4 d-flex flex-column content-rounded-card home-insights-side-card"
+                      style={cardShellStyle}
+                      data-gsap="cardReveal"
+                      data-gsap-delay="0.08"
+                      data-gsap-hover="lift"
+                    >
+                      {card.badge ? (
+                        <span className="badge rounded-pill v5-badge-outline mb-4 align-self-start">{card.badge}</span>
+                      ) : null}
+                      <h4 className="fw-bold text-white mb-3 lh-base">{card.title}</h4>
+                      {card.excerpt ? (
+                        <p className="text-white-50 small mb-4 flex-grow-1">{card.excerpt}</p>
+                      ) : null}
+                      {card.href ? (
+                        <a
+                          href={card.href}
+                          className="mt-auto fw-bold small text-decoration-none"
+                          style={{ color: '#3B96FF' }}
+                        >
+                          {card.ctaLabel || 'Keep Reading →'}
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
+          ) : null}
         </div>
       </div>
     </div>

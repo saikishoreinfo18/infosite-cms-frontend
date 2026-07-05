@@ -74,29 +74,28 @@ function buildImpactCards(resources: HomeResources) {
   }
 }
 
-function buildInsightsData(posts: AnyDoc[], whitepaper?: AnyDoc) {
-  const featuredPaper = whitepaper
-  const sidePosts = posts.slice(0, 2)
+function buildInsightsData(posts: AnyDoc[]) {
+  const featured = posts[0]
+  const sidePosts = posts.slice(1, 3)
 
   return {
-    featured: {
-      badge: 'Whitepaper',
-      title: text(featuredPaper?.title) || 'Scalable Cloud Data Lake',
-      excerpt:
-        text(featuredPaper?.excerpt) ||
-        'How we helped Ford migrate to multi-cloud infrastructure, reducing costs by 35% while improving agility and innovation speed.',
-      href: featuredPaper ? `/whitepapers/${text(featuredPaper.slug)}` : '/whitepapers',
-      imageUrl: featuredPaper
-        ? resolveWhitepaperCoverUrl(featuredPaper) || '/legacy/images/figma-home/insights-featured.jpg'
-        : '/legacy/images/figma-home/insights-featured.jpg',
-      ctaLabel: 'Download Now',
-    },
+    featured: featured
+      ? {
+          badge: text(featured.category) || 'Blog',
+          title: text(featured.title) || 'Latest insight',
+          excerpt:
+            text(featured.excerpt) ||
+            'Explore expert perspectives on AI, cloud, and digital transformation.',
+          href: `/blogs/${text(featured.slug)}`,
+          imageUrl:
+            resolveBlogPostImageUrl(featured) || '/legacy/images/figma-home/insights-featured.jpg',
+          ctaLabel: 'Keep Reading',
+        }
+      : undefined,
     sideCards: sidePosts.map((post) => ({
-      badge: 'Blog',
-      title: text(post.title) || 'Generative AI for Enterprise: A Strategic Guide',
-      excerpt:
-        text(post.excerpt) ||
-        'Learn how leading enterprises are leveraging Gen AI to transform operations, improve customer experience, and drive innovation.',
+      badge: text(post.category) || 'Blog',
+      title: text(post.title) || 'Insight',
+      excerpt: text(post.excerpt) || '',
       href: `/blogs/${text(post.slug)}`,
       ctaLabel: 'Keep Reading →',
     })),
@@ -115,7 +114,7 @@ export function hydrateHomeStructuredBlock(
   }
 
   if (block.blockType === 'homeInsightsStrip' && block.contentSource !== 'manual') {
-    return { ...block, ...buildInsightsData(posts, resources.whitepaper) }
+    return { ...block, ...buildInsightsData(posts) }
   }
 
   if (block.blockType === 'homeUniqueIp') {
