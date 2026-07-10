@@ -1,10 +1,20 @@
 # PROD Migration Runbook — July 2026 Release (QA fixes + CKEditor + Layout Blocks)
 
-**Status:** rehearsed end-to-end on 2026-07-09 against a fresh prod dump in an isolated local
-Postgres — **zero data loss confirmed** (media, users, blogs, case studies, whitepapers, custom
-robots/GTM values all preserved; 1.45 MB of htmlEmbed content converted — not lost — into
-structured blocks). This runbook encodes every step and every reconcile the rehearsal proved
-necessary. Follow it in order; do not skip steps.
+**Status: 🚫 BLOCKED — DO NOT RUN AGAINST PROD (2026-07-10).**
+The 2026-07-09 rehearsal validated the *mechanics* (schema migrations, drift reconcile, script
+order — all still correct below) and confirmed collections are preserved (media, users, blogs,
+case studies, whitepapers, robots/GTM values intact). **However, UI comparison then a content
+audit found the layout-conversion scripts are LOSSY: only ~25% of the original htmlEmbed visible
+text (54,331 → 13,977 words across ~60 pages) survives into the structured blocks, and the
+original embeds are DELETED.** Worst pages retain 7–11% (e.g. capability/cloud-migration-services
+1,067→77 words; the six aws/sdp/* pages each collapse to an identical 63-word template).
+Full per-page table: `.rehearsal/content-retention-report.txt`.
+
+**Gate to lift this block:** dev team must fix `migrateCapabilityLayouts` /
+`migrateInnerPageLayouts` / `migrateMetricsBarBlocks` (and re-check `migrateMarketingLandings`,
+`migrateHomeStructuredLayout`) to preserve full content — then RE-RUN the rehearsal and require
+the retention check (original vs migrated visible words per page) to pass before prod.
+Lesson encoded: row-level verification is NOT enough; always run the content-retention diff.
 
 **What this release contains** (already live + verified on `cms-uat`):
 migrations `20260627_qa_fixes` + `20260629_qa_schema_phase2` + `20260701_layout_blocks`,
