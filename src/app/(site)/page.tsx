@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Script from 'next/script'
 
 import { LiveCMSBlocks } from '@/components/LiveCMSBlocks'
@@ -8,6 +9,24 @@ import { withDynamicHomeSections } from '@/lib/dynamicHomeSections'
 import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
 import { getSiteSettings } from '@/lib/siteSettings'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [home, siteSettings] = await Promise.all([
+    getPayloadClient().then((payload) => payload.findGlobal({ slug: 'homePage', depth: 1 })).catch(() => null),
+    getSiteSettings(),
+  ])
+  const seo = (home as { seo?: { title?: string; description?: string; canonicalUrl?: string; noIndex?: boolean } } | null)
+    ?.seo || {}
+  const siteName = (siteSettings?.siteName as string) || 'Info Services'
+  // Next.js title templates only apply to child segments, not a page co-located with its layout
+  // (i.e. the "/" index route) — so the "| SiteName" suffix must be built here explicitly.
+  return {
+    title: seo.title ? `${seo.title} | ${siteName}` : undefined,
+    description: seo.description,
+    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    robots: seo.noIndex ? { index: false, follow: false } : undefined,
+  }
+}
 
 export default async function HomePage() {
   const payload = await getPayloadClient()
