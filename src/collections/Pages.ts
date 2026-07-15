@@ -3,6 +3,8 @@ import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
 import { revalidatePageDeleteHook, revalidatePageHook } from '@/hooks/revalidateFrontend'
 import { normalizeContentSlug } from '@/lib/revalidateSite'
+import { canonicalRoutes } from '@/lib/canonicalUrl'
+import { assignCollectionCanonicalUrl } from '@/hooks/assignCanonicalUrl'
 
 import { pageTabsField } from './pageTabsFields'
 
@@ -30,7 +32,7 @@ export const Pages: CollectionConfig = {
     },
   },
   hooks: {
-    beforeChange: [normalizePageSlugHook],
+    beforeChange: [normalizePageSlugHook, assignCollectionCanonicalUrl(canonicalRoutes.page)],
     afterChange: [revalidatePageHook],
     afterDelete: [revalidatePageDeleteHook],
   },

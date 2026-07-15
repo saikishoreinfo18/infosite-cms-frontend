@@ -2,6 +2,8 @@ import type { CollectionConfig } from 'payload'
 
 import { blogRelatedAccess, hiddenFromBlogEditor } from '@/access/roles'
 import { revalidateBlogTagDeleteHook, revalidateBlogTagHook } from '@/hooks/revalidateFrontend'
+import { assignCollectionCanonicalUrl } from '@/hooks/assignCanonicalUrl'
+import { canonicalRoutes } from '@/lib/canonicalUrl'
 
 export const BlogTags: CollectionConfig = {
   slug: 'blogTags',
@@ -13,6 +15,7 @@ export const BlogTags: CollectionConfig = {
   },
   access: blogRelatedAccess,
   hooks: {
+    beforeChange: [assignCollectionCanonicalUrl(canonicalRoutes.blogTag)],
     afterChange: [revalidateBlogTagHook],
     afterDelete: [revalidateBlogTagDeleteHook],
   },
@@ -49,7 +52,7 @@ export const BlogTags: CollectionConfig = {
       fields: [
         { name: 'metaTitle', type: 'text' },
         { name: 'metaDescription', type: 'textarea' },
-        { name: 'canonicalUrl', type: 'text' },
+        { name: 'canonicalUrl', type: 'text', admin: { description: 'Generated from the tag URL. Leave as-is for automatic dev/prod domains, or enter a full https:// URL to override.' } },
         { name: 'ogTitle', type: 'text' },
         { name: 'ogDescription', type: 'textarea' },
         { name: 'ogImage', type: 'relationship', relationTo: 'media' },

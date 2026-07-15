@@ -10,6 +10,7 @@ import { sanitizeAboutUsPage } from '@/lib/sanitizeAboutUsLayout'
 import { withDynamicInnerSections } from '@/lib/dynamicInnerSections'
 import { resolveAiSearchEnabled } from '@/lib/aiSearch'
 import { getPayloadClient } from '@/lib/payload'
+import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
 import { normalizeContentSlug } from '@/lib/revalidateSite'
 import { getSiteSettings } from '@/lib/siteSettings'
@@ -194,12 +195,13 @@ export async function generateMetadata({
 
   const page = found.page as {
     title?: string
-    seo?: { title?: string; description?: string; noIndex?: boolean }
+    seo?: { title?: string; description?: string; canonicalUrl?: string; noIndex?: boolean }
   }
   const seo = page.seo || {}
   return {
     title: seo.title || page.title,
     description: seo.description,
+    alternates: { canonical: resolveCanonicalUrl(seo.canonicalUrl, canonicalRoutes.page(found.canonicalSlug)) },
     robots: seo.noIndex ? { index: false, follow: false } : undefined,
   }
 }

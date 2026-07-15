@@ -6,6 +6,7 @@ import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
+import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 
 import type { BlogAuthor, BlogPost, Media } from '@/payload-types'
 
@@ -97,7 +98,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    alternates: { canonical: resolveCanonicalUrl(seo.canonicalUrl, canonicalRoutes.blogPost(post.slug)) },
     openGraph: {
       type: 'article',
       title: seo.ogTitle || title,

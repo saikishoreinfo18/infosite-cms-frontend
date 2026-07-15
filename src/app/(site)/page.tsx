@@ -9,6 +9,7 @@ import { withDynamicHomeSections } from '@/lib/dynamicHomeSections'
 import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
 import { getSiteSettings } from '@/lib/siteSettings'
+import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 
 export async function generateMetadata(): Promise<Metadata> {
   const [home, siteSettings] = await Promise.all([
@@ -23,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: seo.title ? `${seo.title} | ${siteName}` : undefined,
     description: seo.description,
-    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    alternates: { canonical: resolveCanonicalUrl(seo.canonicalUrl, canonicalRoutes.home()) },
     robots: seo.noIndex ? { index: false, follow: false } : undefined,
   }
 }
