@@ -7,7 +7,20 @@ export const homeTabsField: Field = {
   tabs: [
     {
       label: 'Overview',
-      fields: [{ name: 'title', type: 'text', defaultValue: 'Home' }],
+      fields: [
+        { name: 'title', type: 'text', defaultValue: 'Home' },
+        {
+          name: 'seo',
+          type: 'group',
+          fields: [
+            { name: 'title', type: 'text' },
+            { name: 'description', type: 'textarea' },
+            { name: 'canonicalUrl', type: 'text' },
+            { name: 'ogImage', type: 'relationship', relationTo: 'media' },
+            { name: 'noIndex', type: 'checkbox', defaultValue: false },
+          ],
+        },
+      ],
     },
     {
       label: 'Main page body',
