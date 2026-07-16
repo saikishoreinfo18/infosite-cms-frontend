@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { blogRelatedAccess, hiddenFromBlogEditor } from '@/access/roles'
+import { normalizeSegmentSlugHook } from '@/hooks/normalizeSlug'
 import { revalidateBlogTagDeleteHook, revalidateBlogTagHook } from '@/hooks/revalidateFrontend'
 
 export const BlogTags: CollectionConfig = {
@@ -13,12 +14,22 @@ export const BlogTags: CollectionConfig = {
   },
   access: blogRelatedAccess,
   hooks: {
+    beforeChange: [normalizeSegmentSlugHook],
     afterChange: [revalidateBlogTagHook],
     afterDelete: [revalidateBlogTagDeleteHook],
   },
   fields: [
     { name: 'name', type: 'text', required: true },
-    { name: 'slug', type: 'text', required: true, unique: true, index: true },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      admin: {
+        description: 'URL slug. Spaces become hyphens on save (e.g. "Artificial Intelligence" → "artificial-intelligence").',
+      },
+    },
     {
       name: 'openPageLink',
       type: 'ui',

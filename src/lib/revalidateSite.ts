@@ -10,6 +10,7 @@ function safeRevalidate(label: string, fn: () => void) {
   }
 }
 
+/** Strip leading/trailing slashes for path matching. Does not rewrite characters. */
 export function normalizeContentSlug(slug: unknown): string | null {
   const value = String(slug || '').replace(/^\/+|\/+$/g, '')
   return value || null
