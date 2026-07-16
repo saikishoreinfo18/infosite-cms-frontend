@@ -6,6 +6,7 @@ import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
+import { slugify } from '@/lib/slugify'
 
 import type { BlogAuthor, BlogPost, Media } from '@/payload-types'
 
@@ -24,13 +25,21 @@ async function loadAuthorCatalog(): Promise<BlogAuthor[]> {
 
 async function loadPost(slug: string): Promise<BlogPost | null> {
   const payload = await getPayloadClient()
-  const result = await payload.find({
-    collection: 'blogPosts',
-    where: { slug: { equals: slug } },
-    limit: 1,
-    depth: 2,
-  })
-  return (result.docs[0] as BlogPost | undefined) ?? null
+  const decoded = decodeURIComponent(slug)
+  const candidates = [...new Set([decoded, slugify(decoded)].filter(Boolean))]
+
+  for (const candidate of candidates) {
+    const result = await payload.find({
+      collection: 'blogPosts',
+      where: { slug: { equals: candidate } },
+      limit: 1,
+      depth: 2,
+    })
+    const doc = result.docs[0] as BlogPost | undefined
+    if (doc) return doc
+  }
+
+  return null
 }
 
 async function loadRelatedPosts(current: BlogPost): Promise<BlogPost[]> {

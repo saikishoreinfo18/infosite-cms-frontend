@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { blogPostsAccess } from '@/access/roles'
+import { normalizeSegmentSlugHook } from '@/hooks/normalizeSlug'
 import { revalidateBlogPostDeleteHook, revalidateBlogPostHook } from '@/hooks/revalidateFrontend'
 import { syncBlogPostAuthorsHook } from '@/hooks/syncBlogPostAuthors'
 
@@ -14,13 +15,22 @@ export const BlogPosts: CollectionConfig = {
   },
   access: blogPostsAccess,
   hooks: {
-    beforeChange: [syncBlogPostAuthorsHook],
+    beforeChange: [normalizeSegmentSlugHook, syncBlogPostAuthorsHook],
     afterChange: [revalidateBlogPostHook],
     afterDelete: [revalidateBlogPostDeleteHook],
   },
   fields: [
     { name: 'title', type: 'text', required: true },
-    { name: 'slug', type: 'text', required: true, unique: true, index: true },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      admin: {
+        description: 'URL slug. Spaces and special characters are converted on save (e.g. "test blog" → "test-blog").',
+      },
+    },
     {
       name: 'openPageLink',
       type: 'ui',

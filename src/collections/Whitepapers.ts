@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
+import { normalizeSegmentSlugHook } from '@/hooks/normalizeSlug'
 import { revalidateWhitepaperDeleteHook, revalidateWhitepaperHook } from '@/hooks/revalidateFrontend'
 
 export const Whitepapers: CollectionConfig = {
@@ -11,12 +12,21 @@ export const Whitepapers: CollectionConfig = {
     hidden: hiddenFromBlogEditor,
   },
   hooks: {
+    beforeChange: [normalizeSegmentSlugHook],
     afterChange: [revalidateWhitepaperHook],
     afterDelete: [revalidateWhitepaperDeleteHook],
   },
   fields: [
     { name: 'title', type: 'text', required: true },
-    { name: 'slug', type: 'text', required: true, unique: true },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      admin: {
+        description: 'URL slug. Spaces become hyphens on save (e.g. "Cloud Data Lake" → "cloud-data-lake").',
+      },
+    },
     {
       name: 'openPageLink',
       type: 'ui',

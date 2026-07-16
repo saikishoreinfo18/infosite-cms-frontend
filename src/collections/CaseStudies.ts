@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
+import { normalizeSegmentSlugHook } from '@/hooks/normalizeSlug'
 import { revalidateCaseStudyDeleteHook, revalidateCaseStudyHook } from '@/hooks/revalidateFrontend'
 
 export const CaseStudies: CollectionConfig = {
@@ -12,12 +13,21 @@ export const CaseStudies: CollectionConfig = {
     hidden: hiddenFromBlogEditor,
   },
   hooks: {
+    beforeChange: [normalizeSegmentSlugHook],
     afterChange: [revalidateCaseStudyHook],
     afterDelete: [revalidateCaseStudyDeleteHook],
   },
   fields: [
     { name: 'title', type: 'text', required: true },
-    { name: 'slug', type: 'text', required: true, unique: true },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      admin: {
+        description: 'URL slug. Spaces become hyphens on save (e.g. "My Case Study" → "my-case-study").',
+      },
+    },
     {
       name: 'openPageLink',
       type: 'ui',
