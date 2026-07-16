@@ -6,7 +6,7 @@ import { ckeditorHtmlField } from '../fields/ckeditorHtmlField'
 const seoFields: Field[] = [
   { name: 'title', type: 'text' },
   { name: 'description', type: 'textarea' },
-  { name: 'canonicalUrl', type: 'text' },
+  { name: 'canonicalUrl', type: 'text', admin: { description: 'Generated from the page URL. Leave as-is for automatic dev/prod domains, or enter a full https:// URL to override.' } },
   { name: 'ogImage', type: 'relationship', relationTo: 'media' },
   { name: 'noIndex', type: 'checkbox', defaultValue: false },
 ]

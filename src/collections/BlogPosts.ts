@@ -4,6 +4,8 @@ import { blogPostsAccess } from '@/access/roles'
 import { normalizeSegmentSlugHook } from '@/hooks/normalizeSlug'
 import { revalidateBlogPostDeleteHook, revalidateBlogPostHook } from '@/hooks/revalidateFrontend'
 import { syncBlogPostAuthorsHook } from '@/hooks/syncBlogPostAuthors'
+import { assignCollectionCanonicalUrl } from '@/hooks/assignCanonicalUrl'
+import { canonicalRoutes } from '@/lib/canonicalUrl'
 
 export const BlogPosts: CollectionConfig = {
   slug: 'blogPosts',
@@ -120,7 +122,7 @@ export const BlogPosts: CollectionConfig = {
       fields: [
         { name: 'metaTitle', type: 'text' },
         { name: 'metaDescription', type: 'textarea' },
-        { name: 'canonicalUrl', type: 'text' },
+        { name: 'canonicalUrl', type: 'text', admin: { description: 'Generated from the blog URL. Leave as-is for automatic dev/prod domains, or enter a full https:// URL to override.' } },
         { name: 'featureImageAlt', type: 'text' },
         { name: 'featureImageCaption', type: 'text' },
         { name: 'ogTitle', type: 'text' },

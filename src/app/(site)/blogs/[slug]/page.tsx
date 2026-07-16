@@ -106,7 +106,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    alternates: { canonical: resolveCanonicalUrl(seo.canonicalUrl, canonicalRoutes.blogPost(post.slug)) },
     openGraph: {
       type: 'article',
       title: seo.ogTitle || title,

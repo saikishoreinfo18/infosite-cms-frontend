@@ -15,7 +15,7 @@ export const homeTabsField: Field = {
           fields: [
             { name: 'title', type: 'text' },
             { name: 'description', type: 'textarea' },
-            { name: 'canonicalUrl', type: 'text' },
+            { name: 'canonicalUrl', type: 'text', admin: { description: 'Generated as /. Leave as-is for automatic dev/prod domains, or enter a full https:// URL to override.' } },
             { name: 'ogImage', type: 'relationship', relationTo: 'media' },
             { name: 'noIndex', type: 'checkbox', defaultValue: false },
           ],
