@@ -11,6 +11,8 @@ import { getPublicServerURL } from '@/lib/publicServerUrl'
 import { getSiteSettings } from '@/lib/siteSettings'
 import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata(): Promise<Metadata> {
   const [home, siteSettings] = await Promise.all([
     getPayloadClient().then((payload) => payload.findGlobal({ slug: 'homePage', depth: 1 })).catch(() => null),

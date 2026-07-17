@@ -26,8 +26,11 @@ import { SitePageBackground } from '@/components/site/SitePageBackground'
 import { resolveSiteAnalytics } from '@/lib/siteAnalytics'
 import { buildSiteBootScript } from '@/lib/bodyPageClass'
 
-/** ISR fallback if an on-demand revalidation hook is missed. */
-export const revalidate = 300
+/**
+ * CMS pages change often (slug edits, layout migrations). Shared ISR was caching
+ * notFound() responses and showing blank 404s intermittently across routes.
+ */
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteSettings = await getSiteSettings()

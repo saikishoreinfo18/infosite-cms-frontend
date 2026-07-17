@@ -9,6 +9,9 @@ import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { resolveCaseStudySlug } from '@/lib/contactLocations'
 import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
+import { slugLookupCandidates } from '@/lib/slugify'
+
+export const dynamic = 'force-dynamic'
 
 const LEGACY_CASE_HTML_ROOT = 'd:/xampp/htdocs/infoservices-nextjs-master/public/case-study'
 
@@ -138,13 +141,19 @@ export default async function CaseStudyDetailPage({ params }: { params: Promise<
   }
 
   const payload = await getPayloadClient()
-  const result = await payload.find({
-    collection: 'caseStudies',
-    where: { slug: { equals: canonicalSlug } },
-    limit: 1,
-    depth: 2,
-  })
-  const item = result.docs[0]
+  let item = null as Awaited<ReturnType<typeof payload.find>>['docs'][number] | null
+  for (const candidate of slugLookupCandidates(canonicalSlug)) {
+    const result = await payload.find({
+      collection: 'caseStudies',
+      where: { slug: { equals: candidate } },
+      limit: 1,
+      depth: 2,
+    })
+    if (result.docs[0]) {
+      item = result.docs[0]
+      break
+    }
+  }
   if (!item) notFound()
 
   const fallback = parseLegacySections(item.legacyHtmlPath, canonicalSlug)
