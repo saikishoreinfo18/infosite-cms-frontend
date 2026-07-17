@@ -8,8 +8,11 @@ import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { slugLookupCandidates } from '@/lib/slugify'
 
 import type { BlogAuthor, BlogPost, BlogTag } from '@/payload-types'
+
+export const dynamic = 'force-dynamic'
 
 async function loadAuthorCatalog(): Promise<BlogAuthor[]> {
   const payload = await getPayloadClient()
@@ -25,13 +28,17 @@ const POSTS_PER_PAGE = 12
 
 async function loadTag(slug: string): Promise<BlogTag | null> {
   const payload = await getPayloadClient()
-  const result = await payload.find({
-    collection: 'blogTags',
-    where: { slug: { equals: slug } },
-    limit: 1,
-    depth: 1,
-  })
-  return (result.docs[0] as BlogTag | undefined) ?? null
+  for (const candidate of slugLookupCandidates(slug)) {
+    const result = await payload.find({
+      collection: 'blogTags',
+      where: { slug: { equals: candidate } },
+      limit: 1,
+      depth: 1,
+    })
+    const doc = result.docs[0] as BlogTag | undefined
+    if (doc) return doc
+  }
+  return null
 }
 
 async function loadPostsForTag(slug: string, page: number) {

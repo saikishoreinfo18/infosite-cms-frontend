@@ -7,12 +7,15 @@ import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
-import { slugify } from '@/lib/slugify'
+import { slugLookupCandidates } from '@/lib/slugify'
 
 import type { BlogAuthor, BlogPost, Media } from '@/payload-types'
 
-/** Fresher blog detail pages when on-demand revalidation is missed. */
-export const revalidate = 60
+/**
+ * CMS-edited slugs change often. Avoid sticky ISR 404s when Open Page / old links
+ * are hit before revalidation completes.
+ */
+export const dynamic = 'force-dynamic'
 
 async function loadAuthorCatalog(): Promise<BlogAuthor[]> {
   const payload = await getPayloadClient()
@@ -26,8 +29,7 @@ async function loadAuthorCatalog(): Promise<BlogAuthor[]> {
 
 async function loadPost(slug: string): Promise<BlogPost | null> {
   const payload = await getPayloadClient()
-  const decoded = decodeURIComponent(slug)
-  const candidates = [...new Set([decoded, slugify(decoded)].filter(Boolean))]
+  const candidates = slugLookupCandidates(slug)
 
   for (const candidate of candidates) {
     const result = await payload.find({
