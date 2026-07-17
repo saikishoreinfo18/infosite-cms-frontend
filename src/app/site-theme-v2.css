@@ -315,7 +315,7 @@ body.page-servicedel-v5 .v5-btn-primary::after {
   border-radius: inherit;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02));
   transform: scaleY(0);
-  transform-origin: top;
+  transform-origin: bottom;
   transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
   z-index: -1;
   pointer-events: none;
@@ -391,7 +391,7 @@ body.page-servicedel-v5 .v5-btn-outline::after {
   border-radius: inherit;
   background: linear-gradient(90deg, #e040fb 0%, #00e5ff 100%);
   transform: scaleY(0);
-  transform-origin: top;
+  transform-origin: bottom;
   transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
   z-index: -2;
   pointer-events: none;
@@ -447,10 +447,8 @@ body.page-servicedel-v5 .v5-btn-outline .v5-btn-label-old {
   background-clip: text;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  will-change: transform, opacity;
-  transition:
-    transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
-    opacity 0.2s ease;
+  will-change: transform;
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0s linear 0.32s;
 }
 
 body.theme-v2-page .v5-btn-outline .v5-btn-label-fill,
@@ -465,9 +463,9 @@ body.page-servicedel-v5 .v5-btn-outline .v5-btn-label-fill {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   opacity: 0;
-  transform: translate3d(0, -10px, 0);
+  transform: translate3d(0, 12px, 0);
   will-change: transform, opacity;
-  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.22s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.28s ease;
 }
 
 body.theme-v2-page .v5-btn-outline:hover .v5-btn-label-old,
@@ -482,7 +480,8 @@ body.insights-page .v5-btn-outline:hover i,
 body.insights-page .v5-btn-outline:focus-visible i,
 body.page-servicedel-v5 .v5-btn-outline:hover i,
 body.page-servicedel-v5 .v5-btn-outline:focus-visible i {
-  transform: translate3d(0, 8px, 0);
+  /* Exit straight up (no diagonal / top-right drift) */
+  transform: translate3d(0, -118%, 0);
 }
 
 body.theme-v2-page .v5-btn-outline:hover .v5-btn-label-old,
