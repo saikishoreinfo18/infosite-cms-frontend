@@ -185,7 +185,8 @@ button.v5-btn-outline {
 .v5-btn-outline:focus-visible > i,
 .v5-btn-outline:hover > .bi,
 .v5-btn-outline:focus-visible > .bi {
-    transform: translate3d(6px, -118%, 0);
+    /* Exit straight up (no diagonal / top-right drift) */
+    transform: translate3d(0, -118%, 0);
 }
 .v5-btn-outline:hover .v5-btn-label-old,
 .v5-btn-outline:focus-visible .v5-btn-label-old {

@@ -480,7 +480,8 @@ body.insights-page .v5-btn-outline:hover i,
 body.insights-page .v5-btn-outline:focus-visible i,
 body.page-servicedel-v5 .v5-btn-outline:hover i,
 body.page-servicedel-v5 .v5-btn-outline:focus-visible i {
-  transform: translate3d(6px, -118%, 0);
+  /* Exit straight up (no diagonal / top-right drift) */
+  transform: translate3d(0, -118%, 0);
 }
 
 body.theme-v2-page .v5-btn-outline:hover .v5-btn-label-old,
