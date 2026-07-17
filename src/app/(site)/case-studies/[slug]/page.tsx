@@ -11,6 +11,8 @@ import { getPayloadClient } from '@/lib/payload'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
 import { slugLookupCandidates } from '@/lib/slugify'
 
+import type { CaseStudy } from '@/payload-types'
+
 export const dynamic = 'force-dynamic'
 
 const LEGACY_CASE_HTML_ROOT = 'd:/xampp/htdocs/infoservices-nextjs-master/public/case-study'
@@ -141,7 +143,7 @@ export default async function CaseStudyDetailPage({ params }: { params: Promise<
   }
 
   const payload = await getPayloadClient()
-  let item = null as Awaited<ReturnType<typeof payload.find>>['docs'][number] | null
+  let item: CaseStudy | null = null
   for (const candidate of slugLookupCandidates(canonicalSlug)) {
     const result = await payload.find({
       collection: 'caseStudies',
@@ -150,7 +152,7 @@ export default async function CaseStudyDetailPage({ params }: { params: Promise<
       depth: 2,
     })
     if (result.docs[0]) {
-      item = result.docs[0]
+      item = result.docs[0] as CaseStudy
       break
     }
   }
