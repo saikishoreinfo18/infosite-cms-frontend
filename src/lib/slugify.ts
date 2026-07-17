@@ -36,3 +36,23 @@ export function slugifyPath(input: unknown): string | null {
 
   return normalized || null
 }
+
+/**
+ * Candidate slug strings to try when resolving a URL param against CMS data.
+ * Covers encoded URLs, legacy spaced slugs, and kebab-case variants.
+ */
+export function slugLookupCandidates(input: unknown): string[] {
+  let decoded = String(input || '').trim()
+  try {
+    decoded = decodeURIComponent(decoded).trim()
+  } catch {
+    // keep raw
+  }
+  if (!decoded) return []
+
+  const slugified = slugify(decoded)
+  const spaced = decoded.replace(/-/g, ' ').replace(/\s+/g, ' ').trim()
+  const spacedSlugified = slugify(spaced)
+
+  return [...new Set([decoded, slugified, spaced, spacedSlugified].filter(Boolean))]
+}

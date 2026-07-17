@@ -23,6 +23,17 @@ function readSlugValue(value: unknown): string {
   return typeof value === 'string' ? value.trim() : ''
 }
 
+function resolveSiteOrigin(): string {
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return window.location.origin.replace(/\/+$/, '')
+  }
+  return (
+    process.env.NEXT_PUBLIC_SERVER_URL ||
+    process.env.PAYLOAD_PUBLIC_SERVER_URL ||
+    'http://localhost:3000'
+  ).replace(/\/+$/, '')
+}
+
 /**
  * Admin "Open Page" link that tracks the live slug field value
  * (so updates after edit/save are reflected immediately).
@@ -46,12 +57,7 @@ export function SlugOpenLink(props: Props) {
     return <p style={{ margin: 0, color: '#7d8596' }}>Set slug to enable page link.</p>
   }
 
-  const base = (
-    process.env.NEXT_PUBLIC_SERVER_URL ||
-    process.env.PAYLOAD_PUBLIC_SERVER_URL ||
-    'http://localhost:3000'
-  ).replace(/\/+$/, '')
-
+  const base = resolveSiteOrigin()
   const href = basePath ? `${base}/${basePath}/${slug}` : `${base}/${slug}`
 
   return (
