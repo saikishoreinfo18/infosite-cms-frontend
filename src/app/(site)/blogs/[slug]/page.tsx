@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { LiveBlogPost } from '@/components/LiveBlogPost'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
+import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
@@ -106,7 +107,9 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: resolveCanonicalUrl(seo.canonicalUrl, canonicalRoutes.blogPost(post.slug)) },
+    alternates: {
+      canonical: resolveCanonicalUrl(seo.canonicalUrl, canonicalRoutes.blogPost(post.slug)),
+    },
     openGraph: {
       type: 'article',
       title: seo.ogTitle || title,

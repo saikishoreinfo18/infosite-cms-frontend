@@ -1,59 +1,35 @@
-import { getPublicServerURL } from './publicServerUrl'
 
-function cleanPath(value: string): string {
-  const [pathname, suffix = ''] = value.trim().split(/([?#].*)/, 2)
-  const normalizedPath = `/${pathname.replace(/^\/+|\/+$/g, '')}`.replace(/\/{2,}/g, '/')
-  return normalizedPath === '/' ? `/${suffix}` : `${normalizedPath}${suffix}`
+import { getPublicServerURL } from '@/lib/publicServerUrl'
+
+function joinOriginAndPath(path: string): string {
+  const base = getPublicServerURL().replace(/\/$/, '')
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  return `${base}${normalized}`
 }
 
-/** A host-neutral canonical value for storage in Payload. */
-export function canonicalPath(path: string): string {
-  return cleanPath(path)
-}
-
-/**
- * Resolves a stored canonical value for metadata. Editors may provide an absolute
- * override; generated defaults are paths and inherit the active environment host.
- */
-export function resolveCanonicalUrl(value: unknown, fallbackPath: string): string {
-  const candidate = typeof value === 'string' ? value.trim() : ''
-  const fallback = cleanPath(fallbackPath)
-
-  if (/^https?:\/\//i.test(candidate)) {
-    try {
-      const parsed = new URL(candidate)
-      const isKnownSiteHost = ['infoservices.com', 'www.infoservices.com', 'cms-uat.infoservices.com'].includes(parsed.hostname)
-      // Older imports stored generated production URLs. Treat a URL that exactly
-      // matches this record's route as generated, so dev/prod use their own host.
-      if (isKnownSiteHost && cleanPath(parsed.pathname) === fallback && !parsed.search && !parsed.hash) {
-        return new URL(fallback, `${getPublicServerURL()}/`).toString()
-      }
-      return parsed.toString()
-    } catch {
-      // Fall back to the page route below rather than emitting a malformed canonical.
-    }
-  }
-
-  return new URL(cleanPath(candidate || fallback), `${getPublicServerURL()}/`).toString()
-}
-
-/** True when an old absolute Info Services URL is just a generated route value. */
-export function isLegacyGeneratedCanonical(value: unknown, fallbackPath: string): boolean {
-  if (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim())) return false
-  try {
-    const parsed = new URL(value)
-    return ['infoservices.com', 'www.infoservices.com', 'cms-uat.infoservices.com'].includes(parsed.hostname)
-      && cleanPath(parsed.pathname) === cleanPath(fallbackPath)
-      && !parsed.search
-      && !parsed.hash
-  } catch {
-    return false
-  }
-}
-
+/** Fallback path builders for self-referencing canonicals. */
 export const canonicalRoutes = {
   home: () => '/',
-  page: (slug?: string) => canonicalPath(slug || ''),
-  blogPost: (slug?: string) => canonicalPath(`blogs/${slug || ''}`),
-  blogTag: (slug?: string) => canonicalPath(`blogs/tag/${slug || ''}`),
+  page: (slug: string) => `/${String(slug || '').replace(/^\/+/, '')}`,
+  blogPost: (slug: string) => `/blogs/${encodeURIComponent(String(slug || '').trim())}`,
+  blogTag: (slug: string) => `/blogs/tag/${encodeURIComponent(String(slug || '').trim())}`,
+  blogAuthor: (slug: string) => `/blogs/author/${encodeURIComponent(String(slug || '').trim())}`,
+  caseStudy: (slug: string) => `/case-studies/${encodeURIComponent(String(slug || '').trim())}`,
+  whitepaper: (slug: string) => `/whitepapers/${encodeURIComponent(String(slug || '').trim())}`,
+} as const
+
+/**
+ * Prefer an explicit CMS canonical when set; otherwise build an absolute
+ * self-referencing URL from the public site origin + fallback path.
+ */
+export function resolveCanonicalUrl(
+  override: string | null | undefined,
+  fallbackPath: string,
+): string {
+  const trimmed = String(override || '').trim()
+  if (trimmed) {
+    if (/^https?:\/\//i.test(trimmed)) return trimmed
+    return joinOriginAndPath(trimmed)
+  }
+  return joinOriginAndPath(fallbackPath)
 }
