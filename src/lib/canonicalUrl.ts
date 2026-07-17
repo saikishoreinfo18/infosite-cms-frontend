@@ -1,3 +1,4 @@
+
 import { getPublicServerURL } from '@/lib/publicServerUrl'
 
 function joinOriginAndPath(path: string): string {

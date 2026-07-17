@@ -8,6 +8,7 @@ import { InnerPageHero } from '@/components/site/InnerPageHero'
 import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
+import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 
 import type { BlogAuthor, BlogPost, BlogTag } from '@/payload-types'
 

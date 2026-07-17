@@ -648,7 +648,7 @@ export interface Page {
           }
         | {
             /**
-             * Deprecated — use structured layout blocks from /layout-components instead. Editorial label only.
+             * Deprecated — prefer structured blocks from /layout-components. Existing embeds remain editable.
              */
             label?: string | null;
             /**
@@ -1675,6 +1675,13 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface HomePage {
   id: number;
   title?: string | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    canonicalUrl?: string | null;
+    ogImage?: (number | null) | Media;
+    noIndex?: boolean | null;
+  };
   /**
    * Visual editor for regular rich text only. Homepage legacy/visual sections are managed from the Sections tab.
    */
@@ -1964,7 +1971,7 @@ export interface HomePage {
           }
         | {
             /**
-             * Deprecated — use structured layout blocks from /layout-components instead. Editorial label only.
+             * Deprecated — prefer structured blocks from /layout-components. Existing embeds remain editable.
              */
             label?: string | null;
             /**
@@ -2341,6 +2348,15 @@ export interface Footer {
  */
 export interface HomePageSelect<T extends boolean = true> {
   title?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        canonicalUrl?: T;
+        ogImage?: T;
+        noIndex?: T;
+      };
   mainContent?: T;
   layout?:
     | T
