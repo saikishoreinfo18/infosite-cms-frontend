@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { BlogPostCard } from '@/components/site/BlogPostCard'
 import { BodyPageClass } from '@/components/site/BodyPageClass'
 import { InnerPageHero } from '@/components/site/InnerPageHero'
+import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 import { getPayloadClient } from '@/lib/payload'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 
@@ -59,7 +60,9 @@ export async function generateMetadata({
   return {
     title: seo.metaTitle || `#${tag.name} — Insights`,
     description: seo.metaDescription || tag.description || undefined,
-    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    alternates: {
+      canonical: resolveCanonicalUrl(seo.canonicalUrl, canonicalRoutes.blogTag(tag.slug)),
+    },
     openGraph: {
       title: seo.ogTitle || seo.metaTitle || `#${tag.name}`,
       description: seo.ogDescription || seo.metaDescription || tag.description || undefined,
