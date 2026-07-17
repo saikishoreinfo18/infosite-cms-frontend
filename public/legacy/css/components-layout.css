@@ -121,7 +121,7 @@ button.v5-btn-outline {
     border-radius: inherit;
     background: var(--v5-outline-gradient);
     transform: scaleY(0);
-    transform-origin: bottom;
+    transform-origin: top;
     transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
     z-index: -2;
     pointer-events: none;
@@ -162,8 +162,10 @@ button.v5-btn-outline {
     background-clip: text;
     color: transparent !important;
     -webkit-text-fill-color: transparent !important;
-    will-change: transform;
-    transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0s linear 0.32s;
+    will-change: transform, opacity;
+    transition:
+        transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 0.2s ease;
 }
 .v5-btn-outline .v5-btn-label-fill {
     position: absolute;
@@ -175,9 +177,9 @@ button.v5-btn-outline {
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, -10px, 0);
     will-change: transform, opacity;
-    transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.28s ease;
+    transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.22s ease;
 }
 .v5-btn-outline:hover .v5-btn-label-old,
 .v5-btn-outline:focus-visible .v5-btn-label-old,
@@ -185,7 +187,7 @@ button.v5-btn-outline {
 .v5-btn-outline:focus-visible > i,
 .v5-btn-outline:hover > .bi,
 .v5-btn-outline:focus-visible > .bi {
-    transform: translate3d(6px, -118%, 0);
+    transform: translate3d(0, 8px, 0);
 }
 .v5-btn-outline:hover .v5-btn-label-old,
 .v5-btn-outline:focus-visible .v5-btn-label-old {
