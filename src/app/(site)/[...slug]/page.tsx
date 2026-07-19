@@ -14,6 +14,9 @@ import { canonicalRoutes, resolveCanonicalUrl } from '@/lib/canonicalUrl'
 import { getPublicServerURL } from '@/lib/publicServerUrl'
 import { normalizeContentSlug } from '@/lib/revalidateSite'
 import { getSiteSettings } from '@/lib/siteSettings'
+import { slugifyPath } from '@/lib/slugify'
+
+export const dynamic = 'force-dynamic'
 
 function pathFromParams(slug: string | string[]) {
   return Array.isArray(slug) ? slug.join('/') : slug
@@ -134,9 +137,15 @@ function normalizeInnerHero(page: Record<string, unknown>, pathSlug: string): Re
 }
 
 function slugLookupVariants(slug: string): string[] {
-  const normalized = normalizeContentSlug(slug)
-  if (!normalized) return []
-  return normalized === slug ? [slug, `/${slug}`] : [normalized, slug, `/${normalized}`]
+  const normalized = normalizeContentSlug(slug) || ''
+  const pathSlugified = slugifyPath(slug) || ''
+  return [
+    ...new Set(
+      [slug, normalized, normalized ? `/${normalized}` : '', pathSlugified, pathSlugified ? `/${pathSlugified}` : ''].filter(
+        Boolean,
+      ),
+    ),
+  ]
 }
 
 async function findPageBySlugCandidates(payload: Awaited<ReturnType<typeof getPayloadClient>>, candidates: string[]) {
