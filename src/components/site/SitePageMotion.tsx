@@ -135,7 +135,9 @@ function enhanceOutlineButtons(root: HTMLElement) {
       .replace(/\s+/g, ' ')
       .trim()
 
-    const existingSpanLabel = btn.querySelector<HTMLElement>('span:not(.v5-btn-label-fill):not(.v5-btn-label-old)')
+    const existingSpanLabel = btn.querySelector<HTMLElement>(
+      'span.v5-btn-label, span:not(.v5-btn-label-fill):not(.v5-btn-label-old)',
+    )
     const fallbackLabel = existingSpanLabel?.textContent?.trim() || ''
     const label = rawLabel || fallbackLabel
     if (!label) return

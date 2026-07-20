@@ -34,9 +34,12 @@ async function loadPost(slug: string): Promise<BlogPost | null> {
   for (const candidate of candidates) {
     const result = await payload.find({
       collection: 'blogPosts',
-      where: { slug: { equals: candidate } },
+      where: {
+        and: [{ slug: { equals: candidate } }, { status: { equals: 'published' } }],
+      },
       limit: 1,
       depth: 2,
+      overrideAccess: false,
     })
     const doc = result.docs[0] as BlogPost | undefined
     if (doc) return doc
@@ -56,6 +59,7 @@ async function loadRelatedPosts(current: BlogPost): Promise<BlogPost[]> {
     limit: 8,
     depth: 1,
     sort: '-publishedAt',
+    overrideAccess: false,
   }
 
   if (currentTagIds.length) {
@@ -64,6 +68,7 @@ async function loadRelatedPosts(current: BlogPost): Promise<BlogPost[]> {
       where: {
         and: [
           { slug: { not_equals: current.slug } },
+          { status: { equals: 'published' } },
           { tags: { in: currentTagIds as Array<number | string> } },
         ],
       },
@@ -73,7 +78,9 @@ async function loadRelatedPosts(current: BlogPost): Promise<BlogPost[]> {
 
   const latest = await payload.find({
     ...baseQuery,
-    where: { slug: { not_equals: current.slug } },
+    where: {
+      and: [{ slug: { not_equals: current.slug } }, { status: { equals: 'published' } }],
+    },
   })
   return latest.docs.slice(0, 6) as BlogPost[]
 }

@@ -675,15 +675,20 @@ body:not(.page-index-v5) #homeVideoModal {
   object-fit: contain;
 }
 
-/* Page loader — masks CMS embed paint / layout shift until content is ready */
-body.site-page-loading main {
-  opacity: 0;
-  pointer-events: none;
-}
-
+/* Page loader overlay alone masks first paint — do NOT hide main via opacity here.
+   Hiding main behind site-page-loading caused permanent blank pages when React
+   hydration failed (footer still visible). Boot script failsafe clears the class. */
 body.site-page-loaded main {
   opacity: 1;
   transition: opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.site-page-loading main,
+  body.site-page-loaded main {
+    opacity: 1;
+    transition: none;
+  }
 }
 
 .site-page-loader {

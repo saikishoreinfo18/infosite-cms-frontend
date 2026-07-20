@@ -125,11 +125,6 @@ function findBlockByLabels(layout: AnyDoc[], labels: string[]): AnyDoc | null {
   return layout.find((b) => labels.includes(String(b?.label || b?.blockName || ''))) || null
 }
 
-function isGeneratedIndustryHtml(html: string): boolean {
-  if (html.trim().length < 80) return false
-  return html.includes('sd-industry-grid') && html.includes('sd-industry-bullets')
-}
-
 function parseBulletLines(raw: unknown): string[] {
   return String(raw || '')
     .split(/\r?\n/)
@@ -263,7 +258,7 @@ function industrySectionHtml(
       </div>
       <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
         <a href="${ctaHref}" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">
-          ${ctaLabel} <i class="bi bi-arrow-right ms-2"></i>
+          <span class="v5-btn-label">${ctaLabel}</span> <i class="bi bi-arrow-right ms-2"></i>
         </a>
       </div>
     </div>
@@ -457,11 +452,14 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
   if (industryFocusEnabled && !layoutHasBlockType(layout, 'industryFocus')) {
     const industryLabels = ['Industry Focus', 'Industry solutions', 'Legacy industries']
     const existingIndustry = findBlockByLabels(layout, industryLabels)
+    const existingHtml =
+      existingIndustry?.blockType === 'htmlEmbed' ? String(existingIndustry.html || '').trim() : ''
+    // Prefer CMS htmlEmbed (prod interactive markup). Only generate a fallback when
+    // editors explicitly opt out, or there is no substantial industry HTML yet.
+    // Do NOT treat sd-industry-grid markup as "generated" — that is also the prod shape.
     const useCmsIndustry =
       cfg.industryFocusUseCmsContent === true ||
-      (existingIndustry?.blockType === 'htmlEmbed' &&
-        String(existingIndustry.html || '').length > 200 &&
-        !isGeneratedIndustryHtml(String(existingIndustry.html || '')))
+      (cfg.industryFocusUseCmsContent !== false && existingHtml.length > 200)
 
     if (!useCmsIndustry) {
       const filtered = applyCaseFilter(allCases, text(cfg.industryFilterBy || 'none'), text(cfg.industryFilterValue || ''))

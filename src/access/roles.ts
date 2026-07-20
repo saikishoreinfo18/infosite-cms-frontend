@@ -61,8 +61,14 @@ export const staffCollectionAccess = {
   admin: staffOnlyAdmin,
 }
 
+/** Anonymous visitors only see published posts; staff/blog editors see all. */
+export const publishedBlogPostsRead: Access = ({ req: { user } }) => {
+  if (isBlogEditorOrStaff(user)) return true
+  return { status: { equals: 'published' } }
+}
+
 export const blogPostsAccess = {
-  read: publicRead,
+  read: publishedBlogPostsRead,
   create: staffOrBlogEditor,
   update: staffOrBlogEditor,
   delete: staffOnly,

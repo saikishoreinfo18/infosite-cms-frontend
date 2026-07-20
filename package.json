@@ -61,6 +61,8 @@
     "pages:seed-capabilities-portfolio": "tsx src/scripts/seedCapabilitiesPortfolioBlock.ts",
     "cms:audit-html-embeds": "tsx src/scripts/auditHtmlEmbeds.ts",
     "cms:compare-production": "tsx src/scripts/compareWithProduction.ts",
+    "cms:fix-mojibake": "tsx src/scripts/fixMojibakeContent.ts",
+    "cms:fix-local-db": "tsx src/scripts/fixLocalDbContent.ts",
     "cms:migrate-metrics-bar": "tsx src/scripts/migrateMetricsBarBlocks.ts",
     "cms:migrate-capability-layouts": "tsx src/scripts/migrateCapabilityLayouts.ts",
     "pages:migrate-home-layout": "tsx src/scripts/migrateHomeLayout.ts",

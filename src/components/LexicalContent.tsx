@@ -4,6 +4,7 @@ import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import { useMemo } from 'react'
 
 import { getHtmlEmbedMarkup } from '@/lib/blockHtml'
+import { fixMojibakeHtml } from '@/lib/fixMojibake'
 import {
   renderArticleFaqAccordionHtml,
   transformLegacyFaqInHtml,
@@ -76,7 +77,7 @@ export function LexicalContent({ data }: { data: unknown }) {
         converters: lexicalToHtmlConverters,
         disableContainer: true,
       })
-      const normalized = normalizeLocalhostAssetUrlsInHtml(converted)
+      const normalized = fixMojibakeHtml(normalizeLocalhostAssetUrlsInHtml(converted))
       const rewritten = rewriteCmsAssetPathsInHtml(normalized)
       const withTables = wrapTablesInScrollContainers(rewritten)
       const withFaqs = transformLegacyFaqInHtml(withTables)

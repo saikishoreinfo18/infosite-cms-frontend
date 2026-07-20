@@ -98,19 +98,33 @@ export function resolvePublicAssetUrl(pathOrUrl: string): string {
 }
 
 function normalizeSmartQuotes(html: string): string {
+  // Keep in sync with fixMojibake — import avoided here to prevent circular deps with blockHtml.
   return html
     .replace(/[\u201C\u201D]/g, '"')
     .replace(/[\u2018\u2019]/g, "'")
-    .replace(/â€œ|â€\u009d/g, '"')
-    .replace(/â€˜|â€™/g, "'")
+    .replace(/â€œ/g, '"')
+    .replace(/â€\u009d|â€/g, '"')
+    .replace(/â€˜/g, "'")
+    .replace(/â€™/g, "'")
+    .replace(/â€"/g, '—')
+    .replace(/â€“/g, '–')
+    .replace(/Â€"|Â€\u0094/g, '—')
+    .replace(/Â€“|Â€\u0093/g, '–')
+    .replace(/â€¦/g, '…')
+    .replace(/Â©/g, '©')
+    .replace(/Â®/g, '®')
+    .replace(/Â·/g, '·')
+    .replace(/Â\u00a0|Â /g, '\u00a0')
+    .replace(/â€¢/g, '•')
+    .replace(/Â­/g, '')
 }
 
 /** Rewrite local asset paths inside CMS HTML / rich text to CDN URLs. */
 export function rewriteCmsAssetPathsInHtml(html: string): string {
-  const base = getS3PublicBaseUrl()
-  if (!base || !html) return html
-
+  if (!html) return html
   let next = normalizeSmartQuotes(html)
+  const base = getS3PublicBaseUrl()
+  if (!base) return next
 
   // Rewrite direct S3 URLs to CDN
   const bucket = process.env.S3_BUCKET?.trim()
