@@ -117,6 +117,8 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         {aiSearchEnabled ? <link href={siteAsset('/legacy/css/chat.css')} rel="stylesheet" /> : null}
         <SiteThemeStyle theme={theme} customCss={customCss} />
         <style>{`
+          /* Brief hide until inline boot sets data-site-booted (same tick). Loader overlay
+             handles longer paint masking — do not pair with site-page-loading opacity. */
           body:not([data-site-booted]) main {
             opacity: 0;
           }
@@ -375,6 +377,9 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         `}</style>
       </head>
       <body className="legacy-php theme-v2-page" suppressHydrationWarning>
+        <noscript>
+          <style>{`body:not([data-site-booted]) main, body.site-page-loading main { opacity: 1 !important; pointer-events: auto !important; } .site-page-loader { display: none !important; }`}</style>
+        </noscript>
         <script dangerouslySetInnerHTML={{ __html: buildSiteBootScript() }} />
         <MarketingAnalyticsBody enableGtm={analytics.enableGtm} gtmContainerId={analytics.gtmContainerId} />
         <HomeVideoModalGuard />

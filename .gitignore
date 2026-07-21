@@ -54,3 +54,31 @@ temp-*
 prod-ssh-config.txt
 prod-github-key.*
 .codex-remote-attachments/
+
+# Local docs portal / client Word exports & generated audits (keep official .md in docs/)
+docs/**/*.docx
+docs/**/*.webp
+docs/*.log
+docs/migration-audit-latest.txt
+docs/diagrams/
+docs/BUGS_FIXED_June2026*
+docs/Deploy_And_QA_Status_June2026_Phase2.*
+docs/InfoServices_QA_Fixes_And_Prod_Deploy_June2026.*
+docs/Post_Deploy_Instructions_QA_Fixes_June2026.*
+docs/INFRASTRUCTURE.md
+
+# One-off DB probe / schema-push scratch scripts (local only)
+scripts/auto_push_schema.py
+scripts/check-db.mjs
+scripts/debug-fk.mjs
+scripts/list-cols.mjs
+scripts/list-home-columns.mjs
+scripts/list-home-raw-tables.mjs
+scripts/probe-tables.mjs
+scripts/push-schema-noninteractive.mjs
+scripts/verify-home.mjs
+src/scripts/countOrphanHomeTables.ts
+src/scripts/diffHomeSchemaTables.ts
+src/scripts/inspectHomeLayout.ts
+src/scripts/probePagesTables.ts
+src/scripts/pushHomeSchema.ts

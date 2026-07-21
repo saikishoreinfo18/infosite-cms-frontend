@@ -6,6 +6,7 @@ import {
   GLOBAL_HUB_LABELS,
   GLOBAL_LOCATIONS_LINE,
 } from '@/lib/contactLocations'
+import { fixMojibakeText } from '@/lib/fixMojibake'
 import { resolveMediaURL } from '@/lib/mediaUrl'
 import { resolvePublicAssetUrl } from '@/lib/s3PublicUrl'
 
@@ -410,7 +411,7 @@ export function buildSiteFooterProps({ footer, siteSettings }: FetchFooterProps)
     logoAlt: (ss?.logoAlt as string) || (ss?.siteName as string) || 'Info Services',
     logoUrl,
     columns: (Array.isArray(f?.columns) ? f?.columns : []) as Column[],
-    copyright: (f?.copyright as string) || undefined,
+    copyright: fixMojibakeText((f?.copyright as string) || '') || undefined,
     legalLinks: (Array.isArray(f?.legalLinks) ? f?.legalLinks : []) as FooterLink[],
     socialLinks: Array.isArray(f?.socialLinks) ? (f?.socialLinks as Props['socialLinks']) : [],
     appearance,

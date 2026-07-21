@@ -6,7 +6,9 @@ import {
   layoutHasCapabilityPortfolioBlock,
   migrateLayoutToCapabilityPortfolioBlock,
 } from '@/lib/capabilitiesPageLayout'
-import { getPayloadClient } from '@/lib/payload'
+import { loadDotEnv } from '@/scripts/s3MigrationUtils'
+
+loadDotEnv()
 
 type Block = Record<string, unknown>
 
@@ -64,6 +66,7 @@ function layoutHasApproachV2(layout: unknown): boolean {
 }
 
 async function run() {
+  const { getPayloadClient } = await import('@/lib/payload')
   const payload = await getPayloadClient()
   let industryUpdated = 0
   let approachUpdated = 0
@@ -128,7 +131,8 @@ async function run() {
           ? (row.dynamicSections as Record<string, unknown>)
           : {}
 
-      const needsCapabilityIndustry = slug.startsWith('capability/')
+      const needsCapabilityIndustry =
+        slug.startsWith('capability/') || slug.startsWith('technology/') || slug.startsWith('aws/')
       const needsApproachCms = layoutHasApproachV2(row.layout)
       const dynPatch: Record<string, unknown> = {}
       if (needsCapabilityIndustry && existingDyn.industryFocusUseCmsContent !== true) {
@@ -148,11 +152,11 @@ async function run() {
           } as never,
           overrideAccess: true,
         })
-        if (needsCapabilityIndustry) {
+        if (dynPatch.industryFocusUseCmsContent === true) {
           industryUpdated += 1
           console.log(`[qa-fix] ${slug} — enabled industryFocusUseCmsContent`)
         }
-        if (needsApproachCms) {
+        if (dynPatch.approachUseCmsContent === true) {
           approachUpdated += 1
           console.log(`[qa-fix] ${slug} — enabled approachUseCmsContent`)
         }

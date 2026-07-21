@@ -80,7 +80,7 @@ export function IndustryFocus({
                 data-gsap-delay="0.18"
                 data-gsap-hover="lift"
               >
-                {ctaLabel} <i className="bi bi-arrow-right ms-2" />
+                <span className="v5-btn-label">{ctaLabel}</span> <i className="bi bi-arrow-right ms-2" />
               </Link>
             </div>
           ) : null}
