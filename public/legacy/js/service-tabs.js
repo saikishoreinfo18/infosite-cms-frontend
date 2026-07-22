@@ -101,6 +101,9 @@
   }
 
   function wireServiceDetailIndustryTabs() {
+    // Upgrade legacy 2×2 article cards (prod/UAT htmlEmbed) into interactive tab + blueprint UI.
+    upgradeLegacyIndustryArticleSections()
+
     const sections = document.querySelectorAll('.sd-industries-section:not([data-industry-wired])')
     if (!sections.length) return
 
@@ -270,6 +273,103 @@
 
       const firstId = inferIndustryId(cards[0])
       if (firstId) activateIndustry(firstId)
+    })
+  }
+
+  /** Convert flat article industry grids into interactive tab cards + blueprint panel. */
+  function upgradeLegacyIndustryArticleSections() {
+    const catalog = [
+      { id: 'media', label: 'Media & Ent.', icon: 'bi-play-btn-fill', match: /media|entertain/i },
+      { id: 'manufacturing', label: 'Manufacturing', icon: 'bi-gear-fill', match: /manuf/i },
+      { id: 'healthcare', label: 'Healthcare', icon: 'bi-heart-pulse', match: /health/i },
+      { id: 'automotive', label: 'Automotive', icon: 'bi-car-front-fill', match: /auto/i },
+      { id: 'retail', label: 'Supply Chain', icon: 'bi-truck', match: /retail|supply/i },
+      { id: 'fintech', label: 'Fintech', icon: 'bi-bank', match: /fintech|financ|bank/i },
+    ]
+
+    document.querySelectorAll('.sd-industries-section:not([data-industry-upgraded])').forEach(function (section) {
+      if (section.querySelector('.sd-industry-grid') && section.querySelector('.sd-industry-bullets')) {
+        section.setAttribute('data-industry-upgraded', '1')
+        return
+      }
+
+      const articles = Array.from(section.querySelectorAll('article.sd-industry-card'))
+      if (!articles.length) {
+        section.setAttribute('data-industry-upgraded', '1')
+        return
+      }
+
+      const eyebrow =
+        (section.querySelector('.sd-eyebrow') && section.querySelector('.sd-eyebrow').textContent.trim()) ||
+        'Industry Focus'
+      const title =
+        (section.querySelector('.sd-section-title') && section.querySelector('.sd-section-title').textContent.trim()) ||
+        'Tailored Solutions'
+
+      const chosen = []
+      const seen = {}
+      articles.forEach(function (article) {
+        const tag =
+          (article.querySelector('.sd-industry-tag') && article.querySelector('.sd-industry-tag').textContent) ||
+          (article.querySelector('.sd-industry-title') && article.querySelector('.sd-industry-title').textContent) ||
+          ''
+        const hit = catalog.find(function (entry) {
+          return entry.match.test(tag)
+        })
+        if (hit && !seen[hit.id]) {
+          seen[hit.id] = true
+          chosen.push(hit)
+        }
+      })
+      catalog.forEach(function (entry) {
+        if (chosen.length >= 6) return
+        if (!seen[entry.id]) {
+          seen[entry.id] = true
+          chosen.push(entry)
+        }
+      })
+
+      const cardsHtml = chosen
+        .map(function (entry, idx) {
+          return (
+            '<button type="button" data-industry-id="' +
+            entry.id +
+            '" class="sd-industry-card" data-gsap="scaleIn" data-gsap-delay="' +
+            Math.min(idx * 0.04, 0.24) +
+            '" data-gsap-hover="lift">' +
+            '<div class="sd-industry-icon-box"><i class="bi ' +
+            entry.icon +
+            '" aria-hidden="true"></i></div>' +
+            '<span class="sd-industry-name">' +
+            entry.label +
+            '</span></button>'
+          )
+        })
+        .join('')
+
+      section.innerHTML =
+        '<div class="container position-relative z-1">' +
+        '<div class="row align-items-end sd-section-header mb-4">' +
+        '<div class="col-lg-7">' +
+        '<span class="sd-eyebrow" data-gsap="fadeIn" data-gsap-delay="0.05">' +
+        eyebrow +
+        '</span>' +
+        '<h2 class="sd-section-title mb-0" data-gsap="textReveal" data-gsap-delay="0.1">' +
+        title +
+        '</h2>' +
+        '</div>' +
+        '<div class="col-lg-5 text-lg-end mt-3 mt-lg-0">' +
+        '<a href="/industries" class="v5-btn-outline text-decoration-none motion-cta-button" data-gsap="scaleIn" data-gsap-delay="0.18" data-gsap-hover="lift">' +
+        '<span class="v5-btn-label">Explore All Industries</span> <i class="bi bi-arrow-right ms-2"></i>' +
+        '</a></div></div>' +
+        '<div class="sd-industry-grid">' +
+        cardsHtml +
+        '</div>' +
+        '<div class="sd-industry-bullets"></div>' +
+        '</div>'
+
+      section.removeAttribute('data-industry-wired')
+      section.setAttribute('data-industry-upgraded', '1')
     })
   }
 

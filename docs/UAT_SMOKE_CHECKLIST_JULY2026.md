@@ -4,36 +4,50 @@ After deploying the UAT Client Feedback Fixes code (and optionally running `pnpm
 
 **Do not** run `pnpm cms:migrate-all-layouts --apply` on UAT/prod — it is lossy for capability/technology htmlEmbeds.
 
+## Important findings (2026-07-22 audit vs client dump)
+
+The zip’s `dev/` dump is **not identical** to live cms-uat today:
+
+| Source | Industry Focus shape |
+|--------|----------------------|
+| Live cms-uat / live www | Flat `article.sd-industry-card` htmlEmbed (2×N) — **no blueprint panel** until JS upgrade |
+| Zip `dev/` dump (older) | Thin structured `industryFocus` blocks (3 tabs, 2 bullets) |
+| Code fix | `service-tabs.js` upgrades article grids → interactive tabs + blueprint; React `IndustryFocus` expands thin CMS tabs to full 6-industry UX |
+
+Draft blog access control is already live on the API (anonymous `status=draft` returns 0). Test with a **currently draft** post in Admin, not an old slug from the July dump (some were published later).
+
 ## Pre-deploy DB repair (UAT runner)
 
 ```bash
 cd payload-site
 pnpm cms:fix-mojibake          # dry-run
 pnpm cms:fix-mojibake --apply  # rewrite stored mojibake in pages/blogs/footer
-pnpm cms:apply-qa-fixes         # ensure industryFocusUseCmsContent on capability/technology/aws
+# optional equivalent:
+# pnpm cms:fix-local-db --apply
+pnpm cms:apply-qa-fixes         # industryFocusUseCmsContent on capability/technology/aws
 ```
 
 ## Smoke URLs
 
 | # | URL | Expect |
 |---|-----|--------|
-| 1 | `/` | Home loads; main content visible within ~1s (no permanent blank); loader clears |
-| 2 | `/capability/cloud-native` | Industry Focus interactive tabs + blueprint panel (not a flat non-interactive 2×2); Explore CTA text not overlapping |
-| 3 | `/capability/xops` | Same industry interaction + content visible |
-| 4 | `/technology/aws` | Approach section readable; no `â€` / `Â©` / `Â€` mojibake in titles |
-| 5 | `/blogs/<published-slug>` | Published post renders normally |
-| 6 | `/blogs/<draft-slug>` | **404** for anonymous visitors (drafts must not open publicly) |
-| 7 | Footer on any page | Copyright shows `©` (not `Â©`) |
+| 1 | `/` | Home loads; main content visible; loader clears (tap or auto) |
+| 2 | `/capability/cloud-native` | Industry Focus = **clickable tab cards** + blueprint panel (not static 2×2 articles only) |
+| 3 | `/capability/xops` | Same industry interaction |
+| 4 | `/technology/aws` | Approach section readable; no `â€` / `Â©` / `Â€` mojibake |
+| 5 | `/blogs/<published-slug>` | Published post renders |
+| 6 | `/blogs/<current-draft-slug>` | **404** publicly (create/confirm draft in Admin first) |
+| 7 | Footer | Copyright shows `©` (not `Â©`) |
 
 ## Hard-refresh blank-page check
 
 1. Open `/capability/cloud-native` with DevTools → Network → Disable cache.
 2. Hard refresh (Ctrl+Shift+R).
-3. Main content must become visible even if the loader is slow; it must **never** stay blank indefinitely with only the footer showing.
+3. Main must not stay blank forever with only the footer visible.
 
 ## Pass criteria
 
-- No permanent `opacity: 0` main content
-- Draft blog detail routes return 404 publicly
-- Mojibake gone from AWS approach titles and footer copyright
-- Cloud-native Industry Focus matches prod-style tab interaction
+- Industry Focus interactive after deploy (tabs change blueprint copy)
+- No permanent blank main
+- Draft detail 404 for anonymous users
+- Mojibake gone from approach titles / footer
