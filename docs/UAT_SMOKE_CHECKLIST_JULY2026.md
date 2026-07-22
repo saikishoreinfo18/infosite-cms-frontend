@@ -36,7 +36,7 @@ pnpm cms:apply-qa-fixes         # industryFocusUseCmsContent on capability/techn
 | 3 | `/capability/xops` | Same industry interaction |
 | 4 | `/technology/aws` | Approach section readable; no `â€` / `Â©` / `Â€` mojibake |
 | 5 | `/blogs/<published-slug>` | Published post renders |
-| 6 | `/blogs/<current-draft-slug>` | **404** publicly (create/confirm draft in Admin first) |
+| 6 | `/blogs/<current-draft-slug>` | **404** when logged out; loads when logged in as admin/editor (CMS preview) |
 | 7 | Footer | Copyright shows `©` (not `Â©`) |
 
 ## Hard-refresh blank-page check

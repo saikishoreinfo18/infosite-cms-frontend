@@ -117,27 +117,8 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         {aiSearchEnabled ? <link href={siteAsset('/legacy/css/chat.css')} rel="stylesheet" /> : null}
         <SiteThemeStyle theme={theme} customCss={customCss} />
         <style>{`
-          /* Brief hide until inline boot sets data-site-booted (same tick). Loader overlay
-             handles longer paint masking — do not pair with site-page-loading opacity. */
-          body:not([data-site-booted]) main {
-            opacity: 0;
-          }
-
-          body[data-site-booted] main {
-            opacity: 1;
-            transition: opacity 0.15s ease-out;
-          }
-
-          @media (prefers-reduced-motion: reduce) {
-            body:not([data-site-booted]) main {
-              opacity: 1;
-            }
-
-            body[data-site-booted] main {
-              transition: none;
-            }
-          }
-
+          /* Loader overlay masks first paint. Do NOT hide main via data-site-booted —
+             React hydration resets body attributes and left main stuck at opacity 0. */
           body {
             background-color: #05070d !important;
           }
@@ -378,7 +359,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       </head>
       <body className="legacy-php theme-v2-page" suppressHydrationWarning>
         <noscript>
-          <style>{`body:not([data-site-booted]) main, body.site-page-loading main { opacity: 1 !important; pointer-events: auto !important; } .site-page-loader { display: none !important; }`}</style>
+          <style>{`.site-page-loader { display: none !important; }`}</style>
         </noscript>
         <script dangerouslySetInnerHTML={{ __html: buildSiteBootScript() }} />
         <MarketingAnalyticsBody enableGtm={analytics.enableGtm} gtmContainerId={analytics.gtmContainerId} />

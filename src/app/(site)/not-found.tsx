@@ -2,7 +2,15 @@ import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <div className="container py-5 text-center text-white" style={{ minHeight: '50vh' }}>
+    <div
+      className="container text-center text-white d-flex flex-column align-items-center justify-content-center"
+      style={{
+        // Fixed navbar (~72–88px) + breathing room; center the block in the viewport
+        minHeight: 'calc(100vh - 6rem)',
+        paddingTop: '7.5rem',
+        paddingBottom: '4rem',
+      }}
+    >
       <p className="text-uppercase small text-white-50 mb-2" style={{ letterSpacing: '0.08em' }}>
         404
       </p>

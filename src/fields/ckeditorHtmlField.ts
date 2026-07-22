@@ -2,9 +2,16 @@ import type { TextareaField } from 'payload'
 
 type CKEditorHtmlFieldOptions = Omit<TextareaField, 'type'> & {
   editorHeight?: number
+  /** Prefer raw HTML for legacy embeds — visual mode can reformat on save. */
+  defaultMode?: 'raw' | 'visual'
 }
 
-export function ckeditorHtmlField({ admin, editorHeight, ...field }: CKEditorHtmlFieldOptions): TextareaField {
+export function ckeditorHtmlField({
+  admin,
+  editorHeight,
+  defaultMode = 'raw',
+  ...field
+}: CKEditorHtmlFieldOptions): TextareaField {
   return {
     ...field,
     type: 'textarea',
@@ -13,6 +20,7 @@ export function ckeditorHtmlField({ admin, editorHeight, ...field }: CKEditorHtm
       custom: {
         ...(admin?.custom || {}),
         editorHeight,
+        defaultMode,
       },
       components: {
         ...(admin?.components || {}),
