@@ -4,7 +4,7 @@ import { useField } from '@payloadcms/ui'
 import 'ckeditor5/ckeditor5.css'
 
 import type { TextareaFieldClientProps } from 'payload'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 
 type Props = TextareaFieldClientProps & {
@@ -12,6 +12,7 @@ type Props = TextareaFieldClientProps & {
     admin?: TextareaFieldClientProps['field']['admin'] & {
       custom?: {
         editorHeight?: number
+        defaultMode?: 'raw' | 'visual'
       }
     }
   }
@@ -122,8 +123,9 @@ async function loadCKEditorBundle(): Promise<CKEditorBundle> {
         },
       ],
     },
+    // Previews sanitize/wrap embeds and often alter saved markup.
     htmlEmbed: {
-      showPreviews: true,
+      showPreviews: false,
     },
     link: {
       addTargetToExternalLinks: false,
@@ -165,10 +167,18 @@ export function CKEditorHTMLField({ field, path, readOnly }: Props) {
   const description = localizedText(field?.admin?.description)
   const label = localizedText(field?.label) || field?.name
   const editorHeight = field?.admin?.custom?.editorHeight ?? 420
+  const preferredMode = field?.admin?.custom?.defaultMode === 'visual' ? 'visual' : 'raw'
+  const [mode, setMode] = useState<'raw' | 'visual'>(preferredMode)
   const stringValue = typeof value === 'string' ? value : ''
+  // Freeze initial HTML for the visual editor instance so React does not re-feed
+  // rewritten getData() back through the `data` prop in a loop.
+  const visualSeedRef = useRef(stringValue)
+  const [visualSeed, setVisualSeed] = useState(stringValue)
+  const suppressWriteRef = useRef(true)
 
   useEffect(() => {
     let mounted = true
+    if (mode !== 'visual') return
 
     loadCKEditorBundle()
       .then((nextBundle) => {
@@ -181,45 +191,161 @@ export function CKEditorHTMLField({ field, path, readOnly }: Props) {
     return () => {
       mounted = false
     }
-  }, [])
+  }, [mode])
+
+  const switchToVisual = () => {
+    visualSeedRef.current = stringValue
+    setVisualSeed(stringValue)
+    suppressWriteRef.current = true
+    setBundle(null)
+    setMode('visual')
+  }
+
+  const switchToRaw = () => {
+    setMode('raw')
+  }
+
+  const fieldId = useMemo(() => `field-${path}`, [path])
 
   return (
     <div className={`field-type textarea ckeditor-html-field${showError ? ' error' : ''}`}>
-      <label className="field-label" htmlFor={`field-${path}`}>
-        {label}
-        {field?.required ? <span className="required">*</span> : null}
-      </label>
+      <div className="ckeditor-html-field__header">
+        <label className="field-label" htmlFor={fieldId}>
+          {label}
+          {field?.required ? <span className="required">*</span> : null}
+        </label>
+        <div className="ckeditor-html-field__mode-toggle" role="group" aria-label="HTML editor mode">
+          <button
+            type="button"
+            className={mode === 'raw' ? 'is-active' : ''}
+            disabled={Boolean(readOnly)}
+            onClick={switchToRaw}
+          >
+            Raw HTML
+          </button>
+          <button
+            type="button"
+            className={mode === 'visual' ? 'is-active' : ''}
+            disabled={Boolean(readOnly)}
+            onClick={switchToVisual}
+          >
+            Visual
+          </button>
+        </div>
+      </div>
       {description ? <p className="field-description">{description}</p> : null}
+      <p className="field-description ckeditor-html-field__hint">
+        {mode === 'raw'
+          ? 'Raw HTML mode preserves classes and markup exactly on save. Prefer this for legacy sections.'
+          : 'Visual mode can reformat HTML when you edit. Save only after intentional changes; use Source in the toolbar for safer tweaks.'}
+      </p>
       {value && typeof value !== 'string' ? (
         <p className="field-description" style={{ color: 'var(--theme-error-500)' }}>
           This field still contains legacy Lexical JSON. Run the mainContent HTML migration before editing.
         </p>
       ) : null}
-      <div
-        id={`field-${path}`}
-        className="ckeditor-html-field__editor"
-        style={
-          {
-            '--ckeditor-html-field-min-height': `${editorHeight}px`,
-          } as CSSProperties
-        }
-      >
-        {bundle ? (
-          <bundle.CKEditor
-            config={bundle.editorConfig}
-            data={stringValue}
-            disabled={readOnly}
-            editor={bundle.ClassicEditor}
-            onChange={(_: unknown, editor: { getData: () => string }) => {
-              setValue(editor.getData())
-            }}
-          />
-        ) : (
-          <div className="ckeditor-html-field__loading">Loading HTML editor...</div>
-        )}
-      </div>
+
+      {mode === 'raw' ? (
+        <textarea
+          id={fieldId}
+          className="ckeditor-html-field__raw"
+          value={stringValue}
+          disabled={Boolean(readOnly)}
+          spellCheck={false}
+          style={{ minHeight: editorHeight }}
+          onChange={(event) => setValue(event.target.value)}
+        />
+      ) : (
+        <div
+          id={fieldId}
+          className="ckeditor-html-field__editor"
+          style={
+            {
+              '--ckeditor-html-field-min-height': `${editorHeight}px`,
+            } as CSSProperties
+          }
+        >
+          {bundle ? (
+            <bundle.CKEditor
+              key={`${path}:${visualSeed.length}`}
+              config={bundle.editorConfig}
+              data={visualSeed}
+              disabled={readOnly}
+              editor={bundle.ClassicEditor}
+              onReady={(editor: {
+                model: { document: { on: (event: string, cb: () => void) => void } }
+                getData: () => string
+              }) => {
+                // Ignore the initial model load / parse — that is what used to rewrite HTML on every Save.
+                suppressWriteRef.current = true
+                window.setTimeout(() => {
+                  suppressWriteRef.current = false
+                }, 250)
+                editor.model.document.on('change:data', () => {
+                  if (suppressWriteRef.current || readOnly) return
+                  setValue(editor.getData())
+                })
+              }}
+              onChange={() => {
+                // Intentionally empty: persistence is handled in onReady change:data after suppress window.
+              }}
+            />
+          ) : (
+            <div className="ckeditor-html-field__loading">Loading visual editor...</div>
+          )}
+        </div>
+      )}
+
       {showError && errorMessage ? <p className="field-error">{errorMessage}</p> : null}
       <style jsx global>{`
+        .ckeditor-html-field__header {
+          align-items: center;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          justify-content: space-between;
+          margin-bottom: 0.35rem;
+        }
+        .ckeditor-html-field__mode-toggle {
+          display: inline-flex;
+          border: 1px solid var(--theme-elevation-150);
+          border-radius: 6px;
+          overflow: hidden;
+        }
+        .ckeditor-html-field__mode-toggle button {
+          background: var(--theme-elevation-50);
+          border: 0;
+          color: var(--theme-elevation-800);
+          cursor: pointer;
+          font-size: 12px;
+          font-weight: 600;
+          padding: 0.35rem 0.7rem;
+        }
+        .ckeditor-html-field__mode-toggle button.is-active {
+          background: var(--theme-elevation-800);
+          color: var(--theme-elevation-0);
+        }
+        .ckeditor-html-field__mode-toggle button:disabled {
+          cursor: not-allowed;
+          opacity: 0.6;
+        }
+        .ckeditor-html-field__hint {
+          margin-top: 0;
+        }
+        .ckeditor-html-field__raw {
+          background: var(--theme-elevation-0);
+          border: 1px solid var(--theme-elevation-150);
+          border-radius: 4px;
+          color: var(--theme-elevation-900);
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+          font-size: 12.5px;
+          line-height: 1.45;
+          padding: 0.75rem;
+          resize: vertical;
+          tab-size: 2;
+          white-space: pre;
+          width: 100%;
+        }
         .ckeditor-html-field .ck-editor__editable_inline {
           min-height: var(--ckeditor-html-field-min-height);
         }

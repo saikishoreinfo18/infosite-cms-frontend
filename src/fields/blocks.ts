@@ -460,10 +460,11 @@ export const HtmlEmbedBlock: Block = {
       required: true,
       validate: () => true,
       editorHeight: 520,
+      defaultMode: 'raw',
       admin: {
         rows: 14,
         description:
-          'HTML editor with source view. Keep existing section classes/markup; scripts belong in public/legacy/js.',
+          'Use Raw HTML (default) so legacy classes/markup stay unchanged on save. Visual mode may reformat HTML. Scripts belong in public/legacy/js.',
       },
     }),
     {

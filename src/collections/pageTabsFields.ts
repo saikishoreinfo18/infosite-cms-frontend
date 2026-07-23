@@ -78,9 +78,10 @@ export const pageTabsField: Field = {
         ckeditorHtmlField({
           name: 'mainContent',
           editorHeight: 520,
+          defaultMode: 'raw',
           admin: {
             description:
-              'HTML editor for the main page body. Use source view when preserving legacy section classes or custom markup.',
+              'Use Raw HTML (default) to preserve markup on save. Switch to Visual only when you intentionally want the WYSIWYG editor (it can reformat legacy HTML).',
           },
         }),
       ],

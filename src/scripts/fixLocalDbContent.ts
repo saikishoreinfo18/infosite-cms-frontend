@@ -131,13 +131,42 @@ async function main() {
       console.log(`[local-db] footer copyright ok: ${JSON.stringify(footer.rows[0]?.copyright)}`)
     }
 
-    // --- blog titles/excerpts (content JSON walked lightly via text cast) ---
+    // --- blog titles/excerpts + lexical string nodes ---
     let blogHits = 0
     const blogs = await client.query<{ id: number; title: string | null; excerpt: string | null; content: unknown }>(
       `SELECT id, title, excerpt, content FROM blog_posts`,
     )
+
+    function walkJson(node: unknown): { node: unknown; changed: boolean } {
+      if (typeof node === 'string') {
+        if (!hasMojibake(node)) return { node, changed: false }
+        const next = fixMojibakeText(node)
+        return { node: next, changed: next !== node }
+      }
+      if (Array.isArray(node)) {
+        let changed = false
+        const next = node.map((item) => {
+          const walked = walkJson(item)
+          if (walked.changed) changed = true
+          return walked.node
+        })
+        return { node: next, changed }
+      }
+      if (node && typeof node === 'object') {
+        let changed = false
+        const out: Record<string, unknown> = {}
+        for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+          const walked = walkJson(value)
+          out[key] = walked.node
+          if (walked.changed) changed = true
+        }
+        return { node: out, changed }
+      }
+      return { node, changed: false }
+    }
+
     for (const row of blogs.rows) {
-      const patch: Record<string, string> = {}
+      const patch: Record<string, unknown> = {}
       if (row.title && hasMojibake(row.title)) {
         const next = fixMojibakeText(row.title)
         if (next !== row.title) patch.title = next
@@ -147,17 +176,8 @@ async function main() {
         if (next !== row.excerpt) patch.excerpt = next
       }
       if (row.content) {
-        const raw = JSON.stringify(row.content)
-        if (hasMojibake(raw)) {
-          const next = fixMojibakeText(raw)
-          if (next !== raw) {
-            try {
-              patch.content = next
-            } catch {
-              /* ignore */
-            }
-          }
-        }
+        const walked = walkJson(row.content)
+        if (walked.changed) patch.content = walked.node
       }
       if (!Object.keys(patch).length) continue
       blogHits += 1
@@ -168,7 +188,7 @@ async function main() {
         for (const [key, value] of Object.entries(patch)) {
           if (key === 'content') {
             sets.push(`content = $${i}::jsonb`)
-            vals.push(value)
+            vals.push(JSON.stringify(value))
           } else {
             sets.push(`${key} = $${i}`)
             vals.push(value)
@@ -180,6 +200,7 @@ async function main() {
       }
     }
     console.log(`[local-db] blog_posts ${dryRun ? 'would update' : 'updated'}: ${blogHits}/${blogs.rows.length}`)
+
 
     // --- industry / approach CMS flags ---
     const flagSql = `
