@@ -5,6 +5,13 @@ import {
 
 import { capabilityRouteSlug, serviceSlugForCapabilityPage } from '@/lib/capabilityServiceMap'
 import { layoutHasBlockType } from '@/lib/layoutRegistry'
+import {
+  parseApproachV2FromHtml,
+  parseCaseStudiesRowFromHtml,
+  parseIndustryCardGridFromHtml,
+  parseIndustryFocusFromHtml,
+  parseKnowledgeHubFromHtml,
+} from '@/lib/migrate/legacySectionParsers'
 import { isLegacyMetricsHtmlEmbed, migrateLayoutMetricsBar, parseMetricsBarFromHtml } from '@/lib/migrate/metricsBarLayout'
 
 type AnyBlock = Record<string, unknown>
@@ -34,9 +41,12 @@ export function isLegacyCaseStudiesEmbed(block: unknown): boolean {
   return (
     html.includes('sd-cases-section') ||
     html.includes('sd-case-section') ||
+    html.includes('case-studies-section') ||
+    html.includes('case-card') ||
     label === 'Case studies' ||
     label === 'Client Impact' ||
-    label === 'Client Success'
+    label === 'Client Success' ||
+    label === 'Client stories'
   )
 }
 
@@ -46,7 +56,14 @@ export function isLegacyIndustryEmbed(block: unknown): boolean {
   if (row.blockType !== 'htmlEmbed') return false
   const html = String(row.html || '')
   const label = String(row.label || row.blockName || '')
-  return html.includes('sd-industries-section') || label === 'Industry Focus'
+  return (
+    html.includes('sd-industries-section') ||
+    html.includes('sd-industry-card') ||
+    label === 'Industry Focus' ||
+    label === 'Industry solutions' ||
+    label === 'Industry' ||
+    label === 'Industries (tabs)'
+  )
 }
 
 export function isLegacyKnowledgeEmbed(block: unknown): boolean {
@@ -67,6 +84,13 @@ export function isLegacyNavigatorEmbed(block: unknown): boolean {
   return (
     (html.includes('sd-timeline') && html.includes('sd-capabilities')) || label === 'Capability navigator'
   )
+}
+
+function firstHtmlMatching(layout: AnyBlock[], predicate: (b: unknown) => boolean): string {
+  for (const block of layout) {
+    if (predicate(block)) return String((block as AnyBlock).html || '')
+  }
+  return ''
 }
 
 function replaceFirstLegacy(
@@ -98,7 +122,7 @@ function replaceFirstLegacy(
 function insertAfterHeroOrApproach(layout: AnyBlock[], block: AnyBlock): AnyBlock[] {
   const approachIdx = layout.findIndex((b) => b.blockType === 'approachV2' || isLegacyApproachEmbed(b))
   const heroIdx = layout.findIndex((b) => b.blockType === 'hero')
-  let insertAt = approachIdx >= 0 ? approachIdx + 1 : heroIdx >= 0 ? heroIdx + 1 : layout.length
+  const insertAt = approachIdx >= 0 ? approachIdx + 1 : heroIdx >= 0 ? heroIdx + 1 : layout.length
   const next = [...layout]
   next.splice(insertAt, 0, block)
   return next
@@ -177,74 +201,107 @@ export function migrateCapabilityPageLayout(
     }
   }
 
-  if (!layoutHasBlockType(next, 'approachV2') && serviceSlug) {
-    const useAiMl = routeSlug.includes('ai-and-ml') || routeSlug === 'generative-ai' || routeSlug === 'cognitive-ai'
-    const approachBlock = buildApproachV2LayoutBlock(serviceSlug, {
-      capabilityRouteSlug: routeSlug,
-      useAiMlSteps: useAiMl,
-    })
-    if (approachBlock) {
-      const result = replaceFirstLegacy(next, isLegacyApproachEmbed, approachBlock, true)
-      if (result.changed) {
-        next = result.layout.filter((b) => !isLegacyNavigatorEmbed(b))
-        changed = true
-        notes.push('approachV2')
-      } else if (!layoutHasBlockType(next, 'approachV2')) {
-        next = insertAfterHeroOrApproach(next, approachBlock)
-        changed = true
-        notes.push('approachV2:inserted')
+  if (!layoutHasBlockType(next, 'approachV2')) {
+    const hasApproachHtml = next.some(isLegacyApproachEmbed)
+    const approachHtml = firstHtmlMatching(next, isLegacyApproachEmbed)
+    const navigatorHtml = firstHtmlMatching(next, isLegacyNavigatorEmbed)
+    const parsed =
+      (approachHtml && parseApproachV2FromHtml(approachHtml)) ||
+      (navigatorHtml && parseApproachV2FromHtml(navigatorHtml)) ||
+      null
+
+    if (parsed) {
+      const result = replaceFirstLegacy(
+        next,
+        (b) => isLegacyApproachEmbed(b) || isLegacyNavigatorEmbed(b),
+        parsed,
+        true,
+      )
+      next = result.layout.filter((b) => !isLegacyNavigatorEmbed(b) && !isLegacyApproachEmbed(b))
+      if (!layoutHasBlockType(next, 'approachV2')) next = insertAfterHeroOrApproach(next, parsed)
+      changed = true
+      notes.push('approachV2:parsed')
+    } else if (hasApproachHtml && serviceSlug) {
+      // Seed only when real approach HTML exists but Cheerio parse failed
+      const useAiMl = routeSlug.includes('ai-and-ml') || routeSlug === 'generative-ai' || routeSlug === 'cognitive-ai'
+      const approachBlock = buildApproachV2LayoutBlock(serviceSlug, {
+        capabilityRouteSlug: routeSlug,
+        useAiMlSteps: useAiMl,
+      })
+      if (approachBlock) {
+        const result = replaceFirstLegacy(next, isLegacyApproachEmbed, approachBlock, true)
+        if (result.changed) {
+          next = result.layout
+          changed = true
+          notes.push('approachV2:seed')
+        }
       }
     }
+    // navigator-only without parseable approach → leave for residual richText (preserves words)
   } else {
-    next = next.filter((b) => !isLegacyNavigatorEmbed(b))
+    const before = next.length
+    next = next.filter((b) => !isLegacyNavigatorEmbed(b) && !isLegacyApproachEmbed(b))
+    if (next.length !== before) {
+      changed = true
+      notes.push('approachV2:strip-legacy')
+    }
   }
 
-  if (!layoutHasBlockType(next, 'caseStudiesRow')) {
-    const caseBlock = buildCaseStudiesRowLayoutBlock(routeSlug)
-    if (caseBlock) {
-      const result = replaceFirstLegacy(next, isLegacyCaseStudiesEmbed, caseBlock, true)
+  if (!layoutHasBlockType(next, 'caseStudiesRow') && next.some(isLegacyCaseStudiesEmbed)) {
+    const html = firstHtmlMatching(next, isLegacyCaseStudiesEmbed)
+    const parsed = html ? parseCaseStudiesRowFromHtml(html) : null
+    if (parsed) {
+      const result = replaceFirstLegacy(next, isLegacyCaseStudiesEmbed, parsed, true)
       if (result.changed) {
         next = result.layout
         changed = true
-        notes.push('caseStudiesRow')
-      } else if (!layoutHasBlockType(next, 'caseStudiesRow')) {
-        const approachIdx = next.findIndex((b) => b.blockType === 'approachV2')
-        const insertAt = approachIdx >= 0 ? approachIdx + 1 : next.length
-        const merged = [...next]
-        merged.splice(insertAt, 0, caseBlock)
-        next = merged
+        notes.push('caseStudiesRow:parsed')
+      }
+    }
+    // if parse fails, leave embed for residual richText
+  }
+
+  if (
+    !layoutHasBlockType(next, 'industryFocus') &&
+    !next.some((b) => b.blockType === 'cardGrid' && /industry/i.test(String(b.blockName || b.title || ''))) &&
+    next.some(isLegacyIndustryEmbed)
+  ) {
+    const html = firstHtmlMatching(next, isLegacyIndustryEmbed)
+    const industryBlock =
+      (html && parseIndustryCardGridFromHtml(html)) || (html && parseIndustryFocusFromHtml(html)) || null
+    if (industryBlock) {
+      const result = replaceFirstLegacy(next, isLegacyIndustryEmbed, industryBlock, true)
+      if (result.changed) {
+        next = result.layout
         changed = true
-        notes.push('caseStudiesRow:inserted')
+        notes.push(`${String(industryBlock.blockType)}:parsed`)
       }
     }
   }
 
-  if (!layoutHasBlockType(next, 'industryFocus')) {
-    const industryBlock = defaultIndustryBlock()
-    const result = replaceFirstLegacy(next, isLegacyIndustryEmbed, industryBlock, true)
-    if (result.changed) {
-      next = result.layout
-      changed = true
-      notes.push('industryFocus')
+  if (!layoutHasBlockType(next, 'knowledgeHub') && next.some(isLegacyKnowledgeEmbed)) {
+    const html = firstHtmlMatching(next, isLegacyKnowledgeEmbed)
+    const parsed = html ? parseKnowledgeHubFromHtml(html, dyn) : null
+    if (parsed) {
+      const result = replaceFirstLegacy(next, isLegacyKnowledgeEmbed, parsed, true)
+      if (result.changed) {
+        next = result.layout
+        changed = true
+        notes.push('knowledgeHub:parsed')
+      }
+    } else if (html && html.length < 200) {
+      // thin placeholder → empty knowledge hub is fine
+      const result = replaceFirstLegacy(next, isLegacyKnowledgeEmbed, defaultKnowledgeBlock(dyn), true)
+      if (result.changed) {
+        next = result.layout
+        changed = true
+        notes.push('knowledgeHub:thin')
+      }
     }
   }
 
-  if (!layoutHasBlockType(next, 'knowledgeHub')) {
-    const knowledgeBlock = defaultKnowledgeBlock(dyn)
-    const result = replaceFirstLegacy(next, isLegacyKnowledgeEmbed, knowledgeBlock, true)
-    if (result.changed) {
-      next = result.layout
-      changed = true
-      notes.push('knowledgeHub')
-    }
-  }
-
-  if (dyn.approachUseCmsContent !== true) {
-    notes.push('hint:set approachUseCmsContent')
-  }
-  if (dyn.industryFocusUseCmsContent !== true) {
-    notes.push('hint:set industryFocusUseCmsContent')
-  }
+  if (dyn.approachUseCmsContent !== true) notes.push('hint:set approachUseCmsContent')
+  if (dyn.industryFocusUseCmsContent !== true) notes.push('hint:set industryFocusUseCmsContent')
 
   return { layout: next, changed, notes }
 }
