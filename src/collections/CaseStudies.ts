@@ -1,8 +1,20 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { staffCollectionAccess, hiddenFromBlogEditor } from '@/access/roles'
 import { normalizeSegmentSlugHook } from '@/hooks/normalizeSlug'
 import { revalidateCaseStudyDeleteHook, revalidateCaseStudyHook } from '@/hooks/revalidateFrontend'
+
+/** Keep listing order stable: archive/home queries sort by -publishedAt. */
+const ensureCaseStudyPublishedAt: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
+  const next = data?.publishedAt
+  if (next != null && String(next).trim() !== '') return data
+  const fallback =
+    originalDoc?.publishedAt ||
+    originalDoc?.createdAt ||
+    data?.createdAt ||
+    new Date().toISOString()
+  return { ...data, publishedAt: fallback }
+}
 
 export const CaseStudies: CollectionConfig = {
   slug: 'caseStudies',
@@ -10,10 +22,11 @@ export const CaseStudies: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'industry', 'outcome', 'publishedAt'],
+    defaultSort: '-publishedAt',
     hidden: hiddenFromBlogEditor,
   },
   hooks: {
-    beforeChange: [normalizeSegmentSlugHook],
+    beforeChange: [normalizeSegmentSlugHook, ensureCaseStudyPublishedAt],
     afterChange: [revalidateCaseStudyHook],
     afterDelete: [revalidateCaseStudyDeleteHook],
   },
@@ -43,7 +56,18 @@ export const CaseStudies: CollectionConfig = {
     { name: 'industry', type: 'text', required: true },
     { name: 'outcome', type: 'text', required: true },
     { name: 'client', type: 'text' },
-    { name: 'publishedAt', type: 'date' },
+    {
+      name: 'publishedAt',
+      label: 'Published At',
+      type: 'date',
+      index: true,
+      admin: {
+        position: 'sidebar',
+        date: { pickerAppearance: 'dayOnly' },
+        description:
+          'Controls case study archive order (newest first). Auto-filled from Created At when left empty.',
+      },
+    },
     { name: 'excerpt', type: 'textarea', required: true },
     {
       name: 'content',

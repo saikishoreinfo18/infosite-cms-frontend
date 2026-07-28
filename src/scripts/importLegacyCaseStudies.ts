@@ -166,12 +166,15 @@ async function run() {
     const strategy = compactLines(techLines)
     const solutionOverview = compactLines(partnerLines)
 
+    const fileStat = fs.statSync(htmlFile)
     await upsertBySlug(payload, 'caseStudies', slug, {
       title,
       slug,
       industry,
       outcome: outcome || 'Business transformation outcome',
       client: client || undefined,
+      // Prefer filesystem mtime so archive sort by publishedAt stays meaningful after import.
+      publishedAt: fileStat.mtime.toISOString(),
       excerpt,
       heroImage: heroImage || undefined,
       legacyImageUrl: heroSrc || card?.img || undefined,

@@ -24,7 +24,7 @@ async function loadCases(search: Search) {
     where,
     limit: ITEMS_PER_PAGE,
     page,
-    sort: '-publishedAt',
+    sort: ['-publishedAt', '-createdAt'],
     depth: 1,
   })
 }

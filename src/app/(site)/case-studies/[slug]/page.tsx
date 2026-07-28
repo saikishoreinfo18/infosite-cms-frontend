@@ -191,7 +191,7 @@ export default async function CaseStudyDetailPage({ params }: { params: Promise<
     collection: 'caseStudies',
     where: { slug: { not_equals: canonicalSlug } },
     limit: 6,
-    sort: '-publishedAt',
+    sort: ['-publishedAt', '-createdAt'],
     depth: 1,
   })
 

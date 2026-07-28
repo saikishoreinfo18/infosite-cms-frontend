@@ -49,6 +49,7 @@
     "cms:sync-blog-parity": "tsx src/scripts/syncBlogParityFromExcel.ts",
     "cms:sync-blog-authors": "tsx src/scripts/syncBlogAuthorRelationships.ts",
     "cms:backfill-canonicals": "tsx src/scripts/backfillCanonicalUrls.ts",
+    "cms:backfill-case-published-at": "tsx src/scripts/backfillCaseStudyPublishedAt.ts",
     "cms:migrate-blog-faqs": "tsx src/scripts/migrateBlogFaqsToLexicalBlock.ts",
     "cms:migrate-page-faqs": "tsx src/scripts/migratePageLayoutFaqs.ts",
     "cms:apply-qa-fixes": "tsx src/scripts/applyQaRenderingFixes.ts",
