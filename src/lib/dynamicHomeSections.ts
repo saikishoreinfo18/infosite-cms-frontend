@@ -485,7 +485,7 @@ export async function withDynamicHomeSections(home: AnyDoc, payload: any): Promi
     }),
     payload.find({
       collection: 'caseStudies',
-      sort: '-publishedAt',
+      sort: ['-publishedAt', '-createdAt'],
       limit: 2,
       depth: 1,
     }),

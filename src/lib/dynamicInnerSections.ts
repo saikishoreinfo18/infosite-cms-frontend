@@ -427,7 +427,7 @@ export async function withDynamicInnerSections(page: AnyDoc, payload: any): Prom
   const caseRes = await payload.find({
     collection: 'caseStudies',
     limit: 60,
-    sort: '-publishedAt',
+    sort: ['-publishedAt', '-createdAt'],
     depth: 0,
   })
   const allCases = Array.isArray(caseRes.docs) ? caseRes.docs : []

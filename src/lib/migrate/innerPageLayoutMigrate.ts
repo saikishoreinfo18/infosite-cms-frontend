@@ -5,6 +5,13 @@ import {
 } from '@/lib/capabilitiesPageLayout'
 import { isLegacyMetricsHtmlEmbed } from '@/lib/migrate/metricsBarLayout'
 import { buildFaqBlockFromHtml, isFaqOnlyEmbed, isLegacyFaqEmbed, migrateLayoutFaqBlock } from '@/lib/migrate/faqLayout'
+import {
+  parseApproachV2FromHtml,
+  parseCaseStudiesRowFromHtml,
+  parseIndustryCardGridFromHtml,
+  parseIndustryFocusFromHtml,
+  parseKnowledgeHubFromHtml,
+} from '@/lib/migrate/legacySectionParsers'
 
 import {
   buildApproachV2LayoutBlock,
@@ -81,7 +88,7 @@ export function stripRedundantLegacyEmbeds(layout: AnyBlock[]): { layout: AnyBlo
       changed = true
       return false
     }
-    if (has('industryFocus') && isLegacyIndustryEmbed(block)) {
+    if ((has('industryFocus') || has('cardGrid')) && isLegacyIndustryEmbed(block)) {
       changed = true
       return false
     }
@@ -139,27 +146,11 @@ function replaceFirstLegacyDrop(
   return { layout: next, changed }
 }
 
-function replaceFirstLegacy(
-  layout: AnyBlock[],
-  predicate: (b: unknown) => boolean,
-  replacement: AnyBlock,
-): { layout: AnyBlock[]; changed: boolean } {
-  let changed = false
-  let replaced = false
-  const next: AnyBlock[] = []
+function firstLegacyHtml(layout: AnyBlock[], predicate: (b: unknown) => boolean): string {
   for (const block of layout) {
-    if (predicate(block)) {
-      changed = true
-      if (!replaced) {
-        next.push(replacement)
-        replaced = true
-      }
-      continue
-    }
-    next.push(block)
+    if (predicate(block)) return String(block.html || '')
   }
-  if (!replaced) return { layout, changed: false }
-  return { layout: next, changed }
+  return ''
 }
 
 /** Non-capability pages: case studies, industry, knowledge, FAQ, portfolio cleanup. */
@@ -190,48 +181,76 @@ export function migrateInnerPageLayout(
   const serviceSlug = serviceSlugForInnerPage(slug)
 
   if (!layoutHasBlockType(next, 'approachV2') && next.some(isLegacyApproachOrNavigatorEmbed)) {
-    const useAiMl = caseRoute.includes('ai-and-ml') || caseRoute === 'generative-ai' || caseRoute === 'cognitive-ai'
-    const approachBlock = buildApproachV2LayoutBlock(serviceSlug, {
-      capabilityRouteSlug: caseRoute,
-      useAiMlSteps: useAiMl,
-    })
-    if (approachBlock) {
-      const result = replaceFirstLegacyDrop(next, isLegacyApproachOrNavigatorEmbed, approachBlock)
+    const html = firstLegacyHtml(next, isLegacyApproachOrNavigatorEmbed)
+    const parsed = html ? parseApproachV2FromHtml(html) : null
+    if (parsed) {
+      const result = replaceFirstLegacyDrop(next, isLegacyApproachOrNavigatorEmbed, parsed)
       if (result.changed) {
         next = result.layout
         changed = true
-        notes.push('approachV2')
+        notes.push('approachV2:parsed')
+      }
+    } else if (next.some(isLegacyApproachEmbed) && serviceSlug) {
+      const useAiMl = caseRoute.includes('ai-and-ml') || caseRoute === 'generative-ai' || caseRoute === 'cognitive-ai'
+      const approachBlock = buildApproachV2LayoutBlock(serviceSlug, {
+        capabilityRouteSlug: caseRoute,
+        useAiMlSteps: useAiMl,
+      })
+      if (approachBlock) {
+        const result = replaceFirstLegacyDrop(next, isLegacyApproachEmbed, approachBlock)
+        if (result.changed) {
+          next = result.layout
+          changed = true
+          notes.push('approachV2:seed')
+        }
       }
     }
   }
 
   if (!layoutHasBlockType(next, 'caseStudiesRow') && next.some(isLegacyCaseStudiesEmbed)) {
-    const caseBlock = buildCaseStudiesRowLayoutBlock(caseRoute)
-    if (caseBlock) {
-      const result = replaceFirstLegacyDrop(next, isLegacyCaseStudiesEmbed, caseBlock)
+    const html = firstLegacyHtml(next, isLegacyCaseStudiesEmbed)
+    const parsed = html ? parseCaseStudiesRowFromHtml(html) : null
+    if (parsed) {
+      const result = replaceFirstLegacyDrop(next, isLegacyCaseStudiesEmbed, parsed)
       if (result.changed) {
         next = result.layout
         changed = true
-        notes.push('caseStudiesRow')
+        notes.push('caseStudiesRow:parsed')
       }
     }
   }
 
   if (!layoutHasBlockType(next, 'industryFocus') && next.some(isLegacyIndustryEmbed)) {
-    const result = replaceFirstLegacy(next, isLegacyIndustryEmbed, defaultIndustryBlock())
-    if (result.changed) {
-      next = result.layout
-      changed = true
-      notes.push('industryFocus')
+    const html = firstLegacyHtml(next, isLegacyIndustryEmbed)
+    const industryBlock =
+      (html && parseIndustryCardGridFromHtml(html)) || (html && parseIndustryFocusFromHtml(html)) || null
+    if (industryBlock) {
+      const result = replaceFirstLegacyDrop(next, isLegacyIndustryEmbed, industryBlock)
+      if (result.changed) {
+        next = result.layout
+        changed = true
+        notes.push(`${String(industryBlock.blockType)}:parsed`)
+      }
     }
   }
 
   if (!layoutHasBlockType(next, 'knowledgeHub') && next.some(isLegacyKnowledgeEmbed)) {
-    const result = replaceFirstLegacy(next, isLegacyKnowledgeEmbed, defaultKnowledgeBlock(dyn))
-    if (result.changed) {
-      next = result.layout
-      changed = true
-      notes.push('knowledgeHub')
+    const html = firstLegacyHtml(next, isLegacyKnowledgeEmbed)
+    const parsed = html ? parseKnowledgeHubFromHtml(html, dyn) : null
+    if (parsed) {
+      const result = replaceFirstLegacyDrop(next, isLegacyKnowledgeEmbed, parsed)
+      if (result.changed) {
+        next = result.layout
+        changed = true
+        notes.push('knowledgeHub:parsed')
+      }
+    } else if (html && html.length < 200) {
+      const result = replaceFirstLegacyDrop(next, isLegacyKnowledgeEmbed, defaultKnowledgeBlock(dyn))
+      if (result.changed) {
+        next = result.layout
+        changed = true
+        notes.push('knowledgeHub:thin')
+      }
     }
   }
 

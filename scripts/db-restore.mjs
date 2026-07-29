@@ -115,7 +115,7 @@ function resolveSource({ from, file }) {
 }
 
 function sanitizeSql(sql) {
-  return sql.replace(/(?m)^ALTER .* OWNER TO [^;]+;\r?\n/g, '')
+  return sql.replace(/^ALTER .* OWNER TO [^;]+;\r?\n/gm, '')
 }
 
 function needsSchemaReset(sql) {

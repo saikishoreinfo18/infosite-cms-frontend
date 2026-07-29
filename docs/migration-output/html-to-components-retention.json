@@ -1,0 +1,558 @@
+{
+  "apply": true,
+  "generatedAt": "2026-07-28T13:03:35.236Z",
+  "pagesUpdated": 0,
+  "medianRetention": 1,
+  "lowRetentionPages": [],
+  "home": {
+    "beforeEmbeds": 0,
+    "beforeWords": 496,
+    "afterWords": 489
+  },
+  "pages": [
+    {
+      "slug": "capabilities",
+      "before": 367,
+      "after": 367,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "privacy-policy/linkedin-privacy",
+      "before": 578,
+      "after": 578,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "/aws-migration-services",
+      "before": 7,
+      "after": 7,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/ai-and-ml-services-v3",
+      "before": 1313,
+      "after": 1313,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/ai-and-ml-services-v2",
+      "before": 1004,
+      "after": 1004,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "product",
+      "before": 64,
+      "after": 64,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "technology",
+      "before": 102,
+      "after": 102,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "industries",
+      "before": 73,
+      "after": 73,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "newsrooms",
+      "before": 35,
+      "after": 35,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "partners",
+      "before": 36,
+      "after": 36,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/managed-service-providers",
+      "before": 354,
+      "after": 354,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/gcc",
+      "before": 282,
+      "after": 282,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/cloud-migration-services",
+      "before": 706,
+      "after": 706,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "technology/snowflake",
+      "before": 1058,
+      "after": 1058,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "technology/sap",
+      "before": 1243,
+      "after": 1243,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "technology/servicenow",
+      "before": 1277,
+      "after": 1277,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/quality-engineering",
+      "before": 942,
+      "after": 942,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/mobility-services",
+      "before": 896,
+      "after": 896,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/generative-ai",
+      "before": 1063,
+      "after": 1063,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/cognitive-ai",
+      "before": 1016,
+      "after": 1016,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/business-intelligence",
+      "before": 1056,
+      "after": 1056,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "in/chennai",
+      "before": 1125,
+      "after": 1125,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "us/detroit/gcp-services",
+      "before": 1347,
+      "after": 1347,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "us/detroit/databricks-services",
+      "before": 1288,
+      "after": 1288,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "us/detroit/azure-services",
+      "before": 1468,
+      "after": 1468,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "us/detroit/ai-and-ml-services",
+      "before": 1512,
+      "after": 1512,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "us/detroit",
+      "before": 1275,
+      "after": 1275,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/sdp/aws-rds",
+      "before": 730,
+      "after": 730,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/sdp/aws-opensearch",
+      "before": 621,
+      "after": 621,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/sdp/aws-lambda",
+      "before": 447,
+      "after": 447,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/sdp/aws-glue",
+      "before": 530,
+      "after": 530,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/sdp/aws-dynamodb",
+      "before": 551,
+      "after": 551,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/sdp/aws-apigateway",
+      "before": 569,
+      "after": 569,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/real-time-iot-analytics",
+      "before": 349,
+      "after": 349,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/real-time-data-streaming",
+      "before": 367,
+      "after": 367,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/genai",
+      "before": 533,
+      "after": 533,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/etl-modernization",
+      "before": 270,
+      "after": 270,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/devops",
+      "before": 529,
+      "after": 529,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/database-migration",
+      "before": 346,
+      "after": 346,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/data-analytics",
+      "before": 374,
+      "after": 374,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/centralized-logging-metrics",
+      "before": 347,
+      "after": 347,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/application-modernization",
+      "before": 256,
+      "after": 256,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "aws/services/data-lake-implementation",
+      "before": 347,
+      "after": 347,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "technology/databricks",
+      "before": 1309,
+      "after": 1309,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "technology/salesforce",
+      "before": 1791,
+      "after": 1791,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "technology/gcp",
+      "before": 1344,
+      "after": 1344,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "technology/azure",
+      "before": 1184,
+      "after": 1184,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "technology/aws",
+      "before": 1247,
+      "after": 1247,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/cybersecurity",
+      "before": 1486,
+      "after": 1486,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/embedded-system",
+      "before": 887,
+      "after": 887,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/technical-writing",
+      "before": 1015,
+      "after": 1015,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/salesforce",
+      "before": 1316,
+      "after": 1316,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/data-engineering-analytics",
+      "before": 877,
+      "after": 877,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/xops",
+      "before": 1083,
+      "after": 1083,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/cloud-native",
+      "before": 1055,
+      "after": 1055,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "capability/ai-and-ml-services",
+      "before": 1127,
+      "after": 1127,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "product/observability-accelerator",
+      "before": 186,
+      "after": 186,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "privacy-policy",
+      "before": 784,
+      "after": 784,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "contact",
+      "before": 188,
+      "after": 188,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "whitepapers",
+      "before": 123,
+      "after": 123,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "case-studies",
+      "before": 131,
+      "after": 131,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "services",
+      "before": 685,
+      "after": 685,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "blogs",
+      "before": 145,
+      "after": 145,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "ip-accelerators",
+      "before": 346,
+      "after": 346,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "ip-clair-ai",
+      "before": 346,
+      "after": 346,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "careers",
+      "before": 266,
+      "after": 266,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "about-us",
+      "before": 537,
+      "after": 537,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    },
+    {
+      "slug": "databricks",
+      "before": 759,
+      "after": 759,
+      "embedsBefore": 0,
+      "embedsAfter": 0,
+      "notes": "none"
+    }
+  ]
+}

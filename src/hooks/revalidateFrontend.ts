@@ -70,7 +70,8 @@ export const revalidateBlogAuthorDeleteHook: CollectionAfterDeleteHook = async (
   revalidateBlogAuthor((doc as SlugDoc)?.slug)
 }
 
-export const revalidateCaseStudyHook: CollectionAfterChangeHook = async ({ doc }) => {
+export const revalidateCaseStudyHook: CollectionAfterChangeHook = async ({ context, doc }) => {
+  if (context.skipRevalidate) return
   revalidateCaseStudy((doc as SlugDoc)?.slug)
 }
 
