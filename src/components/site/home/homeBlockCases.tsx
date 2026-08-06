@@ -110,6 +110,7 @@ export function renderHomeBlockCase(block: Block, index: number): ReactNode {
           key={key}
           eyebrow={b.eyebrow as string}
           title={b.title as string}
+          lead={b.lead as string}
           items={b.items as never}
         />
       )

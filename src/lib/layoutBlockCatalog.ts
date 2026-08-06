@@ -26,7 +26,7 @@ const SAMPLE_CASE_STUDIES = {
   ctaHref: '/case-studies',
   cards: [
     {
-      title: 'AI Interview Agent Cuts Workload by 40%',
+      title: 'AI Agent for Interviews that Delivers 40% less workload & Faster Scheduling',
       tag: 'HR Tech',
       href: '/case-studies/ai-interview-agent-for-smarter-hiring',
       legacyImageUrl: '/legacy/images/figma-home/impact-card-main.jpg',

@@ -199,7 +199,7 @@ export const homePageSeed = {
 
 export const blogPostSeed = [
   {
-    title: 'How a Global Bank Cut Operations Cost by 40% with Intelligent Automation',
+    title: 'Seamless Transition to Google Cloud Platform for A Multinational Automobile Manufacturer',
     slug: 'global-bank-cut-operations-cost-40',
     category: 'Cost reduction',
     author: 'Jane Smith',
@@ -209,7 +209,7 @@ export const blogPostSeed = [
     legacyImageUrl: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200',
   },
   {
-    title: 'Retailer Boosts NPS 25 Points with Unified Customer Data',
+    title: 'Scalable & Secure Software-defined Vehicle Infrastructure for an Auto Manufacturer by Info Services',
     slug: 'retailer-boosts-nps-25-points',
     category: 'Customer experience',
     author: 'John Doe',
@@ -232,7 +232,7 @@ export const blogPostSeed = [
 
 export const caseStudySeed = [
   {
-    title: 'Global Bank Cuts Operations Cost by 40% with Intelligent Automation',
+    title: 'Seamless Transition to Google Cloud Platform for A Multinational Automobile Manufacturer',
     slug: 'global-bank-intelligent-automation',
     industry: 'Financial Services',
     outcome: 'Cost reduction',
@@ -254,7 +254,7 @@ export const caseStudySeed = [
     ],
   },
   {
-    title: 'Retailer Boosts NPS 25 Points with Unified Customer Data',
+    title: 'Scalable & Secure Software-defined Vehicle Infrastructure for an Auto Manufacturer by Info Services',
     slug: 'retailer-unified-customer-data',
     industry: 'Retail',
     outcome: 'Customer experience',

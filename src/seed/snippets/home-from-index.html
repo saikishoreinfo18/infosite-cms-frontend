@@ -348,7 +348,7 @@
                                     Workload -40%
                                 </span>
                             </div>
-                            <h3 class="fw-bold text-white mb-3">AI Interview Agent Cuts Workload by 40%</h3>
+                            <h3 class="fw-bold text-white mb-3">AI Agent for Interviews that Delivers 40% less workload & Faster Scheduling</h3>
                             <p class="text-white-50 mb-4 small">Simplify database management with AWS RDS. We deliver secure, scalable, and cost-efficient relational database solutions with automated backups, performance optimization, and AI-powered insights.</p>
                         </div>
                         <a href="/case-studies/ai-interview-agent-for-smarter-hiring" class="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button align-self-start">Explore the Impact</a>
@@ -507,49 +507,201 @@
 
 
 <!-- INSIGHTS & RESOURCES / WHITEPAPERS — Figma (blog cards hydrated at runtime via data-home-insights-section) -->
-<div class="py-5" data-home-insights-section>
-    <div class="container py-4">
-        <div class="mb-5 text-start">
-            <span class="badge rounded-pill mb-3 px-3 py-2 fw-medium bg-transparent" style="letter-spacing: 0.5px; border: 1px solid #3B96FF; color: #3B96FF;">INSIGHTS &amp; RESOURCES</span>
-            <h2 class="home-section-title display-3 mt-2 text-white" data-gsap="textReveal" data-gsap-delay="0.08">Latest Insights &amp; Resources</h2>
-            <p class="mt-2 text-white-50 fs-5">Explore our expert insights on AI, Cloud, and Digital Transformation</p>
+<div class="py-5 insights-section" data-home-insights-section style="background: #060711 !important;">
+    <style>
+        .insights-section {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+            position: relative;
+        }
+        .insights-section::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -100px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(88, 28, 135, 0.22) 0%, rgba(59, 130, 246, 0.1) 40%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .insights-section .insights-card {
+            background: rgba(14, 17, 30, 0.85) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 28px !important;
+            padding: 36px 30px !important;
+            min-height: 340px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .insights-section .insights-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.45) !important;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+        .insights-section .insights-pill-tag-header {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 18px;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #38bdf8;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 9999px;
+            margin-bottom: 24px;
+        }
+        .insights-section .insights-pill-purple,
+        .insights-section .insights-pill-blue {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 14px;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.5);
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+        .insights-section .insights-heading-main {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 600 !important;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            color: #ffffff !important;
+            margin-bottom: 12px;
+        }
+        .insights-section .insights-subheading-lead {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: -0.005em;
+            color: rgba(255, 255, 255, 0.72) !important;
+            max-width: 650px;
+            margin-bottom: 48px;
+        }
+        .insights-section .blog-card-title-styled {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 1.625rem !important; /* 26px bold title */
+            font-weight: 700 !important;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: #ffffff !important;
+            margin-bottom: 18px;
+            max-width: 280px;
+        }
+        .insights-section .blog-card-excerpt-styled {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 0.84rem !important; /* 13.5px description */
+            font-weight: 400;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.62) !important;
+            margin-bottom: 48px;
+        }
+        .insights-section .v5-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            border-radius: 9999px;
+            border: 1px solid rgba(168, 85, 247, 0.6);
+            background: rgba(168, 85, 247, 0.08);
+            color: #c084fc !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 0.925rem;
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .insights-section .v5-btn-outline:hover {
+            border-color: rgba(168, 85, 247, 0.9);
+            color: #ffffff !important;
+            box-shadow: 0 6px 24px rgba(168, 85, 247, 0.35);
+        }
+        .insights-section .insights-inline-link {
+            color: #38bdf8 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+            transition: gap 0.25s ease;
+        }
+        .insights-section .insights-inline-link:hover { gap: 10px; color: #60a5fa !important; }
+    </style>
+    <div class="container py-4 position-relative z-2">
+        <div class="mb-4 text-start">
+            <span class="insights-pill-tag-header">INSIGHTS &amp; RESOURCES</span>
+            <h2 class="insights-heading-main mt-2" data-gsap="textReveal" data-gsap-delay="0.08">Latest Insights &amp; Resources</h2>
+            <p class="insights-subheading-lead">Explore our expert insights on AI, Cloud, and Digital Transformation</p>
         </div>
         
         <div class="row g-4 align-items-stretch">
-            <!-- Featured Resource (left column — stacked image + content inside card) -->
-            <div class="col-lg-6">
-                <div class="rounded-5 h-100 p-4 p-md-5 content-rounded-card home-insights-featured-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                    <div class="d-flex flex-column gap-3 h-100">
-                        <span class="badge rounded-pill v5-badge-outline align-self-start mb-1">Whitepaper</span>
-                        <div class="home-insights-featured-media rounded-3 shadow-lg overflow-hidden position-relative flex-shrink-0" style="border: 1px solid rgba(255,255,255,0.2);">
-                            <img src="/legacy/images/figma-home/insights-featured.jpg" class="w-100 object-fit-cover home-insights-featured-img" alt="Cover">
+            <!-- Card 1: Whitepaper Featured -->
+            <div class="col-lg-5 col-md-12 mb-3 mb-lg-0" style="flex: 0 0 45%; max-width: 45%;">
+                <div class="card insights-card h-100 border-0 overflow-hidden shadow-lg p-3.5 p-lg-4 d-flex flex-column justify-content-between" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="row g-3 align-items-center h-100">
+                        <div class="col-5 text-center d-flex align-items-center justify-content-center h-100 p-0 ps-1">
+                            <svg viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 220px; width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.6));">
+                                <rect width="160" height="220" rx="8" fill="#07191E"/>
+                                <rect x="8" y="10" width="144" height="200" rx="4" fill="#041216" stroke="#124350" stroke-width="1"/>
+                                <text x="16" y="30" fill="#4ADE80" font-size="7" font-family="Plus Jakarta Sans" font-weight="700" letter-spacing="0.5">INFO SERVICES</text>
+                                <rect x="48" y="52" width="64" height="18" rx="9" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)"/>
+                                <text x="59" y="64" fill="#ffffff" font-size="6.5" font-family="Plus Jakarta Sans">Whitepaper</text>
+                                <text x="42" y="92" fill="#ffffff" font-size="11" font-family="Plus Jakarta Sans" font-weight="700">Scalable</text>
+                                <text x="25" y="108" fill="#38bdf8" font-size="11" font-family="Plus Jakarta Sans" font-weight="700">Cloud Data Lake</text>
+                                <ellipse cx="80" cy="148" rx="20" ry="8" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" stroke-width="1.2"/>
+                                <path d="M60 148V162C60 166 69 170 80 170C91 170 100 166 100 162V148" fill="none" stroke="#38BDF8" stroke-width="1.2"/>
+                                <text x="32" y="200" fill="rgba(255,255,255,0.5)" font-size="5.5" font-family="Plus Jakarta Sans">Author: Raghavan Madabusi</text>
+                            </svg>
                         </div>
-                        <div class="home-insights-featured-body d-flex flex-column flex-grow-1">
-                            <h3 class="fw-bold text-white mb-3 fs-2 home-insights-featured-title">Scalable Cloud Data Lake</h3>
-                            <p class="text-white-50 small mb-4 lh-base flex-grow-1 home-insights-featured-excerpt">How we helped Ford migrate to multi-cloud infrastructure, reducing costs by 35% while improving agility and innovation speed.</p>
-                            <a href="#" class="v5-btn-outline text-decoration-none w-100 motion-cta-button home-insights-featured-cta flex-shrink-0">Download Now</a>
+                        <div class="col-7 d-flex flex-column justify-content-between h-100 py-1 ps-2">
+                            <div>
+                                <span class="insights-pill-purple">Whitepaper</span>
+                                <h3 class="fw-bold text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; line-height: 1.25; letter-spacing: -0.02em;">Scalable Cloud Data Lake</h3>
+                                <p class="blog-card-excerpt-styled" style="margin-bottom: 24px;">How we helped Ford migrate to multi-cloud infrastructure, reducing costs by 35% while improving agility and innovation speed.</p>
+                            </div>
+                            <a href="/whitepapers/scalable-cloud-data-lake" class="v5-btn-outline">Download Now</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Blog Card 1 -->
-            <div class="col-lg-3">
-                <div class="rounded-5 h-100 p-4 p-md-5 d-flex flex-column content-rounded-card home-insights-side-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                    <span class="badge rounded-pill v5-badge-outline mb-4 align-self-start">Blog</span>
-                    <h4 class="fw-bold text-white mb-4 lh-base">Generative AI for Enterprise: A Strategic Guide</h4>
-                    <p class="text-white-50 small mb-5">Learn how leading enterprises are leveraging Gen AI to transform operations, improve customer experience, and drive innovation.</p>
-                    <a href="#" class="mt-auto fw-bold small text-decoration-none" style="color: #3B96FF;">Keep Reading &rarr;</a>
+            <!-- Card 2: Blog (Middle) -->
+            <div class="col-lg-3.5 col-md-6 mb-3 mb-md-0" style="flex: 0 0 27.5%; max-width: 27.5%;">
+                <div class="card insights-card h-100 border-0 overflow-hidden shadow-lg p-4 d-flex flex-column justify-content-between" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="d-flex flex-column">
+                        <span class="insights-pill-blue">Blog</span>
+                        <h3 class="blog-card-title-styled">Generative AI for<br>Enterprise: A<br>Strategic Guide</h3>
+                        <p class="blog-card-excerpt-styled">Learn how leading enterprises are leveraging Gen AI to transform operations, improve customer experience, and drive innovation.</p>
+                    </div>
+                    <a href="/blogs/generative-ai-for-enterprise" class="insights-inline-link">Keep Reading &rarr;</a>
                 </div>
             </div>
 
-            <!-- Blog Card 2 -->
-            <div class="col-lg-3">
-                <div class="rounded-5 h-100 p-4 p-md-5 d-flex flex-column content-rounded-card home-insights-side-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                    <span class="badge rounded-pill v5-badge-outline mb-4 align-self-start">Blog</span>
-                    <h4 class="fw-bold text-white mb-4 lh-base">Generative AI for Enterprise: A Strategic Guide</h4>
-                    <p class="text-white-50 small mb-5">Learn how leading enterprises are leveraging Gen AI to transform operations, improve customer experience, and drive innovation.</p>
-                    <a href="#" class="mt-auto fw-bold small text-decoration-none" style="color: #3B96FF;">Keep Reading &rarr;</a>
+            <!-- Card 3: Blog (Right) -->
+            <div class="col-lg-3.5 col-md-6 mb-3 mb-md-0" style="flex: 0 0 27.5%; max-width: 27.5%;">
+                <div class="card insights-card h-100 border-0 overflow-hidden shadow-lg p-4 d-flex flex-column justify-content-between" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="d-flex flex-column">
+                        <span class="insights-pill-blue">Blog</span>
+                        <h3 class="blog-card-title-styled">Generative AI for<br>Enterprise: A<br>Strategic Guide</h3>
+                        <p class="blog-card-excerpt-styled">Learn how leading enterprises are leveraging Gen AI to transform operations, improve customer experience, and drive innovation.</p>
+                    </div>
+                    <a href="/blogs/generative-ai-for-enterprise" class="insights-inline-link">Keep Reading &rarr;</a>
                 </div>
             </div>
         </div>

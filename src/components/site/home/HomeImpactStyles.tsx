@@ -1,18 +1,16 @@
 export function HomeImpactStyles() {
   return (
-    <style>{`
+    <style suppressHydrationWarning>{`
         .impact-section .impact-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: #121624 !important;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 1.5rem !important;
-            transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 24px !important;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
         }
         .impact-section .impact-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(78, 143, 255, 0.35);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            transform: translateY(-8px);
+            border-color: rgba(59, 150, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
         .impact-section .impact-pill-outline {
             display: inline-flex;
@@ -36,29 +34,13 @@ export function HomeImpactStyles() {
             font-size: 0.85rem;
         }
         .impact-section .text-white-50 {
-            color: rgba(255, 255, 255, 0.9) !important;
+            color: rgba(255, 255, 255, 0.7) !important;
         }
         .impact-section .impact-grid {
             row-gap: 1.5rem;
         }
-        @media (min-width: 992px) {
-            .impact-section .impact-grid {
-                display: flex;
-                align-items: stretch;
-                flex-wrap: nowrap;
-                column-gap: 0;
-            }
-            .impact-section .impact-col-left {
-                flex: 0 0 50%;
-                max-width: 50%;
-            }
-            .impact-section .impact-col-right {
-                flex: 0 0 50%;
-                max-width: 50%;
-            }
-        }
         .impact-section .impact-inline-link {
-            color: #60a5fa;
+            color: #3B96FF;
             font-weight: 700;
             text-decoration: none;
             display: inline-flex;
@@ -66,7 +48,7 @@ export function HomeImpactStyles() {
             gap: 6px;
             transition: gap 0.25s ease;
         }
-        .impact-section .impact-inline-link:hover { gap: 10px; color: #93c5fd; }
+        .impact-section .impact-inline-link:hover { gap: 10px; color: #60a5fa; }
     `}</style>
   )
 }

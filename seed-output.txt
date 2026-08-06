@@ -1,0 +1,204 @@
+[17:26:10] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+[revalidate] layout failed Error: Invariant: static generation store missing in revalidatePath /
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:22:5)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateSiteLayout (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:21:3)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:106:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:136:3)
+[revalidate] home failed Error: Invariant: static generation store missing in revalidatePath /
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:29:5)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateHomePage (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:28:3)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:107:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:136:3)
+[revalidate] blogs-index failed Error: Invariant: static generation store missing in revalidatePath /blogs
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:108:39)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:108:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:136:3)
+[revalidate] case-studies-index failed Error: Invariant: static generation store missing in revalidatePath /case-studies
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:109:46)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:109:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:136:3)
+[revalidate] whitepapers-index failed Error: Invariant: static generation store missing in revalidatePath /whitepapers
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:110:45)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:110:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:136:3)
+[revalidate] robots-txt failed Error: Invariant: static generation store missing in revalidatePath /robots.txt
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:111:38)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:111:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:136:3)
+[revalidate] llms-txt failed Error: Invariant: static generation store missing in revalidatePath /llms.txt
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:112:36)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:112:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:136:3)
+[revalidate] sitemap-xml failed Error: Invariant: static generation store missing in revalidatePath /sitemap.xml
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:113:39)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:113:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:136:3)
+[revalidate] layout failed Error: Invariant: static generation store missing in revalidatePath /
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:22:5)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateSiteLayout (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:21:3)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:106:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:137:3)
+[revalidate] home failed Error: Invariant: static generation store missing in revalidatePath /
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:29:5)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateHomePage (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:28:3)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:107:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:137:3)
+[revalidate] blogs-index failed Error: Invariant: static generation store missing in revalidatePath /blogs
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:108:39)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:108:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:137:3)
+[revalidate] case-studies-index failed Error: Invariant: static generation store missing in revalidatePath /case-studies
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:109:46)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:109:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:137:3)
+[revalidate] whitepapers-index failed Error: Invariant: static generation store missing in revalidatePath /whitepapers
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:110:45)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:110:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:137:3)
+[revalidate] robots-txt failed Error: Invariant: static generation store missing in revalidatePath /robots.txt
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:111:38)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:111:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:137:3)
+[revalidate] llms-txt failed Error: Invariant: static generation store missing in revalidatePath /llms.txt
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:112:36)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:112:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:137:3)
+[revalidate] sitemap-xml failed Error: Invariant: static generation store missing in revalidatePath /sitemap.xml
+    at revalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:127:11)
+    at revalidatePath (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\next@16.2.3_react-dom@19.2._d23a962165d0728accbc2114d55a88a1\node_modules\next\src\server\web\spec-extension\revalidate.ts:117:10)
+    at <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:113:39)
+    at safeRevalidate (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:7:5)
+    at revalidateEntireSite (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\lib\revalidateSite.ts:113:3)
+    at revalidateLayoutGlobalHook (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\hooks\revalidateFrontend.ts:24:3)
+    at updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:466:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:137:3)
+DrizzleQueryError: Failed query: select "footer"."id", "footer"."contact_section_eyebrow", "footer"."contact_section_title", "footer"."contact_section_title_subline", "footer"."contact_section_highlight", "footer"."contact_section_highlight_color", "footer"."contact_section_description", "footer"."contact_section_hubs_title", "footer"."contact_section_contact_column_address", "footer"."contact_section_form_enabled", "footer"."contact_section_form_submit_label", "footer"."brand_description", "footer"."brand_locations_title", "footer"."brand_locations", "footer"."appearance_background", "footer"."appearance_border_top", "footer"."appearance_heading_color", "footer"."appearance_link_color", "footer"."copyright", "footer"."updated_at", "footer"."created_at", "footer_contactSection_hubs"."data" as "contactSection_hubs", "footer_contactSection_details"."data" as "contactSection_details", "footer_columns"."data" as "columns", "footer_socialLinks"."data" as "socialLinks", "footer_legalLinks"."data" as "legalLinks" from "footer" "footer" left join lateral (select coalesce(json_agg(json_build_array("footer_contactSection_hubs"."_order", "footer_contactSection_hubs"."id", "footer_contactSection_hubs"."label", "footer_contactSection_hubs"."href") order by "footer_contactSection_hubs"."_order" asc), '[]'::json) as "data" from (select * from "footer_contact_section_hubs" "footer_contactSection_hubs" where "footer_contactSection_hubs"."_parent_id" = "footer"."id" order by "footer_contactSection_hubs"."_order" asc) "footer_contactSection_hubs") "footer_contactSection_hubs" on true left join lateral (select coalesce(json_agg(json_build_array("footer_contactSection_details"."_order", "footer_contactSection_details"."id", "footer_contactSection_details"."label", "footer_contactSection_details"."value", "footer_contactSection_details"."icon") order by "footer_contactSection_details"."_order" asc), '[]'::json) as "data" from (select * from "footer_contact_section_details" "footer_contactSection_details" where "footer_contactSection_details"."_parent_id" = "footer"."id" order by "footer_contactSection_details"."_order" asc) "footer_contactSection_details") "footer_contactSection_details" on true left join lateral (select coalesce(json_agg(json_build_array("footer_columns"."_order", "footer_columns"."id", "footer_columns"."title", "footer_columns_links"."data") order by "footer_columns"."_order" asc), '[]'::json) as "data" from (select * from "footer_columns" "footer_columns" where "footer_columns"."_parent_id" = "footer"."id" order by "footer_columns"."_order" asc) "footer_columns" left join lateral (select coalesce(json_agg(json_build_array("footer_columns_links"."_order", "footer_columns_links"."id", "footer_columns_links"."label", "footer_columns_links"."href") order by "footer_columns_links"."_order" asc), '[]'::json) as "data" from (select * from "footer_columns_links" "footer_columns_links" where "footer_columns_links"."_parent_id" = "footer_columns"."id" order by "footer_columns_links"."_order" asc) "footer_columns_links") "footer_columns_links" on true) "footer_columns" on true left join lateral (select coalesce(json_agg(json_build_array("footer_socialLinks"."_order", "footer_socialLinks"."id", "footer_socialLinks"."label", "footer_socialLinks"."href", "footer_socialLinks"."icon") order by "footer_socialLinks"."_order" asc), '[]'::json) as "data" from (select * from "footer_social_links" "footer_socialLinks" where "footer_socialLinks"."_parent_id" = "footer"."id" order by "footer_socialLinks"."_order" asc) "footer_socialLinks") "footer_socialLinks" on true left join lateral (select coalesce(json_agg(json_build_array("footer_legalLinks"."_order", "footer_legalLinks"."id", "footer_legalLinks"."label", "footer_legalLinks"."href") order by "footer_legalLinks"."_order" asc), '[]'::json) as "data" from (select * from "footer_legal_links" "footer_legalLinks" where "footer_legalLinks"."_parent_id" = "footer"."id" order by "footer_legalLinks"."_order" asc) "footer_legalLinks") "footer_legalLinks" on true order by "footer"."created_at" desc limit $1
+params: 1
+    at NodePgPreparedQuery.queryWithCache (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\drizzle-orm@0.44.7_@libsql+_a694c1f9f7bc518ea5e4eebc0581a5e7\node_modules\src\pg-core\session.ts:73:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\drizzle-orm@0.44.7_@libsql+_a694c1f9f7bc518ea5e4eebc0581a5e7\node_modules\src\node-postgres\session.ts:154:19)
+    ... 4 lines matching cause stack trace ...
+    at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:138:3) {
+  query: `select "footer"."id", "footer"."contact_section_eyebrow", "footer"."contact_section_title", "footer"."contact_section_title_subline", "footer"."contact_section_highlight", "footer"."contact_section_highlight_color", "footer"."contact_section_description", "footer"."contact_section_hubs_title", "footer"."contact_section_contact_column_address", "footer"."contact_section_form_enabled", "footer"."contact_section_form_submit_label", "footer"."brand_description", "footer"."brand_locations_title", "footer"."brand_locations", "footer"."appearance_background", "footer"."appearance_border_top", "footer"."appearance_heading_color", "footer"."appearance_link_color", "footer"."copyright", "footer"."updated_at", "footer"."created_at", "footer_contactSection_hubs"."data" as "contactSection_hubs", "footer_contactSection_details"."data" as "contactSection_details", "footer_columns"."data" as "columns", "footer_socialLinks"."data" as "socialLinks", "footer_legalLinks"."data" as "legalLinks" from "footer" "footer" left join lateral (select coalesce(json_agg(json_build_array("footer_contactSection_hubs"."_order", "footer_contactSection_hubs"."id", "footer_contactSection_hubs"."label", "footer_contactSection_hubs"."href") order by "footer_contactSection_hubs"."_order" asc), '[]'::json) as "data" from (select * from "footer_contact_section_hubs" "footer_contactSection_hubs" where "footer_contactSection_hubs"."_parent_id" = "footer"."id" order by "footer_contactSection_hubs"."_order" asc) "footer_contactSection_hubs") "footer_contactSection_hubs" on true left join lateral (select coalesce(json_agg(json_build_array("footer_contactSection_details"."_order", "footer_contactSection_details"."id", "footer_contactSection_details"."label", "footer_contactSection_details"."value", "footer_contactSection_details"."icon") order by "footer_contactSection_details"."_order" asc), '[]'::json) as "data" from (select * from "footer_contact_section_details" "footer_contactSection_details" where "footer_contactSection_details"."_parent_id" = "footer"."id" order by "footer_contactSection_details"."_order" asc) "footer_contactSection_details") "footer_contactSection_details" on true left join lateral (select coalesce(json_agg(json_build_array("footer_columns"."_order", "footer_columns"."id", "footer_columns"."title", "footer_columns_links"."data") order by "footer_columns"."_order" asc), '[]'::json) as "data" from (select * from "footer_columns" "footer_columns" where "footer_columns"."_parent_id" = "footer"."id" order by "footer_columns"."_order" asc) "footer_columns" left join lateral (select coalesce(json_agg(json_build_array("footer_columns_links"."_order", "footer_columns_links"."id", "footer_columns_links"."label", "footer_columns_links"."href") order by "footer_columns_links"."_order" asc), '[]'::json) as "data" from (select * from "footer_columns_links" "footer_columns_links" where "footer_columns_links"."_parent_id" = "footer_columns"."id" order by "footer_columns_links"."_order" asc) "footer_columns_links") "footer_columns_links" on true) "footer_columns" on true left join lateral (select coalesce(json_agg(json_build_array("footer_socialLinks"."_order", "footer_socialLinks"."id", "footer_socialLinks"."label", "footer_socialLinks"."href", "footer_socialLinks"."icon") order by "footer_socialLinks"."_order" asc), '[]'::json) as "data" from (select * from "footer_social_links" "footer_socialLinks" where "footer_socialLinks"."_parent_id" = "footer"."id" order by "footer_socialLinks"."_order" asc) "footer_socialLinks") "footer_socialLinks" on true left join lateral (select coalesce(json_agg(json_build_array("footer_legalLinks"."_order", "footer_legalLinks"."id", "footer_legalLinks"."label", "footer_legalLinks"."href") order by "footer_legalLinks"."_order" asc), '[]'::json) as "data" from (select * from "footer_legal_links" "footer_legalLinks" where "footer_legalLinks"."_parent_id" = "footer"."id" order by "footer_legalLinks"."_order" asc) "footer_legalLinks") "footer_legalLinks" on true order by "footer"."created_at" desc limit $1`,
+  params: [ 1 ],
+  cause: error: operator does not exist: uuid = integer
+      at C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\pg@8.16.3\node_modules\pg\lib\client.js:545:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\drizzle-orm@0.44.7_@libsql+_a694c1f9f7bc518ea5e4eebc0581a5e7\node_modules\src\node-postgres\session.ts:161:13)
+      at async NodePgPreparedQuery.queryWithCache (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\drizzle-orm@0.44.7_@libsql+_a694c1f9f7bc518ea5e4eebc0581a5e7\node_modules\src\pg-core\session.ts:71:12)
+      at async <anonymous> (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\drizzle-orm@0.44.7_@libsql+_a694c1f9f7bc518ea5e4eebc0581a5e7\node_modules\src\node-postgres\session.ts:154:19)
+      at async find (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\@payloadcms+drizzle@3.82.1__0dfd605fcb347b5ad0311697d6a58c3b\node_modules\@payloadcms\drizzle\src\find\findMany.ts:201:19)
+      at async Object.findGlobal (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\@payloadcms+drizzle@3.82.1__0dfd605fcb347b5ad0311697d6a58c3b\node_modules\@payloadcms\drizzle\src\findGlobal.ts:19:7)
+      at async getLatestGlobalVersion (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\versions\getLatestGlobalVersion.ts:45:18)
+      at async updateOperation (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\node_modules\.pnpm\payload@3.82.1_graphql@16.8.1_typescript@5.7.3\node_modules\payload\src\globals\operations\update.ts:147:33)
+      at async run (C:\Users\CharishmaReddy\Documents\infoservices website\infoservicespayload\src\scripts\seedLegacyContent.ts:138:3) {
+    length: 201,
+    severity: 'ERROR',
+    code: '42883',
+    detail: undefined,
+    hint: 'No operator matches the given name and argument types. You might need to add explicit type casts.',
+    position: '1425',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_oper.c',
+    line: '647',
+    routine: 'op_error'
+  }
+}

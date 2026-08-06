@@ -164,9 +164,9 @@ export function LiveWhitepaper({
                     href={downloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="v5-btn-primary text-decoration-none"
+                    className="v5-gradient-pill-btn text-decoration-none"
                   >
-                    <i className="bi bi-file-earmark-pdf" /> Download whitepaper
+                    <i className="bi bi-file-earmark-pdf me-2" style={{ WebkitTextFillColor: 'initial', color: '#d946ef' }} /> Download whitepaper
                   </a>
                 ) : (
                   <span className="text-white-50 small">PDF not available for this whitepaper yet.</span>

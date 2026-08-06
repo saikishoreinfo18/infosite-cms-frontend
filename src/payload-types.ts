@@ -262,6 +262,9 @@ export interface Page {
   seo?: {
     title?: string | null;
     description?: string | null;
+    /**
+     * Generated from the page URL. Leave as-is for automatic dev/prod domains, or enter a full https:// URL to override.
+     */
     canonicalUrl?: string | null;
     ogImage?: (number | null) | Media;
     noIndex?: boolean | null;
@@ -721,6 +724,9 @@ export interface Page {
 export interface CaseStudy {
   id: number;
   title: string;
+  /**
+   * URL slug. Spaces become hyphens on save (e.g. "My Case Study" → "my-case-study").
+   */
   slug: string;
   industry: string;
   outcome: string;
@@ -786,6 +792,9 @@ export interface CaseStudy {
 export interface BlogPost {
   id: number;
   title: string;
+  /**
+   * URL slug. Spaces and special characters are converted on save (e.g. "test blog" → "test-blog").
+   */
   slug: string;
   status?: ('published' | 'draft') | null;
   /**
@@ -834,6 +843,9 @@ export interface BlogPost {
   seo?: {
     metaTitle?: string | null;
     metaDescription?: string | null;
+    /**
+     * Generated from the blog URL. Leave as-is for automatic dev/prod domains, or enter a full https:// URL to override.
+     */
     canonicalUrl?: string | null;
     featureImageAlt?: string | null;
     featureImageCaption?: string | null;
@@ -875,6 +887,9 @@ export interface BlogPost {
 export interface BlogAuthor {
   id: number;
   name: string;
+  /**
+   * URL slug. Spaces become hyphens on save (e.g. "Jane Doe" → "jane-doe").
+   */
   slug: string;
   email?: string | null;
   bio?: string | null;
@@ -897,6 +912,9 @@ export interface BlogAuthor {
 export interface BlogTag {
   id: number;
   name: string;
+  /**
+   * URL slug. Spaces become hyphens on save (e.g. "Artificial Intelligence" → "artificial-intelligence").
+   */
   slug: string;
   description?: string | null;
   featureImage?: (number | null) | Media;
@@ -905,6 +923,9 @@ export interface BlogTag {
   seo?: {
     metaTitle?: string | null;
     metaDescription?: string | null;
+    /**
+     * Generated from the tag URL. Leave as-is for automatic dev/prod domains, or enter a full https:// URL to override.
+     */
     canonicalUrl?: string | null;
     ogTitle?: string | null;
     ogDescription?: string | null;
@@ -924,6 +945,9 @@ export interface BlogTag {
 export interface Whitepaper {
   id: number;
   title: string;
+  /**
+   * URL slug. Spaces become hyphens on save (e.g. "Cloud Data Lake" → "cloud-data-lake").
+   */
   slug: string;
   topic: string;
   excerpt: string;
@@ -1678,6 +1702,9 @@ export interface HomePage {
   seo?: {
     title?: string | null;
     description?: string | null;
+    /**
+     * Generated as /. Leave as-is for automatic dev/prod domains, or enter a full https:// URL to override.
+     */
     canonicalUrl?: string | null;
     ogImage?: (number | null) | Media;
     noIndex?: boolean | null;

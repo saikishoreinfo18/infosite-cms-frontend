@@ -147,32 +147,18 @@ export function getDefaultHomeStructuredLayout(): Record<string, unknown>[] {
       title: 'Hear it from our Clients',
       items: [
         {
-          quoteTitle: 'Our AI Agents Got Smarter',
+          quoteTitle: 'Security Baked Into Delivery',
           quote:
-            'Info Services helped us build smart AI agents using Amazon Bedrock. From voice to email, they made it easy to launch fast and grow quickly. Alex, Vera, Eva, and Clara are already making a big impact.',
-          author: 'SMARTOFAI',
-          avatarUrl: '/legacy/images/clients/harrys.png',
+            "Zero-trust wasn't a slide deck—it showed up in architecture reviews and sprint demos. We finally had security and speed on the same roadmap.",
+          author: 'IT Director, Manufacturing',
+          avatarUrl: '/legacy/images/clients/ford.png',
         },
         {
-          quoteTitle: 'Cloud Scale Without the Drag',
+          quoteTitle: 'Faster Time-to-Insight',
           quote:
-            'Their teams met us where we were—legacy, risk, and all—and delivered a migration playbook we could actually run. Uptime and velocity both improved within the first quarter.',
-          author: 'Enterprise Partner',
-          avatarUrl: '/legacy/images/clients/hbo.png',
-        },
-        {
-          quoteTitle: 'Data We Could Finally Trust',
-          quote:
-            'Governance, observability, and Gen AI came together in one roadmap—not three competing projects. Our analysts spend time on decisions, not data cleanup.',
-          author: 'Data & Analytics Lead',
-          avatarUrl: '/legacy/images/clients/harrys.png',
-        },
-        {
-          quoteTitle: 'Faster Time to Production',
-          quote:
-            'We went from proof-of-concept to production-grade AI in months, not years. The accelerator IP and delivery discipline made the difference.',
-          author: 'Program Lead, Cloud',
-          avatarUrl: '/legacy/images/clients/kyndryl.png',
+            "Dashboards that used to take weeks now ship in days. The team understood our constraints and didn't force a one-size-fits-all stack on us.",
+          author: 'VP, Business Intelligence',
+          avatarUrl: '/legacy/images/clients/canada-life.png',
         },
       ],
     },
