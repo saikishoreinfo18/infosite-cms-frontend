@@ -90,8 +90,6 @@ export function defaultGlobalHubEntries(): Array<{ label: string; href: string }
     const key = label.toLowerCase()
     let href = ''
     if (key.includes('detroit')) href = '/us/detroit'
-    else if (key === 'chennai') href = '/in/chennai'
-    else if (key === 'hyderabad') href = '/in/hyderabad'
     return { label, href }
   })
 }

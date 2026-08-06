@@ -769,6 +769,11 @@ export interface CaseStudy {
   strategy?: string | null;
   solutionOverview?: string | null;
   resiliency?: string | null;
+  testimonial?: {
+    quote?: string | null;
+    author?: string | null;
+    role?: string | null;
+  };
   jsonLd?: string | null;
   results?:
     | {
@@ -1615,6 +1620,13 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   strategy?: T;
   solutionOverview?: T;
   resiliency?: T;
+  testimonial?:
+    | T
+    | {
+        quote?: T;
+        author?: T;
+        role?: T;
+      };
   jsonLd?: T;
   results?:
     | T

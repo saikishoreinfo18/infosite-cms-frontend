@@ -110,16 +110,36 @@ export function LiveCaseStudy({
     Boolean((merged.content as { root?: unknown }).root)
   const summary = merged.background || merged.excerpt || ''
   const meta =
-    merged.outcome || merged.publishedAt
-      ? `<div class="inner-hero-meta"><span>${esc(merged.outcome)}</span><span class="inner-hero-meta-sep">·</span><span>${esc(formatDate(merged.publishedAt))}</span></div>`
+    merged.client || merged.publishedAt
+      ? `<div class="inner-hero-meta">
+           ${merged.client ? `<span><span class="text-white me-2 fw-bold" style="font-size: 1.1em;">Client:</span>${esc(merged.client)}</span>` : ''}
+           ${merged.client && merged.publishedAt ? `<span class="inner-hero-meta-sep">·</span>` : ''}
+           ${merged.publishedAt ? `<span>${esc(formatDate(merged.publishedAt))}</span>` : ''}
+         </div>`
       : undefined
+  // A simple code dictionary to easily override backgrounds for specific case studies by their slug
+  const bgConfig: Record<string, { type: 'video' | 'image', src: string }> = {
+    'digital-marketing-iguroo': {
+      type: 'video',
+      // Example video from your existing assets - you can change this URL to any video or GIF!
+      src: '/legacy/images/media/Banner1.mp4' 
+    },
+    // Add more case studies here like this:
+    // 'another-case-study': { type: 'image', src: '/some-cool-gif.gif' }
+  }
+
+  const customBg = bgConfig[merged.slug || '']
+  const finalBackgroundType = customBg?.type || 'image'
+  const finalImage = customBg?.type === 'image' ? customBg.src : '/generic-banner.jpg'
+  const finalVideo = customBg?.type === 'video' ? customBg.src : undefined
 
   return (
     <div className="cms-page-content">
       <InnerPageHero
         overlay="v5"
-        backgroundType="image"
-        image="/generic-banner.jpg"
+        backgroundType={finalBackgroundType as any}
+        image={finalImage}
+        video={finalVideo}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Case Studies', href: '/case-studies' },
@@ -127,7 +147,8 @@ export function LiveCaseStudy({
         ]}
         tag={merged.industry || undefined}
         title={title}
-        subtitle={merged.excerpt || undefined}
+        subtitle={merged.industry ? `<span class="text-white-50 me-2 fw-medium">Industry:</span>${esc(merged.industry)}` : undefined}
+        subtitleHtml={true}
         metaHtml={meta}
       />
       <section className="detail-section insights-main-section py-5">
@@ -135,29 +156,7 @@ export function LiveCaseStudy({
           <div className="row">
             <div className="col-lg-8">
               <div className="detail-body">
-                <div className="v5-glass-card mb-5 border border-secondary border-opacity-10 position-relative overflow-hidden">
-                  <div className="row g-0">
-                    <div className="col-md-5">
-                      <div className="h-100 position-relative" style={{ minHeight: 280 }}>
-                        <img
-                          src={heroImageSrc(merged, serverURL)}
-                          className="w-100 h-100 object-fit-cover"
-                          alt=""
-                          style={{ minHeight: 280, objectFit: 'cover' }}
-                        />
-                      </div>
-                    </div>
-                    <div className="col-md-7 p-5">
-                      <h3 className="text-primary fw-bold h4 mb-4">Executive Summary</h3>
-                      <p className="text-white-50 fs-6 lh-base mb-0">{summary}</p>
-                      {merged.client ? (
-                        <p className="text-white-50 small mt-3 mb-0">
-                          <strong className="text-white">Client:</strong> {merged.client}
-                        </p>
-                      ) : null}
-                    </div>
-                  </div>
-                </div>
+
 
                 {hasLexicalContent ? (
                   <div className="mb-5">
@@ -165,119 +164,76 @@ export function LiveCaseStudy({
                   </div>
                 ) : null}
 
-                <div className="case-accordion-wrap mb-5 position-relative">
-                  <div className="accordion accordion-flush" id="caseStudyAccordion">
-                    {merged.challenge ? (
-                      <div className="accordion-item mb-3 v5-glass-card border-secondary border-opacity-10 overflow-hidden">
-                        <h2 className="accordion-header">
-                          <button
-                            className="accordion-button px-4 py-3 bg-transparent text-white"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseChallenge"
-                          >
-                            <span className="text-primary fw-bold h5 mb-0">The Business Challenge</span>
-                          </button>
-                        </h2>
-                        <div id="collapseChallenge" className="accordion-collapse collapse show" data-bs-parent="#caseStudyAccordion">
-                          <div className="accordion-body px-4 pb-4 pt-0">
-                            <p className="text-white-50 lh-lg mb-0">{merged.challenge}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ) : null}
+                <div className="case-content-blocks mb-5">
+                  {merged.background ? (
+                    <div className="v5-glass-card mb-4 border border-secondary border-opacity-10 overflow-hidden p-4 p-md-5">
+                      <h3 className="text-white fw-bold h4 mb-4">Background</h3>
+                      <p className="text-white-50 lh-lg mb-0">{merged.background}</p>
+                    </div>
+                  ) : null}
 
-                    {merged.strategy ? (
-                      <div className="accordion-item mb-3 v5-glass-card border-secondary border-opacity-10 overflow-hidden">
-                        <h2 className="accordion-header">
-                          <button
-                            className="accordion-button px-4 py-3 bg-transparent text-white"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseStrategy"
-                          >
-                            <span className="text-primary fw-bold h5 mb-0">Modernization Strategy</span>
-                          </button>
-                        </h2>
-                        <div id="collapseStrategy" className="accordion-collapse collapse show" data-bs-parent="#caseStudyAccordion">
-                          <div className="accordion-body px-4 pb-4 pt-0">
-                            <p className="text-white-50 lh-lg mb-0">{merged.strategy}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ) : null}
+                  {merged.challenge ? (
+                    <div className="v5-glass-card mb-4 border border-secondary border-opacity-10 overflow-hidden p-4 p-md-5">
+                      <h3 className="text-white fw-bold h4 mb-4">Challenge</h3>
+                      <p className="text-white-50 lh-lg mb-0">{merged.challenge}</p>
+                    </div>
+                  ) : null}
 
-                    {merged.solutionOverview ? (
-                      <div className="accordion-item mb-3 v5-glass-card border-secondary border-opacity-10 overflow-hidden">
-                        <h2 className="accordion-header">
-                          <button
-                            className="accordion-button px-4 py-3 bg-transparent text-white"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseSolution"
-                          >
-                            <span className="text-primary fw-bold h5 mb-0">Solution Architecture</span>
-                          </button>
-                        </h2>
-                        <div id="collapseSolution" className="accordion-collapse collapse show" data-bs-parent="#caseStudyAccordion">
-                          <div className="accordion-body px-4 pb-4 pt-0">
-                            <p className="text-white-50 lh-lg mb-0">{merged.solutionOverview}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ) : null}
+                  {merged.strategy ? (
+                    <div className="v5-glass-card mb-4 border border-secondary border-opacity-10 overflow-hidden p-4 p-md-5">
+                      <h3 className="text-white fw-bold h4 mb-4">Strategy</h3>
+                      <p className="text-white-50 lh-lg mb-0">{merged.strategy}</p>
+                    </div>
+                  ) : null}
 
-                    {merged.resiliency ? (
-                      <div className="accordion-item mb-3 v5-glass-card border-secondary border-opacity-10 overflow-hidden">
-                        <h2 className="accordion-header">
-                          <button
-                            className="accordion-button px-4 py-3 bg-transparent text-white"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseResiliency"
-                          >
-                            <span className="text-primary fw-bold h5 mb-0">Scale &amp; Resiliency</span>
-                          </button>
-                        </h2>
-                        <div id="collapseResiliency" className="accordion-collapse collapse show" data-bs-parent="#caseStudyAccordion">
-                          <div className="accordion-body px-4 pb-4 pt-0">
-                            <p className="text-white-50 lh-lg mb-0">{merged.resiliency}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ) : null}
+                  {merged.solutionOverview ? (
+                    <div className="v5-glass-card mb-4 border border-secondary border-opacity-10 overflow-hidden p-4 p-md-5">
+                      <h3 className="text-white fw-bold h4 mb-4">Solution Overview</h3>
+                      <p className="text-white-50 lh-lg mb-0">{merged.solutionOverview}</p>
+                    </div>
+                  ) : null}
 
-                    {merged.results?.length ? (
-                      <div className="accordion-item mb-3 v5-glass-card border-secondary border-opacity-10 overflow-hidden">
-                        <h2 className="accordion-header">
-                          <button
-                            className="accordion-button px-4 py-3 bg-transparent text-white"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseImpact"
-                          >
-                            <span className="text-primary fw-bold h5 mb-0">Measurable Business Impact</span>
-                          </button>
-                        </h2>
-                        <div id="collapseImpact" className="accordion-collapse collapse show" data-bs-parent="#caseStudyAccordion">
-                          <div className="accordion-body px-4 pb-4 pt-0">
-                            <div className="row g-3 pt-2">
-                              {merged.results.map((r, i) => (
-                                <div key={i} className="col-md-6">
-                                  <div className="case-study-impact-item d-flex gap-3 align-items-center p-3 rounded-4">
-                                    <div className="case-study-impact-item__icon flex-shrink-0 p-2 rounded d-flex align-items-center justify-content-center">
-                                      <i className="bi bi-award-fill text-white" />
-                                    </div>
-                                    <span className="case-study-impact-item__text fw-medium small">{r.result}</span>
-                                  </div>
-                                </div>
-                              ))}
+                  {merged.resiliency ? (
+                    <div className="v5-glass-card mb-4 border border-secondary border-opacity-10 overflow-hidden p-4 p-md-5">
+                      <h3 className="text-white fw-bold h4 mb-4">Resiliency</h3>
+                      <p className="text-white-50 lh-lg mb-0">{merged.resiliency}</p>
+                    </div>
+                  ) : null}
+
+                  {merged.testimonial?.quote ? (
+                    <div className="v5-glass-card mt-5 border border-secondary border-opacity-10 overflow-visible p-4 p-md-5 position-relative ms-3">
+                      <div className="position-absolute d-flex align-items-center justify-content-center rounded-3 shadow-lg" style={{ width: '48px', height: '48px', background: 'linear-gradient(135deg, #a855f7, #ec4899)', left: '-24px', top: '50%', transform: 'translateY(-50%)', zIndex: 10 }}>
+                        <i className="bi bi-award-fill text-white fs-4" />
+                      </div>
+                      <p className="text-white lh-lg mb-0 fw-medium">{merged.testimonial.quote}</p>
+                      {merged.testimonial.author ? (
+                        <div className="mt-4 pt-3 border-top border-secondary border-opacity-10">
+                          <p className="text-white mb-0 fw-semibold">{merged.testimonial.author}</p>
+                          {merged.testimonial.role ? (
+                            <small className="text-white-50 d-block">{merged.testimonial.role}</small>
+                          ) : null}
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  {merged.results?.length ? (
+                    <div className="v5-glass-card mb-4 border border-secondary border-opacity-10 overflow-hidden p-4 p-md-5">
+                      <h3 className="text-primary fw-bold h4 mb-4">Measurable Business Impact</h3>
+                      <div className="row g-3 pt-2">
+                        {merged.results.map((r, i) => (
+                          <div key={i} className="col-md-6">
+                            <div className="case-study-impact-item d-flex gap-3 align-items-start p-3 rounded-4" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                              <div className="case-study-impact-item__icon flex-shrink-0 p-2 rounded d-flex align-items-center justify-content-center" style={{ background: 'rgba(102, 16, 242, 0.15)' }}>
+                                <i className="bi bi-check2-circle text-primary fs-5" />
+                              </div>
+                              <span className="case-study-impact-item__text fw-medium small text-white-50 lh-base">{r.result}</span>
                             </div>
                           </div>
-                        </div>
+                        ))}
                       </div>
-                    ) : null}
-                  </div>
+                    </div>
+                  ) : null}
                 </div>
 
                 {merged.awsServices?.length ? (
@@ -304,58 +260,77 @@ export function LiveCaseStudy({
             </div>
             <div className="col-lg-4">
               <div className="case-sidebar-fixed-wrap mt-5 mt-lg-0">
-                {relatedItems?.length ? (
-                  <nav className="case-related-nav ps-lg-4 border-start border-secondary border-opacity-10" aria-label="Related success stories">
-                    <p className="case-related-nav__label">Related Success Stories</p>
-                    <ul className="case-related-nav__list list-unstyled mb-0">
-                      {relatedItems.map((r) => (
-                        <li key={r.id} className="case-related-nav__item">
-                          <Link href={`/case-studies/${r.slug}`} className="case-related-card">
-                            <span className="case-related-card__thumb">
-                              <img
-                                src={heroImageSrc(
-                                  {
-                                    heroImage: r.heroImage,
-                                    legacyImageUrl: r.legacyImageUrl,
-                                  },
-                                  serverURL,
-                                )}
-                                alt=""
-                                width={160}
-                                height={160}
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </span>
-                            <span className="case-related-card__body">
-                              <span className="case-related-card__title">{r.title}</span>
-                              <span className="case-related-card__meta">{r.industry || ''}</span>
-                            </span>
-                            <span className="case-related-card__chev" aria-hidden="true">
-                              <i className="bi bi-chevron-right" />
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                ) : null}
+                <div className="mb-5">
+                  <CaseStudyRequestForm
+                    caseStudySlug={merged.slug || ''}
+                    legacyHtmlPath={merged.legacyHtmlPath}
+                  />
+                </div>
 
-                <div className="detail-sidebar-card mt-4 mt-lg-5 ps-lg-4">
-                  <h4 className="mb-4">Technical Info</h4>
-                  <div className="d-flex flex-column gap-3">
+                {(() => {
+                  const isIguroo = merged.slug === 'digital-marketing-iguroo'
+                  const displayItems = isIguroo ? [
+                    { id: 'ig1', slug: 'digital-marketing-gentoolabs', title: 'Empowering Test Aspirants with Interactive Learning Apps', industry: 'General', legacyImageUrl: 'https://infoservices-website-cms-prod-media.s3.us-east-1.amazonaws.com/media/dm-cs-banner.svg' },
+                    { id: 'ig2', slug: 'data-quality-pipeline', title: 'Data Quality Pipeline', industry: 'General', legacyImageUrl: '/legacy/case-studies/data-quality-pipeline.svg' },
+                    { id: 'ig3', slug: 'Transforming-Exam-Preparation-with-Gentoo-Labs', title: 'Transforming Exam Preparation with Gentoo Labs', industry: 'General', legacyImageUrl: 'https://infoservices-website-cms-prod-media.s3.us-east-1.amazonaws.com/media/gen-banner.svg' },
+                    { id: 'ig4', slug: 'Transforming-Data-Engineering-with-Databricks-for-a-Leading-Media-and-Entertainment', title: 'Transforming Data Engineering with Databricks for a Leading Media and Entertainment Company', industry: 'General', legacyImageUrl: 'https://infoservices-website-cms-prod-media.s3.us-east-1.amazonaws.com/media/transformdecesion.jpg' },
+                    { id: 'ig5', slug: 'The-KCF-Machine-Health-Platform', title: 'The KCF Machine Health Platform Success Story | InfoServices', industry: 'General', legacyImageUrl: 'https://infoservices-website-cms-prod-media.s3.us-east-1.amazonaws.com/media/The KCF Machine Health Platform Success Story.png' },
+                    { id: 'ig6', slug: 'test-automation-framework-for-streaming-data', title: 'Implementation of test automation framework for streaming data', industry: 'Media and Entertainment', legacyImageUrl: 'https://infoservices-website-cms-prod-media.s3.us-east-1.amazonaws.com/media/case-study3-banner.svg' }
+                  ] : relatedItems
+
+                  if (!displayItems?.length) return null
+
+                  return (
+                    <div className="mb-5">
+                      <p className="case-related-nav__label mb-4 text-uppercase">Related Success Stories</p>
+                      <div className="d-flex flex-column gap-3">
+                        {displayItems.map((r: any) => (
+                        <Link 
+                          key={r.id} 
+                          href={`/case-studies/${r.slug}`} 
+                          className="v5-glass-card d-flex align-items-center p-3 rounded-4 border border-secondary border-opacity-10 text-decoration-none transition-all"
+                          style={{ '&:hover': { background: 'rgba(255,255,255,0.05)' } } as React.CSSProperties}
+                        >
+                          <div className="flex-shrink-0 me-3">
+                            <img
+                              src={heroImageSrc({ heroImage: r.heroImage, legacyImageUrl: r.legacyImageUrl }, serverURL)}
+                              alt=""
+                              width={64}
+                              height={64}
+                              className="rounded-3 object-fit-cover"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                          <div className="flex-grow-1 min-w-0 pe-3">
+                            <h4 className="text-white fw-bold mb-1 fs-6 lh-sm" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{r.title}</h4>
+                            <span className="text-white-50 small d-block">{r.industry || 'General'}</span>
+                          </div>
+                          <i className="bi bi-chevron-right text-info ms-auto fs-5" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                  )
+                })()}
+
+                <div className="detail-sidebar-card mt-5 p-4 rounded-4" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                  <p className="case-related-nav__label mb-4">Technical Info</p>
+                  <div className="d-flex flex-column gap-4">
                     <div>
-                      <small className="text-white-50 d-block text-uppercase letter-spacing-1 mb-1">
+                      <small className="text-white-50 d-block text-uppercase letter-spacing-1 mb-2 fw-semibold">
                         Industry
                       </small>
                       <span className="text-white fw-medium small">{merged.industry}</span>
                     </div>
-                    <div>
-                      <small className="text-white-50 d-block text-uppercase letter-spacing-1 mb-1">
-                        Engagement
-                      </small>
-                      <span className="text-white fw-medium small">{merged.outcome}</span>
-                    </div>
+                    {merged.outcome ? (
+                      <div>
+                        <small className="text-white-50 d-block text-uppercase letter-spacing-1 mb-2 fw-semibold">
+                          Engagement
+                        </small>
+                        <span className="text-white fw-medium small lh-base d-block">{merged.outcome}</span>
+                      </div>
+                    ) : null}
                     {pdfHref ? (
                       <div>
                         <a
@@ -371,11 +346,6 @@ export function LiveCaseStudy({
                     ) : null}
                   </div>
                 </div>
-
-                <CaseStudyRequestForm
-                  caseStudySlug={merged.slug || ''}
-                  legacyHtmlPath={merged.legacyHtmlPath}
-                />
               </div>
             </div>
           </div>

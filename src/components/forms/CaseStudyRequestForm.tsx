@@ -61,49 +61,49 @@ export function CaseStudyRequestForm({ caseStudySlug, legacyHtmlPath }: Props) {
   }
 
   return (
-    <div className="detail-sidebar-card mt-4 ps-lg-4">
-      <h4 className="mb-3">Request this case study</h4>
-      <p className="text-white-50 small mb-4">
+    <div className="detail-sidebar-card mt-4 p-4 rounded-4" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
+      <p className="case-related-nav__label mb-3">REQUEST THIS CASE STUDY</p>
+      <p className="text-white-50 small mb-4 lh-base">
         Share your details and our team will follow up with the full story.
       </p>
       <form onSubmit={onSubmit} data-marketing-form="case-study" noValidate>
         <input type="hidden" name="caseStudyTitle" value={caseStudyApiKey} />
         <div className="d-flex flex-column gap-3">
           <div>
-            <label className="form-label text-white-50 small mb-1" htmlFor="case-study-name">
+            <label className="form-label text-white-50 small mb-2" htmlFor="case-study-name">
               Full Name
             </label>
             <input
               id="case-study-name"
               name="name"
               type="text"
-              className="form-control bg-dark text-white border-secondary"
+              className="form-control bg-transparent text-white border-secondary border-opacity-25 rounded-3 py-2 px-3"
               placeholder="John Doe"
               required
             />
           </div>
           <div>
-            <label className="form-label text-white-50 small mb-1" htmlFor="case-study-email">
+            <label className="form-label text-white-50 small mb-2" htmlFor="case-study-email">
               Work Email
             </label>
             <input
               id="case-study-email"
               name="email"
               type="email"
-              className="form-control bg-dark text-white border-secondary"
+              className="form-control bg-transparent text-white border-secondary border-opacity-25 rounded-3 py-2 px-3"
               placeholder="john@company.com"
               required
             />
           </div>
           <div>
-            <label className="form-label text-white-50 small mb-1" htmlFor="case-study-company">
+            <label className="form-label text-white-50 small mb-2" htmlFor="case-study-company">
               Company
             </label>
             <input
               id="case-study-company"
               name="companyName"
               type="text"
-              className="form-control bg-dark text-white border-secondary"
+              className="form-control bg-transparent text-white border-secondary border-opacity-25 rounded-3 py-2 px-3"
               placeholder="Acme Inc"
               required
             />
