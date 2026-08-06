@@ -244,6 +244,36 @@ body.page-servicedel-v5 .glass-blog-card-featured {
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
 }
 
+.card-gradient-purple,
+.v5-purple-card-gradient {
+  background: 
+    radial-gradient(circle at 100% 0%, rgba(115, 40, 168, 0.95) 0%, rgba(58, 26, 88, 0.6) 45%, transparent 80%),
+    linear-gradient(135deg, #1a2030 0%, #1e2436 35%, #341f52 70%, #4f1f72 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+}
+
+.v5-gradient-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  background: linear-gradient(#0a0e1a, #0a0e1a) padding-box, linear-gradient(90deg, #d946ef, #38bdf8) border-box !important;
+  border: 1.5px solid transparent !important;
+  box-shadow: 0 4px 20px rgba(217, 70, 239, 0.18);
+  color: transparent;
+  background: linear-gradient(90deg, #e052f5, #38bdf8);
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 body.theme-v2-page .theme-v2-card-grid,
 body.insights-page .theme-v2-card-grid,
 body.page-servicedel-v5 .theme-v2-card-grid {
@@ -976,8 +1006,315 @@ body.page-ip-clair.theme-v2-page .ip-impact-tag {
   letter-spacing: 0.06em;
 }
 
+body.page-servicedel-v5 .industry-impact-kicker__hint {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--v2-muted, rgba(232, 243, 255, 0.52));
+  max-width: 34em;
+}
+
+body.theme-v2-page .industry-landing-card .industry-metric-chip,
+body.insights-page .industry-landing-card .industry-metric-chip,
+body.page-servicedel-v5 .industry-landing-card .industry-metric-chip {
+  border-radius: 0.65rem;
+  padding: 0.4rem 0.55rem;
+  gap: 0.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+body.theme-v2-page .industry-landing-card .industry-metric-chip strong,
+body.insights-page .industry-landing-card .industry-metric-chip strong,
+body.page-servicedel-v5 .industry-landing-card .industry-metric-chip strong {
+  font-size: 0.82rem;
+}
+
+body.theme-v2-page .industry-landing-card .industry-metric-chip em,
+body.insights-page .industry-landing-card .industry-metric-chip em,
+body.page-servicedel-v5 .industry-landing-card .industry-metric-chip em {
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+
+body.theme-v2-page .contact-locations-band,
+body.insights-page .contact-locations-band,
+body.page-servicedel-v5 .contact-locations-band {
+  padding-top: 0.75rem !important;
+}
+
+@media (min-width: 992px) {
+  body.theme-v2-page .contact-locations-split .contact-inline-form-root,
+  body.insights-page .contact-locations-split .contact-inline-form-root,
+  body.page-servicedel-v5 .contact-locations-split .contact-inline-form-root {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+/* Contact page inline form — scoped names (not get-touch-*) so footer GET IN TOUCH rules never apply here */
+body.theme-v2-page .contact-locations-band .contact-inline-form-badge,
+body.insights-page .contact-locations-band .contact-inline-form-badge,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-form-badge {
+  min-height: 30px;
+  padding: 6px 16px !important;
+  border-radius: 999px;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-form-grid,
+body.insights-page .contact-locations-band .contact-inline-form-grid,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-form-grid {
+  row-gap: 1.35rem;
+  margin-left: -0.6rem;
+  margin-right: -0.6rem;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-form-grid > [class*='col-'],
+body.insights-page .contact-locations-band .contact-inline-form-grid > [class*='col-'],
+body.page-servicedel-v5 .contact-locations-band .contact-inline-form-grid > [class*='col-'] {
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-label,
+body.insights-page .contact-locations-band .contact-inline-label,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-label {
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffffff !important;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-input,
+body.insights-page .contact-locations-band .contact-inline-input,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-input {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  min-height: 50px;
+}
+
+body.theme-v2-page .contact-locations-band textarea.contact-inline-input,
+body.insights-page .contact-locations-band textarea.contact-inline-input,
+body.page-servicedel-v5 .contact-locations-band textarea.contact-inline-input {
+  min-height: 120px;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-input::placeholder,
+body.insights-page .contact-locations-band .contact-inline-input::placeholder,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-input::placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+body.theme-v2-page .contact-locations-band .contact-inline-input:focus,
+body.insights-page .contact-locations-band .contact-inline-input:focus,
+body.page-servicedel-v5 .contact-locations-band .contact-inline-input:focus {
+  box-shadow: none !important;
+  border-color: rgba(59, 150, 255, 0.45) !important;
+}
+
+@media (max-width: 991.98px) {
+  body.theme-v2-page .contact-locations-band .contact-inline-form-panel,
+  body.insights-page .contact-locations-band .contact-inline-form-panel,
+  body.page-servicedel-v5 .contact-locations-band .contact-inline-form-panel {
+    padding: 1.25rem !important;
+  }
+
+  body.theme-v2-page .contact-locations-band .contact-inline-form-grid,
+  body.insights-page .contact-locations-band .contact-inline-form-grid,
+  body.page-servicedel-v5 .contact-locations-band .contact-inline-form-grid {
+    row-gap: 1rem;
+  }
+}
+
+/* Contact page: compact hub cards next to inline form */
+body.theme-v2-page .contact-location-card--compact {
+  border-radius: 14px !important;
+}
+
+body.theme-v2-page .contact-location-card--compact .contact-meta-link {
+  line-height: 1.35;
+}
+
+body.theme-v2-page .contact-channels-band,
+body.insights-page .contact-channels-band,
+body.page-servicedel-v5 .contact-channels-band {
+  padding-top: 1.2rem !important;
+}
+
+body.theme-v2-page .contact-channel-card,
+body.insights-page .contact-channel-card,
+body.page-servicedel-v5 .contact-channel-card {
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+body.theme-v2-page .contact-channel-card:hover,
+body.insights-page .contact-channel-card:hover,
+body.page-servicedel-v5 .contact-channel-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(120, 190, 255, 0.3);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.32);
+}
+
+@media (max-width: 991px) {
+  body.theme-v2-page .theme-v2-section,
+  body.insights-page .theme-v2-section,
+  body.page-servicedel-v5 .theme-v2-section {
+    padding: 2.8rem 0;
+  }
+  body.theme-v2-page .sd-metrics-grid,
+  body.insights-page .sd-metrics-grid,
+  body.page-servicedel-v5 .sd-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body.theme-v2-page .sd-metrics-grid,
+  body.insights-page .sd-metrics-grid,
+  body.page-servicedel-v5 .sd-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- IP Clair / IP Accelerators: eyebrow rhythm, legible muted copy, non-red accents ----- */
+body.page-ip-clair.theme-v2-page .sd-eyebrow + .sd-section-title,
+body.page-ip-accelerators.theme-v2-page .sd-eyebrow + .sd-section-title,
+body.page-ip-clair.theme-v2-page .sd-eyebrow + .display-5,
+body.page-ip-accelerators.theme-v2-page .sd-eyebrow + .display-5,
+body.page-ip-clair.theme-v2-page .sd-eyebrow + .display-6,
+body.page-ip-accelerators.theme-v2-page .sd-eyebrow + .display-6 {
+  margin-top: 0 !important;
+}
+
+body.page-ip-clair.theme-v2-page .ip-readable-muted,
+body.page-ip-accelerators.theme-v2-page .ip-readable-muted {
+  color: rgba(248, 250, 252, 0.8) !important;
+}
+
+body.page-ip-clair.theme-v2-page .ip-impact-tag {
+  color: #7dd3fc !important;
+  letter-spacing: 0.06em;
+}
+
 body.page-ip-accelerators.theme-v2-page .animated-product-card .text-white-50,
 body.page-ip-accelerators.theme-v2-page .ip-card .text-white-50,
 body.page-ip-clair.theme-v2-page .glass-panel.solution-step .text-white-50 {
   color: rgba(248, 250, 252, 0.78) !important;
+}
+
+/* OVERRIDE FOR NAV CTA BUTTON - white text + smooth slide animation */
+#nav-cta-btn {
+  overflow: hidden !important;
+}
+#nav-cta-btn .v5-btn-label-old {
+  display: inline-block !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.32s ease !important;
+  will-change: transform, opacity;
+}
+#nav-cta-btn .v5-btn-label-fill {
+  display: flex !important;
+  position: absolute !important;
+  inset: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  transform: translate3d(0, 100%, 0) !important;
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+  opacity: 1 !important;
+  will-change: transform;
+}
+#nav-cta-btn:hover .v5-btn-label-old,
+#nav-cta-btn:focus-visible .v5-btn-label-old {
+  transform: translate3d(0, -100%, 0) !important;
+  opacity: 0 !important;
+}
+#nav-cta-btn:hover .v5-btn-label-fill,
+#nav-cta-btn:focus-visible .v5-btn-label-fill {
+  transform: translate3d(0, 0, 0) !important;
+}
+
+/* -------------------------------------------------------------
+   Related Success Stories Sidebar Styling (Replicated)
+------------------------------------------------------------- */
+.case-related-nav__label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.case-related-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.case-related-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(102, 16, 242, 0.4);
+  box-shadow: 0 4px 20px rgba(102, 16, 242, 0.15);
+  transform: translateY(-2px);
+}
+.case-related-card__thumb {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #111;
+}
+.case-related-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.case-related-card__body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.case-related-card__title {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.case-related-card__meta {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.case-related-card__chev {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 1.2rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.case-related-card:hover .case-related-card__chev {
+  color: rgba(102, 16, 242, 1);
+  transform: translateX(4px);
 }

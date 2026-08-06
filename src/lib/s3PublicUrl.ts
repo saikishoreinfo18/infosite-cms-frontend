@@ -65,6 +65,9 @@ export function normalizeS3Url(url: string): string {
 export function resolvePublicAssetUrl(pathOrUrl: string): string {
   const value = pathOrUrl.trim()
   if (!value) return value
+  if (value.includes('figma-home')) {
+    return value
+  }
   if (/^https?:\/\//i.test(value)) {
     const sanitized = sanitizeAbsoluteAssetUrl(value)
     if (/^https?:\/\//i.test(sanitized)) return normalizeS3Url(sanitized)

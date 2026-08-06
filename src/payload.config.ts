@@ -127,7 +127,7 @@ export default buildConfig({
           url: sqliteUrl,
         },
         wal: true,
-        push: false,
+        push: true,
       })
     : postgresAdapter({
         pool: {

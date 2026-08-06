@@ -68,10 +68,33 @@ CodeBuild pipeline. Full details in [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTU
 
 ## Local development
 
+### Frontend-Only Setup (SQLite Quick Start)
+If you only need to work on the frontend UI and don't want to install PostgreSQL, use this flow:
+
 1. **Prerequisites:** Node `>=20.9`, `pnpm@10.27.0` (`corepack enable` or `npm i -g pnpm@10.27.0`).
-2. Copy env: `cp .env.example .env` and fill in values. For a quick local start you can use SQLite
-   (`PAYLOAD_DATABASE=sqlite`) and skip the S3 keys; for parity with prod use a local/dev Postgres.
-3. Install and run:
+2. Copy the environment file: `cp .env.example .env`
+3. Edit `.env` and make sure these two lines are set for SQLite:
+   ```env
+   PAYLOAD_DATABASE=sqlite
+   DATABASE_URL=file:./payload.db
+   ```
+4. Install dependencies and start the app:
+   ```bash
+   pnpm install
+   pnpm dev
+   ```
+   *(Wait a few seconds for Next.js and Payload to initialize the local database file `payload.db`)*
+5. Stop the dev server (`Ctrl+C`), then seed the dummy data so you aren't looking at a blank site:
+   ```bash
+   pnpm seed:legacy
+   ```
+6. Restart `pnpm dev` and you're good to go!
+
+### Standard Setup (PostgreSQL for Prod Parity)
+1. **Prerequisites:** Node `>=20.9`, `pnpm@10.27.0`, and a local PostgreSQL server.
+2. Copy env: `cp .env.example .env` and configure `DATABASE_URL` with your local Postgres string.
+3. Ensure `PAYLOAD_DATABASE=postgres` is set.
+4. Install and run:
 
    ```bash
    pnpm install

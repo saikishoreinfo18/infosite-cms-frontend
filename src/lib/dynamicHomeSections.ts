@@ -45,62 +45,44 @@ function homeImpactResourcesSectionHtml(resources: HomeResources): string {
   const useCase = resources.useCase
   const whitepaper = resources.whitepaper
 
-  const featuredTitle = esc(text(featured?.title) || 'AI Interview Agent Cuts Workload by 40%')
-  const featuredExcerpt = esc(
-    text(featured?.excerpt) ||
-      'Simplify database management with AWS RDS. We deliver secure, scalable, and cost-efficient relational database solutions with automated backups, performance optimization, and AI-powered insights.',
+  const featTitle = esc(text(featured?.title) || 'AI Agent for Interviews that Delivers 40% less workload & Faster Scheduling')
+  const featExcerpt = esc(
+    'Alex is an AI-driven Level 1 Interview Agent designed to automate the initial stages of the hiring process. It conducts standardized candidate screenings and coordinates interviews, easing the burden on HR teams.',
   )
-  const featuredHref = featured ? `/case-studies/${esc(text(featured.slug))}` : '/case-studies'
-  const featuredMetric = esc(text(featured?.outcome) || 'Workload -40%')
-  const featuredImage = featured
-    ? esc(caseImage(featured, '/legacy/images/figma-home/impact-card-main.jpg'))
-    : esc(resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-main.jpg'))
+  const featImg = esc((featured ? postImage(featured) : '') || '/legacy/images/figma-home/impact-card-main.jpg')
+  const featTag = esc(text(featured?.category) || 'HI Tech')
+  const featHref = 'https://www.infoservices.com/case-studies/ai-interview-agent-for-smarter-hiring'
 
-  const blogTitle = esc(text(blog?.title) || 'Data Platform Modernization Delays: 5 Risks for Modern Enterprises')
+  const blogTitle = esc(text(blog?.title) || 'Seamless Transition to Google Cloud Platform for A Multinational Automobile Manufacturer')
   const blogExcerpt = esc(
-    text(blog?.excerpt) ||
-      'Legacy data platforms slow AI adoption, increase costs and limit scalability. Explore key risks of delaying modernization and how lakehouse architectures solve them.',
+    'In a transformative collaboration, Info Services partnered with the American multinational automobile manufacturer to orchestrate a seamless migration from on-premises and PCF-based applications to the Google Cloud Platform (GCP).',
   )
-  const blogHref = blog ? `/blogs/${esc(text(blog.slug))}` : '/blogs'
-  const blogImage = blog
-    ? esc(postImage(blog) || resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-top.jpg'))
-    : esc(resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-top.jpg'))
+  const blogImg = esc((blog ? postImage(blog) : '') || '/legacy/images/figma-home/impact-card-top.jpg')
+  const blogHref = 'https://www.infoservices.com/case-studies/gcp'
 
-  const useCaseTitle = esc(text(useCase?.title) || 'Corporate Travel Meets Convenience')
-  const useCaseExcerpt = esc(
-    text(useCase?.outcome) ||
-      text(useCase?.excerpt) ||
-      'One-click, policy-compliant flight booking with 70% faster turnaround',
-  )
-  const useCaseHref = useCase ? `/case-studies/${esc(text(useCase.slug))}` : '/case-studies'
-  const useCaseImage = useCase
-    ? esc(caseImage(useCase, '/legacy/images/figma-home/impact-card-small-1.jpg'))
-    : esc(resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-small-1.jpg'))
+  const ucTitle = esc(text(useCase?.title) || 'Scalable & Secure Software-defined Vehicle Infrastructure for an Auto Manufacturer by Info Services')
+  const ucExcerpt = esc('Info Services collaborated with a multinational automobile company to establish a robust and scalable cloud infrastructure on the Microsoft Azure platform for processing and overseeing data from software-defined vehicles.')
+  const ucImg = esc((useCase ? postImage(useCase) : '') || '/legacy/images/figma-home/impact-card-small-1.jpg')
+  const ucHref = 'https://www.infoservices.com/case-studies/Software-defined-Vehicle-Infrastructure-for-an-Auto-Manufacturer'
 
-  const paperTitle = esc(text(whitepaper?.title) || 'AI Intelligence Advancing Better Health')
-  const paperExcerpt = esc(
-    text(whitepaper?.excerpt) || 'AI transforms healthcare with data, automation, and smart analytics.',
-  )
-  const paperHref = whitepaper ? `/whitepapers/${esc(text(whitepaper.slug))}` : '/whitepapers'
-  const paperImageSrc = whitepaper
-    ? esc(paperImage(whitepaper, '/legacy/images/figma-home/impact-card-small-2.jpg'))
-    : esc(resolvePublicAssetUrl('/legacy/images/figma-home/impact-card-small-2.jpg'))
+  const wpTitle = esc(text(whitepaper?.title) || 'Transforming Decision-Making and Workflow Automation Using Intelligent, Reasoning-Based Agents')
+  const wpExcerpt = esc('This case study highlights the migration of data engineering pipelines from a combination of AWS EMR and Snowflake architecture to a unified Databricks platform.')
+  const wpImg = esc((whitepaper ? postImage(whitepaper) : '') || '/legacy/images/figma-home/impact-card-small-2.jpg')
+  const wpHref = 'https://www.infoservices.com/case-studies/Transforming-Data-Engineering-with-Databricks-for-a-Leading-Media-and-Entertainment'
 
-  return `<!-- IMPACT / RESOURCES — dark Figma -->
+  return `<!-- IMPACT THAT MATTERS SECTION -->
 <div class="py-5 position-relative impact-section" data-home-impact-section>
     <style>
         .impact-section .impact-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: #121624 !important;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 1.5rem !important;
-            transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 24px !important;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
         }
         .impact-section .impact-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(78, 143, 255, 0.35);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            transform: translateY(-8px);
+            border-color: rgba(59, 150, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
         .impact-section .impact-pill-outline {
             display: inline-flex;
@@ -124,29 +106,10 @@ function homeImpactResourcesSectionHtml(resources: HomeResources): string {
             font-size: 0.85rem;
         }
         .impact-section .text-white-50 {
-            color: rgba(255, 255, 255, 0.9) !important;
-        }
-        .impact-section .impact-grid {
-            row-gap: 1.5rem;
-        }
-        @media (min-width: 992px) {
-            .impact-section .impact-grid {
-                display: flex;
-                align-items: stretch;
-                flex-wrap: nowrap;
-                column-gap: 0;
-            }
-            .impact-section .impact-col-left {
-                flex: 0 0 50%;
-                max-width: 50%;
-            }
-            .impact-section .impact-col-right {
-                flex: 0 0 50%;
-                max-width: 50%;
-            }
+            color: rgba(255, 255, 255, 0.7) !important;
         }
         .impact-section .impact-inline-link {
-            color: #60a5fa;
+            color: #3B96FF;
             font-weight: 700;
             text-decoration: none;
             display: inline-flex;
@@ -154,75 +117,96 @@ function homeImpactResourcesSectionHtml(resources: HomeResources): string {
             gap: 6px;
             transition: gap 0.25s ease;
         }
-        .impact-section .impact-inline-link:hover { gap: 10px; color: #93c5fd; }
+        .impact-section .impact-inline-link:hover { gap: 10px; color: #60a5fa; }
     </style>
     <div class="container position-relative z-2">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
-            <div class="mb-4 mb-md-0">
-                <span class="badge rounded-pill mb-3 px-3 py-2 fw-medium bg-transparent" style="letter-spacing: 0.5px; border: 1px solid #3B96FF; color: #3B96FF;">RESOURCES</span>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+            <div class="mb-3 mb-md-0">
+                <span className="home-badge mb-3">RESOURCES</span>
                 <h2 class="home-section-title display-3 mb-0" data-gsap="textReveal" data-gsap-delay="0.08">Impact That Matters</h2>
             </div>
         </div>
 
-        <div class="row g-4 align-items-stretch mt-3 impact-grid">
-            <div class="col-md-6 impact-col-left">
-                <div class="card impact-card h-100 overflow-hidden border-0 shadow-lg" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                    <div class="impact-img impact-img-main border-0"><img src="${featuredImage}" alt="${featuredTitle}" class="impact-img-photo" loading="lazy" decoding="async" /></div>
-                    <div class="card-body p-4 p-md-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                                <span class="impact-pill-outline">Case study</span>
-                                <span class="impact-metric">
-                                    <i class="bi bi-graph-down-arrow" aria-hidden="true"></i>
-                                    ${featuredMetric}
-                                </span>
-                            </div>
-                            <h3 class="fw-bold text-white mb-3">${featuredTitle}</h3>
-                            <p class="text-white-50 mb-4 small">${featuredExcerpt}</p>
+        <div class="row g-4 align-items-stretch mt-2 impact-grid">
+            <!-- Left Featured Card -->
+            <div class="col-lg-5 col-md-12 mb-4 mb-lg-0 impact-col-left">
+                <div class="card impact-card h-100 overflow-hidden border-0 shadow-lg p-3 p-lg-4 d-flex flex-column justify-content-between" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div>
+                        <div class="rounded-4 overflow-hidden mb-3" style="height: 260px; width: 100%;">
+                            <img src="${featImg}" alt="${featTitle}" class="w-100 h-100 object-fit-cover" loading="lazy" decoding="async" />
                         </div>
-                        <a href="${featuredHref}" class="v5-btn-outline v5-btn-sm text-decoration-none motion-cta-button align-self-start">Explore the Impact</a>
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-3 px-1">
+                            <span class="impact-pill-outline">${featTag}</span>
+                            <span class="impact-metric"><i class="bi bi-graph-down-arrow" aria-hidden="true"></i> Cost -40%</span>
+                        </div>
+                        <div class="px-1">
+                            <h3 class="fw-bold text-white mb-2 fs-4">${featTitle}</h3>
+                            <p class="text-white-50 mb-3 small lh-sm">${featExcerpt}</p>
+                        </div>
+                    </div>
+                    <div class="px-1 mt-auto">
+                        <a href="${featHref}" class="discovery-btn w-100">
+                          <span class="cta-spacer" aria-hidden="true">Read Case Study</span>
+                          <span class="cta-text-old">Read Case Study</span>
+                          <span class="cta-text-new" aria-hidden="true">Read Case Study</span>
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <div class="col-md-6 d-flex flex-column gap-4 impact-col-right">
-                <div class="card impact-card overflow-hidden border-0 shadow-lg" style="min-height: 200px;" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                    <div class="row g-0 h-100 align-items-stretch">
-                        <div class="col-sm-5 position-relative" style="min-height: 200px;">
-                            <img src="${blogImage}" class="w-100 h-100 object-fit-cover" style="position: absolute; inset: 0; object-position: top center;" alt="${blogTitle}" loading="lazy" decoding="async" />
+            <!-- Right Column Grid -->
+            <div class="col-lg-7 d-flex flex-column gap-4 impact-col-right">
+                <!-- Top Wide Card -->
+                <div class="card impact-card overflow-hidden border-0 shadow-lg p-3 p-lg-4" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="row g-3 align-items-center h-100">
+                        <div class="col-sm-5 h-100">
+                            <div class="rounded-4 overflow-hidden h-100" style="min-height: 140px; max-height: 180px;">
+                                <img src="${blogImg}" class="w-100 h-100 object-fit-cover" alt="${blogTitle}" loading="lazy" decoding="async" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <div class="p-4 p-md-4 d-flex flex-column justify-content-center h-100">
-                                <span class="impact-pill-outline mb-2 align-self-start">Blog</span>
-                                <h4 class="fw-bolder text-white mb-2">${blogTitle}</h4>
+                        <div class="col-sm-7 d-flex flex-column justify-content-center h-100 py-1">
+                            <div class="px-1">
+                                <h3 class="fw-bold text-white mb-2 fs-5 lh-sm">${blogTitle}</h3>
                                 <p class="text-white-50 small mb-3 lh-sm">${blogExcerpt}</p>
-                                <a href="${blogHref}" class="impact-inline-link" data-home-blog-featured>Keep Reading <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="px-1 mt-auto">
+                                <a href="${blogHref}" class="impact-inline-link small fw-bold text-decoration-none" style="color: #3B96FF;">Explore Story <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="row g-4 flex-grow-1">
-                    <div class="col-6 col-sm-6">
-                        <div class="card impact-card h-100 d-flex flex-column border-0 overflow-hidden shadow-lg" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                            <div class="impact-img impact-img-small impact-img-small-1"><img src="${useCaseImage}" alt="${useCaseTitle}" class="impact-img-photo" loading="lazy" decoding="async" /></div>
-                            <div class="card-body p-3 p-md-4 d-flex flex-column">
-                                <span class="impact-pill-outline mb-2 align-self-start">Use Case</span>
-                                <h6 class="fw-bold text-white mb-2 lh-base">${useCaseTitle}</h6>
-                                <p class="text-white-50 small mb-3" style="font-size: 0.82rem;">${useCaseExcerpt}</p>
-                                <a href="${useCaseHref}" class="impact-inline-link small mt-auto">Explore Our Approach <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <!-- Bottom 2 Small Cards -->
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <div class="card impact-card h-100 overflow-hidden border-0 shadow-lg p-3 d-flex flex-column justify-content-between" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                            <div>
+                                <div class="rounded-4 overflow-hidden mb-3" style="height: 140px; width: 100%;">
+                                    <img src="${ucImg}" alt="${ucTitle}" class="w-100 h-100 object-fit-cover" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="px-1">
+                                    <h3 class="fw-bold text-white mb-2 fs-6">${ucTitle}</h3>
+                                    <p class="text-white-50 small mb-3 lh-sm" style="font-size: 0.82rem;">${ucExcerpt}</p>
+                                </div>
+                            </div>
+                            <div class="px-1 mt-auto">
+                                <a href="${ucHref}" class="impact-inline-link small fw-bold text-decoration-none" style="color: #3B96FF;">View IoT Solution <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-6 col-sm-6">
-                        <div class="card impact-card h-100 d-flex flex-column border-0 overflow-hidden shadow-lg" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                            <div class="impact-img impact-img-small impact-img-small-2"><img src="${paperImageSrc}" alt="${paperTitle}" class="impact-img-photo" loading="lazy" decoding="async" /></div>
-                            <div class="card-body p-3 p-md-4 d-flex flex-column">
-                                <span class="impact-pill-outline mb-2 align-self-start">Whitepaper</span>
-                                <h6 class="fw-bold text-white mb-2 lh-base">${paperTitle}</h6>
-                                <p class="text-white-50 small mb-3" style="font-size: 0.82rem;">${paperExcerpt}</p>
-                                <a href="${paperHref}" class="impact-inline-link small mt-auto">Download <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <div class="card impact-card h-100 overflow-hidden border-0 shadow-lg p-3 d-flex flex-column justify-content-between" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                            <div>
+                                <div class="rounded-4 overflow-hidden mb-3" style="height: 140px; width: 100%;">
+                                    <img src="${wpImg}" alt="${wpTitle}" class="w-100 h-100 object-fit-cover" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="px-1">
+                                    <h3 class="fw-bold text-white mb-2 fs-6">${wpTitle}</h3>
+                                    <p class="text-white-50 small mb-3 lh-sm" style="font-size: 0.82rem;">${wpExcerpt}</p>
+                                </div>
+                            </div>
+                            <div class="px-1 mt-auto">
+                                <a href="${wpHref}" class="impact-inline-link small fw-bold text-decoration-none" style="color: #3B96FF;">View IoT Solution <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
                         </div>
                     </div>
@@ -236,66 +220,242 @@ function homeImpactResourcesSectionHtml(resources: HomeResources): string {
 function homeInsightsSectionHtml(posts: AnyDoc[]): string {
   const featured = posts[0]
   const side = posts.slice(1, 3)
-  const featuredTitle = esc(text(featured?.title) || 'Latest insight')
-  const featuredExcerpt = esc(text(featured?.excerpt) || 'Explore expert perspectives on AI, cloud, and digital transformation.')
-  const featuredHref = featured ? `/blogs/${esc(text(featured.slug))}` : '/blogs'
-  const featuredImage = featured
-    ? postImage(featured)
-    : resolvePublicAssetUrl('/legacy/images/figma-home/insights-featured.jpg')
-  const featuredCategory = esc(text(featured?.category) || 'Blog')
 
-  const sideCards = side
-    .map((post) => {
-      const href = `/blogs/${esc(text(post.slug))}`
-      const title = esc(text(post.title) || 'Insight')
-      const excerpt = esc(text(post.excerpt) || '')
-      const category = esc(text(post.category) || 'Blog')
-      return `                <div class="col-12">
-                        <div class="rounded-5 h-100 p-4 p-md-4 d-flex flex-column content-rounded-card home-insights-side-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                            <span class="badge rounded-pill v5-badge-outline mb-4 align-self-start">${category}</span>
-                            <h4 class="fw-bold text-white mb-3 lh-base">${title}</h4>
-                            <p class="text-white-50 small mb-4 flex-grow-1">${excerpt}</p>
-                            <a href="${href}" class="mt-auto fw-bold small text-decoration-none" style="color: #3B96FF;">Keep Reading &rarr;</a>
-                        </div>
-                    </div>`
-    })
-    .join('\n')
+  const paperTitle = featured
+    ? esc(text(featured.title) || 'Scalable Cloud Data Lake')
+    : 'Scalable Cloud Data Lake'
+  const paperExcerpt = featured
+    ? esc(text(featured.excerpt) || 'How we helped Ford migrate to multi-cloud infrastructure, reducing costs by 35% while improving agility and innovation speed.')
+    : 'How we helped Ford migrate to multi-cloud infrastructure, reducing costs by 35% while improving agility and innovation speed.'
+  const paperHref = 'https://infoservices-website-assets.s3.us-east-1.amazonaws.com/whitepapers/scalable-cloud-data-lake.pdf'
+  const paperImageSrc = featured
+    ? esc(postImage(featured) || '/legacy/images/figma-home/whitepaper-cover.png')
+    : '/legacy/images/figma-home/whitepaper-cover.png'
+  const paperBadge = featured ? esc(text(featured.category) || 'Whitepaper') : 'Whitepaper'
 
-  const sideColumn =
-    side.length > 0
-      ? `            <div class="col-lg-6">
-                <div class="row g-4 h-100">
-${sideCards}
-                </div>
-            </div>`
-      : ''
+  // Side cards fallbacks
+  const firstBlog = side[0]
+  const secondBlog = side[1]
+
+  const blog1Title = esc('How to Cut AWS AI Costs After Implementation')
+  const blog1Excerpt = esc('AWS AI Cost Leaks Draining Your Budget After Implementation and the Structured Fixes for Each One')
+  const blog1Href = 'https://www.infoservices.com/blogs/how-to-stop-wasting-money-on-aws-ai-cost-optimisation'
+  const blog1Badge = firstBlog ? esc(text(firstBlog.category) || 'Blog') : 'Blog'
+
+  const blog2Title = esc('AWS Generative AI Implementation: What It Builds, What It Costs, and How Long It Takes')
+  const blog2Excerpt = esc('Seven Use Cases, Three Cost Tiers, Three Deployment Phases')
+  const blog2Href = 'https://www.infoservices.com/blogs/aws-generative-ai-implementation-cost'
+  const blog2Badge = secondBlog ? esc(text(secondBlog.category) || 'Blog') : 'Blog'
 
   return `<!-- INSIGHTS & RESOURCES / WHITEPAPERS — Figma (blog cards hydrated at runtime via data-home-insights-section) -->
-<div class="py-5" data-home-insights-section>
+<div class="py-5 insights-section" data-home-insights-section style="background: transparent !important;">
+    <style>
+        .insights-section {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+            position: relative;
+        }
+        .insights-section .insights-card {
+            background: rgba(14, 17, 30, 0.85) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 24px !important;
+            padding: 28px 24px !important;
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .insights-section .insights-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.45) !important;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+        .insights-section .insights-pill-tag-header {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 18px;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #38bdf8;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 9999px;
+            margin-bottom: 24px;
+        }
+        .insights-section .insights-pill-purple,
+        .insights-section .insights-pill-blue {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 14px;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.5);
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+        .insights-section .insights-heading-main {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 600 !important;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            color: #ffffff !important;
+            margin-bottom: 12px;
+        }
+        .insights-section .insights-subheading-lead {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: -0.005em;
+            color: rgba(255, 255, 255, 0.72) !important;
+            max-width: 650px;
+            margin-bottom: 48px;
+        }
+        .insights-section .blog-card-title-styled {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 1.625rem !important; /* 26px bold title matching screenshot */
+            font-weight: 700 !important;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: #ffffff !important;
+            margin-bottom: 18px;
+        }
+        .insights-section .blog-card-excerpt-styled {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 0.84rem !important; /* 13.5px description matching screenshot */
+            font-weight: 400;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.62) !important;
+            margin-bottom: 48px;
+        }
+        .discovery-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          overflow: hidden;
+          padding: 0.6rem 1.4rem;
+          border-radius: 999px;
+          border: 1.5px solid transparent;
+          background-image: linear-gradient(#05070d, #05070d), linear-gradient(90deg, #e040fb, #00e5ff);
+          background-origin: border-box;
+          background-clip: padding-box, border-box;
+          text-decoration: none;
+          font-size: 0.9rem;
+          font-weight: 500;
+          cursor: pointer;
+          white-space: nowrap;
+          margin-top: auto;
+        }
+        .discovery-btn .cta-spacer {
+          visibility: hidden;
+          display: block;
+        }
+        .discovery-btn .cta-text-old {
+          position: absolute;
+          inset: -2px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #ffffff;
+          will-change: transform;
+          transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .discovery-btn .cta-text-new {
+          position: absolute;
+          inset: -2px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #ffffff;
+          background: linear-gradient(90deg, #e040fb, #00e5ff);
+          transform: translateY(100%);
+          will-change: transform;
+          transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          border-radius: 999px;
+        }
+        .discovery-btn:hover .cta-text-old {
+          transform: translateY(-100%);
+        }
+        .discovery-btn:hover .cta-text-new {
+          transform: translateY(0%);
+        }
+        .insights-section .insights-inline-link {
+            color: #38bdf8 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+            transition: gap 0.25s ease;
+        }
+        .insights-section .insights-inline-link:hover { gap: 10px; color: #60a5fa !important; }
+    </style>
     <div class="container py-4">
-        <div class="mb-5 text-start">
-            <span class="badge rounded-pill mb-3 px-3 py-2 fw-medium bg-transparent" style="letter-spacing: 0.5px; border: 1px solid #3B96FF; color: #3B96FF;">INSIGHTS &amp; RESOURCES</span>
-            <h2 class="home-section-title display-3 mt-2 text-white" data-gsap="textReveal" data-gsap-delay="0.08">Latest Insights &amp; Resources</h2>
-            <p class="mt-2 text-white-50 fs-5">Explore our expert insights on AI, Cloud, and Digital Transformation</p>
+        <div class="mb-4 text-start">
+            <span class="insights-pill-tag-header">INSIGHTS &amp; RESOURCES</span>
+            <h2 class="insights-heading-main mt-2" data-gsap="textReveal" data-gsap-delay="0.08">Latest Insights &amp; Resources</h2>
+            <p class="insights-subheading-lead">Explore our expert insights on AI, Cloud, and Digital Transformation</p>
         </div>
         
         <div class="row g-4 align-items-stretch">
-            <div class="col-lg-6">
-                <div class="rounded-5 h-100 p-4 p-md-5 content-rounded-card home-insights-featured-card" style="background: #161616; border: 1px solid rgba(255,255,255,0.1);" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
-                    <div class="d-flex flex-column gap-3 h-100">
-                        <span class="badge rounded-pill v5-badge-outline align-self-start mb-1">${featuredCategory}</span>
-                        <div class="home-insights-featured-media rounded-3 shadow-lg overflow-hidden position-relative flex-shrink-0" style="border: 1px solid rgba(255,255,255,0.2);">
-                            <img src="${esc(featuredImage)}" class="w-100 object-fit-cover home-insights-featured-img" alt="${featuredTitle}">
+            <!-- Card 1: Whitepaper Featured (Left - Wide Horizontal Layout) -->
+            <div class="col-lg-5 col-md-12 mb-3 mb-lg-0" style="flex: 0 0 45%; max-width: 45%;">
+                <div class="card insights-card h-100 border-0 overflow-hidden shadow-lg p-3.5 p-lg-4 d-flex flex-column justify-content-between" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="row g-3 align-items-center h-100">
+                        <div class="col-5 text-center d-flex align-items-center justify-content-center h-100 p-0 ps-1">
+                            <img src="/legacy/images/figma-home/whitepaper-cover.png" style="object-fit: contain; height: 100%; max-height: 230px; width: auto; max-width: 100%; border-radius: 6px; filter: drop-shadow(-8px 10px 22px rgba(0,0,0,0.65));" alt="${paperTitle}" loading="lazy" decoding="async" />
                         </div>
-                        <div class="home-insights-featured-body d-flex flex-column flex-grow-1">
-                            <h3 class="fw-bold text-white mb-3 fs-2 home-insights-featured-title">${featuredTitle}</h3>
-                            <p class="text-white-50 small mb-4 lh-base flex-grow-1 home-insights-featured-excerpt">${featuredExcerpt}</p>
-                            <a href="${featuredHref}" class="v5-btn-outline text-decoration-none w-100 motion-cta-button home-insights-featured-cta flex-shrink-0">Keep Reading</a>
+                        <div class="col-7 d-flex flex-column justify-content-between h-100 py-1 ps-2">
+                            <div>
+                                <span class="insights-pill-purple">${paperBadge}</span>
+                                <h3 class="fw-bold text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; line-height: 1.25; letter-spacing: -0.02em;">${paperTitle}</h3>
+                                <p class="blog-card-excerpt-styled" style="margin-bottom: 24px;">${paperExcerpt}</p>
+                            </div>
+                            <a href="${paperHref}" class="discovery-btn w-100">
+                              <span class="cta-spacer" aria-hidden="true">Download Now</span>
+                              <span class="cta-text-old">Download Now</span>
+                              <span class="cta-text-new" aria-hidden="true">Download Now</span>
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-${sideColumn}
+
+            <!-- Card 2: Blog (Middle) -->
+            <div class="col-lg-3.5 col-md-6 mb-3 mb-md-0" style="flex: 0 0 27.5%; max-width: 27.5%;">
+                <div class="card insights-card h-100 border-0 overflow-hidden shadow-lg p-4 d-flex flex-column justify-content-between" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="d-flex flex-column">
+                        <span class="insights-pill-blue">${blog1Badge}</span>
+                        <h3 class="blog-card-title-styled">${blog1Title}</h3>
+                        <p class="blog-card-excerpt-styled">${blog1Excerpt}</p>
+                    </div>
+                    <a href="${blog1Href}" class="insights-inline-link">Keep Reading &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Card 3: Blog (Right) -->
+            <div class="col-lg-3.5 col-md-6 mb-3 mb-md-0" style="flex: 0 0 27.5%; max-width: 27.5%;">
+                <div class="card insights-card h-100 border-0 overflow-hidden shadow-lg p-4 d-flex flex-column justify-content-between" data-gsap="cardReveal" data-gsap-delay="0.08" data-gsap-hover="lift">
+                    <div class="d-flex flex-column">
+                        <span class="insights-pill-blue">${blog2Badge}</span>
+                        <h3 class="blog-card-title-styled">${blog2Title}</h3>
+                        <p class="blog-card-excerpt-styled">${blog2Excerpt}</p>
+                    </div>
+                    <a href="${blog2Href}" class="insights-inline-link">Keep Reading &rarr;</a>
+                </div>
+            </div>
         </div>
     </div>
 </div>`

@@ -41,25 +41,29 @@ body.insights-page {
 
 .insights-page .insights-hero-pill {
     display: inline-block;
-    padding: 8px 20px;
-    font-size: 0.7rem;
+    padding: 6px 16px;
+    font-family: var(--font-family-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 100px;
-    margin-bottom: 28px;
-    background: rgba(255, 255, 255, 0.02);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 9999px;
+    margin-bottom: 24px;
+    background: rgba(12, 18, 38, 0.5);
+    backdrop-filter: blur(8px);
 }
 
-.insights-page .insights-hero-title {
+.insights-page .insights-hero-title,
+.insights-header-title {
+    font-family: var(--font-family-sans, 'Plus Jakarta Sans', sans-serif) !important;
     font-size: clamp(2.5rem, 5vw, 3.5rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: #fff;
-    margin-bottom: 20px;
+    font-weight: 600; /* Medium-SemiBold modern sleek title */
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: #ffffff;
+    margin-bottom: 12px; /* Tight spacing to description matching reference image */
 }
 
 .insights-page .insights-hero-title .gradient-text-cyan {
@@ -67,17 +71,19 @@ body.insights-page {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    font-weight: 700;
+    font-weight: 600;
 }
 
-.insights-page .insights-hero-lead {
-    font-size: 1.1rem;
+.insights-page .insights-hero-lead,
+.insights-header-description {
+    font-family: var(--font-family-sans, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 1.05rem;
     font-weight: 400;
-    color: rgba(255, 255, 255, 0.55);
-    max-width: 520px;
-    margin: 0 auto;
-    line-height: 1.65;
-    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 640px;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    margin-bottom: 48px; /* Roomy gap before cards grid */
 }
 
 .insights-page .insights-hero-divider {
@@ -168,10 +174,10 @@ body.insights-page {
 
 /* Cards */
 .insights-page .insights-card {
-    background: rgba(255, 255, 255, 0.04) !important;
+    background: rgba(14, 17, 30, 0.75) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    border-radius: 16px;
+    border-radius: 28px; /* Smooth 28px corners matching reference image */
     overflow: hidden;
     height: 100%;
     display: flex;
@@ -182,62 +188,42 @@ body.insights-page {
 }
 
 .insights-page .insights-card:hover {
-    border-color: #3b96ff !important;
-    box-shadow: 0 8px 30px rgba(59, 150, 255, 0.2);
+    border-color: rgba(59, 130, 246, 0.45) !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     transform: translateY(-4px);
 }
 
-.insights-page .insights-card .insights-card-img {
-    height: 220px;
-    background-size: cover;
-    background-position: center;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.6s ease;
-}
-
-.insights-page .insights-card:hover .insights-card-img {
-    transform: scale(1.03);
-}
-
-.insights-page .insights-card .insights-card-img::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 50%);
-}
-
 .insights-page .insights-card .insights-card-badge {
-    position: absolute;
-    top: 18px;
-    left: 18px;
-    z-index: 2;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 6px;
-    background: #3B96FF;
-    border: none;
-    box-shadow: 0 2px 10px rgba(59, 150, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 16px;
+    font-family: var(--font-family-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.72rem; /* 11.5px matching screenshot */
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #60a5fa;
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.5);
+    margin-bottom: 10px; /* Tight 10px gap between Blog tag and heading matching screenshot */
+    width: fit-content;
 }
 
 .insights-page .insights-card .insights-card-body {
-    padding: 28px 26px 26px;
+    padding: 36px 32px; /* Generous 36px padding inside matching screenshot */
     flex-grow: 1;
     display: flex;
     flex-direction: column;
 }
 
 .insights-page .insights-card .insights-card-title {
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.4;
-    color: #f1f5f9;
-    margin-bottom: 12px;
+    font-family: var(--font-family-sans, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 1.68rem; /* 27px bold title matching screenshot */
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+    color: #ffffff;
+    margin-bottom: 20px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -256,16 +242,17 @@ body.insights-page {
 }
 
 .insights-page .insights-card .insights-card-excerpt {
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 0.9rem;
-    line-height: 1.65;
-    margin-bottom: 20px;
+    font-family: var(--font-family-sans, 'Plus Jakarta Sans', sans-serif) !important;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.865rem; /* 13.8px fine description size matching screenshot */
+    font-weight: 400;
+    line-height: 1.55;
+    margin-bottom: 40px;
     flex-grow: 1;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    letter-spacing: 0.01em;
 }
 
 .insights-page .insights-card .insights-card-meta {

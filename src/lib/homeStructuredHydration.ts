@@ -26,47 +26,38 @@ function buildImpactCards(resources: HomeResources) {
 
   return {
     featuredCard: {
-      tag: 'Case study',
-      metric: text(featured?.outcome) || 'Workload -40%',
+      tag: 'HI Tech',
+      metric: 'Cost -40%',
       metricIcon: 'bi-graph-down-arrow',
-      title: text(featured?.title) || 'AI Interview Agent Cuts Workload by 40%',
+      title: 'AI Agent for Interviews that Delivers 40% less workload & Faster Scheduling',
       excerpt:
-        text(featured?.excerpt) ||
-        'Simplify database management with AWS RDS. We deliver secure, scalable, and cost-efficient relational database solutions with automated backups, performance optimization, and AI-powered insights.',
-      href: featured ? `/case-studies/${text(featured.slug)}` : '/case-studies',
+        'Alex is an AI-driven Level 1 Interview Agent designed to automate the initial stages of the hiring process. It conducts standardized candidate screenings and coordinates interviews, easing the burden on HR teams.',
+      href: 'https://www.infoservices.com/case-studies/ai-interview-agent-for-smarter-hiring',
       imageUrl: featured
         ? resolveCaseStudyCoverUrl(featured) || '/legacy/images/figma-home/impact-card-main.jpg'
         : '/legacy/images/figma-home/impact-card-main.jpg',
     },
     blogCard: {
-      tag: 'Blog',
-      title: text(blog?.title) || 'Data Platform Modernization Delays: 5 Risks for Modern Enterprises',
-      excerpt:
-        text(blog?.excerpt) ||
-        'Legacy data platforms slow AI adoption, increase costs and limit scalability. Explore key risks of delaying modernization and how lakehouse architectures solve them.',
-      href: blog ? `/blogs/${text(blog.slug)}` : '/blogs',
+      title: blog ? text(blog.title) : 'Seamless Transition to Google Cloud Platform for A Multinational Automobile Manufacturer',
+      excerpt: 'In a transformative collaboration, Info Services partnered with the American multinational automobile manufacturer to orchestrate a seamless migration from on-premises and PCF-based applications to the Google Cloud Platform (GCP).',
+      href: 'https://www.infoservices.com/case-studies/gcp',
       imageUrl: blog
         ? resolveBlogPostImageUrl(blog) || '/legacy/images/figma-home/impact-card-top.jpg'
         : '/legacy/images/figma-home/impact-card-top.jpg',
     },
     useCaseCard: {
-      tag: 'Use case',
-      title: text(useCase?.title) || 'Corporate Travel Meets Convenience',
-      excerpt:
-        text(useCase?.outcome) ||
-        text(useCase?.excerpt) ||
-        'One-click, policy-compliant flight booking with 70% faster turnaround',
-      href: useCase ? `/case-studies/${text(useCase.slug)}` : '/case-studies',
+      title: text(useCase?.title) || 'Scalable & Secure Software-defined Vehicle Infrastructure for an Auto Manufacturer by Info Services',
+      excerpt: 'Info Services collaborated with a multinational automobile company to establish a robust and scalable cloud infrastructure on the Microsoft Azure platform for processing and overseeing data from software-defined vehicles.',
+      href: 'https://www.infoservices.com/case-studies/Software-defined-Vehicle-Infrastructure-for-an-Auto-Manufacturer',
       imageUrl: useCase
         ? resolveCaseStudyCoverUrl(useCase) || '/legacy/images/figma-home/impact-card-small-1.jpg'
         : '/legacy/images/figma-home/impact-card-small-1.jpg',
     },
     whitepaperCard: {
-      tag: 'Whitepaper',
-      title: text(whitepaper?.title) || 'AI Intelligence Advancing Better Health',
-      excerpt:
-        text(whitepaper?.excerpt) || 'AI transforms healthcare with data, automation, and smart analytics.',
-      href: whitepaper ? `/whitepapers/${text(whitepaper.slug)}` : '/whitepapers',
+      tag: '',
+      title: text(whitepaper?.title) || 'Transforming Decision-Making and Workflow Automation Using Intelligent, Reasoning-Based Agents',
+      excerpt: 'This case study highlights the migration of data engineering pipelines from a combination of AWS EMR and Snowflake architecture to a unified Databricks platform.',
+      href: 'https://www.infoservices.com/case-studies/Transforming-Data-Engineering-with-Databricks-for-a-Leading-Media-and-Entertainment',
       imageUrl: whitepaper
         ? resolveWhitepaperCoverUrl(whitepaper) || '/legacy/images/figma-home/impact-card-small-2.jpg'
         : '/legacy/images/figma-home/impact-card-small-2.jpg',
@@ -74,31 +65,34 @@ function buildImpactCards(resources: HomeResources) {
   }
 }
 
-function buildInsightsData(posts: AnyDoc[]) {
-  const featured = posts[0]
-  const sidePosts = posts.slice(1, 3)
-
+function buildInsightsData(_posts: AnyDoc[]) {
   return {
-    featured: featured
-      ? {
-          badge: text(featured.category) || 'Blog',
-          title: text(featured.title) || 'Latest insight',
-          excerpt:
-            text(featured.excerpt) ||
-            'Explore expert perspectives on AI, cloud, and digital transformation.',
-          href: `/blogs/${text(featured.slug)}`,
-          imageUrl:
-            resolveBlogPostImageUrl(featured) || '/legacy/images/figma-home/insights-featured.jpg',
-          ctaLabel: 'Keep Reading',
-        }
-      : undefined,
-    sideCards: sidePosts.map((post) => ({
-      badge: text(post.category) || 'Blog',
-      title: text(post.title) || 'Insight',
-      excerpt: text(post.excerpt) || '',
-      href: `/blogs/${text(post.slug)}`,
-      ctaLabel: 'Keep Reading →',
-    })),
+    featured: {
+      badge: 'Whitepaper',
+      title: 'Scalable Cloud Data Lake',
+      excerpt:
+        'How we helped Ford migrate to multi-cloud infrastructure, reducing costs by 35% while improving agility and innovation speed.',
+      href: 'https://infoservices-website-assets.s3.us-east-1.amazonaws.com/whitepapers/scalable-cloud-data-lake.pdf',
+      imageUrl: '/legacy/images/figma-home/whitepaper-cover.png',
+      ctaLabel: 'Download Now',
+    },
+    sideCards: [
+      {
+        badge: 'Blog',
+        title: 'How to Cut AWS AI Costs After Implementation',
+        excerpt:
+          'AWS AI Cost Leaks Draining Your Budget After Implementation and the Structured Fixes for Each One',
+        href: 'https://www.infoservices.com/blogs/how-to-stop-wasting-money-on-aws-ai-cost-optimisation',
+        ctaLabel: 'Keep Reading →',
+      },
+      {
+        badge: 'Blog',
+        title: 'AWS Generative AI Implementation: What It Builds, What It Costs, and How Long It Takes',
+        excerpt: 'Seven Use Cases, Three Cost Tiers, Three Deployment Phases',
+        href: 'https://www.infoservices.com/blogs/aws-generative-ai-implementation-cost',
+        ctaLabel: 'Keep Reading →',
+      },
+    ],
   }
 }
 

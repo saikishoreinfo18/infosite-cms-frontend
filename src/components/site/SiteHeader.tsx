@@ -285,11 +285,11 @@ function MobileMenuPanel({
           ) : null}
         </nav>
 
-        <div className="site-mobile-menu__cta-wrap">
-          <Link href={ctaHref} className="v5-btn-outline text-decoration-none motion-cta-button site-mobile-menu__cta" data-gsap="scaleIn" data-gsap-hover="lift" data-bs-dismiss="offcanvas">
-            {ctaLabel}
-          </Link>
-        </div>
+          <div className="site-mobile-menu__cta-wrap">
+            <Link href={ctaHref} className="v5-btn-outline text-decoration-none motion-cta-button site-mobile-menu__cta" data-gsap="scaleIn" data-gsap-hover="lift" data-bs-dismiss="offcanvas">
+              <span className="v5-btn-label-old">{ctaLabel}</span><span className="v5-btn-label-fill">{ctaLabel}</span>
+            </Link>
+          </div>
       </div>
     </div>
   )
@@ -309,13 +309,42 @@ export function SiteHeader({
   const fallbackLogoUrl = resolvePublicAssetUrl('/legacy/images/logos/info-services-logo.png')
   const navBg = navAppearance?.navbarBackground || theme?.navbarBackground || '#05070d'
   const linkColor = navAppearance?.navbarLink || theme?.navbarLink || '#ffffff'
-  const ctaLabel = cta.label || 'Contact Us'
+  const ctaLabel = 'Schedule a Discovery call'
   const ctaHref = toLinkHref(cta.href || '/contact')
   const primaryLogoUrl = logoUrl || fallbackLogoUrl
   const showWhatWeDo = Boolean(navLinks.whatWeDo || megaMenu.capabilityColumns.length)
 
   return (
     <nav className="navbar navbar-expand-lg site-mega-navbar" id="navbar" style={{ backgroundColor: navBg }}>
+        <style>{`
+                    #navbar.site-mega-navbar .v5-btn-outline { position: relative; overflow: hidden; }
+          #navbar.site-mega-navbar .v5-btn-outline .v5-btn-label-old {
+            display: inline-block !important;
+            background-image: none !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.32s ease !important;
+          }
+          #navbar.site-mega-navbar .v5-btn-outline .v5-btn-label-fill {
+            display: flex !important;
+            position: absolute !important;
+            inset: 0 !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            transform: translate3d(0, 100%, 0) !important;
+            transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+            opacity: 1 !important;
+          }
+          #navbar.site-mega-navbar .v5-btn-outline:hover .v5-btn-label-old {
+            transform: translate3d(0, -100%, 0) !important;
+            opacity: 0 !important;
+          }
+          #navbar.site-mega-navbar .v5-btn-outline:hover .v5-btn-label-fill {
+            transform: translate3d(0, 0, 0) !important;
+          }
+        `}</style>
       <div className="container">
         <div className="navbar-left d-flex align-items-center">
           <Link className="navbar-brand logo" href={toLinkHref('/')}>
@@ -413,16 +442,69 @@ export function SiteHeader({
                 </li>
               ) : null}
 
-              <li className="nav-item ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center">
-                <Link
-                  href={ctaHref}
-                  className="v5-btn-outline text-decoration-none motion-cta-button"
-                  data-gsap="scaleIn"
-                  data-gsap-hover="lift"
-                >
-                  {ctaLabel}
-                </Link>
-              </li>
+                <li className="nav-item ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center">
+                  <style>{`
+                    a[data-nav-cta] {
+                      display: inline-flex;
+                      align-items: center;
+                      justify-content: center;
+                      position: relative;
+                      overflow: hidden;
+                      padding: 0.6rem 1.4rem;
+                      border-radius: 999px;
+                      border: 1.5px solid transparent;
+                      background-image: linear-gradient(#05070d, #05070d), linear-gradient(90deg, #e040fb, #00e5ff);
+                      background-origin: border-box;
+                      background-clip: padding-box, border-box;
+                      text-decoration: none;
+                      font-size: 0.9rem;
+                      font-weight: 500;
+                      cursor: pointer;
+                      white-space: nowrap;
+                    }
+                    a[data-nav-cta] .cta-spacer {
+                      visibility: hidden;
+                      display: block;
+                    }
+                    a[data-nav-cta] .cta-text-old {
+                      position: absolute;
+                      inset: -2px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: #ffffff;
+                      will-change: transform;
+                      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                    }
+                    a[data-nav-cta] .cta-text-new {
+                      position: absolute;
+                      inset: -2px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: #ffffff;
+                      background: linear-gradient(90deg, #e040fb, #00e5ff);
+                      transform: translateY(100%);
+                      will-change: transform;
+                      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                      border-radius: 999px;
+                    }
+                    a[data-nav-cta]:hover .cta-text-old {
+                      transform: translateY(-100%);
+                    }
+                    a[data-nav-cta]:hover .cta-text-new {
+                      transform: translateY(0%);
+                    }
+                  `}</style>
+                  <Link
+                    href={ctaHref}
+                    data-nav-cta=""
+                  >
+                    <span className="cta-spacer" aria-hidden="true">{ctaLabel}</span>
+                    <span className="cta-text-old">{ctaLabel}</span>
+                    <span className="cta-text-new" aria-hidden="true">{ctaLabel}</span>
+                  </Link>
+                </li>
             </ul>
           </div>
         </div>
@@ -471,3 +553,4 @@ export function buildSiteHeaderProps({ siteSettings, navigation }: FetchHeaderPr
     navLinks,
   }
 }
+

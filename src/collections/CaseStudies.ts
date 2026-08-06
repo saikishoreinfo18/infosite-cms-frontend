@@ -117,6 +117,15 @@ export const CaseStudies: CollectionConfig = {
     { name: 'strategy', type: 'textarea' },
     { name: 'solutionOverview', type: 'textarea' },
     { name: 'resiliency', type: 'textarea' },
+    {
+      name: 'testimonial',
+      type: 'group',
+      fields: [
+        { name: 'quote', type: 'textarea' },
+        { name: 'author', type: 'text' },
+        { name: 'role', type: 'text' },
+      ],
+    },
     { name: 'jsonLd', type: 'textarea' },
     {
       name: 'results',

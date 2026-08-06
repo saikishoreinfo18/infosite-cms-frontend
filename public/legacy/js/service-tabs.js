@@ -493,9 +493,6 @@
           head.classList.toggle('active', head.getAttribute('data-v2-stephead') === idx)
         })
 
-        var mainPanel = root.querySelector('.sd-approach-v2-main')
-        if (mainPanel) mainPanel.scrollTop = 0
-
         var activeHead = root.querySelector('.sd-approach-v2-stephead.active')
         if (activeHead) {
           activeHead.querySelectorAll('[data-gsap]').forEach(function (el) {
@@ -506,17 +503,20 @@
           })
         }
 
+        // Smoothly scroll the left rail box-by-box so the active box is perfectly visible
         var activeRail = root.querySelector('.sd-approach-v2-rail-btn.active')
         var railScroll = root.querySelector('.sd-approach-v2-rail-scroll')
         if (activeRail && railScroll) {
           var btnTop = activeRail.offsetTop
-          var btnBottom = btnTop + activeRail.offsetHeight
-          var viewTop = railScroll.scrollTop
-          var viewBottom = viewTop + railScroll.clientHeight
-          if (btnTop < viewTop) {
-            railScroll.scrollTo({ top: btnTop - 8, behavior: 'smooth' })
-          } else if (btnBottom > viewBottom) {
-            railScroll.scrollTo({ top: btnBottom - railScroll.clientHeight + 8, behavior: 'smooth' })
+          var btnHeight = activeRail.offsetHeight
+          var viewHeight = railScroll.clientHeight
+          var maxScroll = railScroll.scrollHeight - viewHeight
+          
+          if (maxScroll > 0) {
+            // Target scrolling so the active button sits nicely in the upper-middle of the view
+            var targetScroll = btnTop - (viewHeight / 2) + (btnHeight / 2)
+            targetScroll = Math.max(0, Math.min(maxScroll, targetScroll))
+            railScroll.scrollTo({ top: targetScroll, behavior: 'smooth' })
           }
         }
       }
@@ -528,18 +528,6 @@
           start: rootTop,
           end: Math.max(rootTop + 1, max),
         }
-      }
-
-      function indexFromScroll() {
-        var n = stepHeads.length
-        if (n <= 1) return '0'
-        var range = scrollRange()
-        var span = range.end - range.start
-        if (span <= 0) return '0'
-        var progress = (window.pageYOffset - range.start) / span
-        progress = Math.max(0, Math.min(1, progress))
-        if (progress >= 0.96) return String(n - 1)
-        return String(Math.round(progress * (n - 1)))
       }
 
       function scrollToIndex(index) {
@@ -555,11 +543,24 @@
       }
 
       function updateFromPageScroll() {
-        if (Date.now() < programmaticUntil) return
         var rect = root.getBoundingClientRect()
         var inSection = rect.top <= window.innerHeight * 0.35 && rect.bottom >= window.innerHeight * 0.55
         if (!inSection) return
-        setActive(indexFromScroll())
+
+        var range = scrollRange()
+        var span = range.end - range.start
+        if (span <= 0) return
+        var progress = (window.pageYOffset - range.start) / span
+        progress = Math.max(0, Math.min(1, progress))
+
+        if (Date.now() < programmaticUntil) return
+
+        var n = stepHeads.length
+        var idx = '0'
+        if (n > 1) {
+            idx = String(Math.min(n - 1, Math.floor(progress * n)))
+        }
+        setActive(idx)
       }
 
       function onScroll() {
