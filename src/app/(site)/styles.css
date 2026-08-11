@@ -1,0 +1,232 @@
+/* Demo overrides on top of the legacy design system (loaded via layout.tsx). */
+
+html,
+body {
+  background: #05070d;
+}
+
+/* Trusted-by marquee (ported from the live hero embed's inline styles) */
+.trusted-scroll-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.trusted-logos-track {
+  display: flex;
+  width: max-content;
+  animation: trusted-logo-scroll 35s linear infinite;
+  will-change: transform;
+}
+.trusted-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding-right: 48px;
+  flex-shrink: 0;
+}
+.trusted-logo-item {
+  max-height: 42px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+@keyframes trusted-logo-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.trusted-scroll-container:hover .trusted-logos-track {
+  animation-play-state: paused;
+}
+@media (max-width: 768px) {
+  .trusted-logo-group { gap: 32px; padding-right: 32px; }
+  .trusted-logo-item { max-height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trusted-logos-track { animation: none; flex-wrap: wrap; justify-content: center; }
+}
+
+/* Fix overlapping CTA button on hero */
+.hero-trusted-by {
+  position: relative !important;
+  bottom: auto !important;
+  margin-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+/* Section pill badge ("RESOURCES", "TECH PARTNERS", …) */
+.v5-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid #3b96ff;
+  color: #3b96ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Accelerator tab rail (embed2's tab UI, cleaned up) */
+.accel-tab-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 0.5rem 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color 0.2s;
+}
+.accel-tab-btn:hover { color: rgba(255, 255, 255, 0.8); }
+.accel-tab-btn.active { color: #fff; }
+.accel-tab-btn.active .accel-arrow { opacity: 1; transform: translateX(0); }
+.accel-arrow {
+  color: #3b96ff;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.2s;
+}
+.accel-panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+}
+
+/* Fixes for spacing/responsiveness issues present on the live build */
+.hero-banner-new .hero-content-container {
+  padding-top: clamp(96px, 16vh, 180px);
+  padding-bottom: clamp(40px, 8vh, 96px);
+}
+.sections-glass-wrap { margin-top: 3rem !important; }
+@media (max-width: 991px) {
+  .industries-sticky-title { position: static !important; }
+  .impact-col-right { margin-top: 0; }
+}
+
+/* CSS-only testimonial track: consistent card widths + snap */
+.testimonials-css-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+}
+.testimonial-css-slide {
+  flex: 0 0 min(420px, 85vw);
+  scroll-snap-align: start;
+}
+.testimonial-quote-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Page background system (ported from the live site layout) ---- */
+body {
+  background-color: #05070d !important;
+}
+.site-page-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 0;
+  pointer-events: none;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(59, 150, 255, 0.28), transparent 44%),
+    radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.24), transparent 42%),
+    radial-gradient(circle at 50% 78%, rgba(56, 189, 248, 0.18), transparent 48%);
+  animation: page-aurora-shift 12s ease-in-out infinite alternate;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(78, 143, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78, 143, 255, 0.12) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px;
+  mask-image: radial-gradient(circle at 50% 40%, black 18%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 40%, black 18%, transparent 72%);
+}
+body > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes page-aurora-shift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.65; }
+  100% { transform: translate3d(0, -26px, 0) scale(1.12); opacity: 1; }
+}
+
+/* Glass wrap gets the live design's frosted panel look */
+.sections-glass-wrap {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(20px);
+}
+
+/* ---- Scroll-reveal + hover motion (GSAP-like, CSS-only) ---- */
+.fx-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--fx-delay, 0s);
+}
+.fx-reveal.fx-in {
+  opacity: 1;
+  transform: none;
+}
+.impact-card,
+.partner-logo-card,
+.accel-panel,
+.testimonial-quote-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.impact-card:hover,
+.testimonial-quote-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+  border-color: rgba(59, 150, 255, 0.45) !important;
+}
+.partner-logo-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(59, 150, 255, 0.5);
+}
+.impact-card { border: 1px solid rgba(255, 255, 255, 0.08) !important; background: rgba(10, 14, 26, 0.75) !important; }
+.impact-card img { transition: transform 0.6s ease; }
+.impact-card:hover img { transform: scale(1.04); }
+.partner-box.partner-logo-card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); }
+
+/* ---- Homepage rhythm: consistent section spacing ---- */
+.sections-glass-wrap > div { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+.sections-glass-wrap > div:first-child { padding-top: 1rem !important; }
+.sections-glass-wrap > div:last-child { padding-bottom: 1.5rem !important; }
+#unique-ip .container { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+@media (max-width: 767px) {
+  .sections-glass-wrap { padding: 1rem !important; }
+  .sections-glass-wrap > div { padding-top: 2.25rem !important; padding-bottom: 2.25rem !important; }
+  #unique-ip .container { padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+  .hero-banner-new .hero-content-container { padding-top: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .fx-reveal { opacity: 1; transform: none; transition: none; }
+  .impact-card, .partner-logo-card, .testimonial-quote-card { transition: none; }
+}

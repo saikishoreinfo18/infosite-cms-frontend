@@ -731,6 +731,9 @@ export interface CaseStudy {
   industry: string;
   outcome: string;
   client?: string | null;
+  /**
+   * Controls case study archive order (newest first). Auto-filled from Created At when left empty.
+   */
   publishedAt?: string | null;
   excerpt: string;
   /**
